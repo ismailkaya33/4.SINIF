@@ -5,6 +5,8 @@ const B='fen-besinlerdegerlendirme',s=(no,at,q,ch,t)=>['',no,B,at,q,JSON.stringi
 const vals={Sayfa1:[['No','Ad','x','Tur'],['1','Öğrenci A','',''],['2','Öğrenci B','',''],['3','Öğrenci C','',''],['40','TEST','','TEST']],
  ETKINLIK_SONUCLARI:[['h'],['2:'+B+':x','2',B,'k',100,36,136,5,90,30,new Date(50)]],
  ETKINLIK_CEVAPLARI:[['h']],
+ ETKINLIK_TAMAMLAMA:[['h'],['3','Sosyal/eski-etkinlik.html','','OGRENCI_BEYANI'],['3','Turkce/ikilemeler.html','','OGRENCI_BEYANI'],['3','Turkce/ikilemeler.html','','OGRENCI_BEYANI']],
+ DEFTER_TAMAMLAMA:[['h'],['3','Turkce/ikilemeler.jpeg']],
  ETKINLIK_SORU_SONUCLARI:[['h'],
   // A: iki deneme; kısa olan (2 soru) ve uzun olan (3 cevaplı + 1 cevapsız) → uzun sayılır; ilk cevap kesin
   s('1','denemeKISA000001',1,['correct'],1),s('1','denemeKISA000001',2,['correct'],2),
@@ -23,6 +25,8 @@ assert(/^Yarım \(3\/136/.test(a.status),a.status);
 assert.equal(ogr('1').activityCount,1,'A öğrenciler tablosunda artık kayıtlı');
 assert.deepStrictEqual([st('2').correct,st('2').total],[100,136],'B: gerçek sonuç korunur');
 assert.equal(st('3').status,'Henüz sonuç yok');assert.equal(ogr('3').activityCount,0);
+assert.deepStrictEqual([ogr('3').bildirimCount,ogr('3').defterCount],[2,1],'C: eski etkinlik dahil her bildirim (tekrarsız) ve defter notu sayılır');
+assert.deepStrictEqual([ogr('1').bildirimCount,ogr('1').defterCount],[0,0]);
 assert(!act.students.some(x=>x.no==='40'),'TEST görünmez');
 assert.equal(R.questionResults.length,7,'soru soru ayrıntı bölümü aynen sürer');
 console.log('Eski Besinler kayıtları testi geçti:',a.status);

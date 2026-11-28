@@ -149,7 +149,7 @@ button.secondary{background:var(--brand-bg);color:var(--brand-d)}button.secondar
 
 <section id='activityPanel' class='reportSection'><h2>📊 Etkinliğe göre katılım</h2><p>Dersler kendi içinde en yeni etkinlik üstte sıralanır. Her satırda sonucu gelen öğrenci sayısı ve “Etkinliği Tamamladım” bildirimi yan yana durur. “Henüz sonuç yok”, öğrencinin oyuna hiç girmediğini kanıtlamaz.</p><div id="activitySections"></div></section><section id='outcomePanel' class='reportSection'><h2>🧭 Kazanımlar</h2><p class="muted">Derse, sonra kazanım koduna göre sıralıdır; aynı kazanımı ölçen etkinlikler alt alta durur. Başarı oranı, kaydedilmiş tüm tamamlanma denemelerindeki doğru cevapların oranıdır.</p><table><thead><tr><th>Etkinlik</th><th>Kazanım</th><th>Katılım</th><th>Deneme</th><th>Doğru oranı</th></tr></thead><tbody id="outcomes"></tbody></table></section>
 <section id='difficultyPanel' class='reportSection'><h2>🎯 Zorlanılan etkinlikler</h2><p class="muted">En üstteki etkinlik, öğrencilerin ilk denemede en az doğru yaptığı etkinliktir. Tekrar ya da sınıf içi pekiştirme için ipucu verir; not yerine geçmez.</p><table><thead><tr><th>Etkinlik</th><th>Katılan öğrenci</th><th>Deneme</th><th>İlk denemede doğru</th><th>Deneme başına yanlış</th></tr></thead><tbody id="difficulty"></tbody></table></section>
-<section id='studentPanel' class='reportSection'><h2>👥 Öğrenciler</h2><p>Sütun başlığına tıklayınca tablo o sütuna göre sıralanır (ikinci tıklama tersine çevirir). Hiç kaydı olmayan öğrenci için “Henüz kayıt yok” gösterilir; oyuna girip girmediği bu veriden anlaşılamaz.</p><table id="studentTable"><thead><tr><th>Öğrenci</th><th>Katılım durumu</th><th>Farklı etkinlik</th><th>Deneme</th><th>Doğru oranı</th><th>Son etkinlik</th></tr></thead><tbody id="students"></tbody></table></section>
+<section id='studentPanel' class='reportSection'><h2>👥 Öğrenciler</h2><p>Sütun başlığına tıklayınca tablo o sütuna göre sıralanır (ikinci tıklama tersine çevirir). Hiç kaydı olmayan öğrenci için “Henüz kayıt yok” gösterilir; oyuna girip girmediği bu veriden anlaşılamaz.</p><table id="studentTable"><thead><tr><th>Öğrenci</th><th>Katılım durumu</th><th>Farklı etkinlik</th><th>Deneme</th><th>Doğru oranı</th><th>Bildirim</th><th>Defter notu</th><th>Son etkinlik</th></tr></thead><tbody id="students"></tbody></table></section>
 <section id='notebookPanel' class='reportSection'><h2>📒 Defter Notları — Yazdım Takibi</h2>
 <p class="muted">Öğrencinin kendi işaretlediği beyanlardır; öğretmen doğrulaması değildir. MİSAFİR kayıtları hariçtir. Her notu açarak yazanları ve henüz işaretlemeyenleri görebilirsin.</p>
 <div id="notebookSections"></div></section>
@@ -188,7 +188,7 @@ function tone(rate){return rate===null||rate===undefined?'':rate>=.75?'ok':rate>
 function progressBar(rate,neutral){const p=document.createElement('div'),s=document.createElement('span');p.className='progress'+(neutral?'':' '+tone(rate));s.style.width=Math.max(0,Math.min(1,rate||0))*100+'%';p.appendChild(s);return p}
 function meter(rate,text,neutral){if(rate===null||rate===undefined||isNaN(rate))return '—';const m=document.createElement('div'),b=document.createElement('b');m.className='meter';b.textContent=text;m.append(progressBar(rate,neutral),b);return m}
 function ratioMeter(a,b){return b?meter(a/b,ratio(a,b)):'—'}
-function badge(text){const s=document.createElement('span');s.textContent=text;s.className='badge '+(/^(Tamamlandı|Tamamladım|En az|Doğru)/.test(text)?'ok':text==='Yanlış'?'wrong':/^Yarım/.test(text)?'half':'none');return s}
+function badge(text){const s=document.createElement('span');s.textContent=text;s.className='badge '+(/^(Tamamlandı|Tamamladım|En az|Doğru)/.test(text)?'ok':text==='Yanlış'?'wrong':/^(Yarım|Yalnız)/.test(text)?'half':'none');return s}
 function progressSummary(title,done,total,verb){
  const summary=document.createElement('summary'),t=document.createElement('span'),c=document.createElement('span');
  t.textContent=title;c.className='sumCount';c.textContent=done+'/'+total+' '+verb+' ('+ratio(done,total)+')';
@@ -311,16 +311,21 @@ function sonZaman(t){if(!t)return '—';const g=Math.floor((new Date().setHours(
 let ogrenciVerisi=[],ogrenciSira={k:0,yon:1};
 const OGRENCI_SIRA=[
  function(a,b){return a.ad.localeCompare(b.ad,'tr')},
- function(a,b){return (a.activityCount>0)-(b.activityCount>0)||a.ad.localeCompare(b.ad,'tr')},
+ function(a,b){return durumNo(a)-durumNo(b)||a.ad.localeCompare(b.ad,'tr')},
  function(a,b){return (a.activityCount||0)-(b.activityCount||0)||a.ad.localeCompare(b.ad,'tr')},
  function(a,b){return (a.attemptCount||0)-(b.attemptCount||0)||a.ad.localeCompare(b.ad,'tr')},
  function(a,b){const x=a.total?a.correct/a.total:-1,y=b.total?b.correct/b.total:-1;return x-y||a.ad.localeCompare(b.ad,'tr')},
+ function(a,b){return (a.bildirimCount||0)-(b.bildirimCount||0)||a.ad.localeCompare(b.ad,'tr')},
+ function(a,b){return (a.defterCount||0)-(b.defterCount||0)||a.ad.localeCompare(b.ad,'tr')},
  function(a,b){return (a.lastAt||0)-(b.lastAt||0)||a.ad.localeCompare(b.ad,'tr')}];
+/* 2 = sonucu var; 1 = yalnız "Tamamladım" bildirimi ya da defter notu işareti var; 0 = hiçbir iz yok */
+function durumNo(x){return x.activityCount>0?2:((x.bildirimCount||0)+(x.defterCount||0))>0?1:0}
+const DURUM_YAZI=['Henüz kayıt yok','Yalnız bildirim / defter','En az bir etkinlik tamamlandı'];
 function ogrenciCiz(){
  const tb=document.getElementById('students');tb.replaceChildren();
  const f=OGRENCI_SIRA[ogrenciSira.k],y=ogrenciSira.yon;
- const bos=function(x){return ogrenciSira.k===4?!x.total:ogrenciSira.k===5?!x.lastAt:false};   // sonucu olmayan her yönde en altta
- renderRows('students',ogrenciVerisi.slice().sort(function(a,b){return bos(a)-bos(b)||y*f(a,b)}).map(x=>[x.ad,badge(x.activityCount>0?"En az bir etkinlik tamamlandı":"Henüz kayıt yok"),x.activityCount,x.attemptCount,ratioMeter(x.correct,x.total),sonZaman(x.lastAt)]));
+ const bos=function(x){return ogrenciSira.k===4?!x.total:ogrenciSira.k===7?!x.lastAt:false};   // sonucu olmayan her yönde en altta
+ renderRows('students',ogrenciVerisi.slice().sort(function(a,b){return bos(a)-bos(b)||y*f(a,b)}).map(x=>[x.ad,badge(DURUM_YAZI[durumNo(x)]),x.activityCount,x.attemptCount,ratioMeter(x.correct,x.total),x.bildirimCount||0,x.defterCount||0,sonZaman(x.lastAt)]));
  [].slice.call(tb.children).forEach(function(tr,i){tr.dataset.ara=araMetni(tr.firstChild.textContent)});
  document.querySelectorAll('#studentTable th').forEach(function(th,i){if(i===ogrenciSira.k)th.setAttribute('aria-sort',y>0?'ascending':'descending');else th.removeAttribute('aria-sort')});
  araUygula();
@@ -328,7 +333,7 @@ function ogrenciCiz(){
 function ogrenciTablosu(list){
  ogrenciVerisi=list;
  document.querySelectorAll('#studentTable th').forEach(function(th,i){th.tabIndex=0;th.title='Bu sütuna göre sırala';
-  const tikla=function(){ogrenciSira=ogrenciSira.k===i?{k:i,yon:-ogrenciSira.yon}:{k:i,yon:(i===2||i===3)?-1:1};ogrenciCiz()};   // doğru oranı ilk tıklamada en düşükten; son etkinlik en eskiden
+  const tikla=function(){ogrenciSira=ogrenciSira.k===i?{k:i,yon:-ogrenciSira.yon}:{k:i,yon:(i===2||i===3||i===5||i===6)?-1:1};ogrenciCiz()};   // doğru oranı ilk tıklamada en düşükten; son etkinlik en eskiden
   th.onclick=tikla;th.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tikla()}}});
  ogrenciCiz();
 }
@@ -719,7 +724,7 @@ google.script.run.withSuccessHandler(function(r){
  document.getElementById('activeActivities').textContent=acts.filter(a=>a.completed>0).length+' / '+acts.length;
  const haftaOnce=Date.now()-7*864e5;
  document.getElementById('noRecordStudents').textContent=(r.students||[]).filter(x=>!(x.lastAt>haftaOnce)).length;
- document.getElementById('hicYok').textContent='Hiç kaydı olmayan: '+(r.students||[]).filter(x=>!(x.activityCount>0)).length;
+ document.getElementById('hicYok').textContent='Hiç izi olmayan (sonuç, bildirim, defter): '+(r.students||[]).filter(x=>durumNo(x)===0).length;
  renderDersKatalogu(r.dersIcerikleri||[]);
  katalogHazir().then(function(k){renderRecent(r,k)});
  renderOzet(r);

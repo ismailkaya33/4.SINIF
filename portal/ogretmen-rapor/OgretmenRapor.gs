@@ -161,9 +161,11 @@ const selectedActivities=["Turkce/ikilemeler.html","Turkce/pekistirme.html","Tur
   const completionSheet=ss.getSheetByName('ETKINLIK_TAMAMLAMA');
   const completionRows=completionSheet&&completionSheet.getLastRow()>1
     ?completionSheet.getRange(2,1,completionSheet.getLastRow()-1,4).getDisplayValues():[];
-  const declarations={};
+  const declarations={},tumBildirim={};
   completionRows.forEach(function(row){
    const no=String(row[0]).trim(),activity=String(row[1]).trim(),kind=String(row[3]).trim();
+   // Öğrenciler tablosu için: HER içerikteki "Tamamladım" beyanı sayılır (eski 44 etkinlik dahil, 2026-11-29).
+   if(roster[no]&&activity&&kind==='OGRENCI_BEYANI'){(tumBildirim[no]=tumBildirim[no]||{})[activity]=true;}
    if(!roster[no]||selectedActivities.indexOf(activity)<0||kind!=='OGRENCI_BEYANI')return;
    if(!declarations[activity])declarations[activity]={};
    declarations[activity][no]=true;
@@ -200,6 +202,10 @@ const notebookCatalog={
     if(!roster[no]||!allowedNotes[id])return;
     if(!notebookDone[id])notebookDone[id]={};
     notebookDone[id][no]=true;
+  });
+  perStudent.forEach(function(st){
+    st.bildirimCount=Object.keys(tumBildirim[st.no]||{}).length;
+    st.defterCount=Object.keys(notebookDone).filter(function(id){return notebookDone[id][st.no]}).length;
   });
   const notebooks=notebookItems.map(function(note){
     const done=notebookDone[note.id]||{},finished=[],notYet=[];
