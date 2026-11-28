@@ -189,7 +189,7 @@ const notebookCatalog={
     if(!roster[no]||activity!=='fen-besinlerdegerlendirme'||!/^[A-Za-z0-9_-]{12,80}$/.test(attempt)||!Number.isSafeInteger(question)||question<1||question>200)return;
     let choices;try{choices=JSON.parse(String(row[5]));}catch(e){return;}
     if(!Array.isArray(choices)||!choices.length||choices.length>20||choices.some(function(x){return !['correct','wrong','unanswered'].includes(x)}))return;
-    questionResults.push({ad:roster[no].ad,attemptId:attempt.slice(-8),question:question,choices:choices});
+    questionResults.push({ad:roster[no].ad,attemptId:attempt.slice(-8),question:question,choices:choices,sira:questionResults.length}); // sira: tablodaki sıra = zaman sırası (son deneme için)
   });
   questionResults.sort(function(a,b){return a.ad.localeCompare(b.ad,'tr')||a.attemptId.localeCompare(b.attemptId)||a.question-b.question;});
   return {studentCount:Object.keys(roster).length,recordCount:results.length,
