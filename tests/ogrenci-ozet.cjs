@@ -1,7 +1,7 @@
 // Öğrenci takip özeti: geride kalan / desteğe ihtiyacı olabilir mantığı. Sahte veri (Öğrenci A, B, C).
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync(__dirname+'/../portal/ogretmen-rapor/OgretmenRapor.html','utf8');
-const m=html.match(/function ogrenciOzeti[\s\S]*?\n}\n/);assert(m,'ogrenciOzeti bulunamadı');
+const m=html.match(/function ogrenciOzeti[\s\S]*?\r?\n}\r?\n/);assert(m,'ogrenciOzeti bulunamadı');
 const ctx={};vm.createContext(ctx);vm.runInContext(m[0]+';this.f=ogrenciOzeti',ctx);
 const S=[
  {no:'1',ad:'Öğrenci A',activityCount:4,correct:9,total:10},

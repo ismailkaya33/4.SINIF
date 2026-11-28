@@ -620,7 +620,7 @@ google.script.run.withSuccessHandler(function(r){
  renderOzet(r);
  renderQuestionDetails(r.questionResults||[]);
  const difficulty=r.difficulty||[];
- if(difficulty.length)renderRows('difficulty',difficulty.map(x=>[activityName(x.activityId),x.participantCount+' / '+r.studentCount,x.attempts,x.firstTryRate===null?'—':meter(x.firstTryRate,(100*x.firstTryRate).toFixed(0)+'%'),x.avgWrongAttempts===null?'—':x.avgWrongAttempts.toFixed(1)]));
+ if(difficulty.length)renderRows('difficulty',difficulty.map(x=>[activityName(x.activityId),x.participantCount+' / '+r.studentCount,x.attempts,x.firstTryRate==null?'—':meter(x.firstTryRate,(100*x.firstTryRate).toFixed(0)+'%'),x.avgWrongAttempts==null?'—':x.avgWrongAttempts.toFixed(1)]));
  else renderRows('difficulty',[['Henüz gerçek öğrenci sonucu yok.','—','—','—','—']]);
  if((r.outcomes||[]).length)renderRows('outcomes',r.outcomes.map(x=>[activityName(x.activityId),outcomeName(x.outcome)+' ('+x.outcome+')',x.participantCount+' / '+r.studentCount+' ('+ratio(x.participantCount,r.studentCount)+')',x.attempts,ratioMeter(x.correct,x.total)]));
  else renderRows('outcomes',[['Henüz kazanım kaydı yok.','—','—','—','—']]);
