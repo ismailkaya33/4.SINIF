@@ -204,8 +204,9 @@ const notebookCatalog={
     notebookDone[id][no]=true;
   });
   perStudent.forEach(function(st){
-    st.bildirimCount=Object.keys(tumBildirim[st.no]||{}).length;
-    st.defterCount=Object.keys(notebookDone).filter(function(id){return notebookDone[id][st.no]}).length;
+    st.bildirimler=Object.keys(tumBildirim[st.no]||{});   // içerik yolları (öğrenci ayrıntısı için)
+    st.defterler=notebookItems.filter(function(n){return notebookDone[n.id]&&notebookDone[n.id][st.no]}).map(function(n){return n.title});
+    st.bildirimCount=st.bildirimler.length;st.defterCount=st.defterler.length;
   });
   const notebooks=notebookItems.map(function(note){
     const done=notebookDone[note.id]||{},finished=[],notYet=[];
