@@ -74,6 +74,32 @@ function ogretmenRaporVerisi() {
   });
   // Cevap defteri olan öğrenci+etkinlik için eski oyun sonu kayıtları sayılmaz (aynı çalışma iki kez sayılmasın).
   for(let i=results.length-1;i>=0;i--){if(!results[i].defter&&answered[results[i].no+'|'+results[i].id])results.splice(i,1);}
+  /* Eski Besinler soru kayıtları (ETKINLIK_SORU_SONUCLARI; cevap defterinden önceki biçim, 2026-11-29 kararı):
+   * öğrencinin Besinler Değerlendirmesi'nde başka hiçbir sonucu yoksa (bitiş mesajı gitmemiş ya da kaybolmuş),
+   * en çok soru cevapladığı denemesi sonuç sayılır: ilk cevap kesin (değerlendirme), cevapsız soru boş. */
+  const questionSheet=ss.getSheetByName('ETKINLIK_SORU_SONUCLARI');
+  const questionRows=questionSheet&&questionSheet.getLastRow()>1?questionSheet.getRange(2,1,questionSheet.getLastRow()-1,7).getValues():[];
+  const BESIN_='fen-besinlerdegerlendirme',besinAyar=CEVAP_AYARLARI_[BESIN_]||{soru:0,kaz:BESIN_};
+  const eskiDeneme={};
+  questionRows.forEach(function(row){
+    const no=String(row[1]).trim(),q=Number(row[4]);
+    if(!roster[no]||String(row[2]).trim()!==BESIN_||!Number.isSafeInteger(q)||q<1||q>200)return;
+    let ch;try{ch=JSON.parse(String(row[5]));}catch(e){return;}
+    if(!Array.isArray(ch))return;
+    const ilk=ch.find(function(x){return x==='correct'||x==='wrong'});if(!ilk)return;   // hiç cevaplanmamış soru = boş
+    const k=no+'|'+String(row[3]).trim();if(!eskiDeneme[k])eskiDeneme[k]={no:no,q:{},at:0};
+    const d=eskiDeneme[k];d.q[q]=ilk;const t=row[6] instanceof Date?row[6].getTime():0;if(t>d.at)d.at=t;
+  });
+  const eskiEnIyi={};
+  Object.keys(eskiDeneme).forEach(function(k){const d=eskiDeneme[k],n=Object.keys(d.q).length,o=eskiEnIyi[d.no];
+    if(!o||n>o.n||(n===o.n&&d.at>o.d.at))eskiEnIyi[d.no]={d:d,n:n};});
+  Object.keys(eskiEnIyi).forEach(function(no){
+    if(results.some(function(x){return x.no===no&&x.id===BESIN_}))return;   // gerçek sonucu varsa eski kayıt sayılmaz
+    const d=eskiEnIyi[no].d,cev=Object.keys(d.q).map(function(q){return d.q[q]});
+    const correct=cev.filter(function(x){return x==='correct'}).length,total=Math.max(besinAyar.soru||0,cev.length);
+    results.push({no:no,id:BESIN_,outcome:besinAyar.kaz||BESIN_,correct:correct,wrong:cev.length-correct,blank:total-cev.length,total:total,
+      wrongAttempts:null,firstTry:correct,at:d.at,order:results.length,defter:true,eski:true});
+  });
   results.forEach(function(x,i){x.order=i;});
   // Zorlanılan etkinlikler: ilk denemede doğru oranı en düşük olan etkinlik en üstte.
   const difficultyMap={};
@@ -181,9 +207,7 @@ const notebookCatalog={
     return {id:note.id,title:note.title,completed:finished.length,
       waiting:notYet.length,completedStudents:finished,waitingStudents:notYet};
   });
-  const questionSheet=ss.getSheetByName('ETKINLIK_SORU_SONUCLARI');
-  const questionRows=questionSheet&&questionSheet.getLastRow()>1?questionSheet.getRange(2,1,questionSheet.getLastRow()-1,7).getValues():[];
-  const questionResults=[];
+  const questionResults=[];   // questionRows yukarıda (eski Besinler kayıtları) okundu
   questionRows.forEach(function(row){
     const no=String(row[1]).trim(),activity=String(row[2]).trim(),attempt=String(row[3]).trim(),question=Number(row[4]);
     if(!roster[no]||activity!=='fen-besinlerdegerlendirme'||!/^[A-Za-z0-9_-]{12,80}$/.test(attempt)||!Number.isSafeInteger(question)||question<1||question>200)return;
