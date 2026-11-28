@@ -66,7 +66,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - [ ] Gizlilik metninin okul idaresince onayı.
 
 ## Bulunan sorun (2026-11-27)
-- [!] Öğretmen paneli "Öğrenci takip özeti": 160 geçerli sonuç varken öğrenci kartlarında "Tamamladığı etkinlik: 0 / 26" ve "Geride kalan 37" görünüyor (eşleşme hatası olabilir). Portal dalındaki `tests/ogrenci-ozet.cjs` de değişikliksiz hâlde başarısız. İncelenmeli; düzeltme portal dalına gider (canlı) → öğretmen başındayken.
+- [x] (2026-11-28 düzeldi, canlıda bakıldı) Öğretmen panelinde "Etkinliğe göre katılım", Zorlanılanlar, Kazanımlar, Öğrenciler boş kalıyordu. Neden: cevap defterli etkinliklerde "deneme başına yanlış" boş geliyor, panel `=== null` denetiminde çöküp alttaki bölümleri çizmiyordu (`== null` yapıldı, portal dalı be547dd). "Geride kalan 36–37" hata değil: kural = sonucu gelen etkinliklerin yarısından azını bitiren. `tests/ogrenci-ozet.cjs` CRLF yüzünden başarısızdı, düzeltildi.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
 Nasıl: telefonda portala TEST40 koduyla girin → maddeyi açın → sonunu getirin → Claude'a "denedim" deyin; Claude tabloda satırı kontrol eder.
