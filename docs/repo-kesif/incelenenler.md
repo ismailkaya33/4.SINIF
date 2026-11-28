@@ -56,3 +56,13 @@ Karar sütunu: **önerildi** (öğretmene sunuldu) · **izlemede** (sonra tekrar
 | svg/svgo | 2026-11-21 | elendi | SVG küçültme ihtiyacı yok |
 | ikarienator/Geoboard | 2026-11-21 | elendi | Lisans yok, 2014'ten beri güncel değil |
 | edutekno/geoboard | 2026-11-21 | elendi | Lisans yok, 0 yıldız (benzer geoboard/tangram depoları da) |
+| html-validate/html-validate | 2026-11-28 | izlemede | Etkinlik HTML'i yerelde denetler (B11); MIT, GitHub kopyası (asıl GitLab). Öğretmen 2026-11-28'de "şimdilik geçelim" dedi |
+| Udayraj123/OMRChecker | 2026-11-28 | izlemede | Optik form okur; MIT, bakımlı; Python kurulumu gerekir, 11 Aralık sonrası |
+| mnater/Hyphenopoly | 2026-11-28 | izlemede | MIT, Türkçe heceleme; şimdilik ihtiyaç yok |
+| andresz1/size-limit-action | 2026-11-28 | elendi | 2024'ten beri güncel değil, JS paketi içindir; C9'u kendi betiğimiz çözer |
+| mhornbacher/montessori-tools | 2026-11-28 | elendi | Arşivlenmiş (2020), Svelte kurulumu |
+| ZurlyQin/classroom-noise-meter | 2026-11-28 | elendi | Arduino donanımı ister |
+| CuriosityGym/classroomNoiseMeter | 2026-11-28 | elendi | Lisans yok, 2019'dan beri güncel değil (benzer gürültü ölçer depoları da) |
+| sidrah12/OMR-Answer-Sheet-Correction-System | 2026-11-28 | elendi | Lisans yok, 0 yıldız (juiomshanti/OMRScanner da) |
+| naptha/tesseract.js | 2026-11-28 | elendi | İhtiyaç yok |
+| kayrademirkan/mebtg | 2026-11-28 | elendi | Lisans yok, veri doğrulanamaz |

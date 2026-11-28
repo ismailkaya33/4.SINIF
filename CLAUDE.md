@@ -34,7 +34,7 @@ yaptırdığı işi getirince `4d-icerik-uret` bölüm 9'a göre kontrol edilip 
 Ajan: `pedagojik-denetci` (`.claude/agents/`) — yeni/yenilenen etkinlik veya değerlendirmeyi **yayın onayı istenmeden önce**
 salt okunur denetler (kazanım, cevap doğruluğu, dil, erişilebilirlik, sonuç mesajı). Dosya değiştirmez; son karar öğretmenin.
 Ajan: `repo-kasifi` — GitHub'da projeye ve öğretmene yarayacak **tamamen ücretsiz** açık kaynak depo/araç arar, inceler
-(lisans, bakım, KVKK, çevrimdışı). Salt okunur; depo indirmez/çalıştırmaz. Haftalık yerel görev `4d-repo-kesfi` (Cumartesi 10:00)
+(lisans, bakım, KVKK, çevrimdışı). Salt okunur; depo indirmez/çalıştırmaz. Haftalık yerel görev `4d-repo-kesfi` (Cumartesi 10:00; **2026-11-28'den beri duraklatıldı**, 11 Aralık sonrası öğretmen isterse ayda bir)
 raporu `docs/repo-kesif/<tarih>.md`'ye, hafızasını `docs/repo-kesif/incelenenler.md`'ye yazar (commit/push yok). Öğretmen
 istemediği öneriyi orada "reddedildi" yapar; bir daha önerilmez.
 

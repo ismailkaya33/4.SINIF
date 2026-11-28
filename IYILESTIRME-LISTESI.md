@@ -34,6 +34,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - 2026-11-27: Bulut otonom görevi haftada 1 (Pazartesi 03:00) çalışır. ~~Günde 2 kez (03:00/13:00), 2026-11-17~~
 - 2026-11-27: Sonuç kodu olmayan 45 eski etkinlik toplu dönüştürülmez; biri tekrar için derse alınırsa o gün sonuç kodu eklenip takibe alınır.
 - 2026-11-27: `.github/workflows/icerik-bekcisi.yml` main'e her gönderimde içerik denetimi + sonuç kuralı + 1 MB uyarısı yapar (yalnız kontrol).
+- 2026-11-28: **Repo keşfi duraklatıldı** (Cumartesi 10:00 görevi kapalı; 3 haftada 57 depo, hiçbiri benimsenmedi). 11 Aralık'tan sonra öğretmen isterse ayda bir açılır. Ajan dosyası ve `docs/repo-kesif/` yerinde.
 - 2026-11-27 reddedildi (bir daha önerilmez): kopya belgelere "asıl kaynak" başlığı; eski yedek/test dallarının silinmesi; "klasörde tek yazan oturum" kuralı.
 
 **İçerik**
