@@ -916,6 +916,62 @@ header{
 
 
 <script>
+
+/* 4/D cevap defteri: ilk kayıt değişmez; yalnız portaldan gelen cevaplar kilitlenir. */
+function createAnswerBook(activityId) {
+  const portal=window.parent!==window, saved=new Map(), pending=new Map(), sent=new Map();
+  let restore=()=>{}, finish=()=>{}, panel, note, list;
+  const clean=v=>String(v==null?'':v).replace(/[<>]/g,'').slice(0,80);
+  const post=m=>{if(portal)window.parent.postMessage(m,'*')};
+  function info(){
+    if(!panel)return;
+    note.textContent=saved.size?'Daha önce '+saved.size+' soruyu cevaplamışsın; kaldığın yerden devam edebilirsin.':'';
+    list.replaceChildren();
+    const details=panel.querySelector('details');if(details)details.open=saved.size>0;
+    saved.forEach(a=>{const row=document.createElement('p');row.textContent=(a.correct?'✓ ':'✗ ')+a.questionId+' · '+clean(a.answer)+' · Kilitli';list.appendChild(row)});
+  }
+  const book={saved,
+    get:id=>saved.get(String(id)),
+    has:id=>saved.has(String(id)),
+    save(id,correct,firstTry,answer){
+      id=String(id);if(!portal||saved.has(id)||sent.has(id)||! /^[A-Za-z0-9_-]{1,40}$/.test(id))return;
+      const m={type:'4d:answer',schemaVersion:1,activityId,questionId:id,correct:!!correct,firstTry:!!correct&&!!firstTry,answer:clean(answer)};
+      sent.set(id,m);pending.set(id,m);post(m);
+    },
+    configure(onRestore,onFinish){restore=onRestore;finish=onFinish},
+    refresh(){restore();info()},
+    mark(id,container){const a=saved.get(String(id));if(!a||!container)return;
+      container.querySelectorAll('button,input,select,textarea').forEach(e=>{e.disabled=true});
+      container.querySelectorAll('*').forEach(e=>{e.onclick=null;e.onkeydown=null;e.ondragstart=null;e.ondrop=null;e.draggable=false});
+      const p=document.createElement('p');p.textContent=(a.correct?'✓ ':'✗ ')+clean(a.answer)+' · Kilitli';container.appendChild(p);
+    },
+    mount(){
+      if(panel)return;panel=document.createElement('section');panel.id='answer-book';panel.style.cssText='margin:12px;padding:12px';
+      note=document.createElement('p');note.setAttribute('role','status');list=document.createElement('div');
+      const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Kayıtlı cevaplarım';details.append(summary,list);
+      const btn=document.createElement('button');btn.type='button';btn.textContent='Bitir / karnemi gör';btn.onclick=()=>finish();
+      panel.append(note,details,btn);document.body.appendChild(panel);info();
+    }
+  };
+  window.addEventListener('message',ev=>{
+    const d=ev.data;if(!portal||ev.source!==window.parent||!d||d.activityId!==activityId)return;
+    function accept(a){if(!a||typeof a.questionId!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(a.questionId)||typeof a.correct!=='boolean')return;
+      if(!saved.has(a.questionId))saved.set(a.questionId,{questionId:a.questionId,correct:a.correct,firstTry:a.correct&&a.firstTry===true,answer:clean(a.answer)});
+      pending.delete(a.questionId);
+    }
+    if(d.type==='4d:saved-answers'&&Array.isArray(d.answers)){d.answers.forEach(accept);book.refresh()}
+    if(d.type==='4d:answer-ack'&&typeof d.questionId==='string'){
+      pending.delete(d.questionId);if(d.saved&&typeof d.saved==='object')accept({...d.saved,questionId:d.questionId});
+      book.refresh();
+    }
+  });
+  setInterval(()=>pending.forEach(post),5000);
+  window.addEventListener('load',()=>{book.mount();post({type:'4d:ready',schemaVersion:1,activityId})});
+  return book;
+}
+
+const book=createAnswerBook('tur-pekistirme'),bookAttempts={};let earlyFinish=false;const bookTry=id=>bookAttempts[id]=(bookAttempts[id]||0)+1;
+
 "use strict";
 
 /* ======================================================
@@ -1053,7 +1109,7 @@ function selectMatch(e){
 
   const btn=e.currentTarget;
 
-  if(btn.classList.contains("correct"))return;
+  if(btn.classList.contains("correct")||book.has("m"+(pairs.findIndex(p=>p[0]===btn.dataset.key)+1)))return;
 
   if(!selectedWord){
 
@@ -1065,7 +1121,9 @@ function selectMatch(e){
 
   if(selectedWord===btn)return;
 
+  const qid="m"+(pairs.findIndex(p=>p[0]===selectedWord.dataset.key)+1);bookTry(qid);
   if(selectedWord.dataset.key===btn.dataset.key){
+    book.save(qid,true,bookAttempts[qid]===1,btn.dataset.key);
 
     selectedWord.classList.remove("selected");
     selectedWord.classList.add("correct");
@@ -1100,8 +1158,9 @@ function selectMatch(e){
     document.getElementById("matchFeedback").className=
       "feedback bad";
 
+    const previousWord=selectedWord;
     setTimeout(()=>{
-      selectedWord.classList.remove("wrong","selected");
+      previousWord.classList.remove("wrong","selected");
       btn.classList.remove("wrong");
     },450);
   }
@@ -1183,6 +1242,8 @@ const sentenceData=[
 let sentenceAnswered=false;
 
 function loadSentence(){
+ if(state.sentence>=sentenceData.length)return;
+ while(state.sentence<sentenceData.length-1&&book.has("s"+(state.sentence+1)))state.sentence++;
 
   const item=sentenceData[state.sentence];
 
@@ -1216,15 +1277,17 @@ function loadSentence(){
 
     box.appendChild(b);
   });
+  if(book.has('s'+(state.sentence+1))){sentenceAnswered=true;book.mark('s'+(state.sentence+1),box);document.getElementById('nextSentence').disabled=false}
 }
 
 function answerSentence(btn,selected,answer){
 
-  if(sentenceAnswered)return;
+  if(sentenceAnswered||book.has("s"+(state.sentence+1)))return;
+  const qid="s"+(state.sentence+1);bookTry(qid);
 
   if(selected===answer){
 
-    sentenceAnswered=true;
+    sentenceAnswered=true;book.save(qid,true,bookAttempts[qid]===1,selected);
 
     btn.classList.add("correct");
 
@@ -1418,6 +1481,7 @@ const quizData=[
 let quizAnswered=false;
 
 function loadQuiz(){
+ while(state.quiz<quizData.length-1&&book.has("q"+(state.quiz+1)))state.quiz++;
 
   const item=quizData[state.quiz];
 
@@ -1457,15 +1521,17 @@ function loadQuiz(){
 
     box.appendChild(b);
   });
+  if(book.has('q'+(state.quiz+1))){quizAnswered=true;book.mark('q'+(state.quiz+1),box);document.getElementById('nextQuiz').disabled=false}
 }
 
 function answerQuiz(btn,selected,answer){
 
-  if(quizAnswered)return;
+  if(quizAnswered||book.has("q"+(state.quiz+1)))return;
+  const qid="q"+(state.quiz+1);bookTry(qid);
 
   if(selected===answer){
 
-    quizAnswered=true;
+    quizAnswered=true;book.save(qid,true,bookAttempts[qid]===1,selected);
 
     btn.classList.add("correct");
 
@@ -1547,7 +1613,7 @@ function confetti(){
 let pekistirmeStart=Date.now();
 let pekistirmeResultSent=false;
 function showResult(source){
-  if(source==="quiz"&&!pekistirmeResultSent&&state.quiz>=15){
+  if(source==="quiz"&&!pekistirmeResultSent&&(earlyFinish||state.quiz>=quizData.length-1)){
     pekistirmeResultSent=true;
     const correct=state.quizCorrect;
     window.parent.postMessage({type:"4d:activity-finished",schemaVersion:1,activityId:"tur-pekistirme",attemptId:"pk_"+(window.crypto&&typeof window.crypto.randomUUID==='function'?window.crypto.randomUUID().replace(/-/g,''):Date.now().toString(36)+Math.random().toString(36).slice(2)),correct,wrong:15-correct,total:15,wrongAttempts:15-correct,firstTry:correct,durationSeconds:Math.floor((Date.now()-pekistirmeStart)/1000)},"*");
@@ -1640,6 +1706,7 @@ document.getElementById("restart")
     .classList.add("active");
 });
 
+book.configure(()=>{pairs.forEach((p,i)=>{if(book.has('m'+(i+1)))document.querySelectorAll('.word').forEach(b=>{if(b.dataset.key===p[0]){b.disabled=true;b.classList.add('correct')}})});loadSentence();loadQuiz();if(book.has('s'+(state.sentence+1))){sentenceAnswered=true;book.mark('s'+(state.sentence+1),document.getElementById('sentenceOptions'));document.getElementById('nextSentence').disabled=false}if(book.has('q'+(state.quiz+1))){quizAnswered=true;book.mark('q'+(state.quiz+1),document.getElementById('quizOptions'));document.getElementById('nextQuiz').disabled=false}},()=>{earlyFinish=true;showResult('quiz')});
 </script>
 
 </body>

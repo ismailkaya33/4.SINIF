@@ -55,6 +55,62 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
 <section id="final" class="card hidden"></section>
 </div>
 <script>
+
+/* 4/D cevap defteri: ilk kayıt değişmez; yalnız portaldan gelen cevaplar kilitlenir. */
+function createAnswerBook(activityId) {
+  const portal=window.parent!==window, saved=new Map(), pending=new Map(), sent=new Map();
+  let restore=()=>{}, finish=()=>{}, panel, note, list;
+  const clean=v=>String(v==null?'':v).replace(/[<>]/g,'').slice(0,80);
+  const post=m=>{if(portal)window.parent.postMessage(m,'*')};
+  function info(){
+    if(!panel)return;
+    note.textContent=saved.size?'Daha önce '+saved.size+' soruyu cevaplamışsın; kaldığın yerden devam edebilirsin.':'';
+    list.replaceChildren();
+    const details=panel.querySelector('details');if(details)details.open=saved.size>0;
+    saved.forEach(a=>{const row=document.createElement('p');row.textContent=(a.correct?'✓ ':'✗ ')+a.questionId+' · '+clean(a.answer)+' · Kilitli';list.appendChild(row)});
+  }
+  const book={saved,
+    get:id=>saved.get(String(id)),
+    has:id=>saved.has(String(id)),
+    save(id,correct,firstTry,answer){
+      id=String(id);if(!portal||saved.has(id)||sent.has(id)||! /^[A-Za-z0-9_-]{1,40}$/.test(id))return;
+      const m={type:'4d:answer',schemaVersion:1,activityId,questionId:id,correct:!!correct,firstTry:!!correct&&!!firstTry,answer:clean(answer)};
+      sent.set(id,m);pending.set(id,m);post(m);
+    },
+    configure(onRestore,onFinish){restore=onRestore;finish=onFinish},
+    refresh(){restore();info()},
+    mark(id,container){const a=saved.get(String(id));if(!a||!container)return;
+      container.querySelectorAll('button,input,select,textarea').forEach(e=>{e.disabled=true});
+      container.querySelectorAll('*').forEach(e=>{e.onclick=null;e.onkeydown=null;e.ondragstart=null;e.ondrop=null;e.draggable=false});
+      const p=document.createElement('p');p.textContent=(a.correct?'✓ ':'✗ ')+clean(a.answer)+' · Kilitli';container.appendChild(p);
+    },
+    mount(){
+      if(panel)return;panel=document.createElement('section');panel.id='answer-book';panel.style.cssText='margin:12px;padding:12px';
+      note=document.createElement('p');note.setAttribute('role','status');list=document.createElement('div');
+      const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Kayıtlı cevaplarım';details.append(summary,list);
+      const btn=document.createElement('button');btn.type='button';btn.textContent='Bitir / karnemi gör';btn.onclick=()=>finish();
+      panel.append(note,details,btn);document.body.appendChild(panel);info();
+    }
+  };
+  window.addEventListener('message',ev=>{
+    const d=ev.data;if(!portal||ev.source!==window.parent||!d||d.activityId!==activityId)return;
+    function accept(a){if(!a||typeof a.questionId!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(a.questionId)||typeof a.correct!=='boolean')return;
+      if(!saved.has(a.questionId))saved.set(a.questionId,{questionId:a.questionId,correct:a.correct,firstTry:a.correct&&a.firstTry===true,answer:clean(a.answer)});
+      pending.delete(a.questionId);
+    }
+    if(d.type==='4d:saved-answers'&&Array.isArray(d.answers)){d.answers.forEach(accept);book.refresh()}
+    if(d.type==='4d:answer-ack'&&typeof d.questionId==='string'){
+      pending.delete(d.questionId);if(d.saved&&typeof d.saved==='object')accept({...d.saved,questionId:d.questionId});
+      book.refresh();
+    }
+  });
+  setInterval(()=>pending.forEach(post),5000);
+  window.addEventListener('load',()=>{book.mount();post({type:'4d:ready',schemaVersion:1,activityId})});
+  return book;
+}
+
+const book=createAnswerBook('mat-cikarmaislemi');
+
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
@@ -88,7 +144,7 @@ function freshTask(t){
  if(data.left&&data.right){data.left=shuffle(data.left);data.right=shuffle(data.right)}
  return {...t,data,status:"pending",answer:null,attempts:0,firstTry:false,hintUsed:false,lastResult:null,firstWrong:null,rewardGranted:false,locked:false,selected:null,matches:{},placements:{},order:data.items?data.items.map(x=>x.id):[],feedback:"",hintText:""};
 }
-function reset(){state={currentIndex:0,score:0,energy:100,wrongCount:0,skippedCount:0,hintCount:0,tasks:tasks.map(freshTask),history:[],startedAt:Date.now()};$("final").classList.add("hidden");$("game").classList.remove("hidden");render();}
+function reset(){state={currentIndex:0,score:0,energy:100,wrongCount:0,skippedCount:0,hintCount:0,tasks:tasks.map(freshTask),history:[],startedAt:Date.now()};$("final").classList.add("hidden");$("game").classList.remove("hidden");book.refresh();render();}
 function current(){return state.tasks[state.currentIndex]}
 function setFeedback(kind,msg){const el=$("feedback");el.className="feedback "+kind;el.textContent=msg;}
 function renderStats(){const done=state.tasks.filter(t=>t.status==="success"||t.status==="skipped").length;$("statTask").textContent=(state.currentIndex+1)+" / "+state.tasks.length;$("statScore").textContent=state.score;$("statEnergy").textContent=state.energy;$("statWrong").textContent=state.wrongCount;$("progressFill").style.width=(done/state.tasks.length*100)+"%";}
@@ -114,6 +170,7 @@ function render(){
  }else if(t.type==="order"){renderOrder(t,area)}
  else if(t.type==="match"){renderMatch(t,area)}
  else if(t.type==="classify"){renderClassify(t,area)}
+ book.mark(t.id,area);
 }
 function renderOrder(t,area){
  const list=document.createElement("div");list.className="sortlist";
@@ -142,7 +199,7 @@ function answer(val){
  const t=current();if(t.locked||t.status==="success")return;
  t.attempts++;if(t.attempts===1)t.firstTry=true;else t.firstTry=false;
  if(equivalent(t,val)){
-  t.status="success";t.answer=val;t.lastResult="success";t.locked=true;
+  book.save(t.id,true,t.attempts===1,typeof val==="object"?JSON.stringify(val):val);t.status="success";t.answer=val;t.lastResult="success";t.locked=true;
   if(!t.rewardGranted){t.rewardGranted=true;state.score+=t.hintUsed?5:(t.attempts===1?10:7);if(t.attempts===1&&!t.hintUsed)state.energy=Math.min(100,state.energy+2)}
   t.firstTry=t.attempts===1;t.feedback="Doğru";state.history.push({id:t.id,result:"success",attempts:t.attempts});if(state.currentIndex===state.tasks.length-1){render();showFinal()}else{render()}return;
  }
@@ -157,11 +214,11 @@ function specificError(t,val){
  return "Seçtiğin seçenek işlemin sonucuyla uyuşmuyor.";
 }
 function showHint(){const t=current();if(t.hintUsed||t.status==="success")return;t.hintUsed=true;state.hintCount++;$("hintBox").textContent="💡 "+t.hint;$("hintBox").classList.remove("hidden");$("hintBtn").disabled=true;}
-function skip(){const t=current();if(t.status==="success"||t.status==="skipped")return;t.status="skipped";t.lastResult="skipped";state.skippedCount++;state.history.push({id:t.id,result:"skipped"});if(state.currentIndex===state.tasks.length-1){render();showFinal()}else{state.currentIndex++;render()}}
+function skip(){const t=current();if(t.status==="success"||t.status==="skipped")return;book.save(t.id,false,false,t.answer||"Geçildi");t.status="skipped";t.lastResult="skipped";state.skippedCount++;state.history.push({id:t.id,result:"skipped"});if(state.currentIndex===state.tasks.length-1){render();showFinal()}else{state.currentIndex++;render()}}
 function navigate(delta){const target=state.currentIndex+delta;if(target<0||target>=state.tasks.length)return;if(delta>0&&!["success","skipped"].includes(current().status))return;state.currentIndex=target;render()}
 function emitVerifiedFinish(){
  const rows=state.tasks;
- if(state.finishSent||rows.length!==16||rows.some(t=>t.status!=="success"&&t.status!=="skipped"))return;
+ if(state.finishSent||rows.length!==16||(!state.earlyFinish&&rows.some(t=>t.status!=="success"&&t.status!=="skipped")))return;
  const correct=rows.filter(t=>t.status==="success").length,wrong=rows.length-correct;
  const firstTry=rows.filter(t=>t.status==="success"&&t.attempts===1&&!t.hintUsed).length;
  state.finishSent=true;
@@ -181,6 +238,7 @@ function renderReview(){
 }
 function displayAnswer(a){if(a===null||a===undefined)return"—";if(typeof a==="object"){if(Array.isArray(a))return a.map(id=>{const t=current();return t.data?.items?.find(x=>x.id===id)?.text||id}).join(" → ");return Object.entries(a).map(([k,v])=>k+": "+v).join(", ")}return String(a)}
 $("prevBtn").onclick=()=>navigate(-1);$("nextBtn").onclick=()=>{if(state.currentIndex===state.tasks.length-1){showFinal()}else navigate(1)};$("hintBtn").onclick=showHint;$("skipBtn").onclick=skip;
+book.configure(()=>{if(!state)return;state.tasks.forEach(t=>{const a=book.get(t.id);if(a)Object.assign(t,{status:a.correct?'success':'skipped',answer:a.answer,locked:true,rewardGranted:true,firstTry:a.firstTry,attempts:a.firstTry?1:2})});render()},()=>{state.earlyFinish=true;showFinal()});
 reset();
 })();
 </script>

@@ -69,7 +69,17 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 ## Bulunan sorun (2026-11-27)
 - [x] (2026-11-28 düzeldi, canlıda bakıldı) Öğretmen panelinde "Etkinliğe göre katılım", Zorlanılanlar, Kazanımlar, Öğrenciler boş kalıyordu. Neden: cevap defterli etkinliklerde "deneme başına yanlış" boş geliyor, panel `=== null` denetiminde çöküp alttaki bölümleri çizmiyordu (`== null` yapıldı, portal dalı be547dd). "Geride kalan 36–37" hata değil: kural = sonucu gelen etkinliklerin yarısından azını bitiren. `tests/ogrenci-ozet.cjs` CRLF yüzünden başarısızdı, düzeltildi.
 
+## Sırada (2026-11-29, öğretmen "sıraya koyup yapalım" dedi)
+- [ ] 12 eski sonuç kodlu etkinliğe cevap defteri (soru soru kayıt + kalan yerden devam + her zaman "Bitir"): İkilemeler, Pekiştirme,
+  Atasözleri ve Deyimler, Çıkarma Dedektifleri, Doğal Sayılar Değ., Toplama-Çıkarma Problemleri 1–2, Çocuk Oyunları, Bilinçli Vatandaş,
+  İnsan Olma Sorumluluğu, Yaya Kuralları, Farklı Yaşamlar. Codex yazar (`docs/codex-brif-cevap-defteri.md` B), Claude denetler;
+  `soruSayisi` takip listesine yazılır; yayın onaylı; sonra TEST40 deneme listesine.
+  — 2026-11-29: Codex yazdı; Claude denetledi (sonuc-takip-kontrol: cevap defteri YOK kalmadı; sahte portalda 12/12 "2 kayıtlı soru kilitli";
+  portal-sonuc-testi 47/47). Soru sayıları takip listesinde. **Hazır, TEST40 ile denenmedi** → T7.
+
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T7. (2026-11-29) Eski 12 etkinlikte cevap defteri: ör. Türkçe "İkileme Dedektifi"nde 2 soru cevaplayın → "Portala Dön" → yeniden açın:
+  "Daha önce 2 soruyu cevaplamışsın" yazıyor, o 2 soru kilitli mi? Sonra "Bitir / karnemi gör" → panelde "Yarım (2/20)" görünüyor mu?
 Nasıl: telefonda portala TEST40 koduyla girin → maddeyi açın → sonunu getirin → Claude'a "denedim" deyin; Claude tabloda satırı kontrol eder.
 Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tablosunda (`ETKINLIK_SONUCLARI`, soru soru kayıt `ETKINLIK_CEVAPLARI`) kontrol edilir; Claude da okuyabilir.
 - [x] T1. Yeni öğrenci ana sayfası (12 Kasım): kısayollar, arama, ders süzgeci, "Bu Haftanın Etkinlikleri" şeridi görünüyor mu? — 2026-11-27 öğretmen denedi, tamam.

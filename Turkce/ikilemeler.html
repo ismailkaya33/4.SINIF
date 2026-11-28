@@ -341,6 +341,62 @@
     </div>
 
     <script>
+
+/* 4/D cevap defteri: ilk kayıt değişmez; yalnız portaldan gelen cevaplar kilitlenir. */
+function createAnswerBook(activityId) {
+  const portal=window.parent!==window, saved=new Map(), pending=new Map(), sent=new Map();
+  let restore=()=>{}, finish=()=>{}, panel, note, list;
+  const clean=v=>String(v==null?'':v).replace(/[<>]/g,'').slice(0,80);
+  const post=m=>{if(portal)window.parent.postMessage(m,'*')};
+  function info(){
+    if(!panel)return;
+    note.textContent=saved.size?'Daha önce '+saved.size+' soruyu cevaplamışsın; kaldığın yerden devam edebilirsin.':'';
+    list.replaceChildren();
+    const details=panel.querySelector('details');if(details)details.open=saved.size>0;
+    saved.forEach(a=>{const row=document.createElement('p');row.textContent=(a.correct?'✓ ':'✗ ')+a.questionId+' · '+clean(a.answer)+' · Kilitli';list.appendChild(row)});
+  }
+  const book={saved,
+    get:id=>saved.get(String(id)),
+    has:id=>saved.has(String(id)),
+    save(id,correct,firstTry,answer){
+      id=String(id);if(!portal||saved.has(id)||sent.has(id)||! /^[A-Za-z0-9_-]{1,40}$/.test(id))return;
+      const m={type:'4d:answer',schemaVersion:1,activityId,questionId:id,correct:!!correct,firstTry:!!correct&&!!firstTry,answer:clean(answer)};
+      sent.set(id,m);pending.set(id,m);post(m);
+    },
+    configure(onRestore,onFinish){restore=onRestore;finish=onFinish},
+    refresh(){restore();info()},
+    mark(id,container){const a=saved.get(String(id));if(!a||!container)return;
+      container.querySelectorAll('button,input,select,textarea').forEach(e=>{e.disabled=true});
+      container.querySelectorAll('*').forEach(e=>{e.onclick=null;e.onkeydown=null;e.ondragstart=null;e.ondrop=null;e.draggable=false});
+      const p=document.createElement('p');p.textContent=(a.correct?'✓ ':'✗ ')+clean(a.answer)+' · Kilitli';container.appendChild(p);
+    },
+    mount(){
+      if(panel)return;panel=document.createElement('section');panel.id='answer-book';panel.style.cssText='margin:12px;padding:12px';
+      note=document.createElement('p');note.setAttribute('role','status');list=document.createElement('div');
+      const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Kayıtlı cevaplarım';details.append(summary,list);
+      const btn=document.createElement('button');btn.type='button';btn.textContent='Bitir / karnemi gör';btn.onclick=()=>finish();
+      panel.append(note,details,btn);document.body.appendChild(panel);info();
+    }
+  };
+  window.addEventListener('message',ev=>{
+    const d=ev.data;if(!portal||ev.source!==window.parent||!d||d.activityId!==activityId)return;
+    function accept(a){if(!a||typeof a.questionId!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(a.questionId)||typeof a.correct!=='boolean')return;
+      if(!saved.has(a.questionId))saved.set(a.questionId,{questionId:a.questionId,correct:a.correct,firstTry:a.correct&&a.firstTry===true,answer:clean(a.answer)});
+      pending.delete(a.questionId);
+    }
+    if(d.type==='4d:saved-answers'&&Array.isArray(d.answers)){d.answers.forEach(accept);book.refresh()}
+    if(d.type==='4d:answer-ack'&&typeof d.questionId==='string'){
+      pending.delete(d.questionId);if(d.saved&&typeof d.saved==='object')accept({...d.saved,questionId:d.questionId});
+      book.refresh();
+    }
+  });
+  setInterval(()=>pending.forEach(post),5000);
+  window.addEventListener('load',()=>{book.mount();post({type:'4d:ready',schemaVersion:1,activityId})});
+  return book;
+}
+
+const book=createAnswerBook('tur-ikilemeler');
+
         const INITIAL_STATE = {
             currentIndex: -1, 
             score: 0,
@@ -593,6 +649,7 @@
             state.startedAt = new Date();
             state.isReviewMode = false;
             
+            book.refresh();
             render();
         }
 
@@ -698,6 +755,7 @@
             const interactionArea = document.createElement('div');
             interactionArea.id = 'interaction-area';
             buildInteraction(task, interactionArea);
+            book.mark(task.id,interactionArea);
             content.appendChild(interactionArea);
 
             // Feedback Box
@@ -736,6 +794,7 @@
                     task.status = 'skipped';
                     if(!task.locked) state.skippedCount++;
                     task.locked = true;
+                    book.save(task.id,false,false,task.answer == null ? "Geçildi" : JSON.stringify(task.answer));
                 }
                 goNext();
             };
@@ -1108,6 +1167,7 @@
             task.attempts++;
 
             if (isCorrect) {
+                book.save(task.id,true,task.firstTry,typeof userAnswer === "object" ? JSON.stringify(userAnswer) : userAnswer);
                 task.status = 'success';
                 task.locked = true;
                 if (!task.rewardGranted) {
@@ -1173,7 +1233,7 @@
             const seconds = timeDiff % 60;
 
             let correctCount = state.tasks.filter(t => t.status === 'success').length;
-            if(!state.finishSent&&state.startedAt&&state.tasks.length===RAW_TASKS.length&&state.tasks.every(t=>t.status==='success'||t.status==='skipped')){
+            if(!state.finishSent&&state.startedAt&&state.tasks.length===RAW_TASKS.length&&(state.earlyFinish||state.tasks.every(t=>t.status==='success'||t.status==='skipped'))){
                 state.finishSent = true;
                 window.parent.postMessage({type:'4d:activity-finished',schemaVersion:1,activityId:'tur-ikilemeler',attemptId:'ik_'+(window.crypto&&typeof window.crypto.randomUUID==='function'?window.crypto.randomUUID().replace(/-/g,''):Date.now().toString(36)+Math.random().toString(36).slice(2)),correct:correctCount,wrong:state.tasks.length-correctCount,total:state.tasks.length,wrongAttempts:state.wrongCount,firstTry:state.tasks.filter(t=>t.status==='success'&&t.firstTry).length,durationSeconds:Math.floor((Date.now()-state.startedAt)/1000)},'*');
             }
@@ -1248,6 +1308,7 @@
 
         window.onload = initApp;
 
-    </script>
+    book.configure(()=>{if(!state.tasks.length)return;state.tasks.forEach(t=>{const a=book.get(t.id);if(!a)return;Object.assign(t,{status:a.correct?'success':'skipped',answer:a.answer,locked:true,rewardGranted:true,firstTry:a.firstTry});});render()},()=>{state.earlyFinish=true;state.currentIndex=state.tasks.length;render()});
+</script>
 </body>
 </html>

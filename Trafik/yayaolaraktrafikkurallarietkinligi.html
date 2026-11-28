@@ -701,6 +701,62 @@
     </main>
 
     <script>
+
+/* 4/D cevap defteri: ilk kayıt değişmez; yalnız portaldan gelen cevaplar kilitlenir. */
+function createAnswerBook(activityId) {
+  const portal=window.parent!==window, saved=new Map(), pending=new Map(), sent=new Map();
+  let restore=()=>{}, finish=()=>{}, panel, note, list;
+  const clean=v=>String(v==null?'':v).replace(/[<>]/g,'').slice(0,80);
+  const post=m=>{if(portal)window.parent.postMessage(m,'*')};
+  function info(){
+    if(!panel)return;
+    note.textContent=saved.size?'Daha önce '+saved.size+' soruyu cevaplamışsın; kaldığın yerden devam edebilirsin.':'';
+    list.replaceChildren();
+    const details=panel.querySelector('details');if(details)details.open=saved.size>0;
+    saved.forEach(a=>{const row=document.createElement('p');row.textContent=(a.correct?'✓ ':'✗ ')+a.questionId+' · '+clean(a.answer)+' · Kilitli';list.appendChild(row)});
+  }
+  const book={saved,
+    get:id=>saved.get(String(id)),
+    has:id=>saved.has(String(id)),
+    save(id,correct,firstTry,answer){
+      id=String(id);if(!portal||saved.has(id)||sent.has(id)||! /^[A-Za-z0-9_-]{1,40}$/.test(id))return;
+      const m={type:'4d:answer',schemaVersion:1,activityId,questionId:id,correct:!!correct,firstTry:!!correct&&!!firstTry,answer:clean(answer)};
+      sent.set(id,m);pending.set(id,m);post(m);
+    },
+    configure(onRestore,onFinish){restore=onRestore;finish=onFinish},
+    refresh(){restore();info()},
+    mark(id,container){const a=saved.get(String(id));if(!a||!container)return;
+      container.querySelectorAll('button,input,select,textarea').forEach(e=>{e.disabled=true});
+      container.querySelectorAll('*').forEach(e=>{e.onclick=null;e.onkeydown=null;e.ondragstart=null;e.ondrop=null;e.draggable=false});
+      const p=document.createElement('p');p.textContent=(a.correct?'✓ ':'✗ ')+clean(a.answer)+' · Kilitli';container.appendChild(p);
+    },
+    mount(){
+      if(panel)return;panel=document.createElement('section');panel.id='answer-book';panel.style.cssText='margin:12px;padding:12px';
+      note=document.createElement('p');note.setAttribute('role','status');list=document.createElement('div');
+      const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Kayıtlı cevaplarım';details.append(summary,list);
+      const btn=document.createElement('button');btn.type='button';btn.textContent='Bitir / karnemi gör';btn.onclick=()=>finish();
+      panel.append(note,details,btn);document.body.appendChild(panel);info();
+    }
+  };
+  window.addEventListener('message',ev=>{
+    const d=ev.data;if(!portal||ev.source!==window.parent||!d||d.activityId!==activityId)return;
+    function accept(a){if(!a||typeof a.questionId!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(a.questionId)||typeof a.correct!=='boolean')return;
+      if(!saved.has(a.questionId))saved.set(a.questionId,{questionId:a.questionId,correct:a.correct,firstTry:a.correct&&a.firstTry===true,answer:clean(a.answer)});
+      pending.delete(a.questionId);
+    }
+    if(d.type==='4d:saved-answers'&&Array.isArray(d.answers)){d.answers.forEach(accept);book.refresh()}
+    if(d.type==='4d:answer-ack'&&typeof d.questionId==='string'){
+      pending.delete(d.questionId);if(d.saved&&typeof d.saved==='object')accept({...d.saved,questionId:d.questionId});
+      book.refresh();
+    }
+  });
+  setInterval(()=>pending.forEach(post),5000);
+  window.addEventListener('load',()=>{book.mount();post({type:'4d:ready',schemaVersion:1,activityId})});
+  return book;
+}
+
+const book=createAnswerBook('trafik-yaya'),trafficDone=new Map(),trafficAttempts={};
+
         // =====================================================
         // WEB AUDIO API İLE ÇOCUK DOSTU SES EFEKTLERİ
         // =====================================================
@@ -754,8 +810,8 @@
         }
 
         let trackedTraffic={correct:0,wrong:0,wrongAttempts:0,firstTry:0,seen:{},serial:0,sent:false,started:Date.now(),attemptId:Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10)};
-function trackTrafficAnswer(ok,key){key=key||('score-'+(++trackedTraffic.serial));const seen=trackedTraffic.seen[key]||0;if(ok){trackedTraffic.correct++;if(seen===0)trackedTraffic.firstTry++;}else{trackedTraffic.wrong++;trackedTraffic.wrongAttempts++;}trackedTraffic.seen[key]=seen+1;}
-function sendTrafficResult(){if(trackedTraffic.sent)return;const total=trackedTraffic.correct+trackedTraffic.wrong;if(!total)return;trackedTraffic.sent=true;window.parent.postMessage({type:'4d:activity-finished',schemaVersion:1,activityId:'trafik-yaya',attemptId:trackedTraffic.attemptId,correct:trackedTraffic.correct,wrong:trackedTraffic.wrong,total:total,wrongAttempts:trackedTraffic.wrongAttempts,firstTry:trackedTraffic.firstTry,durationSeconds:Math.max(0,Math.round((Date.now()-trackedTraffic.started)/1000))},'*');}
+function trackTrafficAnswer(ok,key){key=key||('score-'+(++trackedTraffic.serial));if(key.startsWith('detective-'))key='detective-'+DETECTIVE_CARDS.indexOf(detectiveDeck[Number(key.slice(10))]);if(book.has(key))return;trafficAttempts[key]=(trafficAttempts[key]||0)+1;if(ok){trafficDone.set(key,{correct:true,firstTry:trafficAttempts[key]===1});book.save(key,true,trafficAttempts[key]===1,key==='road-sidewalk'?'Kaldırımın sağ tarafı':key==='road-banket'?'Sol banket':key==='crossing'?'Dur → sol → sağ → sol → geç':key.startsWith('scenario-')?TRAFFIC_SCENARIOS[Number(key.slice(9))].options.find(o=>o.correct).text:key.startsWith('detective-')?(DETECTIVE_CARDS[Number(key.slice(10))].isSafe?'Güvenli':'Tehlikeli'):'İncelendi: '+key.slice(5))}const seen=trackedTraffic.seen[key]||0;if(ok){trackedTraffic.correct++;if(seen===0)trackedTraffic.firstTry++;}else{trackedTraffic.wrong++;trackedTraffic.wrongAttempts++;}trackedTraffic.seen[key]=seen+1;}
+function sendTrafficResult(){if(trackedTraffic.sent)return;const total=25;const rows=new Map([...trafficDone,...book.saved]);trackedTraffic.correct=[...rows.values()].filter(a=>a.correct).length;trackedTraffic.wrong=total-trackedTraffic.correct;trackedTraffic.firstTry=[...rows.values()].filter(a=>a.firstTry).length;trackedTraffic.sent=true;window.parent.postMessage({type:'4d:activity-finished',schemaVersion:1,activityId:'trafik-yaya',attemptId:trackedTraffic.attemptId,correct:trackedTraffic.correct,wrong:trackedTraffic.wrong,total:total,wrongAttempts:trackedTraffic.wrongAttempts,firstTry:trackedTraffic.firstTry,durationSeconds:Math.max(0,Math.round((Date.now()-trackedTraffic.started)/1000))},'*');}
 function addPoints(pts,key) {
             trackTrafficAnswer(true,key);
             totalScore += pts;
@@ -866,6 +922,7 @@ function addPoints(pts,key) {
         }
 
         function testRoadPosition(choice) {
+ if(book.has(choice.startsWith('banket')?'road-banket':'road-sidewalk'))return;
             const avatar = document.getElementById('pedestrianAvatar');
             const feedback = document.getElementById('roadSimFeedback');
 
@@ -922,6 +979,7 @@ function addPoints(pts,key) {
         }
 
         function performCrossingAction(action) {
+ if(book.has('crossing'))return;
             const feedback = document.getElementById('crossingSimFeedback');
             const ped = document.getElementById('crossingPedestrian');
             const coneL = document.getElementById('lookConeLeft');
@@ -963,7 +1021,7 @@ function addPoints(pts,key) {
                 playTone('correct');
                 ped.setAttribute('transform', 'translate(260, 25)');
                 document.getElementById('crossingPedEmoji').textContent = '🎉';
-                if (!crossingRewarded) { crossingRewarded = true; addPoints(20); }
+                if (!crossingRewarded) { crossingRewarded = true; addPoints(20,"crossing"); }
                 feedback.className = 'p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-sm font-bold text-emerald-950 animate-pop';
                 feedback.innerHTML = `🏆 <strong>TEBRİKLER! (+20 Puan)</strong> "Dur - Sola Bak - Sağa Bak - Tekrar Sola Bak" kuralını eksiksiz uygulayarak yaya geçidinden güvenle karşıya geçtin!`;
             } else {
@@ -976,6 +1034,7 @@ function addPoints(pts,key) {
                     '5. Karşıya GEÇ'
                 ];
                 if (crossingStep < 5) {
+ trackTrafficAnswer(false,'crossing');
                     feedback.className = 'p-4 rounded-2xl bg-rose-100 border-2 border-rose-400 text-sm font-bold text-rose-900 animate-shake';
                     feedback.innerHTML = `⚠️ Sırayı karıştırdın! Güvenli geçiş için sıradaki adımın: <strong>${expectedNames[crossingStep]}</strong>`;
                 }
@@ -1002,6 +1061,7 @@ function addPoints(pts,key) {
         let inspectedSpots = {};
 
         function inspectParkedCarSpot(spot) {
+ if(book.has('spot-'+spot))return;
             const ped = document.getElementById('blindSpotPedestrian');
             const pedIcon = document.getElementById('blindSpotPedIcon');
             const title = document.getElementById('parkedReasonTitle');            const text = document.getElementById('parkedReasonText');
@@ -1013,7 +1073,7 @@ function addPoints(pts,key) {
 
             if (!inspectedSpots[spot]) {
                 inspectedSpots[spot] = true;
-                addPoints(5);
+                addPoints(5,'spot-'+spot);
             }
 
             if (spot === 'between') {
@@ -1193,6 +1253,7 @@ function addPoints(pts,key) {
         let scLocked = false;
 
         function renderTrafficScenario() {
+ while(scIndex<TRAFFIC_SCENARIOS.length-1&&book.has('scenario-'+scIndex))scIndex++;
             scLocked = false;
             const item = TRAFFIC_SCENARIOS[scIndex];
             document.getElementById('scenarioCounterBadge').textContent = `Senaryo ${scIndex + 1} / ${TRAFFIC_SCENARIOS.length}`;
@@ -1216,10 +1277,11 @@ function addPoints(pts,key) {
                 btn.onclick = () => checkScenarioAnswer(i, btn);
                 list.appendChild(btn);
             });
+            if(book.has('scenario-'+scIndex)){scLocked=true;book.mark('scenario-'+scIndex,list);document.getElementById('scResultBox').classList.remove('hidden')}
         }
 
         function checkScenarioAnswer(optIndex, btnEl) {
-            if (scLocked) return;
+            if (scLocked||book.has('scenario-'+scIndex)) return;
             const item = TRAFFIC_SCENARIOS[scIndex];
             const chosen = item.options[optIndex];
             const resBox = document.getElementById('scResultBox');
@@ -1356,6 +1418,7 @@ function addPoints(pts,key) {
         }
 
         function updateDetectiveUI() {
+ while(detIndex<detectiveDeck.length&&book.has('detective-'+DETECTIVE_CARDS.indexOf(detectiveDeck[detIndex])))detIndex++;
             const pct = Math.round((detIndex / detectiveDeck.length) * 100);
             document.getElementById('detectiveProgressBar').style.width = `${pct}%`;
 
@@ -1498,6 +1561,7 @@ function addPoints(pts,key) {
             resetDetectiveGame();
             initLicenseRules();
         };
-    </script>
+    book.configure(()=>{if(!detectiveDeck.length)return;book.saved.forEach((a,id)=>{if(id==='road-sidewalk')rewardedRoadModes.sidewalk_right=true;if(id==='road-banket')rewardedRoadModes.banket_left=true;if(id==='crossing'){crossingRewarded=true;crossingStep=5}if(id.startsWith('spot-'))inspectedSpots[id.slice(5)]=true});updateDetectiveUI();renderTrafficScenario();if(book.has('scenario-'+scIndex)){scLocked=true;book.mark('scenario-'+scIndex,document.getElementById('scOptionsList'))}},()=>{sendTrafficResult();switchMainTab('tab4');renderLicenseCard()});
+</script>
 </body>
 </html>

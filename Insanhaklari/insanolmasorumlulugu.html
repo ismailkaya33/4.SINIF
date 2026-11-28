@@ -360,6 +360,62 @@
     </main>
 
     <script>
+
+/* 4/D cevap defteri: ilk kayıt değişmez; yalnız portaldan gelen cevaplar kilitlenir. */
+function createAnswerBook(activityId) {
+  const portal=window.parent!==window, saved=new Map(), pending=new Map(), sent=new Map();
+  let restore=()=>{}, finish=()=>{}, panel, note, list;
+  const clean=v=>String(v==null?'':v).replace(/[<>]/g,'').slice(0,80);
+  const post=m=>{if(portal)window.parent.postMessage(m,'*')};
+  function info(){
+    if(!panel)return;
+    note.textContent=saved.size?'Daha önce '+saved.size+' soruyu cevaplamışsın; kaldığın yerden devam edebilirsin.':'';
+    list.replaceChildren();
+    const details=panel.querySelector('details');if(details)details.open=saved.size>0;
+    saved.forEach(a=>{const row=document.createElement('p');row.textContent=(a.correct?'✓ ':'✗ ')+a.questionId+' · '+clean(a.answer)+' · Kilitli';list.appendChild(row)});
+  }
+  const book={saved,
+    get:id=>saved.get(String(id)),
+    has:id=>saved.has(String(id)),
+    save(id,correct,firstTry,answer){
+      id=String(id);if(!portal||saved.has(id)||sent.has(id)||! /^[A-Za-z0-9_-]{1,40}$/.test(id))return;
+      const m={type:'4d:answer',schemaVersion:1,activityId,questionId:id,correct:!!correct,firstTry:!!correct&&!!firstTry,answer:clean(answer)};
+      sent.set(id,m);pending.set(id,m);post(m);
+    },
+    configure(onRestore,onFinish){restore=onRestore;finish=onFinish},
+    refresh(){restore();info()},
+    mark(id,container){const a=saved.get(String(id));if(!a||!container)return;
+      container.querySelectorAll('button,input,select,textarea').forEach(e=>{e.disabled=true});
+      container.querySelectorAll('*').forEach(e=>{e.onclick=null;e.onkeydown=null;e.ondragstart=null;e.ondrop=null;e.draggable=false});
+      const p=document.createElement('p');p.textContent=(a.correct?'✓ ':'✗ ')+clean(a.answer)+' · Kilitli';container.appendChild(p);
+    },
+    mount(){
+      if(panel)return;panel=document.createElement('section');panel.id='answer-book';panel.style.cssText='margin:12px;padding:12px';
+      note=document.createElement('p');note.setAttribute('role','status');list=document.createElement('div');
+      const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Kayıtlı cevaplarım';details.append(summary,list);
+      const btn=document.createElement('button');btn.type='button';btn.textContent='Bitir / karnemi gör';btn.onclick=()=>finish();
+      panel.append(note,details,btn);document.body.appendChild(panel);info();
+    }
+  };
+  window.addEventListener('message',ev=>{
+    const d=ev.data;if(!portal||ev.source!==window.parent||!d||d.activityId!==activityId)return;
+    function accept(a){if(!a||typeof a.questionId!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(a.questionId)||typeof a.correct!=='boolean')return;
+      if(!saved.has(a.questionId))saved.set(a.questionId,{questionId:a.questionId,correct:a.correct,firstTry:a.correct&&a.firstTry===true,answer:clean(a.answer)});
+      pending.delete(a.questionId);
+    }
+    if(d.type==='4d:saved-answers'&&Array.isArray(d.answers)){d.answers.forEach(accept);book.refresh()}
+    if(d.type==='4d:answer-ack'&&typeof d.questionId==='string'){
+      pending.delete(d.questionId);if(d.saved&&typeof d.saved==='object')accept({...d.saved,questionId:d.questionId});
+      book.refresh();
+    }
+  });
+  setInterval(()=>pending.forEach(post),5000);
+  window.addEventListener('load',()=>{book.mount();post({type:'4d:ready',schemaVersion:1,activityId})});
+  return book;
+}
+
+const book=createAnswerBook('insan-sorumluluk'),humanDone=new Map(),humanAttempts={};
+
         // ==========================================
         // 1. VERİ SETİ: 8 SORUMLULUK KATEGORİSİ
         // ==========================================
@@ -707,6 +763,7 @@
         }
 
         function updateCurrentCardUI() {
+ while(currentCardIndex<shuffledCards.length&&book.has('match-'+shuffledCards[currentCardIndex].id))currentCardIndex++;
             const progressPct = Math.round((currentCardIndex / shuffledCards.length) * 100);
             document.getElementById('matchProgressBar').style.width = `${progressPct}%`;
 
@@ -727,10 +784,10 @@
         }
 
         let trackedHuman={correct:0,wrong:0,wrongAttempts:0,firstTry:0,seen:{},sent:false,started:Date.now(),attemptId:Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10)};
-function trackHumanAnswer(key,ok){trackedHuman.seen[key]=trackedHuman.seen[key]||0;if(ok){trackedHuman.correct++;if(trackedHuman.seen[key]===0)trackedHuman.firstTry++;}else{trackedHuman.wrong++;trackedHuman.wrongAttempts++;}trackedHuman.seen[key]++;}
-function sendHumanResult(){if(trackedHuman.sent)return;const total=trackedHuman.correct+trackedHuman.wrong;if(!total)return;trackedHuman.sent=true;window.parent.postMessage({type:'4d:activity-finished',schemaVersion:1,activityId:'insan-sorumluluk',attemptId:trackedHuman.attemptId,correct:trackedHuman.correct,wrong:trackedHuman.wrong,total:total,wrongAttempts:trackedHuman.wrongAttempts,firstTry:trackedHuman.firstTry,durationSeconds:Math.max(0,Math.round((Date.now()-trackedHuman.started)/1000))},'*');}
+function trackHumanAnswer(key,ok){const stable=key.startsWith('match-')?'match-'+shuffledCards[Number(key.slice(6))].id:key;if(book.has(stable))return;humanAttempts[stable]=(humanAttempts[stable]||0)+1;if(ok){humanDone.set(stable,{correct:true,firstTry:humanAttempts[stable]===1});book.save(stable,true,humanAttempts[stable]===1,key.startsWith('match-')?CATEGORIES.find(c=>c.id===shuffledCards[currentCardIndex].category).title:SCENARIOS[currentScenarioIndex].options.find(o=>o.correct).text)}trackedHuman.seen[key]=trackedHuman.seen[key]||0;if(ok){trackedHuman.correct++;if(trackedHuman.seen[key]===0)trackedHuman.firstTry++;}else{trackedHuman.wrong++;trackedHuman.wrongAttempts++;}trackedHuman.seen[key]++;}
+function sendHumanResult(){if(trackedHuman.sent)return;const total=MATCH_CARDS.length+SCENARIOS.length;const rows=new Map([...humanDone,...book.saved]);trackedHuman.correct=[...rows.values()].filter(a=>a.correct).length;trackedHuman.wrong=total-trackedHuman.correct;trackedHuman.firstTry=[...rows.values()].filter(a=>a.firstTry).length;trackedHuman.sent=true;window.parent.postMessage({type:'4d:activity-finished',schemaVersion:1,activityId:'insan-sorumluluk',attemptId:trackedHuman.attemptId,correct:trackedHuman.correct,wrong:trackedHuman.wrong,total:total,wrongAttempts:trackedHuman.wrongAttempts,firstTry:trackedHuman.firstTry,durationSeconds:Math.max(0,Math.round((Date.now()-trackedHuman.started)/1000))},'*');}
 function handleCategoryChoice(selectedCategoryId) {
-            if (isWaitingNextCard || currentCardIndex >= shuffledCards.length) return;
+            if (isWaitingNextCard || currentCardIndex >= shuffledCards.length||book.has('match-'+shuffledCards[currentCardIndex].id)) return;
 
             const currentCard = shuffledCards[currentCardIndex];
             const feedbackBox = document.getElementById('matchFeedbackBox');
@@ -793,7 +850,7 @@ function handleCategoryChoice(selectedCategoryId) {
         function resetMatchingGame() {
             shuffledCards = shuffleArray(MATCH_CARDS);
             currentCardIndex = 0;
-            completedCards = [];
+            completedCards = MATCH_CARDS.filter(c=>book.has('match-'+c.id));
             isWaitingNextCard = false;
             document.getElementById('matchFeedbackBox').classList.add('hidden');
             renderCategories();
@@ -805,6 +862,7 @@ function handleCategoryChoice(selectedCategoryId) {
         // BÖLÜM 2: ÖRNEK OLAY KARAR AĞACI FONKSİYONLARI
         // ==========================================
         function renderScenario() {
+ while(currentScenarioIndex<SCENARIOS.length-1&&book.has('scenario-'+currentScenarioIndex))currentScenarioIndex++;
             scenarioAnswered = false;
             const sc = SCENARIOS[currentScenarioIndex];
             document.getElementById('scenarioStepBadge').textContent = `Örnek Olay ${currentScenarioIndex + 1} / ${SCENARIOS.length}`;
@@ -828,10 +886,11 @@ function handleCategoryChoice(selectedCategoryId) {
                 btn.onclick = () => selectScenarioOption(idx, btn);
                 optionsContainer.appendChild(btn);
             });
+            if(book.has('scenario-'+currentScenarioIndex)){scenarioAnswered=true;book.mark('scenario-'+currentScenarioIndex,optionsContainer);document.getElementById('scenarioExplanationBox').classList.remove('hidden')}
         }
 
         function selectScenarioOption(idx, btnElement) {
-            if (scenarioAnswered) return;
+            if (scenarioAnswered||book.has('scenario-'+currentScenarioIndex)) return;
             const sc = SCENARIOS[currentScenarioIndex];
             const chosen = sc.options[idx];
             const expBox = document.getElementById('scenarioExplanationBox');
@@ -970,6 +1029,7 @@ function handleCategoryChoice(selectedCategoryId) {
             initPledgeCheckboxes();
             renderSummaryGrid();
         };
-    </script>
+    book.configure(()=>{completedCards=MATCH_CARDS.filter(c=>book.has('match-'+c.id));renderCompletedList();updateCurrentCardUI();renderScenario();if(book.has('scenario-'+currentScenarioIndex)){scenarioAnswered=true;book.mark('scenario-'+currentScenarioIndex,document.getElementById('scenarioOptions'))}},()=>{sendHumanResult();switchTab('tab3');updateCertificate()});
+</script>
 </body>
 </html>

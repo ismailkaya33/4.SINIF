@@ -50,6 +50,62 @@ input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);
 .tk{position:absolute;min-width:42px;padding:6px 10px;border-radius:10px;background:#ffd23f;color:#27336b;font-weight:800;font-size:22px;text-align:center;cursor:grab;touch-action:none;user-select:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}#cv{position:absolute;left:0;top:0;touch-action:none}
 </style></head><body><div id="app"></div><div id="wsw" class="ws" style="display:none;max-width:732px;margin:0 auto 24px"><b>🎨 Yaratıcı tahta</b> <small>Kartı sürükle, silmek için çift tıkla. “Çiz” ile not al!</small><div class="nav"><button class="g" onclick="wm(0)">🔢 Kartlar</button><button class="g" onclick="wm(1)">✏️ Çiz</button><button class="g" onclick="wc()">🧽 Temizle</button></div><div class="nav" id="tb"></div><div class="bdw" id="bdw"><canvas id="cv" width="300" height="230"></canvas></div></div>
 <script>
+
+/* 4/D cevap defteri: ilk kayıt değişmez; yalnız portaldan gelen cevaplar kilitlenir. */
+function createAnswerBook(activityId) {
+  const portal=window.parent!==window, saved=new Map(), pending=new Map(), sent=new Map();
+  let restore=()=>{}, finish=()=>{}, panel, note, list;
+  const clean=v=>String(v==null?'':v).replace(/[<>]/g,'').slice(0,80);
+  const post=m=>{if(portal)window.parent.postMessage(m,'*')};
+  function info(){
+    if(!panel)return;
+    note.textContent=saved.size?'Daha önce '+saved.size+' soruyu cevaplamışsın; kaldığın yerden devam edebilirsin.':'';
+    list.replaceChildren();
+    const details=panel.querySelector('details');if(details)details.open=saved.size>0;
+    saved.forEach(a=>{const row=document.createElement('p');row.textContent=(a.correct?'✓ ':'✗ ')+a.questionId+' · '+clean(a.answer)+' · Kilitli';list.appendChild(row)});
+  }
+  const book={saved,
+    get:id=>saved.get(String(id)),
+    has:id=>saved.has(String(id)),
+    save(id,correct,firstTry,answer){
+      id=String(id);if(!portal||saved.has(id)||sent.has(id)||! /^[A-Za-z0-9_-]{1,40}$/.test(id))return;
+      const m={type:'4d:answer',schemaVersion:1,activityId,questionId:id,correct:!!correct,firstTry:!!correct&&!!firstTry,answer:clean(answer)};
+      sent.set(id,m);pending.set(id,m);post(m);
+    },
+    configure(onRestore,onFinish){restore=onRestore;finish=onFinish},
+    refresh(){restore();info()},
+    mark(id,container){const a=saved.get(String(id));if(!a||!container)return;
+      container.querySelectorAll('button,input,select,textarea').forEach(e=>{e.disabled=true});
+      container.querySelectorAll('*').forEach(e=>{e.onclick=null;e.onkeydown=null;e.ondragstart=null;e.ondrop=null;e.draggable=false});
+      const p=document.createElement('p');p.textContent=(a.correct?'✓ ':'✗ ')+clean(a.answer)+' · Kilitli';container.appendChild(p);
+    },
+    mount(){
+      if(panel)return;panel=document.createElement('section');panel.id='answer-book';panel.style.cssText='margin:12px;padding:12px';
+      note=document.createElement('p');note.setAttribute('role','status');list=document.createElement('div');
+      const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Kayıtlı cevaplarım';details.append(summary,list);
+      const btn=document.createElement('button');btn.type='button';btn.textContent='Bitir / karnemi gör';btn.onclick=()=>finish();
+      panel.append(note,details,btn);document.body.appendChild(panel);info();
+    }
+  };
+  window.addEventListener('message',ev=>{
+    const d=ev.data;if(!portal||ev.source!==window.parent||!d||d.activityId!==activityId)return;
+    function accept(a){if(!a||typeof a.questionId!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(a.questionId)||typeof a.correct!=='boolean')return;
+      if(!saved.has(a.questionId))saved.set(a.questionId,{questionId:a.questionId,correct:a.correct,firstTry:a.correct&&a.firstTry===true,answer:clean(a.answer)});
+      pending.delete(a.questionId);
+    }
+    if(d.type==='4d:saved-answers'&&Array.isArray(d.answers)){d.answers.forEach(accept);book.refresh()}
+    if(d.type==='4d:answer-ack'&&typeof d.questionId==='string'){
+      pending.delete(d.questionId);if(d.saved&&typeof d.saved==='object')accept({...d.saved,questionId:d.questionId});
+      book.refresh();
+    }
+  });
+  setInterval(()=>pending.forEach(post),5000);
+  window.addEventListener('load',()=>{book.mount();post({type:'4d:ready',schemaVersion:1,activityId})});
+  return book;
+}
+
+var book=createAnswerBook('mat-dogalsayilar-degerlendirme');
+
 var D=[
 {id:1,s:0,g:{k:'n',a:0,b:1000,s:100,l:'Yürüyüş yolu ve öğrencilerin durduğu yerler (m)',p:[[685,'Mert'],[324,'Deniz'],[503,'Sevgi'],[851,'Doğa']]},t:'1000 m’lik yolda her 100 m’de bir dinlenme halkası var. Zil çalınca herkes bulunduğu noktaya <b>en yakın</b> halkaya oturuyor. Mert 685 m, Deniz 324 m, Sevgi 503 m, Doğa 851 m’de. Oturdukları halkaların başlangıç çizgisine uzaklıklarının toplamı kaçtır?',o:['2100','2200','2300','2400'],a:3,h:['Her sayıyı en yakın yüzlüğe yuvarla. Onlar basamağına bak: 5 ve büyükse yukarı, 4 ve küçükse aşağı.','685 → ?, 324 → ?, 503 → ?, 851 → ? Sırayla yuvarla.','Yuvarladığın dört sayıyı topla.'],c:['685’te onlar basamağı 8 (5’ten büyük) → 700','324’te onlar basamağı 2 (5’ten küçük) → 300','503’te onlar basamağı 0 → 500','851’de onlar basamağı 5 → yukarı → 900','700 + 300 + 500 + 900 = 2400']},
 {id:2,s:0,g:[{k:'c',l:'Ayşe’nin kartları',i:[5,8,7,3,4]},{k:'c',l:'Ahmet’in kartları (karşılıklı toplam 8)',i:[3,'?','?','?','?']}],t:'Ayşe’nin kartları: 5, 8, 7, 3, 4. Ahmet’in kartlarındaki karşılıklı rakamların toplamı 8’dir (5’in karşısında 3 var). Ahmet’in rakamlarını birer kez kullanarak yazılabilecek 5 basamaklı <b>en büyük</b> sayı kaçtır?',o:['30 154','54 310','65 340','87 543'],a:1,h:['Önce Ahmet’in kartlarını bul: her rakamla toplamı 8 olan rakamı düşün.','5→3, 8→0, 7→1, 3→5, 4→4. Ahmet’in rakamları: 3, 0, 1, 5, 4.','En büyük sayı için büyük rakamları en sola koy.'],c:['8 − 5 = 3, 8 − 8 = 0, 8 − 7 = 1, 8 − 3 = 5, 8 − 4 = 4','Ahmet’in rakamları: 3, 0, 1, 5, 4','Büyükten küçüğe diz: 5, 4, 3, 1, 0','En büyük sayı: 54 310']},
@@ -86,7 +142,7 @@ function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math
 function qs(){return D.filter(function(q){return q.s==S.sec})}
 function cur(){return S.ph=='main'?qs():S.list.map(function(id){return D.filter(function(q){return q.id==id})[0]})}
 let trackingAttemptId=Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10),trackingResultSent=false;
-function init(){trackingAttemptId=Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);trackingResultSent=false;S={ph:'start',sec:0,i:0,list:[],t0:Date.now(),tl:0,tab:0,ab:[0,0,0,0,0,0],c:{a:null,op:null,d:'0',f:1},q:{}};D.forEach(function(q){S.q[q.id]={st:'new',att:0,h:0,sel:null,ord:null}});render(1)}
+function init(){trackingAttemptId=Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);trackingResultSent=false;S={ph:'start',sec:0,i:0,list:[],t0:Date.now(),tl:0,tab:0,ab:[0,0,0,0,0,0],c:{a:null,op:null,d:'0',f:1},q:{}};D.forEach(function(q){S.q[q.id]={st:'new',att:0,h:0,sel:null,ord:null}});book.refresh();render(1)}
 function stack(n){var h='';for(var i=0;i<n;i++)h+='<i class="bd"></i>';return '<div class="stk">'+h+'</div>'}
 function abk(v){return '<div class="abx">'+v.map(function(n,j){return '<div class="col">'+stack(n)+'<small>'+NM[j]+'</small></div>'}).join('')+'</div>'}
 function head(){var p='';for(var i=0;i<NS;i++)p+='<span class="pill '+(S.ph=='end'||i<S.sec?'dn':(i==S.sec&&S.ph!='start'?'on':''))+'">Görev '+(i+1)+'</span>';
@@ -94,7 +150,7 @@ return '<div class="top"><svg width="46" height="46" viewBox="0 0 46 46"><circle
 function render(top){var h=head();if(S.ph=='start')h+=start();else if(S.ph=='rintro')h+=rintro();else if(S.ph=='sum')h+=sum();else if(S.ph=='end')h+=endRep();else h+=qCard();$('app').innerHTML=h;if(S.ph=='end')rt();if(top){wc();scrollTo(0,0)}}
 function start(){return '<div class="card"><h2>Merhaba, sayı avcısı! 🔍</h2><p>'+NS+' görev var, her görevde 5 soru. Zorlanırsan <b>💡 ipucu</b> alabilir, <b>🎨 yaratıcı tahtada</b> rakam kartlarını sürükleyip çizim yapabilirsin. Bir soruyu geçip sonra geri dönebilirsin. Görev sonunda yanlış yaptığın sorular için <b>bir şans daha</b> kazanırsın!</p><div class="nav"><button class="p" onclick="S.ph=\'main\';S.t0=Date.now();render(1)">Başla! 🚀</button></div></div>'}
 function qCard(){var L=cur(),q=L[S.i],s=S.q[q.id],m=S.ph=='main';if(!s.ord)s.ord=shuf([0,1,2,3]);
-var done=s.st=='ok'||s.st=='rok'||s.st=='fail'||(m&&s.st=='bad');
+var done=book.has(q.id)||s.st=='ok'||s.st=='rok'||s.st=='fail'||(m&&s.st=='bad');
 var h='<div class="card"><span class="tag">'+(m?'Görev '+(S.sec+1):'⭐ Bir şans daha')+' · Soru '+(S.i+1)+'/'+L.length+' · Kitap sorusu '+q.id+'</span><div class="stem">'+(q.v?abk(q.v):'')+(q.g?vis(q.g):'')+'<p>'+q.t+'</p></div><div class="opts">';
 s.ord.forEach(function(k,j){var c='opt';if(s.sel==k)c+=' sel';if((s.st=='ok'||s.st=='rok'||s.st=='fail')&&k==q.a)c+=' right';if((s.st=='bad'||s.st=='fail')&&s.sel==k)c+=' wrong';
 h+='<button class="'+c+'" '+(done?'disabled':'')+' onclick="pick('+k+')"><b>'+'ABCD'[j]+'</b><span>'+q.o[k]+'</span></button>'});
@@ -107,7 +163,7 @@ h+='<div class="nav">';if(m)h+='<button class="g" '+(S.i==0?'disabled':'')+' onc
 h+='<button class="g" '+(done||s.h>=q.h.length?'disabled':'')+' onclick="hint()">💡 İpucu '+s.h+'/'+q.h.length+'</button><button class="g" onclick="tl()">🎨 Yaratıcı tahta</button></div><div class="nav">';
 if(!done){h+='<button class="p" '+(s.sel==null?'disabled':'')+' onclick="chk()">Kontrol Et ✔</button>';if(m)h+='<button class="g" onclick="skp()">Geç →</button>'}
 else h+='<button class="p" onclick="nxt()">'+(S.i==L.length-1?'Bölümü bitir 🏁':'Sonraki →')+'</button>';
-h+='</div></div>';return h}
+h+='</div></div>';var a=book.get(q.id);if(a)h+='<p>'+ (a.correct?'✓ ':'✗ ')+a.answer+' · Kilitli</p>';return h}
 var CL=['#4f7cff','#ff8a3d','#26b765','#c05bd9','#ff6b6b','#18b6c9'],mode=0,pen=0,TK=['0','1','2','3','4','5','6','7','8','9','+','−','=','<','>','■'];
 function vis(g){if(g instanceof Array)return g.map(vis).join('');var h='<div class="vz">'+(g.l?'<small>'+g.l+'</small>':'');
 if(g.k=='c')h+='<div class="vc">'+g.i.map(function(x,j){return '<span class="cd '+(g.s||'')+'" style="background:'+CL[j%6]+'">'+x+'</span>'}).join('')+'</div>';
@@ -131,13 +187,13 @@ function pt(e){var r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY
 c.addEventListener('pointerdown',function(e){dn=1;c.setPointerCapture(e.pointerId);var q=pt(e);x.beginPath();x.moveTo(q[0],q[1]);x.strokeStyle=CL[pen];x.lineWidth=4;x.lineCap='round'});
 c.addEventListener('pointermove',function(e){if(dn){var q=pt(e);x.lineTo(q[0],q[1]);x.stroke()}});
 c.addEventListener('pointerup',function(){dn=0})})();
-function pick(k){S.q[cur()[S.i].id].sel=k;render()}
+function pick(k){if(book.has(cur()[S.i].id))return;S.q[cur()[S.i].id].sel=k;render()}
 function hint(){var q=cur()[S.i],s=S.q[q.id];s.h=Math.min(s.h+1,q.h.length);render()}
-function chk(){var q=cur()[S.i],s=S.q[q.id],m=S.ph=='main';s.att++;s.st=s.sel==q.a?(m?'ok':'rok'):(m?'bad':'fail');render()}
+function chk(){var q=cur()[S.i],s=S.q[q.id],m=S.ph=='main';if(book.has(q.id)||s.sel===null)return;s.att++;book.save(q.id,s.sel==q.a,s.att===1,String(s.sel));s.st=s.sel==q.a?(m?'ok':'rok'):(m?'bad':'fail');render()}
 function prv(){if(S.i>0)S.i--;render(1)}
-function skp(){var s=S.q[cur()[S.i].id];if(s.st=='new')s.st='skip';nxt()}
+function skp(){var q=cur()[S.i];if(book.has(q.id)){nxt();return}book.save(q.id,false,false,'Geçildi');var s=S.q[q.id];if(s.st=='new')s.st='skip';nxt()}
 function nxt(){var L=cur();if(S.i<L.length-1){S.i++;render(1)}else if(S.ph=='main')fin();else{S.ph='sum';S.i=0;render(1)}}
-function fin(){var ids=qs().filter(function(q){var t=S.q[q.id].st;return t=='skip'||t=='bad'||t=='new'}).map(function(q){return q.id});
+function fin(){var ids=qs().filter(function(q){var t=S.q[q.id].st;return !book.has(q.id)&&(t=='skip'||t=='bad'||t=='new')}).map(function(q){return q.id});
 if(!ids.length)S.ph='sum';else{S.list=ids;ids.forEach(function(id){S.q[id].ord=null;S.q[id].sel=null});S.ph='rintro'}S.i=0;render(1)}
 function rintro(){return '<div class="card"><h2>Bir şans daha! ⭐</h2><p>Görev '+(S.sec+1)+'’de <b>'+S.list.length+'</b> soruya tekrar bakacağız. Bu kez dikkatle düşün, ipuçlarını kullanabilirsin. Yine olmazsa soruyu adım adım birlikte çözeceğiz.</p><div class="nav"><button class="p" onclick="S.ph=\'retry\';S.i=0;render(1)">Hadi başlayalım!</button></div></div>'}
 function sum(){var L=qs(),ok=0,h2='';L.forEach(function(q){var t=S.q[q.id].st;if(t=='ok'||t=='rok')ok++;h2+='<div class="row">'+(t=='ok'?'✅ İlk denemede doğru':t=='rok'?'🌟 İkinci şansta doğru':'🤝 Çözümle öğrendik')+' <small>(kitap sorusu '+q.id+')</small></div>'});
@@ -150,4 +206,5 @@ function rt(){var r=S.rep,m=Math.floor(S.sec_/60);
 var t='Sayı Avcıları – Doğal Sayılar Değerlendirme'+'\nPuan: '+r.pts+'/'+D.length*10+'\nİlk denemede doğru: '+r.ok+'/'+D.length+'\nİkinci şansta doğru: '+r.rok+'\nÇözümle öğrenilen: '+r.fail+(r.bad.length?' (kitap soruları: '+r.bad.join(', ')+')':'')+'\nKullanılan ipucu: '+r.hint+'\nSüre: '+m+' dk '+S.sec_%60+' sn';$('rep').value=t}
 function cp(){var a=$('rep');a.select();try{navigator.clipboard.writeText(a.value)}catch(e){try{document.execCommand('copy')}catch(x){}}}
 init();
+book.configure(function(){if(!S||!S.q)return;D.forEach(function(q){var a=book.get(q.id);if(a){var s=S.q[q.id];s.st=a.correct?(a.firstTry?'ok':'rok'):'fail';s.sel=/^[0-3]$/.test(a.answer)?Number(a.answer):null;s.att=a.firstTry?1:2}});render()},function(){S.ph='end';render(1)});
 </script></body></html>
