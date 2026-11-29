@@ -80,7 +80,8 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
 - [ ] T7. (2026-11-29) Eski 12 etkinlikte cevap defteri: ör. Türkçe "İkileme Dedektifi"nde 2 soru cevaplayın → "Portala Dön" → yeniden açın:
   "Daha önce 2 soruyu cevaplamışsın" yazıyor, o 2 soru kilitli mi? Sonra "Bitir / karnemi gör" → panelde "Yarım (2/20)" görünüyor mu?
-- [ ] T8. (2026-11-29, yayında; "bitirdim ama bitmemiş görünüyor" düzeltmesi) a) İnsan Hakları "Çocuk Yaşantıları"nda 2–3 soru cevaplayın → "Portala Dön" →
+- [x] T8. (2026-11-29 TAMAM: Claude canlıda TEST40 ile denedi, öğretmen giriş yaptı — Çocuk Yaşantıları 1 cevap → "Yarım kaldı"; Cümle Kasabası girişte
+  sunucudan "Yarım kaldı"; Yetişkinler ve Çocuklar "✓ Bildirim kaydedildi"; Besinler 1 cevap + "Bitir" → kart "✓ Bitirdin".) (2026-11-29, yayında; "bitirdim ama bitmemiş görünüyor" düzeltmesi) a) İnsan Hakları "Çocuk Yaşantıları"nda 2–3 soru cevaplayın → "Portala Dön" →
   çıkış yapıp yeniden girin: kart "⏳ Yarım kaldı / Devam et" yazıyor mu (eskiden önce "Bitirdin" yazıp sonra siliyordu)? b) "Yetişkinler ve Çocuklar"ı açın →
   altında "✓ Çalışmayı bitirdim — bildir" düğmesi çıkıyor mu, basınca "Bitirdin" oluyor mu? c) Fen "Besinler Değerlendirme"de birkaç soru → "Kontrol et" →
   "Bitir / karnemi gör" → `ETKINLIK_SONUCLARI`'nda satır (toplam 136) düşüyor mu? Sahte veriyle test geçti (portal-sonuc-testi 41/41, tests/cevap-defteri-bitti.cjs).
