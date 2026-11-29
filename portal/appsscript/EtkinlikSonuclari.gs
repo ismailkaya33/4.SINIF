@@ -146,6 +146,25 @@ const paths = {
       .filter(r=>String(r[0]).trim()===String(student.no).trim()).map(r=>r[1]) : [];
   }
   ownIds(ETKINLIK_BEYAN_SAYFASI_).forEach(id=>{if(available.has(id))completed.add(id)});
+  // Cevap defteri: bütün soruları kayıtlıysa bitiş sonucu gelmemiş olsa da "bitti";
+  // bir kısmı kayıtlıysa "yarım" (öğretmenin kararı 2026-11-27, kural 6).
+  const answerCounts={};
+  const answerSheet=ss.getSheetByName(CEVAP_SAYFASI_ADI_);
+  if(answerSheet&&answerSheet.getLastRow()>1){
+    // B: OgrenciNo, C: Etkinlik
+    answerSheet.getRange(2,2,answerSheet.getLastRow()-1,2).getDisplayValues().forEach(function(r){
+      if(String(r[0]).trim()!==String(student.no).trim())return;
+      const id=String(r[1]).trim();
+      if(etkinlikTanimi_(id))answerCounts[id]=(answerCounts[id]||0)+1;
+    });
+  }
+  const partial=[];
+  Object.keys(answerCounts).forEach(function(id){
+    if(unique.has(id))return;
+    const need=etkinlikTanimi_(id).soruSayisi||0;
+    if(need>0&&answerCounts[id]>=need){unique.add(id);completed.add(paths[id]||id);}
+    else partial.push({id:id,cevap:answerCounts[id],toplam:need});
+  });
   const notes=new Set(ownIds(DEFTER_DURUM_SAYFA_).filter(defterNotuGecerli_).map(defterNotuStandart_));
   const noteTotal=Object.keys(DEFTER_NOTLARI_).reduce((n,dir)=>n+DEFTER_NOTLARI_[dir].length,0);
   const taskTotal=available.size+noteTotal, taskDone=completed.size+notes.size;
@@ -153,7 +172,7 @@ const paths = {
     defterSayisi:notes.size,tamamlananCalisma:taskDone,toplamCalisma:taskTotal,
     tamamlamaOrani:taskTotal?Math.round(taskDone*100/taskTotal):0,
     dogru:correct,toplam:total,oran:total?Math.round(correct*100/total):0,
-    kaydedilenEtkinlikler:[...unique]};
+    kaydedilenEtkinlikler:[...unique],yarimEtkinlikler:partial};
 }
 
 

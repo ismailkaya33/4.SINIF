@@ -126,7 +126,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Matematik/kisayoldancarpma.html',
  'Matematik/carpmaatolyesi.html',
  'Fen/kuvvetparki.html',
- 'Fen/miknatislaboratuvari.html'
+ 'Fen/miknatislaboratuvari.html',
+ 'Insanhaklari/cocukveyetiskinfarklar.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

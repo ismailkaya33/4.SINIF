@@ -620,7 +620,7 @@ function ilerlemeYukle(){
  google.script.run.withSuccessHandler(function(r){
   if(sessionStorage.getItem(anahtarAdi)!==token||istek!==ilerlemeIstekSirasi)return;
   if(!r||!r.basarili){status.textContent="İlerleme bilgileri alınamadı.";return}
-  kaydedilenEtkinlikler=new Set(r.kaydedilenEtkinlikler||[]);etkinlikDurumlariniYenile();
+  kaydedilenEtkinlikler=new Set(r.kaydedilenEtkinlikler||[]);yarimEtkinlikler=new Set((r.yarimEtkinlikler||[]).map(y=>y&&y.id).filter(Boolean));etkinlikDurumlariniYenile();
   document.getElementById("ilerlemeEtkinlik").textContent=r.etkinlikSayisi;
   document.getElementById("ilerlemeDeneme").textContent=r.denemeSayisi;
   document.getElementById("ilerlemeDefter").textContent=r.defterSayisi;
@@ -837,7 +837,7 @@ function anketleriYukle(){
   alan.hidden=anketler.length===0;
  }).withFailureHandler(function(){}).ogrenciAnketleri(token);
 }
-function tokenTemizle(){menuyeDon();veliRaporTemizle_();yildizTemizle_();anketIstekSirasi++;document.getElementById("anketAlani").replaceChildren();document.getElementById("anketAlani").hidden=true;yazilanNotlar.clear();bitirilenEtkinlikler.clear();kaydedilenEtkinlikler.clear();baslatilanEtkinlikler.clear();seciliEtkinlikButonlariYenile();hosGeldinAdiGoster_("Öğrenci");oturumNesli++;sessionStorage.removeItem(anahtarAdi);document.getElementById("duyuruListe").replaceChildren();document.getElementById("duyuruDurum").textContent="Duyurular girişten sonra yüklenir.";ekranGoster(false);kodAlani.value=""}
+function tokenTemizle(){menuyeDon();veliRaporTemizle_();yildizTemizle_();anketIstekSirasi++;document.getElementById("anketAlani").replaceChildren();document.getElementById("anketAlani").hidden=true;yazilanNotlar.clear();bitirilenEtkinlikler.clear();kaydedilenEtkinlikler.clear();yarimEtkinlikler.clear();baslatilanEtkinlikler.clear();seciliEtkinlikButonlariYenile();hosGeldinAdiGoster_("Öğrenci");oturumNesli++;sessionStorage.removeItem(anahtarAdi);document.getElementById("duyuruListe").replaceChildren();document.getElementById("duyuruDurum").textContent="Duyurular girişten sonra yüklenir.";ekranGoster(false);kodAlani.value=""}
 function girisYap(){
  if(buton.disabled)return;
  const kod=kodAlani.value.trim().toUpperCase();
@@ -920,7 +920,7 @@ window.addEventListener("message",function(e){
   google.script.run.withSuccessHandler(function(r){
    cevapKayitlariBekleyen.delete(key);if(sessionStorage.getItem(anahtarAdi)!==token||!r||!r.basarili)return;
    if(oyunCer.contentWindow===pencere)pencere.postMessage({type:"4d:answer-ack",schemaVersion:1,activityId:d.activityId,questionId:d.questionId,locked:!!r.kilitli,saved:r.kayit||null},"https://ismailkaya33.github.io");
-   if(!r.kilitli){kaydedilenEtkinlikler.add(d.activityId);cevapSayaci++;if(aktifEtkinlik===d.activityId)oyunDurum.textContent="✅ Cevapların öğretmenine kaydediliyor ("+cevapSayaci+" soru).";}
+   if(!r.kilitli){if(!kaydedilenEtkinlikler.has(d.activityId)){yarimEtkinlikler.add(d.activityId);etkinlikDurumlariniYenile();}cevapSayaci++;if(aktifEtkinlik===d.activityId)oyunDurum.textContent="✅ Cevapların öğretmenine kaydediliyor ("+cevapSayaci+" soru).";}
   }).withFailureHandler(function(){cevapKayitlariBekleyen.delete(key);}).etkinlikCevabiKaydet(token,veri);
   return;
  }
@@ -1000,10 +1000,11 @@ const defterKatalog={
 const DEFTER_SURUMLERI={"Turkce/ozdeyisler.png":"20261112","Turkce/tr-cumle-bilgisi-1.png":"20261127","Turkce/tr-cumle-bilgisi-2.png":"20261127","Turkce/tr-cumle-bilgisi-3.png":"20261127","Turkce/tr-cumle-bilgisi-4.png":"20261127b","Turkce/tr-cikarim-baslik-1.png":"20261121","Turkce/tr-cikarim-baslik-2.png":"20261121","Turkce/tr-gercek-hayal-1.png":"20261121","Turkce/tr-gercek-hayal-2.png":"20261121","Fen/hareketliyasam.png":"20261105b","Fen/dengelibeslenme.png":"20261105b","Fen/fen-kuvvetin-etkileri-1.png":"20261121","Fen/fen-kuvvetin-etkileri-2.png":"20261121","Fen/fen-alkol-sigara-1.png":"20261121","Fen/fen-alkol-sigara-2.png":"20261121","Sosyal/sos-yonler-2.png":"20261121"};
 /* KATALOG BITIR: portal-defter-notlari */
 /* KATALOG BASLA: portal-secili-etkinlikler — elle değiştirmeyin, portal/etkinlik-kayitlari.json dosyasını düzenleyin */
-const seciliEtkinlikler=new Set(["Turkce/ikilemeler.html","Turkce/pekistirme.html","Turkce/sozavcıları.html","Matematik/cikarmaislemi.html","Fen/besinkasifleri.html","Fen/besinlerdegerlendirme.html","Sosyal/oyunzamani.html","Sosyal/kurtulus.html","Oyunlar/carpmaordekvurma.html","Matematik/dogalsayilardegerlendirme.html","Matematik/toplamacikarmaproblem1.html","Matematik/toplamacikarmaproblem2.html","Insanhaklari/insanolmasorumlulugu.html","Trafik/yayaolaraktrafikkurallarietkinligi.html","Insanhaklari/farkliyasamlar.html","Matematik/cikarmadatahmin.html","Matematik/mat-toplama-problemleri-sinav.html","Sosyal/konumkasifi.html","Turkce/tur-atasozu-deyim-sinav.html","Turkce/cikarimbaslik.html","Trafik/oyunaraclari.html","Turkce/kantindedektifi.html","Turkce/ozdeyisler.html","Sosyal/sos-gecmistebiz-sinav.html","Insanhaklari/haklarimizinpesinde.html","Turkce/gercekmihayalmi.html","Turkce/bilgidedektifi.html","Matematik/carpmaustalari.html","Sosyal/krokiatolyesi.html","Trafik/ulasimaraclari.html","Fen/sagligimibenkorurum.html","Turkce/cumlekasabasi.html","Insanhaklari/hakozgurluksorumluluk2.html","Matematik/kisayoldancarpma.html","Matematik/carpmaatolyesi.html","Fen/kuvvetparki.html","Fen/miknatislaboratuvari.html"]);
+const seciliEtkinlikler=new Set(["Turkce/ikilemeler.html","Turkce/pekistirme.html","Turkce/sozavcıları.html","Matematik/cikarmaislemi.html","Fen/besinkasifleri.html","Fen/besinlerdegerlendirme.html","Sosyal/oyunzamani.html","Sosyal/kurtulus.html","Oyunlar/carpmaordekvurma.html","Matematik/dogalsayilardegerlendirme.html","Matematik/toplamacikarmaproblem1.html","Matematik/toplamacikarmaproblem2.html","Insanhaklari/insanolmasorumlulugu.html","Trafik/yayaolaraktrafikkurallarietkinligi.html","Insanhaklari/farkliyasamlar.html","Matematik/cikarmadatahmin.html","Matematik/mat-toplama-problemleri-sinav.html","Sosyal/konumkasifi.html","Turkce/tur-atasozu-deyim-sinav.html","Turkce/cikarimbaslik.html","Trafik/oyunaraclari.html","Turkce/kantindedektifi.html","Turkce/ozdeyisler.html","Sosyal/sos-gecmistebiz-sinav.html","Insanhaklari/haklarimizinpesinde.html","Turkce/gercekmihayalmi.html","Turkce/bilgidedektifi.html","Matematik/carpmaustalari.html","Sosyal/krokiatolyesi.html","Trafik/ulasimaraclari.html","Fen/sagligimibenkorurum.html","Turkce/cumlekasabasi.html","Insanhaklari/hakozgurluksorumluluk2.html","Matematik/kisayoldancarpma.html","Matematik/carpmaatolyesi.html","Fen/kuvvetparki.html","Fen/miknatislaboratuvari.html","Insanhaklari/cocukveyetiskinfarklar.html"]);
 /* KATALOG BITIR: portal-secili-etkinlikler */
 let bitirilenEtkinlikler=new Set();
 let kaydedilenEtkinlikler=new Set();
+let yarimEtkinlikler=new Set();
 let baslatilanEtkinlikler=new Set();
 function etkinlikDurumlariniYenile(){
  document.querySelectorAll("#dersIzgarasi .courseLinks a").forEach(link=>{
@@ -1016,7 +1017,8 @@ function etkinlikDurumlariniYenile(){
   badge.classList.toggle("hasResult",saved);
   badge.classList.toggle("studentReport",!saved&&reported);
   const opened=baslatilanEtkinlikler.has(path);
-  badge.textContent=saved?"Sonuç kaydedildi":reported?"İşaretlendi — öğrenci bildirimi":opened?"Açıldı — henüz bildirilmedi":"Henüz kayıt yok";
+  const half=!saved&&!!id&&yarimEtkinlikler.has(id);
+  badge.textContent=saved?"Sonuç kaydedildi":half?"Yarım — kaldığın yerden devam et":reported?"İşaretlendi — öğrenci bildirimi":opened?"Açıldı — henüz bildirilmedi":"Henüz kayıt yok";
   badge.setAttribute("aria-label",badge.textContent);
  });
  anaYenile_();
@@ -1293,7 +1295,7 @@ function anaOgeler_(){
    const panel=el.closest(".courseSection"),tab=panel?panel.dataset.panel:"etkinlik";
    const kimlik=resultTrackByPath[yol]||ANA_SABIT_KIMLIK_[el.id]||"";
    out.push({el,card,ders,yol,tab,kimlik,ad:anaAd_(el),yeni:!!el.querySelector(".newLight"),degerlendirme:tab==="degerlendirme",
-    bitti:(!!kimlik&&kaydedilenEtkinlikler.has(kimlik))||bitirilenEtkinlikler.has(yol),tarih:anaTarih_(yol)});
+    bitti:(!!kimlik&&kaydedilenEtkinlikler.has(kimlik))||bitirilenEtkinlikler.has(yol),yarim:!!kimlik&&yarimEtkinlikler.has(kimlik),tarih:anaTarih_(yol)});
   });
  });
  return out;
@@ -1310,6 +1312,7 @@ function anaAc_(o){
 function anaEtiketler_(o){
  const k=anaEl_("div","anaEtiketler");
  if(o.bitti)k.append(anaEl_("span","anaEtiket bitti","✓ Bitirdin"));
+ else if(o.yarim)k.append(anaEl_("span","anaEtiket","⏳ Yarım kaldı"));
  if(o.kimlik&&o.ders!=="Oyunlar")k.append(anaEl_("span","anaEtiket takip","⭐ Öğretmenim görür"));
  if(o.yeni)k.append(anaEl_("span","anaEtiket yeni","Yeni"));
  if(o.degerlendirme)k.append(anaEl_("span","anaEtiket","📝 Değerlendirme"));
@@ -1318,7 +1321,7 @@ function anaEtiketler_(o){
 function anaKart_(o){
  const k=anaEl_("article","anaKart ders-"+anaKisa_(o.ders)+(o.bitti?" tamam":""));
  const d=anaEl_("div","anaKartDers");d.append(anaIkon_(o.card),anaEl_("span","",o.ders));
- const b=anaEl_("button","anaBasla",o.bitti?"Tekrar aç":"Başla →");b.type="button";b.setAttribute("aria-label",o.ad+" etkinliğini aç");
+ const b=anaEl_("button","anaBasla",o.bitti?"Tekrar aç":o.yarim?"Devam et →":"Başla →");b.type="button";b.setAttribute("aria-label",o.ad+" etkinliğini aç");
  b.addEventListener("click",function(){anaAc_(o)});
  k.append(d,anaEl_("h4","",o.ad),anaEtiketler_(o),b);
  return k;
