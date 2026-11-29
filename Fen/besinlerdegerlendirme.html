@@ -171,20 +171,7 @@ dortdRecord=function(id,answers){
     }
   });
   dortdPublishPending();
-  // Eksik yanıtlar varken yalnızca soru verileri gönderilir; tamamlanmış sayılmaz.
-  if(!dortdFinishedSent&&dortdOrder.every(key=>DORTD_CHECKED[key])){
-    const all=dortdOrder.flatMap(key=>DORTD_CHECKED[key].items);
-    const correct=all.filter(a=>a.correct).length,total=all.length;
-    dortdFinishedSent=true;
-    if(window.parent!==window)window.parent.postMessage({
-      type:'4d:activity-finished',schemaVersion:1,activityId:'fen-besinlerdegerlendirme',
-      attemptId:dortdAttemptId,correct,wrong:total-correct,total,
-      wrongAttempts:all.length-correct,firstTry:Math.min(correct,[...dortdHistory.values()].filter(h=>h[0]==='correct'&&h[h.length-1]==='correct').length),
-      durationSeconds:Math.max(0,Math.round((Date.now()-dortdStartedAt)/1000))
-    },'*');
-    const tot=document.getElementById('tot');
-    if(tot)tot.textContent+=' · Bütün bölümler kontrol edildi';
-  }
+
 };
 
 </script><script>
@@ -245,13 +232,37 @@ dortdRecord=function(id,answers){
     Object.keys(DORTD_SECTION_NAMES).forEach(id=>sorular(id).forEach(q=>{const a=harita[q.qid];if(!a)return;kayitli[q.qid]=a;delete bekleyen[q.qid];q.geriYukle(String(a.answer||''),!!a.correct)}));
     bilgi();
   }
-  ['chkR','chkD','chkC'].forEach(ad=>{const eski=window[ad];if(typeof eski!=='function')return;window[ad]=function(id){const r=eski.apply(this,arguments);try{bolumuKaydet(id)}catch(e){}return r}});
+  function etkinligiBitir(){
+    if(!PORTAL||dortdFinishedSent)return;
+    dortdOrder.forEach(bolumuKaydet);
+    const all=dortdOrder.flatMap(id=>sorular(id));
+    let correct=0,firstTry=0,wrongAttempts=0;
+    all.forEach(q=>{
+      const a=kayitli[q.qid]||bekleyen[q.qid];
+      if(a&&a.correct===true){correct++;if(a.firstTry===true)firstTry++}
+      if(a&&a.correct===false)wrongAttempts++;
+    });
+    const total=all.length;
+    const elapsed=Math.round((Date.now()-dortdStartedAt)/1000);
+    const durationSeconds=Number.isFinite(elapsed)?Math.min(86400,Math.max(0,elapsed)):0;
+    dortdFinishedSent=true;
+    gonder({type:'4d:activity-finished',schemaVersion:1,activityId:ID,
+      attemptId:dortdAttemptId,correct,wrong:total-correct,total,
+      wrongAttempts,firstTry:Math.min(firstTry,correct),durationSeconds});
+  }
+  ['chkR','chkD','chkC'].forEach(ad=>{const eski=window[ad];if(typeof eski!=='function')return;window[ad]=function(id){const r=eski.apply(this,arguments);try{bolumuKaydet(id);if(dortdOrder.every(key=>DORTD_CHECKED[key]))etkinligiBitir()}catch(e){}return r}});
   window.addEventListener('message',ev=>{const d=ev.data;if(ev.source!==window.parent||!d||d.activityId!==ID)return;
     if(d.type==='4d:saved-answers'&&Array.isArray(d.answers))geriYukle(d.answers);
-    else if(d.type==='4d:answer-ack'&&typeof d.questionId==='string'){delete bekleyen[d.questionId];kayitli[d.questionId]=d.saved||{questionId:d.questionId};
+    else if(d.type==='4d:answer-ack'&&typeof d.questionId==='string'){kayitli[d.questionId]=d.saved||bekleyen[d.questionId]||kayitli[d.questionId]||{questionId:d.questionId};delete bekleyen[d.questionId];
       if(d.locked&&d.saved)geriYukle([d.saved]);bilgi()}});
   const tot=document.getElementById('tot');
   if(tot&&PORTAL){const p=document.createElement('p');p.id='dortdKayit';p.setAttribute('role','status');p.style.cssText='font-weight:700;margin:6px 0';tot.insertAdjacentElement('afterend',p)}
+  if(tot&&PORTAL){
+    const bitir=document.createElement('button');
+    bitir.type='button';bitir.textContent='Bitir / karnemi gör';
+    bitir.addEventListener('click',function(){etkinligiBitir();bitir.disabled=true;bitir.textContent='✓ Sonucun öğretmenine gönderildi';});
+    tot.insertAdjacentElement('afterend',bitir);
+  }
   gonder({type:'4d:ready',schemaVersion:1,activityId:ID});
 })();
 </script>
