@@ -80,6 +80,10 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
 - [ ] T7. (2026-11-29) Eski 12 etkinlikte cevap defteri: ör. Türkçe "İkileme Dedektifi"nde 2 soru cevaplayın → "Portala Dön" → yeniden açın:
   "Daha önce 2 soruyu cevaplamışsın" yazıyor, o 2 soru kilitli mi? Sonra "Bitir / karnemi gör" → panelde "Yarım (2/20)" görünüyor mu?
+- [ ] T8. (2026-11-29, yayında; "bitirdim ama bitmemiş görünüyor" düzeltmesi) a) İnsan Hakları "Çocuk Yaşantıları"nda 2–3 soru cevaplayın → "Portala Dön" →
+  çıkış yapıp yeniden girin: kart "⏳ Yarım kaldı / Devam et" yazıyor mu (eskiden önce "Bitirdin" yazıp sonra siliyordu)? b) "Yetişkinler ve Çocuklar"ı açın →
+  altında "✓ Çalışmayı bitirdim — bildir" düğmesi çıkıyor mu, basınca "Bitirdin" oluyor mu? c) Fen "Besinler Değerlendirme"de birkaç soru → "Kontrol et" →
+  "Bitir / karnemi gör" → `ETKINLIK_SONUCLARI`'nda satır (toplam 136) düşüyor mu? Sahte veriyle test geçti (portal-sonuc-testi 41/41, tests/cevap-defteri-bitti.cjs).
 Nasıl: telefonda portala TEST40 koduyla girin → maddeyi açın → sonunu getirin → Claude'a "denedim" deyin; Claude tabloda satırı kontrol eder.
 Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tablosunda (`ETKINLIK_SONUCLARI`, soru soru kayıt `ETKINLIK_CEVAPLARI`) kontrol edilir; Claude da okuyabilir.
 - [x] T1. Yeni öğrenci ana sayfası (12 Kasım): kısayollar, arama, ders süzgeci, "Bu Haftanın Etkinlikleri" şeridi görünüyor mu? — 2026-11-27 öğretmen denedi, tamam.
