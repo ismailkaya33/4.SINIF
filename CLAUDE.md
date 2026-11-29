@@ -125,6 +125,11 @@ Neden: 27 Kasım'da portaldaki bir tıklama değişikliği bütün takipli etkin
 öğrenciye yalnız kendi adındaki `YAYINDA` satırları gösterir. Ad eşleşmesi için öğretmen Apps Script'te
 `veliRaporuEslesmeKontrolu` çalıştırır. Claude ClassDojo'ya giriş yapmaz.
 
+**Aylık portal raporu (kullanım + doğruluk):** öğretmen ay sonunda portal tablosunu Dosya → İndir → .xlsx yapıp
+`AylikRapor/` klasörüne koyar → `python -I tools/aylik-rapor.py "AylikRapor/<dosya>.xlsx" --ay YYYY-AA` →
+`AylikRapor/<ay>/aylik-rapor.html` (yazdırılabilir) + `ogrenci-ozeti.tsv`. Klasör `.gitignore`'da. Araç giriş kodu
+sütununu okumaz, TEST hesaplarını saymaz; .xlsx kodları içerdiği için rapordan sonra silinir. Portala dokunmaz.
+
 **Ayın Yıldızları:** aynı araç `yildizlar-yapistir.tsv` de üretir (ilk üç = net puan olumlu−geliştirme; "GELİŞEN" =
 önceki aya göre olumlu yüzdesi en çok artan, ilk üç hariç). Öğretmen `AYIN_YILDIZLARI` sayfasına yapıştırır; portal
 `AyinYildizlari.gs` ile gösterir (ad "AD S." biçiminde; kayıt adı yalnız "Bu sensin" için, tarayıcıya gitmez).
