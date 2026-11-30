@@ -30,7 +30,8 @@ const IMG={"pyr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtkAAALPCAIAAAA
 const R={};let sel=null,drag=null;const $=(s,r=document)=>r.querySelector(s);
 const chip=(l,g,b,im)=>`<span class="chip" draggable="true" data-g="${g}" data-b="${b}">${im?`<img src="${IMG[im]}" alt="">`:''}${l}</span>`;
 const sec=(id,t,k,body,fn)=>`<section id="${id}"><h2>${t}</h2><p class="k">${k}</p>${body}<button onclick="${fn}('${id}')">Kontrol et</button><span class="rs"></span></section>`;
-const rad=(n,opts)=>opts.map((o,i)=>`<label class="o"><input type="radio" name="${n}" value="${i}"> ${o}</label>`).join('');
+/* value = şıkkın ASIL sırası (karıştırılmış ekrandaki yeri değil): kayıtlı cevap her açılışta aynı şıkkı gösterir. */
+const rad=(n,opts,ord)=>(ord||opts.map((o,i)=>i)).map(i=>`<label class="o"><input type="radio" name="${n}" value="${i}"> ${opts[i]}</label>`).join('');
 const MC=[["Vücudumuzun büyümesini ve yaralarımızın iyileşmesini sağlayan besin içeriği hangisidir?",["Yağlar","Proteinler","Karbonhidratlar","Su"],1],
 ["Ayşe, kuru nohutu kapalı bir kapta ısıtınca kabın kapağında su damlacıkları görmüştür. Bu gözlem hangi çıkarımı destekler?",["Besinlerin hepsi şekerlidir.","Kuru besinlerde de su vardır.","Nohut protein içermez.","Suyu yalnızca içeceklerden alırız."],1],
 ["Aşağıdakilerden hangisi sağlıklı beslenme için önerilmez?",["Son kullanma tarihine bakmak","Çözülen besini tekrar dondurmak","Meyveyi mevsiminde yemek","Ambalajı sağlam ürün almak"],1],
@@ -54,8 +55,8 @@ const MT=[["Beynimiz ve kaslarımız için öncelikli enerji kaynağıdır.","Ka
 const FL=[["Besinleri kızartmak yerine {haşlayarak} tüketmeliyiz."],["Meyve ve sebzeleri {mevsiminde} yemeliyiz."],["Paketli gıda alırken {tarihine} bakmalıyız."],["Sigara içmediği hâlde dumanından etkilenen kişiye {pasif içici} denir."],["Bağımlılıkla mücadele eden ve toplumu bilgilendiren kuruluş {Yeşilay}’dır."],["Dondurulmuş besinler {çözüldükten} sonra tekrar dondurulmamalıdır."],["Vücudumuzun büyük bölümünü {su} oluşturur."],["Fazla tüketilen karbonhidratlar vücutta {yağa} dönüşebilir."],["Alkollü araç kullanmak {trafik kazalarına} neden olabilir."],["Sigarada bulunan {nikotin} bağımlılık yapar."]];
 const TB=[["Simit","K","simit"],["Ekmek","K","ekmek"],["Patates","K","patates"],["Yumurta","P","yumurta"],["Balık","P","balik"],["Tavuk","P","tavuk"],["Et","P","et"],["Tereyağı","Y","tereyagi"],["Zeytinyağı","Y","zeytinyagi"],["Elma","V","elma"],["Lahana","V","lahana"],["Maydanoz","V","maydanoz"],["Yoğurt","P","yogurt"],["Kiraz","V","kiraz"],["Patlıcan","V","patlican"],["Makarna","K"],["Ceviz","Y"],["Fındık","Y"]];
 const CW=[["NİKOTİN",4,"Sigarada bulunan, bağımlılık yapan madde."],["AMBALAJ",3,"Paketli besinlerde sağlam olmasına dikkat ettiğimiz kısım."],["PROTEİN",5,"Yaraların ve kırık kemiklerin onarımında gereken besin içeriği."],["TUZLAMA",3,"Peynir ve balığı uzun süre saklamak için uygulanan yöntem."],["VİTAMİN",2,"Vücudun direncini artırarak hastalıklardan korur."],["KURUTMA",5,"Besinlerin suyunu uzaklaştırarak saklama yöntemi."],["MİNERAL",4,"Kemik ve diş sağlığı için gerekli, düzenleyici besin içeriği."]];
-MC.forEach(q=>{const c=q[1][q[2]];q[1].sort(()=>Math.random()-.5);q[2]=q[1].indexOf(c)});
-const mc=MC.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p>${q[3]?`<img class="f" id="im_${q[3]}" alt="Besin piramidi" style="max-width:260px">`:''}${rad('m'+i,q[1])}</div>`).join('');
+MC.forEach(q=>{q[4]=q[1].map((o,i)=>i).sort(()=>Math.random()-.5)}); /* yalnız görünüm sırası karışır; q[2] asıl doğru şık */
+const mc=MC.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p>${q[3]?`<img class="f" id="im_${q[3]}" alt="Besin piramidi" style="max-width:260px">`:''}${rad('m'+i,q[1],q[4])}</div>`).join('');
 const tf=`<img class="f" id="im_plate" alt="Mete ve Melih’in öğle yemeği" style="max-width:min(520px,100%)"><p class="k">İlk beş ifade görsele göredir.</p>`+TF.map((t,i)=>`<div class="q tf"><span>${t[0]}</span>${rad('t'+i,['Doğru','Yanlış'])}</div>`).join('');
 const mt=`<div class="bank" id="b1">${MT.map(m=>chip(m[1],m[1],'b1')).join('')}</div>`+MT.map(m=>`<div class="row"><span>${m[0]}</span><span class="slot" data-a="${m[1]}"></span></div>`).join('');
 const ws=["haşlayarak","mevsiminde","tarihine","pasif içici","Yeşilay","çözüldükten","su","yağa","trafik kazalarına","nikotin"];
@@ -119,7 +120,7 @@ function dortdCrosswordAnswers(id){
 }
 
 function done(id,ok,n){const s=$('#'+id);s.querySelector('.rs').textContent=`${ok} / ${n}`;R[id]=[ok,n];let a=0,b=0;for(const k in R){a+=R[k][0];b+=R[k][1]}$('#tot').textContent=`Toplam: ${a} / ${b}`}
-function chkR(id){const s=$('#'+id);let ok=0,n=0;const A=id=='s1'?MC.map(q=>q[2]):TF.map(t=>t[1]?0:1);A.forEach((a,i)=>{const nm=(id=='s1'?'m':'t')+i;n++;s.querySelectorAll(`input[name=${nm}]`).forEach((r,j)=>{r.parentElement.classList.remove('ok','bad');if(r.checked)r.parentElement.classList.add(j==a?'ok':'bad');if(r.checked&&j==a)ok++})});done(id,ok,n);dortdRecord(id,dortdRadioAnswers(id))}
+function chkR(id){const s=$('#'+id);let ok=0,n=0;const A=id=='s1'?MC.map(q=>q[2]):TF.map(t=>t[1]?0:1);A.forEach((a,i)=>{const nm=(id=='s1'?'m':'t')+i;n++;s.querySelectorAll(`input[name=${nm}]`).forEach(r=>{const j=Number(r.value);r.parentElement.classList.remove('ok','bad');if(r.checked)r.parentElement.classList.add(j==a?'ok':'bad');if(r.checked&&j==a)ok++})});done(id,ok,n);dortdRecord(id,dortdRadioAnswers(id))}
 function chkD(id){const s=$('#'+id);let ok=0;const n=s.querySelectorAll('.chip').length;s.querySelectorAll('.slot,.bin').forEach(t=>{t.classList.remove('bad');const cs=[...t.querySelectorAll('.chip')];if(!t.classList.contains('bin')&&!cs.length)t.classList.add('bad');cs.forEach(c=>{const g=c.dataset.g==t.dataset.a;c.classList.remove('ok','bad');c.classList.add(g?'ok':'bad');if(g)ok++})});done(id,ok,n);dortdRecord(id,dortdDragAnswers(id))}
 document.querySelectorAll('.cr input').forEach(i=>i.addEventListener('input',()=>{i.value=i.value.toLocaleUpperCase('tr');if(i.value)i.nextElementSibling?.focus()}));
 function chkC(id){let ok=0,n=0;$('#'+id).querySelectorAll('.cr input').forEach(i=>{n++;const g=i.value==i.dataset.a;i.classList.remove('ok','bad');i.classList.add(g?'ok':'bad');if(g)ok++});done(id,ok,n);dortdRecord(id,dortdCrosswordAnswers(id))}
@@ -191,9 +192,16 @@ dortdRecord=function(id,answers){
     if(t==='radyo'){
       const A=id==='s1'?MC.map(q=>q[2]):TF.map(x=>x[1]?0:1);
       A.forEach((a,i)=>{const nm=(id==='s1'?'m':'t')+i,ins=[...s.querySelectorAll('input[name="'+nm+'"]')],sec=ins.find(r=>r.checked);
-        out.push({qid:nm,cevaplandi:!!sec,dogru:!!sec&&Number(sec.value)===a,cevap:sec?sec.value:'',
+        /* Çoktan seçmelide cevap "o<asıl sıra>" diye kaydedilir. Önekisiz eski kayıt karıştırılmış ekran sırasıydı,
+           hangi şık olduğu bilinemez: doğruysa doğru şık işaretlenir, yanlışsa şık seçilmeden "yanlış" notu gösterilir. */
+        out.push({qid:nm,cevaplandi:!!sec,dogru:!!sec&&Number(sec.value)===a,cevap:sec?(id==='s1'?'o':'')+sec.value:'',
           kilitle(){ins.forEach(r=>{r.disabled=true})},
-          geriYukle(c,d){ins.forEach((r,j)=>{r.checked=r.value===c;r.disabled=true;r.parentElement.classList.remove('ok','bad');if(r.checked)r.parentElement.classList.add(Number(r.value)===a?'ok':'bad')})}});});
+          geriYukle(c,d){
+            let hedef=null;
+            if(id!=='s1')hedef=c;else if(c.charAt(0)==='o')hedef=c.slice(1);else if(d)hedef=String(a);
+            ins.forEach(r=>{r.checked=hedef!==null&&r.value===hedef;r.disabled=true;r.parentElement.classList.remove('ok','bad');if(r.checked)r.parentElement.classList.add(Number(r.value)===a?'ok':'bad')});
+            const kutu=ins[0]&&ins[0].closest('.q');
+            if(hedef===null&&kutu&&!kutu.querySelector('.eskiYanlis')){const n=document.createElement('p');n.className='eskiYanlis bad';n.style.cssText='font-weight:700;margin:4px 0';n.textContent='Bu soruya verdiğin cevap kaydedildi: yanlış.';kutu.appendChild(n)}}});});
     }else if(t==='bulmaca'){
       [...s.querySelectorAll('.cr input')].forEach((inp,i)=>{
         out.push({qid:'x'+(i+1),cevaplandi:!!inp.value,dogru:inp.value===inp.dataset.a,cevap:inp.value,
@@ -232,6 +240,8 @@ dortdRecord=function(id,answers){
     Object.keys(DORTD_SECTION_NAMES).forEach(id=>sorular(id).forEach(q=>{const a=harita[q.qid];if(!a)return;kayitli[q.qid]=a;delete bekleyen[q.qid];q.geriYukle(String(a.answer||''),!!a.correct)}));
     bilgi();
   }
+  /* Önceki oturumlarda kaydedilenler dahil bütün sorular cevaplandıysa (iki günde bitirme) sonuç kendiliğinden gider. */
+  const hepsiCevaplandi=()=>dortdOrder.flatMap(id=>sorular(id)).every(q=>kayitli[q.qid]||bekleyen[q.qid]);
   function etkinligiBitir(){
     if(!PORTAL||dortdFinishedSent)return;
     dortdOrder.forEach(bolumuKaydet);
@@ -250,7 +260,7 @@ dortdRecord=function(id,answers){
       attemptId:dortdAttemptId,correct,wrong:total-correct,total,
       wrongAttempts,firstTry:Math.min(firstTry,correct),durationSeconds});
   }
-  ['chkR','chkD','chkC'].forEach(ad=>{const eski=window[ad];if(typeof eski!=='function')return;window[ad]=function(id){const r=eski.apply(this,arguments);try{bolumuKaydet(id);if(dortdOrder.every(key=>DORTD_CHECKED[key]))etkinligiBitir()}catch(e){}return r}});
+  ['chkR','chkD','chkC'].forEach(ad=>{const eski=window[ad];if(typeof eski!=='function')return;window[ad]=function(id){const r=eski.apply(this,arguments);try{bolumuKaydet(id);if(dortdOrder.every(key=>DORTD_CHECKED[key])||hepsiCevaplandi())etkinligiBitir()}catch(e){}return r}});
   window.addEventListener('message',ev=>{const d=ev.data;if(ev.source!==window.parent||!d||d.activityId!==ID)return;
     if(d.type==='4d:saved-answers'&&Array.isArray(d.answers))geriYukle(d.answers);
     else if(d.type==='4d:answer-ack'&&typeof d.questionId==='string'){kayitli[d.questionId]=d.saved||bekleyen[d.questionId]||kayitli[d.questionId]||{questionId:d.questionId};delete bekleyen[d.questionId];
