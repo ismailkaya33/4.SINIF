@@ -59,6 +59,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - 2026-11-26: Sosyometri portaldan kaldırıldı; yeniden istenirse kâğıt + rehber öğretmen.
 - 2026-11-26: Kaynak kitap: ödev = o gün ders programındaki dersin işlenen konusu; portal yalnız liste gösterir, "yaptım" işareti yok.
 - 2026-11-27: Sonuç kuralı ve cevap defteri (soru soru kayıt, ilk kayıt kesin) — yukarıda ve `MIMARI.md` 2.
+- 2026-11-30: Aylık Portal Karnem'de doğruluk **yüzde + söz** birlikte gösterilir (≥85 Harika, 70–84 İyi, <70 Biraz daha tekrar).
 
 ## KVKK durumu (2026-11-27)
 - [x] Veli onayları: öğretmen bildirdi, velilerin hepsi yazılı onay verdi. `VELI_ONAYLARI` sayfası panel düğmesiyle açıldı; 39 öğrencinin Portal / Sosyometri / DavranisRaporu / AyinYildizlari sütunları EVET, Not sütununda "Yazılı onay formu (öğretmen bildirdi 27.11.2026)".
@@ -79,7 +80,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 
 - [ ] (2026-11-30, öğretmen istedi; **11 Aralık sonrası**) "📊 Aylık Portal Karnem": öğrenci ve veli portal kullanımını ve
   doğruluğu kendi kodlarıyla görür. Plan: `docs/plan-aylik-portal-karnesi.md` (KVKK 3 soru: evet/evet/ders yılı sonu).
-  Öğretmenin seçeceği 2 nokta planda.
+  Doğruluk gösterimi kararlaştı (yüzde + söz); öğretmen notu sütunu sorusu açık.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
 - [ ] T7. (2026-11-29) Eski 12 etkinlikte cevap defteri: ör. Türkçe "İkileme Dedektifi"nde 2 soru cevaplayın → "Portala Dön" → yeniden açın:

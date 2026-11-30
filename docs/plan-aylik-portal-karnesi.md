@@ -42,7 +42,8 @@ Kartta yalnız öğrencinin **kendi** bilgisi var. Sınıf sıralaması ya da ba
 Yeni veri toplanmıyor; var olan sonuçların özeti gösteriliyor.
 
 ## Öğretmenin seçeceği (yapımdan önce)
-1. Doğruluk yüzde olarak mı, yalnız sözle mi gösterilsin? (öneri: ikisi birden)
+1. ~~Doğruluk yüzde olarak mı, yalnız sözle mi gösterilsin?~~ **Karar (2026-11-30): yüzde + söz birlikte.**
+   Söz eşikleri öğretmen raporundaki renklerle aynı: ≥85 "Harika", 70–84 "İyi", <70 "Biraz daha tekrar".
 2. Öğretmen notu sütunu olsun mu? (öneri: olsun, boş bırakılabilir)
 
 ## Takvim
