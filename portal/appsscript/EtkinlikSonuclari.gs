@@ -133,7 +133,8 @@ const paths = {
     'mat-kisayoldan-carpma':'Matematik/kisayoldancarpma.html',
     'mat-carpma-atolyesi':'Matematik/carpmaatolyesi.html',
     'fen-kuvvetin-etkileri':'Fen/kuvvetparki.html',
-    'fen-miknatislar':'Fen/miknatislaboratuvari.html'
+    'fen-miknatislar':'Fen/miknatislaboratuvari.html',
+    'tur-ana-fikir-duygu':'Turkce/anafikiranaduygu.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

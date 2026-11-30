@@ -40,7 +40,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-kisayoldan-carpma': Object.freeze({konu:'Matematik',kazanim:'M.4.1.4.4 Kısa yoldan çarpma',maxTotal:200,tur:'etkinlik',soruSayisi:0}),
   'mat-carpma-atolyesi': Object.freeze({konu:'Matematik',kazanim:'M.4.1.4.1 Üç basamaklı ile iki basamaklı doğal sayıları çarpma',maxTotal:200,tur:'etkinlik',soruSayisi:10}),
   'fen-kuvvetin-etkileri': Object.freeze({konu:'Fen Bilimleri',kazanim:'Kuvvetin etkileri (kazanım kodu doğrulanmalı)',maxTotal:200,tur:'etkinlik',soruSayisi:20}),
-  'fen-miknatislar': Object.freeze({konu:'Fen Bilimleri',kazanim:'Mıknatıslar (kazanım kodu doğrulanmalı)',maxTotal:200,tur:'etkinlik',soruSayisi:16})
+  'fen-miknatislar': Object.freeze({konu:'Fen Bilimleri',kazanim:'Mıknatıslar (kazanım kodu doğrulanmalı)',maxTotal:200,tur:'etkinlik',soruSayisi:16}),
+  'tur-ana-fikir-duygu': Object.freeze({konu:'Türkçe',kazanim:'Ana fikir ve ana duygu (kazanım kodu doğrulanmalı)',maxTotal:200,tur:'etkinlik',soruSayisi:15})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
