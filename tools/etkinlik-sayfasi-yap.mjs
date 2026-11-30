@@ -278,7 +278,8 @@ for (const dosya of dosyalar) {
   };
   tara(k.sayfalar);
   if (yanlis.length) { console.error(`✗ ${ad}: hesap hatası → ${yanlis.join(' ; ')}`); hataVar = true; }
-  const hedefKlasor = path.join(KOK, 'Baski', k.ders, 'etkinlik-sayfalari');
+  // k.cikti: Baski/ altında özel klasör (ör. 'ZEP/hafta-11'); verilmezse Baski/<Ders>/etkinlik-sayfalari
+  const hedefKlasor = path.join(KOK, 'Baski', ...(k.cikti ? k.cikti.split('/') : [k.ders, 'etkinlik-sayfalari']));
   fs.mkdirSync(hedefKlasor, { recursive: true });
   const htmlYol = path.join(hedefKlasor, ad + '.html');
   const anahtarYol = path.join(hedefKlasor, ad + '-cevap.html');
