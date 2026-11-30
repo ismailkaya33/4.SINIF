@@ -46,6 +46,11 @@ def sayfa_oku(metin):
                 simdiki = "bitti"
             continue
         if simdiki == "bitti":
+            # Özet ikinci sayfaya taştıysa (2026-11'den beri) taşan davranışlar yüzdeden sonra gelir; işaretine göre ayrılır.
+            d = DAVRANIS.match(s)
+            if d:
+                bolumler["olumlu" if d.group(2).startswith("+") else "gelistirme"][2].append(
+                    f"{d.group(1).strip()} {d.group(2)}")
             continue
         t = TOPLAM.match(s)
         if t:
@@ -86,10 +91,26 @@ def main():
         print(__doc__)
         sys.exit(2)
     okuyucu = PdfReader(argumanlar[0])
-    kayitlar = []
+    # Sayfaları öğrenciye göre grupla. Özet sayfası "Kime:" + "awards" içerir; hemen ardından gelen ve
+    # günlük kayıt ("tarihinde") içermeyen sayfa özetin devamıdır. Günlük kayıt sayfaları (2026-11'den beri PDF'te) atlanır.
+    gruplar, acik = [], False
     for i, sayfa in enumerate(okuyucu.pages, 1):
+        metin = sayfa.extract_text() or ""
+        if "Kime:" in metin and re.search(r"\d+\s+awards?\s+\(", metin):
+            gruplar.append([i, [sayfa], metin])
+            acik = True
+        elif acik and "Kime:" not in metin and "tarihinde" not in metin:
+            gruplar[-1][1].append(sayfa)
+            gruplar[-1][2] += "\n" + metin
+        else:
+            acik = False
+    if not gruplar:
+        print("HATA: PDF'te öğrenci özet sayfası bulunamadı")
+        sys.exit(1)
+    kayitlar = []
+    for i, sayfalar, metin in gruplar:
         try:
-            kayitlar.append((sayfa, sayfa_oku(sayfa.extract_text() or "")))
+            kayitlar.append((sayfalar, sayfa_oku(metin)))
         except ValueError as hata:
             print(f"HATA: {i}. sayfa okunamadı: {hata}")
             sys.exit(1)
@@ -109,10 +130,11 @@ def main():
     hedef = os.path.join("VeliRaporlari", ay)
     os.makedirs(hedef, exist_ok=True)
     satirlar = ["\t".join(BASLIK)]
-    for sayfa, k in kayitlar:
+    for sayfalar, k in kayitlar:
         if bol:
             yazici = PdfWriter()
-            yazici.add_page(sayfa)
+            for sayfa in sayfalar:
+                yazici.add_page(sayfa)
             with open(os.path.join(hedef, guvenli_dosya_adi(k["ad"]) + ".pdf"), "wb") as f:
                 yazici.write(f)
         o, g = k["olumlu"], k["gelistirme"]
