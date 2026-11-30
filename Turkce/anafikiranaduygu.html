@@ -130,6 +130,94 @@ C('q14','Cümleleri ana duygusuna göre yerleştir.',['Sevinç','Üzüntü','Kor
 M('q15','Metni oku:\n“'+TE+'”\n\nHangi seçenek bu metnin konusunu, ana fikrini ve ana duygusunu doğru verir?','Konu: Aslı’nın ağacı sulaması – Ana fikir: Doğaya emek verirsek karşılığını görürüz – Ana duygu: Mutluluk',['Konu: Kuraklık – Ana fikir: Ağaçlar çok su ister – Ana duygu: Korku','Konu: Aslı’nın ağacı sulaması – Ana fikir: Kuşların su kapları vardır – Ana duygu: Mutluluk','Konu: Aslı’nın ağacı sulaması – Ana fikir: Doğaya emek verirsek karşılığını görürüz – Ana duygu: Öfke'],'Konu Aslı’nın ağaca bakması, ana fikir doğaya verilen emeğin karşılığıdır; Aslı gülümsediği için ana duygu mutluluktur. “Su kapları” sadece bir ayrıntıdır.')
 ];})();
 
+/* ==== 4/D CEVAP DEFTERİ VE SONUÇ (öğretmenin kararı 2026-11-27; MIMARI.md "Cevap defteri") ====
+ * Doğru bulunan her soru anında öğretmene kaydedilir ve kilitlenir. "Soruyu Geç" denen soru BOŞ kalır,
+ * sonra cevaplanabilir. Yeniden açılınca kayıtlı sorular çözülmüş görünür. Portal dışında açılırsa hiçbir şey gitmez. */
+function createAnswerBook(activityId) {
+  const portal=window.parent!==window, saved=new Map(), pending=new Map(), sent=new Map();
+  let restore=()=>{}, finish=()=>{}, panel, note, list;
+  const clean=v=>String(v==null?'':v).replace(/[<>]/g,'').slice(0,80);
+  const post=m=>{if(portal)window.parent.postMessage(m,'*')};
+  function info(){
+    if(!panel)return;
+    note.textContent=saved.size?'Daha önce '+saved.size+' soruyu cevaplamışsın; kaldığın yerden devam edebilirsin.':'';
+    list.replaceChildren();
+    const details=panel.querySelector('details');if(details)details.open=saved.size>0;
+    saved.forEach(a=>{const row=document.createElement('p');row.textContent=(a.correct?'✓ ':'✗ ')+a.questionId+' · '+clean(a.answer)+' · Kilitli';list.appendChild(row)});
+  }
+  const book={saved,
+    get:id=>saved.get(String(id)),
+    has:id=>saved.has(String(id)),
+    save(id,correct,firstTry,answer){
+      id=String(id);if(!portal||saved.has(id)||sent.has(id)||! /^[A-Za-z0-9_-]{1,40}$/.test(id))return;
+      const m={type:'4d:answer',schemaVersion:1,activityId,questionId:id,correct:!!correct,firstTry:!!correct&&!!firstTry,answer:clean(answer)};
+      sent.set(id,m);pending.set(id,m);post(m);
+    },
+    configure(onRestore,onFinish){restore=onRestore;finish=onFinish},
+    refresh(){restore();info()},
+    mark(id,container){const a=saved.get(String(id));if(!a||!container)return;
+      container.querySelectorAll('button,input,select,textarea').forEach(e=>{e.disabled=true});
+      container.querySelectorAll('*').forEach(e=>{e.onclick=null;e.onkeydown=null;e.ondragstart=null;e.ondrop=null;e.draggable=false});
+      const p=document.createElement('p');p.textContent=(a.correct?'✓ ':'✗ ')+clean(a.answer)+' · Kilitli';container.appendChild(p);
+    },
+    mount(){
+      if(panel)return;panel=document.createElement('section');panel.id='answer-book';panel.style.cssText='margin:12px;padding:12px';
+      note=document.createElement('p');note.setAttribute('role','status');list=document.createElement('div');
+      const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Kayıtlı cevaplarım';details.append(summary,list);
+      const btn=document.createElement('button');btn.type='button';btn.textContent='Bitir / karnemi gör';btn.onclick=()=>finish();
+      panel.append(note,details,btn);document.body.appendChild(panel);info();
+    }
+  };
+  window.addEventListener('message',ev=>{
+    const d=ev.data;if(!portal||ev.source!==window.parent||!d||d.activityId!==activityId)return;
+    function accept(a){if(!a||typeof a.questionId!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(a.questionId)||typeof a.correct!=='boolean')return;
+      if(!saved.has(a.questionId))saved.set(a.questionId,{questionId:a.questionId,correct:a.correct,firstTry:a.correct&&a.firstTry===true,answer:clean(a.answer)});
+      pending.delete(a.questionId);
+    }
+    if(d.type==='4d:saved-answers'&&Array.isArray(d.answers)){d.answers.forEach(accept);book.refresh()}
+    if(d.type==='4d:answer-ack'&&typeof d.questionId==='string'){
+      pending.delete(d.questionId);if(d.saved&&typeof d.saved==='object')accept({...d.saved,questionId:d.questionId});
+      book.refresh();
+    }
+  });
+  setInterval(()=>pending.forEach(post),5000);
+  window.addEventListener('load',()=>{book.mount();post({type:'4d:ready',schemaVersion:1,activityId})});
+  return book;
+}
+const book=createAnswerBook('tur-ana-fikir-duygu');
+const SONUC_ID='tur-ana-fikir-duygu';
+let denemeKimligi='',bitisGitti=false;
+function yeniDeneme(){let r='';try{const a=new Uint8Array(12);crypto.getRandomValues(a);a.forEach(x=>{r+=x.toString(16).padStart(2,'0')})}catch(e){r=Date.now().toString(36)+Math.random().toString(36).slice(2,12)}denemeKimligi='af_'+r;bitisGitti=false}
+yeniDeneme();
+function cevapMetni(d,t){
+ if(d.type==='mc'){const o=d.opts.find(x=>x.id===d.correct);return o?o.t:'Doğru'}
+ if(d.type==='tf')return d.correct?'Doğru':'Yanlış';
+ return 'Tamamlandı';
+}
+/* Kayıtlı cevapları duruma işle: kayıtlı soru çözülmüş ve kilitli görünür. */
+function kayitlilariUygula(){
+ ST.tasks.forEach((t,i)=>{const a=book.get(t.id);if(!a)return;const d=D(i);t.locked=true;
+  if(!a.correct){t.status='skipped';t.skipped=true;return}
+  t.status='correct';t.firstTry=a.firstTry===true;
+  if(d.type==='mc')t.answer=d.correct;else if(d.type==='tf')t.answer=String(d.correct);
+  else if(d.type==='match'){t.matched=new Set(d.pairs.map(x=>x.id));t.sel=null}
+  else if(d.type==='classify'){t.placed={};d.items.forEach(x=>{(t.placed[x.cat]=t.placed[x.cat]||[]).push(x.id)});t.pool=[];t.selItem=null}
+ });
+}
+/* Yeni doğru bulunan soruları kaydet (her soru bir kez; kayıtlı olan değişmez). */
+function yeniCevaplariKaydet(){
+ if(!ST)return;
+ ST.tasks.forEach((t,i)=>{if(t.status==='correct'&&!t.locked&&!book.has(t.id))book.save(t.id,true,t.firstTry===true,cevapMetni(D(i),t))});
+}
+function bitisGonder(){
+ if(bitisGitti||window.parent===window)return;
+ const total=ST.tasks.length,correct=ST.tasks.filter(t=>t.status==='correct').length;
+ bitisGitti=true;
+ try{window.parent.postMessage({type:'4d:activity-finished',schemaVersion:1,activityId:SONUC_ID,attemptId:denemeKimligi,
+  correct,wrong:total-correct,total,wrongAttempts:Math.min(10000,ST.tasks.reduce((s,t)=>s+t.wrong,0)),
+  firstTry:Math.min(correct,ST.tasks.filter(t=>t.status==='correct'&&t.firstTry===true).length),
+  durationSeconds:Math.min(86400,Math.max(0,Math.round((Date.now()-(ST.start||Date.now()))/1000)))},'*')}catch(e){}
+}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 let ST;
 function freshState(){
@@ -148,8 +236,9 @@ function D(i){return DATA[i];}
 function el(html){const d=document.createElement('div');d.innerHTML=html;return d;}
 function render(){
  const app=document.getElementById('app');
+ yeniCevaplariKaydet();
  if(!ST.started){app.innerHTML=intro();bind();return;}
- if(ST.idx>=DATA.length){app.innerHTML=report();bind();return;}
+ if(ST.idx>=DATA.length){if(!ST.end)ST.end=Date.now();app.innerHTML=report();bind();bitisGonder();return;}
  app.innerHTML=taskView();bind();
 }
 function intro(){
@@ -320,7 +409,7 @@ function bind(){
  const n2=document.getElementById('nameInput2');
  if(n2){n2.value=ST.name;n2.oninput=()=>{ST.name=n2.value.trim();document.getElementById('summaryText').textContent=window.mkSum(ST.name);};}
  const replayBtn=document.getElementById('replayBtn');
- if(replayBtn) replayBtn.onclick=()=>{ ST=freshState(); render(); };
+ if(replayBtn) replayBtn.onclick=()=>{ ST=freshState(); yeniDeneme(); kayitlilariUygula(); render(); };
 }
 const HEART='<svg viewBox="-2 0 68 60"><path d="M32 56C4 36-2 18 12 8 22 2 30 8 32 14 34 8 42 2 52 8 66 18 60 36 32 56Z" fill="#ff6b8b"/><circle cx="23" cy="26" r="3.5" fill="#2b2a4c"/><circle cx="41" cy="26" r="3.5" fill="#2b2a4c"/><path d="M24 35q8 8 16 0" stroke="#2b2a4c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="17" cy="32" r="3" fill="#ff9db3"/><circle cx="47" cy="32" r="3" fill="#ff9db3"/></svg>';
 function mascotBar(t,d){
@@ -347,6 +436,10 @@ const sb=document.createElement('button'); sb.id='sndBtn'; sb.textContent='🔊 
 sb.onclick=()=>{ SND=!SND; if(SND&&!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){SND=false;}} LK=null; sb.textContent=SND?'🔊 Ses: Açık':'🔊 Ses: Kapalı'; if(SND) beep('good'); };
 document.body.appendChild(sb);
 
+book.configure(()=>{kayitlilariUygula();
+  if(!ST.started){const ilk=ST.tasks.findIndex(t=>t.status!=='correct');ST.idx=ilk<0?0:ilk}
+  render()},
+ ()=>{if(!ST.started){ST.started=true;ST.start=Date.now()}ST.idx=DATA.length;ST.end=Date.now();render()});
 render();
 </script>
 </body>
