@@ -16,7 +16,6 @@ Kartta yalnız öğrencinin **kendi** bilgisi var. Sınıf sıralaması ya da ba
 - Doğruluk: hem yüzde hem söz ("Harika / İyi / Biraz daha tekrar") ve geçen aya göre ▲▼
 - Ders ders yüzde çubukları (Türkçe, Matematik, Fen, Sosyal, İnsan Hakları, Trafik)
 - **Tekrar etmen gereken en fazla 3 etkinlik** (%70 altı), dokununca açılır
-- İsteğe bağlı kısa öğretmen notu
 
 ## Ay sonu akışı (öğretmene iş düşmez)
 1. Claude tabloyu .xlsx indirir → `tools/aylik-rapor.py` çalıştırır (bugünkü araç).
@@ -44,7 +43,7 @@ Yeni veri toplanmıyor; var olan sonuçların özeti gösteriliyor.
 ## Öğretmenin seçeceği (yapımdan önce)
 1. ~~Doğruluk yüzde olarak mı, yalnız sözle mi gösterilsin?~~ **Karar (2026-11-30): yüzde + söz birlikte.**
    Söz eşikleri öğretmen raporundaki renklerle aynı: ≥85 "Harika", 70–84 "İyi", <70 "Biraz daha tekrar".
-2. Öğretmen notu sütunu olsun mu? (öneri: olsun, boş bırakılabilir)
+2. ~~Öğretmen notu sütunu olsun mu?~~ **Karar (2026-11-30): olmasın.** Karttan "İsteğe bağlı kısa öğretmen notu" çıkarıldı.
 
 ## Takvim
 - 11 Aralık sonrası ilk oturum: 1–4. adımlar.
