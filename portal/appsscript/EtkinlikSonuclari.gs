@@ -264,8 +264,8 @@ function etkinlikCevaplarim(token, activityId) {
     const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CEVAP_SAYFASI_ADI_);
     if (!s || s.getLastRow() < 2) return {basarili: true, cevaplar: []};
     const onEk = String(ogrenci.no) + ':' + activityId + ':';
-    const bulunan = s.getRange(2, 1, s.getLastRow() - 1, 1).createTextFinder(onEk).matchCase(true).findAll();
-    const cevaplar = bulunan.map(function(h) { return s.getRange(h.getRow(), 1, 1, 8).getDisplayValues()[0]; })
+    /* Tek okuma: satır satır okumak 100+ kayıtta saniyeler sürüyordu (2026-11-30). */
+    const cevaplar = s.getRange(2, 1, s.getLastRow() - 1, 8).getDisplayValues()
       .filter(function(r) { return r[0].indexOf(onEk) === 0; }).map(cevapSatiri_);
     return {basarili: true, cevaplar: cevaplar};
   } catch (e) {
@@ -297,6 +297,51 @@ function etkinlikCevabiKaydet(token, veri) {
     }
     s.appendRow([anahtar, String(ogrenci.no), c.id, c.soru, c.cozuldu ? 1 : 0, c.ilk ? 1 : 0, c.cevap, new Date()]);
     return {basarili: true, kilitli: false, kayit: {questionId: c.soru, correct: c.cozuldu, firstTry: c.ilk, answer: c.cevap}};
+  } catch (e) {
+    return {basarili: false, mesaj: 'Kayıt sırasında hata oluştu.'};
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Birden çok soru cevabını TEK seferde kaydeder (2026-11-30). Neden: "Kontrol et"e basınca bir bölümün 20–30 cevabı
+ * aynı anda ayrı ayrı geliyordu; her biri kilidi 10 sn bekleyip "meşgul" dönüyor, öğrenci çıkınca cevaplar kayboluyordu.
+ * Kurallar tek kayıtla aynı: ilk kayıt geçerli (kilitli döner), etkinliğin soru sayısı aşılmaz.
+ * Dönüş: {basarili, sonuclar:[{questionId, basarili, kilitli, kayit}]} — geçersiz cevap basarili:false (yeniden denenmez). */
+function etkinlikCevaplariniKaydet(token, liste) {
+  if (typeof token !== 'string' || token.length !== 73 || !Array.isArray(liste) || !liste.length || liste.length > 200) return {basarili: false};
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return {basarili: false, mesaj: 'Sistem meşgul.'};
+  try {
+    const oturum = oturumKaydi_(token);
+    if (!oturum) return {basarili: false, mesaj: 'Oturum geçersiz.'};
+    const ogrenci = kayitNoIle_(oturum.no);
+    if (!ogrenci || !ogrenci.no) return {basarili: false, mesaj: 'Öğrenci bulunamadı.'};
+    const no = String(ogrenci.no), s = cevapSayfasi_();
+    const mevcut = {}, sayac = {};
+    if (s.getLastRow() > 1) {
+      s.getRange(2, 1, s.getLastRow() - 1, 8).getDisplayValues().forEach(function(r) {
+        if (r[0].indexOf(no + ':') !== 0) return;
+        mevcut[r[0]] = r;
+        sayac[r[2]] = (sayac[r[2]] || 0) + 1;
+      });
+    }
+    const yeni = [], zaman = new Date();
+    const sonuclar = liste.map(function(veri) {
+      const soruKimligi = veri && typeof veri.questionId === 'string' ? veri.questionId : '';
+      const c = etkinlikCevabiDogrula_(veri);
+      if (!c) return {questionId: soruKimligi, basarili: false};
+      const anahtar = no + ':' + c.id + ':' + c.soru;
+      if (mevcut[anahtar]) return {questionId: c.soru, basarili: true, kilitli: true, kayit: cevapSatiri_(mevcut[anahtar])};
+      if ((sayac[c.id] || 0) >= (c.izin.soruSayisi || c.izin.maxTotal)) return {questionId: c.soru, basarili: false};
+      const satir = [anahtar, no, c.id, c.soru, c.cozuldu ? 1 : 0, c.ilk ? 1 : 0, c.cevap, zaman];
+      yeni.push(satir);
+      mevcut[anahtar] = satir.map(String);
+      sayac[c.id] = (sayac[c.id] || 0) + 1;
+      return {questionId: c.soru, basarili: true, kilitli: false, kayit: {questionId: c.soru, correct: c.cozuldu, firstTry: c.ilk, answer: c.cevap}};
+    });
+    if (yeni.length) s.getRange(s.getLastRow() + 1, 1, yeni.length, 8).setValues(yeni);
+    return {basarili: true, sonuclar: sonuclar};
   } catch (e) {
     return {basarili: false, mesaj: 'Kayıt sırasında hata oluştu.'};
   } finally {

@@ -893,6 +893,42 @@ oruntulerButonu.addEventListener("click",function(){takipliOyunAc("mat-oruntuler
 const soruKayitlariBekleyen = new Set();
 const cevapKayitlariBekleyen = new Set();
 let cevapSayaci = 0;
+/* Cevap kuyruğu (2026-11-30): "Kontrol et" bir bölümün bütün cevaplarını aynı anda yollar. Eskiden her biri ayrı sunucu
+ * çağrısıydı; sunucu kilidi sırayla verdiği için çoğu "meşgul" dönüp kayboluyordu (öğrenci çıkınca yalnız 1. soru kalıyordu).
+ * Şimdi kısa süre toplanıp TEK pakette gider; başarısızsa portal açık kaldıkça kendisi yeniden dener (etkinlik kapansa da). */
+const cevapKuyrugu = [];
+let cevapGonderimde = false, cevapZamanlayici = null, cevapGecikmesi = 1500;
+function cevapZamanla_(ms){if(!cevapZamanlayici)cevapZamanlayici=setTimeout(cevapKuyrugunuGonder_,ms)}
+function cevapDurumuYaz_(){
+ if(!aktifEtkinlik)return;
+ const bekleyen=cevapKuyrugu.filter(function(x){return x.veri.activityId===aktifEtkinlik}).length;
+ if(bekleyen)oyunDurum.textContent="⏳ Cevapların öğretmenine kaydediliyor… ("+bekleyen+" soru sırada)";
+ else if(cevapSayaci)oyunDurum.textContent="✅ Cevapların öğretmenine kaydedildi ("+cevapSayaci+" soru).";
+}
+function cevapKuyrugunuGonder_(){
+ cevapZamanlayici=null;
+ if(cevapGonderimde||!cevapKuyrugu.length)return;
+ const token=sessionStorage.getItem(anahtarAdi);
+ for(let i=cevapKuyrugu.length-1;i>=0;i--)if(cevapKuyrugu[i].token!==token){cevapKayitlariBekleyen.delete(cevapKuyrugu[i].key);cevapKuyrugu.splice(i,1)}
+ if(!token||!cevapKuyrugu.length)return;
+ const paket=cevapKuyrugu.slice(0,150);
+ cevapGonderimde=true;
+ google.script.run.withSuccessHandler(function(r){
+  cevapGonderimde=false;
+  if(sessionStorage.getItem(anahtarAdi)!==token){cevapZamanla_(0);return}
+  if(!r||!r.basarili||!Array.isArray(r.sonuclar)||r.sonuclar.length!==paket.length){cevapGecikmesi=Math.min(cevapGecikmesi*2,30000);cevapZamanla_(cevapGecikmesi);return}
+  cevapGecikmesi=1500;
+  paket.forEach(function(x,i){
+   const s=r.sonuclar[i],yer=cevapKuyrugu.indexOf(x);if(yer>=0)cevapKuyrugu.splice(yer,1);cevapKayitlariBekleyen.delete(x.key);
+   if(!s||!s.basarili)return;
+   if(oyunCer.contentWindow===x.pencere)x.pencere.postMessage({type:"4d:answer-ack",schemaVersion:1,activityId:x.veri.activityId,questionId:x.veri.questionId,locked:!!s.kilitli,saved:s.kayit||null},"https://ismailkaya33.github.io");
+   if(!s.kilitli){if(!kaydedilenEtkinlikler.has(x.veri.activityId))yarimEtkinlikler.add(x.veri.activityId);if(aktifEtkinlik===x.veri.activityId)cevapSayaci++;}
+  });
+  etkinlikDurumlariniYenile();cevapDurumuYaz_();
+  if(cevapKuyrugu.length)cevapZamanla_(100);
+ }).withFailureHandler(function(){cevapGonderimde=false;cevapGecikmesi=Math.min(cevapGecikmesi*2,30000);cevapZamanla_(cevapGecikmesi)}).etkinlikCevaplariniKaydet(token,paket.map(function(x){return x.veri}));
+}
+window.addEventListener("beforeunload",function(e){if(cevapKuyrugu.length){e.preventDefault();e.returnValue="Cevapların hâlâ kaydediliyor."}});
 window.addEventListener("message",function(e){
  if(oturumAlani.hidden||e.origin!=="https://ismailkaya33.github.io"||e.source!==oyunCer.contentWindow)return;
  const d=e.data;if(!d||typeof d!=="object")return;
@@ -915,13 +951,9 @@ window.addEventListener("message",function(e){
      typeof d.correct!=="boolean"||typeof d.firstTry!=="boolean"||(d.answer!==undefined&&(typeof d.answer!=="string"||d.answer.length>80)))return;
   const token=sessionStorage.getItem(anahtarAdi);if(!token)return;
   const key=d.activityId+":"+d.questionId;if(cevapKayitlariBekleyen.has(key))return;cevapKayitlariBekleyen.add(key);
-  const pencere=oyunCer.contentWindow;
   const veri={activityId:d.activityId,questionId:d.questionId,correct:d.correct,firstTry:d.firstTry};if(typeof d.answer==="string")veri.answer=d.answer;
-  google.script.run.withSuccessHandler(function(r){
-   cevapKayitlariBekleyen.delete(key);if(sessionStorage.getItem(anahtarAdi)!==token||!r||!r.basarili)return;
-   if(oyunCer.contentWindow===pencere)pencere.postMessage({type:"4d:answer-ack",schemaVersion:1,activityId:d.activityId,questionId:d.questionId,locked:!!r.kilitli,saved:r.kayit||null},"https://ismailkaya33.github.io");
-   if(!r.kilitli){if(!kaydedilenEtkinlikler.has(d.activityId)){yarimEtkinlikler.add(d.activityId);etkinlikDurumlariniYenile();}cevapSayaci++;if(aktifEtkinlik===d.activityId)oyunDurum.textContent="✅ Cevapların öğretmenine kaydediliyor ("+cevapSayaci+" soru).";}
-  }).withFailureHandler(function(){cevapKayitlariBekleyen.delete(key);}).etkinlikCevabiKaydet(token,veri);
+  cevapKuyrugu.push({key:key,veri:veri,token:token,pencere:oyunCer.contentWindow});
+  cevapZamanla_(400);cevapDurumuYaz_();
   return;
  }
  if(d.type==="4d:question-answer"){
@@ -942,7 +974,10 @@ window.addEventListener("message",function(e){
  const token=sessionStorage.getItem(anahtarAdi);if(!token)return;
  const veri={activityId:d.activityId,attemptId:d.attemptId,correct:d.correct,wrong:d.wrong,total:d.total,wrongAttempts:d.wrongAttempts,firstTry:d.firstTry,durationSeconds:d.durationSeconds};
  gonderiliyor=true;oyunDurum.textContent="Sonuç kaydediliyor...";
+ /* Sunucu o an meşgulse (sınıf aynı anda gönderirken) sonuç kaybolmasın: 3 kez daha dener (2026-11-30). */
+ (function sonucuKaydet(deneme){
  google.script.run.withSuccessHandler(function(r){
+  if(r&&!r.basarili&&r.mesaj==="Sistem meşgul."&&deneme<3&&sessionStorage.getItem(anahtarAdi)===token){setTimeout(function(){sonucuKaydet(deneme+1)},3000*(deneme+1));return}
   gonderiliyor=false;if(sessionStorage.getItem(anahtarAdi)!==token)return;
   if(r&&r.basarili){
    kaydedilenEtkinlikler.add(d.activityId);etkinlikDurumlariniYenile();ilerlemeYukle();oyunDurum.textContent=r.tekrar?"Sonuç zaten kaydedilmiş.":"✅ Etkinlik sonucu öğretmene kaydedildi.";
@@ -954,6 +989,7 @@ window.addEventListener("message",function(e){
    }).seciliEtkinlikTamamla(token,path);
   } else oyunDurum.textContent="Sonuç kaydedilemedi. Oturumunu kontrol et.";
  }).withFailureHandler(function(){gonderiliyor=false;if(sessionStorage.getItem(anahtarAdi)===token)oyunDurum.textContent="Kayıt bağlantısında sorun oldu. Öğretmenine haber ver."}).etkinlikSonucuKaydet(token,veri);
+ })(0);
 });
 
 /* Takipsiz etkinlikler de yeni sekme yerine portal penceresinde açılsın: tablette öğrenci "Portala Dön" ile geri gelebilsin. */
