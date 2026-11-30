@@ -228,6 +228,20 @@ tablo, alt alta işlem, problem, kelime avı; zorluk kuralı (çok adımlı, hat
 `tools/etkinlik-sayfasi/OKU-BENI.md`. Çıktı `Baski/<Ders>/etkinlik-sayfalari/` (portala gitmez). Yeni defter notu
 eklenince aynı konunun etkinlik dosyası da yazılır.
 
+### 6.0b Tahta sürümü — HER etkinlik kâğıdı ve ev ödevi için (öğretmenin kararı, 2026-11-30)
+Basılı her etkinlik kâğıdı, sınıf içi çalışma kâğıdı ve ev ödevi **tahta sürümüyle birlikte** teslim edilir: kâğıt
+dağıtılırken tahtada bölüm bölüm ilerlenir, cevaplar tek tek (ya da dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
+- **Varsayılan yol:** kâğıdı `tools/etkinlik-sayfasi/<ad>.mjs` konu dosyasıyla yaz (ev ödevi de; 2 sayfa şartı ödevde
+  yok), sonra `node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs`. Aynı dosyadan çıktığı için sıralar ve
+  harfler kâğıtla aynıdır. Ev ödevinde konu dosyasına `tahta: 'odevler'` yaz → `Baski/tahta/odevler/<ad>.html`
+  (varsayılan `Baski/tahta/etkinlik-sayfalari/`).
+- **Çok adımlı matematik problemi ödevi:** ek olarak `Baski/tahta/mat-problemler-odev-cozum.html` düzeninde
+  (Anla → Planla/şerit şema → Çöz/alt alta işlem → Kontrol et + Dikkat) çözüm sunumu; veri `SORULAR` nesnesinde.
+- Kâğıt konu dosyası dışında (Codex'in tek HTML'i gibi) yazıldıysa tahta sürümü de aynı soru/cevaplarla hazırlanır;
+  soru ve cevaplar kâğıtla birebir aynı olmalı (denetim: Claude ikisini karşılaştırır).
+- Araç sonunda "✓" görülmeden teslim edilmez; "kaydırma gerekir" uyarısı hata değildir. Tahtada öğrenci adı/şanslı
+  numara yalnız `Baski/` altında (`Baski/tahta/sinif-listesi.json`), depoya girmez.
+
 ### 6.0 Defter notu + kes-yapıştır görselleri — VARSAYILAN YOL (öğretmenin kararı, 2026-11-13)
 Defter notu kodla üretilir (`Sketchnote.defterNotu`, bkz. 4.3); her not iki çıktı verir:
 1. **Not sayfası** (renkli, A4, spiral defter görünümü; portala gider): ara başlık hapları, renkli madde imleri,

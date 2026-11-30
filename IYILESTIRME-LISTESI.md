@@ -49,6 +49,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - 2026-11-22: Tahta sorularında gerçek öğrenci adı (yalnız ad) + okul no, yalnız `Baski/` altında, olumlu rolde.
 - 2026-11-23: Oyun = canlı aksiyon (Ördek Avcısı, Çarpma Kahramanları); soru + şık + puan oyun değildir. Yeni oyunda mekanik önce onaylanır.
 - 2026-11-26: Etkinliklerde okul/öğretmen/öğrenci adı geçmez; açık kütüphane anonim.
+- 2026-11-30: **Her etkinlik kâğıdı ve ev ödevinin tahta sürümü de hazırlanır:** kâğıt dağıtılırken tahtada bölüm bölüm, cevaplar tek tek açılır (`tools/tahta-sunum-yap.mjs`; çok adımlı matematik problemlerinde Anla → Planla → Çöz → Kontrol et düzeni). Çıktı `Baski/tahta/`.
 
 **Portal, veri, KVKK**
 - 2026-11-10: Öğrenci 6 haneli kodla girer; EKR1/kod kopyalama yolu yok.

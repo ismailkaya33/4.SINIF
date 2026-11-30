@@ -373,7 +373,9 @@ for (const dosya of dosyalar) {
   const ad = path.basename(dosya, '.mjs');
   try {
     const k = (await import(pathToFileURL(dosya).href + '?t=' + Date.now())).default;
-    const yol = path.join(HEDEF, ad + '.html');
+    const klasor = k.tahta ? path.join(KOK, 'Baski', 'tahta', ...k.tahta.split('/')) : HEDEF; // ev ödevi: tahta: 'odevler'
+    fs.mkdirSync(klasor, { recursive: true });
+    const yol = path.join(klasor, ad + '.html');
     fs.writeFileSync(yol, belge(k, ad));
     let not = '';
     if (TAR && !arg.includes('--denetimsiz')) {
