@@ -233,8 +233,9 @@ dortdRecord=function(id,answers){
     if(!zaman&&Object.keys(bekleyen).length)zaman=setInterval(bekleyenleriGonder,5000);
     bilgi();
   }
-  function bilgi(){const n=Object.keys(kayitli).length+Object.keys(bekleyen).length,e=document.getElementById('dortdKayit');
-    if(e)e.textContent=n?'🔒 '+n+' cevabın öğretmenine kaydedildi; kaydedilen cevaplar değişmez. Boş bıraktıklarını sonra da cevaplayabilirsin.':''}
+  /* Yalnız portalın onayladığı cevaplar "kaydedildi" sayılır; onay bekleyenler ayrıca "kaydediliyor" diye yazılır. */
+  function bilgi(){const n=Object.keys(kayitli).length,b=Object.keys(bekleyen).length,e=document.getElementById('dortdKayit');
+    if(e)e.textContent=(n?'🔒 '+n+' cevabın öğretmenine kaydedildi; kaydedilen cevaplar değişmez. ':'')+(b?'⏳ '+b+' cevabın kaydediliyor, birkaç saniye bekle. ':'')+(n||b?'Boş bıraktıklarını sonra da cevaplayabilirsin.':'')}
   function geriYukle(list){
     const harita={};list.forEach(a=>{if(a&&typeof a.questionId==='string')harita[a.questionId]=a});
     Object.keys(DORTD_SECTION_NAMES).forEach(id=>sorular(id).forEach(q=>{const a=harita[q.qid];if(!a)return;kayitli[q.qid]=a;delete bekleyen[q.qid];q.geriYukle(String(a.answer||''),!!a.correct)}));
