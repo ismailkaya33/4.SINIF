@@ -16,6 +16,20 @@ Araç her konu için **doluluk** yazar (`%95 / %90(78)` = 1. sayfa %95, 2. sayfa
 Hedef her sayfada %85–100; `TAŞMA` çıkarsa blok çıkarılır ya da kısaltılır. `hesap hatası` çıkarsa
 metindeki “a + b = [c]” eşitliği yanlıştır. `--onizleme=<klasör>` PNG önizleme verir.
 
+## Tahta sürümü (öğretmenin isteği, 2026-11-30)
+
+Her etkinlik sayfası basılınca **tahta sürümü de üretilir** (kâğıt dağıtılırken tahtada bölüm bölüm, cevaplar tek tek açılır):
+
+```
+node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs   # tek konu
+node tools/tahta-sunum-yap.mjs --hepsi                           # hepsi
+```
+
+Çıktı: `Baski/tahta/etkinlik-sayfalari/<ad>.html`. Aynı konu dosyasını okur; eşleştirme harfleri, kelime avı ve
+sınıflandırma sırası kâğıttakiyle aynıdır (`karistir`/`kelimeAvi` iki araçta da aynı kalmalı). Çok sorulu bloklarda
+her soru ayrı ekrandır. `kaydırma gerekir` uyarısı hata değildir (tahtada kaydırılır). Şanslı numara listesi
+`Baski/tahta/sinif-listesi.json` (yerel; depoya girmez). Konu dosyasına `tahtaCss` yazılırsa yalnız tahtaya eklenir.
+
 ## Konu dosyası
 
 ```js

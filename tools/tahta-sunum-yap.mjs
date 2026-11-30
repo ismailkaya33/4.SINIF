@@ -1,0 +1,387 @@
+#!/usr/bin/env node
+// 4/D — ETKİNLİK SAYFASI → AKILLI TAHTA SUNUMU (öğretmenin isteği, 2026-11-30).
+// Kâğıt hangi konu dosyasından basılıyorsa tahta sunumu da aynı dosyadan çıkar: sorular, sıralar, eşleştirme harfleri
+// kâğıttakiyle birebir aynıdır. Tahtada her bölüm büyük yazıyla açılır; cevaplar dokundukça TEK TEK görünür.
+//
+// Kullanım:
+//   node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs   → tek konu
+//   node tools/tahta-sunum-yap.mjs --hepsi                           → bütün konular
+//   ek: --denetimsiz (Edge ile taşma denetimi yapmaz)
+// Çıktı: Baski/tahta/etkinlik-sayfalari/<ad>.html (internetsiz çalışır; Baski/ GitHub'a gitmez).
+// Şanslı numara için sınıf listesi Baski/tahta/sinif-listesi.json'dan okunur (yoksa düğme çıkmaz). Liste depoya YAZILMAZ.
+// Tahtada: Boşluk / → sonraki cevap, ← geri al, H hepsini göster, Esc bölümler. Cevaba dokunmak onu tek başına açar/kapatır.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+
+const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+const KLASOR = path.join(KOK, 'tools', 'etkinlik-sayfasi');
+const HEDEF = path.join(KOK, 'Baski', 'tahta', 'etkinlik-sayfalari');
+const arg = process.argv.slice(2);
+const dosyalar = arg.includes('--hepsi')
+  ? fs.readdirSync(KLASOR).filter(f => f.endsWith('.mjs')).sort().map(f => path.join(KLASOR, f))
+  : arg.filter(a => !a.startsWith('--')).map(a => path.resolve(a));
+if (!dosyalar.length) { console.error('Konu dosyası verin ya da --hepsi yazın.'); process.exit(1); }
+
+const DERS = {
+  Turkce: ['Türkçe', '#e76f51', '📖'], Matematik: ['Matematik', '#3a86ff', '🔢'], Fen: ['Fen Bilimleri', '#2a9d8f', '🔬'],
+  Sosyal: ['Sosyal Bilgiler', '#9b5de5', '🗺️'], Insanhaklari: ['İnsan Hakları', '#c9871a', '⚖️'], Trafik: ['Trafik Güvenliği', '#e63946', '🚦'],
+};
+const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', coktan: '🔘', tablo: '📋', yaz: '📝', islem: '➗', problem: '🧩', siniflandir: '🗂️', kelimeavi: '🔍', html: '🧭' };
+
+let SINIF = null;
+try { SINIF = JSON.parse(fs.readFileSync(path.join(KOK, 'Baski', 'tahta', 'sinif-listesi.json'), 'utf8')); } catch { /* düğme çıkmaz */ }
+
+// ---------- kâğıtla AYNI kalması gerekenler (etkinlik-sayfasi-yap.mjs'den kopya; orada değişirse burada da değişmeli) ----------
+function karistir(dizi, tohum) {
+  let h = 2166136261; for (const ch of tohum) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const a = dizi.slice(); const r = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const HARF = 'abcçdefgğhıijklmnoprs';
+function kelimeAvi(kelimeler, n, capraz) {
+  const ABC = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
+  let h = 7; for (const k of kelimeler.join('')) h = (h * 31 + k.charCodeAt(0)) >>> 0;
+  const r = () => ((h = (Math.imul(h, 1103515245) + 12345) >>> 0) / 4294967296);
+  const yonler = capraz ? [[0, 1], [1, 0], [1, 1]] : [[0, 1], [1, 0]];
+  for (let deneme = 0; deneme < 200; deneme++) {
+    const g = Array.from({ length: n }, () => Array(n).fill('')); const yerler = []; let tamam = true;
+    for (const ham of [...kelimeler].sort((a, b) => b.length - a.length)) {
+      const k = [...ham.toLocaleUpperCase('tr').replace(/[^A-ZÇĞIİÖŞÜ]/g, '')];
+      let kondu = false;
+      for (let t = 0; t < 300 && !kondu; t++) {
+        const [dr, dc] = yonler[Math.floor(r() * yonler.length)];
+        const r0 = Math.floor(r() * (n - dr * (k.length - 1))), c0 = Math.floor(r() * (n - dc * (k.length - 1)));
+        if (r0 < 0 || c0 < 0) continue;
+        if (k.every((ch, i) => ['', ch].includes(g[r0 + dr * i][c0 + dc * i]))) {
+          yerler.push(k.map((ch, i) => { g[r0 + dr * i][c0 + dc * i] = ch; return [r0 + dr * i, c0 + dc * i]; })); kondu = true;
+        }
+      }
+      if (!kondu) { tamam = false; break; }
+    }
+    if (tamam) { for (const sat of g) for (let c = 0; c < n; c++) if (!sat[c]) sat[c] = ABC[Math.floor(r() * ABC.length)]; return { izgara: g, yerler }; }
+  }
+  throw new Error('Kelime avı yerleşmedi');
+}
+function islemHesap(ifade) {
+  const m = ifade.replace(/\s/g, '').match(/^(\d+)([+\-x×*])(\d+)$/);
+  if (!m) throw new Error('İşlem anlaşılamadı: ' + ifade);
+  const a = +m[1], b = +m[3], op = m[2] === '+' ? '+' : m[2] === '-' ? '−' : '×';
+  return { a, b, op, sonuc: op === '+' ? a + b : op === '−' ? a - b : a * b };
+}
+
+// ---------- yazı biçimi ----------
+const kac = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  .replace(/(\d) (?=\d{3}\b)/g, '$1&nbsp;'); // "4 250" satır sonunda bölünmesin
+let ADIM = 0; // bir ekrandaki cevap sırası
+const cvp = (ic, sinif = '') => `<span class="c ${sinif}" data-s="${ADIM++}">${ic}</span>`;
+function bicim(t) { return t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<u>$1</u>'); }
+function satir(s) { // [cevap] → açılır boşluk, {7} → açılır kutucuk
+  let t = kac(s);
+  t = t.replace(/\] (?=(?:lardır|lerdir|ları|leri|lara|lere|lar|ler|dır|dir|dur|dür|tır|tir|dan|den|tan|ten|nın|nin|yı|yi|yu|yü|ya|ye|ı|i|u|ü|a|e)(?![a-zçğıöşü]))/g, ']').replace(/\] (?=[.,;:!?)])/g, ']');
+  t = bicim(t);
+  t = t.replace(/\{([^{}]{1,3})\}/g, (_, c) => cvp(c, 'kutu'));
+  t = t.replace(/\[([^\]]*)\]/g, (_, c) => cvp(c || '—', 'bos'));
+  return t;
+}
+const duz = s => bicim(kac(s)); // cevap içermeyen yazı
+
+// ---------- bloklar → ekranlar (çok sorulu bloklarda her soru ayrı ekran) ----------
+const tek = h => [h];
+const BLOK = {
+  metin: b => tek(`<div class="okuma">${(Array.isArray(b.metin) ? b.metin : [b.metin]).map(p => `<p>${duz(p)}</p>`).join('')}</div>`),
+  bosluk: b => tek((b.kutu ? `<div class="havuz">${b.kutu.map(k => `<span>${kac(k)}</span>`).join('')}</div>` : '') +
+    `<ol class="liste${b.numarasiz ? ' nosuz' : ''}">${b.maddeler.map(m => `<li>${satir(m)}</li>`).join('')}</ol>`),
+  dy: b => tek(`<ul class="dy">${b.maddeler.map(([s, d]) => `<li>${cvp(d ? 'D' : 'Y', 'kutu ' + (d ? 'd' : 'y'))}<span>${satir(s)}</span></li>`).join('')}</ul>`),
+  eslestir: b => {
+    const sag = karistir([...b.ciftler.map(c => c[1]), ...(b.fazla || [])], JSON.stringify(b.ciftler));
+    return tek(`<div class="esles"><ol class="liste">${b.ciftler.map(c => `<li>${cvp(HARF[sag.indexOf(c[1])], 'kutu')}<span>${satir(c[0])}</span></li>`).join('')}</ol>` +
+      `<ul class="harfli">${sag.map((s, i) => `<li><b>${HARF[i]})</b> ${satir(s)}</li>`).join('')}</ul></div>`);
+  },
+  coktan: b => b.sorular.map(q => `<p class="soru">${satir(q.s)}</p><div class="secenek${q.alt || q.sec.some(o => o.length > 28) ? ' alt' : ''}">${q.sec.map((o, i) =>
+    i === q.d ? cvp(`<b>${'ABCD'[i]})</b> ${satir(o)}`, 'v sec') : `<span class="sec"><b>${'ABCD'[i]})</b> ${satir(o)}</span>`).join('')}</div>`),
+  tablo: b => tek(`<table class="tablo${b.ortala ? ' orta' : ''}">${b.basliklar ? `<tr>${b.basliklar.map((h, i) => `<th${b.genislik ? ` style="width:${b.genislik[i]}"` : ''}>${satir(h)}</th>`).join('')}</tr>` : ''}` +
+    b.satirlar.map(r => `<tr>${r.map(c => `<td>${String(c).startsWith('?') ? cvp(duz(String(c).slice(1)), 'hucre') : satir(c)}</td>`).join('')}</tr>`).join('') + '</table>'),
+  yaz: b => b.sorular.map(q => `<p class="soru">${satir(q.s)}</p>` +
+    (q.cevap ? `<div class="etiket">Örnek cevap</div>${cvp(satir(q.cevap), 'blok')}` : '<div class="etiket">Cevaplar öğrenciye göre değişir.</div>')),
+  islem: b => tek(`<div class="islemler">${b.islemler.map((x, i) => {
+    const { a, b: bb, op, sonuc } = islemHesap(x); const gen = Math.max(String(a).length, String(bb).length, String(sonuc).length);
+    const sat = n => `<div>${String(n).padStart(gen, ' ').replace(/ /g, '&nbsp;')}</div>`;
+    return `<div class="iskap"><i>${String.fromCharCode(97 + i)})</i><div class="islem">${sat(a)}<div><span class="op">${op}</span>${String(bb).padStart(gen, ' ').replace(/ /g, '&nbsp;')}</div><hr>${cvp(String(sonuc).padStart(gen, ' ').replace(/ /g, '&nbsp;'), 'sonuc')}</div></div>`;
+  }).join('')}</div>`),
+  problem: b => b.sorular.map(q => `<p class="soru">${satir(q.s)}</p>` +
+    (q.cozum ? `<div class="etiket">Çözüm</div>${cvp(q.cozum.split(/,\s+(?=\d)|\.\s+/).filter(Boolean).map(x => `<div>${satir(x.trim())}</div>`).join(''), 'blok coz')}` : '') +
+    `<div class="etiket">Cevap</div>${cvp(duz(q.cevap), 'blok son')}`),
+  siniflandir: b => {
+    const tum = b.kelimeler || karistir(b.gruplar.flatMap(g => g.uyeler), JSON.stringify(b.gruplar));
+    return tek(`<div class="havuz">${tum.map(k => `<span>${kac(k)}</span>`).join('')}</div><div class="gruplar" style="grid-template-columns:repeat(${b.gruplar.length},1fr)">` +
+      b.gruplar.map(g => `<div class="grup"><h4>${satir(g.ad)}</h4>${cvp(g.uyeler.map(kac).join(', '), 'blok')}</div>`).join('') + '</div>');
+  },
+  kelimeavi: b => {
+    const { izgara, yerler } = kelimeAvi(b.kelimeler, b.boyut || 12, b.capraz !== false);
+    const isaret = new Set(yerler.flat().map(([r, c]) => r + ',' + c));
+    return tek(cvp(`<table class="izgara">${izgara.map((s, r) => `<tr>${s.map((h, c) => `<td${isaret.has(r + ',' + c) ? ' class="a"' : ''}>${h}</td>`).join('')}</tr>`).join('')}</table>`, 'v avi') +
+      `<div class="havuz">${b.kelimeler.map(k => `<span>${kac(k.toLocaleUpperCase('tr'))}</span>`).join('')}</div>`);
+  },
+  // kâğıda özel şekiller (yön gülü, kutulu çarpma…) kendi kâğıt CSS'iyle ayrı bir "gölge" içinde çizilir; tahtanın görünüşünü bozmaz
+  html: b => tek(b.anahtarHtml ? cvp(`<div class="sh"><template><div class="og">${b.html}</div><div class="ak">${b.anahtarHtml}</div></template></div>`, 'v takas')
+    : `<div class="sh"><template><div class="og">${b.html}</div></template></div>`),
+};
+
+function ekranlar(k) {
+  const liste = []; let no = 0;
+  k.sayfalar.forEach((sayfa, si) => {
+    let metinEkran = null;
+    sayfa.forEach(b => {
+      no++;
+      const f = BLOK[b.tur]; if (!f) throw new Error('Bilinmeyen blok türü: ' + b.tur);
+      ADIM = 0; const parcalar = f(b); // cevaplar data-s sırasıyla açılır (ekran içinde artan sıra yeter)
+      parcalar.forEach((html, i) => liste.push({
+        no, tur: b.tur, ik: TUR_IK[b.tur] || '•', baslik: b.baslik === false ? '' : (b.baslik || ''), yonerge: b.yonerge || '',
+        alt: parcalar.length > 1 ? `Soru ${i + 1}/${parcalar.length}` : '', sayfa: si + 1, html,
+        metin: b.tur === 'metin' ? null : metinEkran,
+      }));
+      if (b.tur === 'metin') metinEkran = liste.length - 1;
+    });
+  });
+  return liste.map(e => ({ ...e, baslik: e.baslik.replace(/\*\*|__/g, ''), yonerge: duz(e.yonerge) }));
+}
+
+// ---------- sayfa ----------
+// html bloklarının gölge içi CSS'i: kâğıttaki temel sınıflar + konu dosyasının kendi css'i. Tahtada 1,6 kat büyük.
+const KAGIT_CSS = ':host{display:block;zoom:1.6;font-family:"Segoe UI",Arial,sans-serif;font-size:11pt;line-height:1.28;color:#111}' +
+  '.ak{display:none}:host-context(.acik) .ak{display:block}:host-context(.acik) .og{display:none}' +
+  '.ornek,.a,.ak .a{color:#c00}.ornek{font-style:italic}svg{max-width:100%;height:auto}' +
+  '.kutucuk{display:inline-grid;place-items:center;width:5.4mm;height:6mm;border:1.2px solid #111;border-radius:1mm;font-weight:700}.kutucuk.a{border-color:#c00}' +
+  '.bos{display:inline-block;border-bottom:1.1px solid #111;height:4.4mm;margin:0 .6mm}.bos.a{color:#c00;font-weight:700;height:auto;border-bottom-color:#c00}' +
+  '.ak-yaln{display:none}.ak .ak-yaln{display:inline}.ak .ogr-yaln{display:none}';
+const CSS = `
+:root{--zemin:#f6f4ef;--yazi:#1f2a44;--soluk:#6b7690;--yesil:#2a9d8f;--o:1}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--yazi);overflow:hidden;
+  background:radial-gradient(circle at 8% 10%,color-mix(in srgb,var(--c) 18%,transparent) 0 11%,transparent 12%),radial-gradient(circle at 94% 90%,#dff3ef 0 13%,transparent 14%),var(--zemin)}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:5px solid #ffd166;outline-offset:3px}
+.ekran{position:absolute;inset:0;display:flex;flex-direction:column;padding:2.2vh 2.6vw}.gizli{display:none!important}
+header{display:flex;align-items:center;gap:1.4vw}
+h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.3vh;color:var(--soluk);font-weight:600}
+.dg{border:0;background:#fff;border-radius:999px;padding:1vh 1.5vw;font-size:2.4vh;font-weight:800;box-shadow:0 .5vh 0 #0001;white-space:nowrap}
+.dg.ana{background:var(--c);color:#fff}
+.sayfaad{grid-column:1/-1;font-size:2.4vh;font-weight:900;color:var(--soluk);margin-top:.6vh;text-transform:uppercase;letter-spacing:.5px}
+.kartlar{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:min-content;gap:1.6vh 1.4vw;margin-top:2vh;overflow:auto;align-content:start;padding-bottom:1vh}
+.kart{border:0;border-radius:2.4vh;background:#fff;display:flex;align-items:center;gap:1.1vw;padding:1.5vh 1.3vw;text-align:left;box-shadow:0 .8vh 0 color-mix(in srgb,var(--c) 30%,transparent),0 1.6vh 3vh #0001}
+.kart .no{flex:none;width:7vh;height:7vh;border-radius:50%;background:var(--c);color:#fff;font-size:3.8vh;font-weight:900;display:grid;place-items:center}
+.kart .ik{font-size:4.4vh}.kart b{display:block;font-size:2.6vh;line-height:1.2}.kart small{display:block;font-size:1.9vh;color:var(--soluk)}
+.kart.bakildi{opacity:.55}
+.ust{display:flex;align-items:center;gap:1vw;flex-wrap:wrap}
+.rozet{background:var(--c);color:#fff;font-weight:900;border-radius:999px;padding:.7vh 1.6vw;font-size:3vh}
+.ust h2{margin:0;font-size:3.4vh;flex:1;min-width:20vw}.ust h2 small{font-size:2.3vh;color:var(--soluk);margin-left:.8vw}
+.sag{display:flex;gap:.6vw;align-items:center}
+.sayac{font-size:4.4vh;font-weight:900;min-width:7vw;text-align:center}.sayac.az{color:#c0392b}
+.sans{font-size:2.6vh;font-weight:800}.sans b{display:inline-block;background:#ffd166;border-radius:1.4vh;padding:.2vh .8vw;font-size:3.6vh;margin:0 .4vw}
+.yon{margin:1.4vh 0 0;font-size:2.7vh;color:#3b4560;font-style:italic;line-height:1.35}
+.kutuk{flex:1;min-height:0;margin:1.8vh 0;background:#fff;border-radius:3vh;padding:3vh 2.6vw;box-shadow:0 1.2vh 0 var(--c),0 3vh 6vh #0001;overflow:auto}
+.icerik{font-size:calc(3.6vh * var(--o));line-height:1.45}
+.alt{display:flex;gap:1vw;align-items:center}.alt .ilerleme{font-size:2.4vh;color:var(--soluk);font-weight:800;margin-right:auto}
+.buyuk{border:0;border-radius:2.2vh;padding:1.6vh 2.6vw;font-size:3vh;font-weight:900;color:#fff;background:var(--c);box-shadow:0 .7vh 0 #0003}
+.buyuk.ik2{background:#fff;color:var(--yazi)}
+/* cevaplar: gizliyken yer tutar, dokununca açılır */
+.c{cursor:pointer;border-radius:.4em;transition:background .2s,color .2s}
+.c:not(.v):not(.acik){color:transparent!important;background:repeating-linear-gradient(-45deg,#eef1f8 0 .4em,#e2e7f2 .4em .8em);outline:.12em dashed #9aa6c4}
+.c:not(.v):not(.acik) *{color:transparent!important;border-color:transparent!important}
+.c.acik{color:#0f7a6c;background:#e3f6f3}
+.c.bos{display:inline-block;min-width:3em;padding:0 .35em;text-align:center;font-weight:800;line-height:1.25}
+.c.kutu{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;font-weight:900;flex:none;margin-right:.5em;padding:0 .2em}
+.c.kutu.acik.y{color:#c0392b;background:#fdecea}
+.c.blok{display:block;padding:.5em .8em;margin:.3em 0 .6em}.c.son{font-weight:900;font-size:1.15em}
+.c.hucre{display:block;min-height:1.4em;padding:.1em .3em}
+.c.sec.acik{outline:.18em solid var(--yesil);background:#e3f6f3}
+.c.sonuc{display:block}
+.avi.acik td.a{background:#ffd6d6;color:#c0392b}
+.takas.acik{background:none}.sh{display:block}
+.soru{margin:0 0 .6em;font-weight:700}
+.etiket{font-size:.62em;font-weight:900;color:var(--soluk);text-transform:uppercase;letter-spacing:.05em;margin-top:.5em}
+.liste{margin:0;padding-left:1.4em}.liste>li{margin:0 0 .5em}.liste.nosuz{list-style:none;padding-left:0}
+.havuz{display:flex;flex-wrap:wrap;gap:.35em .5em;margin:0 0 .7em;padding:.4em;border:.1em dashed #9aa6c4;border-radius:.5em}
+.havuz span{background:#f4f6fb;border:.06em solid #c5cde0;border-radius:.4em;padding:.05em .5em;font-size:.85em;font-weight:700}
+.dy{list-style:none;margin:0;padding:0}.dy li,.esles .liste li{display:flex;align-items:flex-start;margin:0 0 .5em}
+.esles{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}.harfli{list-style:none;margin:0;padding:0}.harfli li{margin:0 0 .5em}
+.secenek{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:.5em 2em}.secenek.alt{grid-template-columns:1fr}
+.sec{padding:.2em .5em;border-radius:.4em;background:#f4f6fb}
+.tablo{width:100%;border-collapse:collapse;font-size:.9em}.tablo th,.tablo td{border:.08em solid #8a94ad;padding:.3em .5em;text-align:left;vertical-align:middle}
+.tablo th{background:#eef1f8}.tablo.orta td,.tablo.orta th{text-align:center}
+.islemler{display:flex;flex-wrap:wrap;gap:1em 2.4em}.iskap{display:flex;gap:.4em}.iskap i{font-style:normal;font-weight:900}
+.islem{font-family:Consolas,"Courier New",monospace;font-size:1.25em;text-align:right;letter-spacing:.12em;line-height:1.2}
+.islem .op{float:left;margin-right:.3em}.islem hr{border:0;border-top:.1em solid var(--yazi);margin:.1em 0}
+.gruplar{display:grid;gap:.8em}.grup{border:.08em solid #9aa6c4;border-radius:.5em;padding:.3em .6em}.grup h4{margin:0 0 .2em;text-align:center;font-size:.95em}
+.izgara{border-collapse:collapse;font-family:Consolas,monospace;font-weight:700;margin-bottom:.6em}.izgara td{width:1.5em;height:1.5em;text-align:center;border:.04em solid #c5cde0;padding:0}
+.okuma p{margin:0 0 .6em;text-indent:1.5em;text-align:justify}
+
+.perde{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:5}
+.perde>div{background:#fffdf7;border-radius:3vh;padding:3vh 3vw;width:min(90vw,1400px);max-height:88vh;overflow:auto;font-size:3.4vh;line-height:1.5;position:relative}
+.perde h3{margin:0 0 1vh;font-size:3.2vh}
+@media (prefers-reduced-motion:no-preference){.kutuk{animation:gir .25s ease-out}@keyframes gir{from{opacity:0;transform:translateY(1.5vh)}}}
+`;
+
+function motor() { /* tarayıcıda çalışır */
+  const $ = id => document.getElementById(id);
+  let i = -1, acilan = [], zam = null;
+  const goruldu = new Set();
+  function liste() {
+    i = -1; $('sunum').classList.add('gizli'); $('ana').classList.remove('gizli'); durdur();
+    let son = 0, h = '';
+    E.forEach((e, k) => {
+      if (e.alt && !e.alt.startsWith('Soru 1/')) return;
+      if (e.sayfa !== son) { son = e.sayfa; h += '<div class="sayfaad">Sayfa ' + son + '</div>'; }
+      const sayi = E.filter(x => x.no === e.no).length;
+      h += '<button class="kart' + (goruldu.has(e.no) ? ' bakildi' : '') + '" data-k="' + k + '"><span class="no">' + (e.tur === 'metin' ? '📄' : e.no) + '</span><span class="ik">' + e.ik + '</span><span><b>' +
+        (e.baslik || (e.tur === 'metin' ? 'Okuma parçası' : 'Bölüm ' + e.no)) + '</b><small>' + (e.tur === 'metin' ? 'Birlikte okuyalım' : sayi > 1 ? sayi + ' soru' : TUR[e.tur]) + '</small></span></button>';
+    });
+    $('kartlar').innerHTML = h;
+    $('kartlar').querySelectorAll('.kart').forEach(b => b.onclick = () => ac(+b.dataset.k));
+  }
+  function ac(k) {
+    i = k; acilan = []; const e = E[k]; goruldu.add(e.no);
+    $('ana').classList.add('gizli'); $('sunum').classList.remove('gizli');
+    $('rozet').textContent = e.tur === 'metin' ? '📄' : e.no;
+    $('baslik').innerHTML = (e.baslik || (e.tur === 'metin' ? 'Okuma parçası' : 'Bölüm ' + e.no)) + (e.alt ? '<small>' + e.alt + '</small>' : '');
+    $('yon').innerHTML = e.yonerge; $('yon').classList.toggle('gizli', !e.yonerge);
+    $('metinBtn').classList.toggle('gizli', e.metin == null);
+    const ic = $('icerik'); ic.innerHTML = e.html;
+    ic.querySelectorAll('.sh').forEach(s => { const r = s.attachShadow({ mode: 'open' }); const tp = s.querySelector('template');
+      r.innerHTML = '<style>' + KCSS + '</style>' + tp.innerHTML; });
+    ic.querySelectorAll('.c').forEach(c => c.onclick = () => { if (c.classList.contains('acik')) kapa(c); else goster(c); });
+    const kutu = $('kutuk'); kutu.style.animation = 'none'; void kutu.offsetWidth; kutu.style.animation = '';
+    sigdir(); durum(); kutu.scrollTop = 0;
+  }
+  function sigdir() { // yazı ekrana sığmazsa küçült (en çok %55'e)
+    const kutu = $('kutuk'), ic = $('icerik'); let o = 1; ic.style.setProperty('--o', o);
+    const tum = [...ic.querySelectorAll('.c')]; const once = tum.map(c => c.classList.contains('acik')); tum.forEach(c => c.classList.add('acik'));
+    while (kutu.scrollHeight > kutu.clientHeight + 2 && o > 0.55) { o -= 0.05; ic.style.setProperty('--o', o.toFixed(2)); }
+    tum.forEach((c, n) => c.classList.toggle('acik', once[n]));
+    return kutu.scrollHeight <= kutu.clientHeight + 2;
+  }
+  const cevaplar = () => [...$('icerik').querySelectorAll('.c')].sort((a, b) => a.dataset.s - b.dataset.s);
+  function goster(c) { c.classList.add('acik'); acilan.push(c); c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); ses(760, .07); durum(); }
+  function kapa(c) { c.classList.remove('acik'); acilan = acilan.filter(x => x !== c); durum(); }
+  function durum() {
+    const t = cevaplar(), a = t.filter(c => c.classList.contains('acik')).length, son = i === E.length - 1;
+    $('ilerleme').textContent = t.length ? 'Cevap: ' + a + ' / ' + t.length : '';
+    $('hepsi').classList.toggle('gizli', !t.length || a === t.length);
+    $('ileri').textContent = t.length && a < t.length ? 'Sonraki cevap ▶' : (son ? '← Bölümlere dön' : 'Sonraki ' + (E[i + 1].no === E[i].no ? 'soru' : 'bölüm') + ' ▶');
+  }
+  function ileri() {
+    const kapali = cevaplar().find(c => !c.classList.contains('acik'));
+    if (kapali) goster(kapali); else if (i < E.length - 1) ac(i + 1); else liste();
+  }
+  function geri() { if (acilan.length) kapa(acilan[acilan.length - 1]); else if (i > 0) ac(i - 1); }
+  function hepsi() { cevaplar().forEach(c => { if (!c.classList.contains('acik')) { c.classList.add('acik'); acilan.push(c); } }); durum(); }
+  function durdur() { clearInterval(zam); zam = null; $('sayac').textContent = ''; $('sayac').classList.remove('az'); }
+  function sure(n) {
+    durdur(); let k = n; const yaz = () => { $('sayac').textContent = Math.floor(k / 60) + ':' + String(k % 60).padStart(2, '0'); $('sayac').classList.toggle('az', k <= 10); };
+    yaz(); zam = setInterval(() => { k--; yaz(); if (k <= 0) { durdur(); $('sayac').textContent = '⏰'; ses(520, .35); } }, 1000);
+  }
+  function sansli() { // herkes bir kez çıkmadan kimse ikinci kez çıkmaz (Günün Sorusu ile ortak sıra)
+    const nolar = SINIF.map(o => o[0]); let kalan;
+    try { kalan = JSON.parse(localStorage.getItem('4d-sansli-numara') || '[]'); } catch (e) { kalan = sansli.b || []; }
+    kalan = kalan.filter(x => nolar.includes(x)); if (!kalan.length) kalan = nolar.slice();
+    const no = kalan[Math.floor(Math.random() * kalan.length)]; kalan.splice(kalan.indexOf(no), 1); sansli.b = kalan;
+    try { localStorage.setItem('4d-sansli-numara', JSON.stringify(kalan)); } catch (e) {}
+    const ad = SINIF.find(o => o[0] === no)[1];
+    $('sans').innerHTML = '<b>' + no + '</b>' + ad.replace(/[&<>]/g, ''); ses(660, .08);
+  }
+  let actx = null;
+  function ses(f, d) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.value = f; g.gain.setValueAtTime(.12, actx.currentTime); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d + .02); } catch (e) {} }
+  $('geriBtn').onclick = liste; $('ileri').onclick = ileri; $('geri').onclick = geri; $('hepsi').onclick = hepsi;
+  $('s1').onclick = () => sure(60); $('s3').onclick = () => sure(180); $('s5').onclick = () => sure(300);
+  if (SINIF) $('sansBtn').onclick = sansli; else $('sansBtn').classList.add('gizli');
+  $('metinBtn').onclick = () => { const m = E[E[i].metin]; $('perdeIc').innerHTML = '<h3>' + (m.baslik || 'Okuma parçası') + '</h3>' + m.html; $('perde').classList.remove('gizli'); };
+  $('perde').onclick = () => $('perde').classList.add('gizli');
+  document.addEventListener('keydown', e => {
+    if (!$('perde').classList.contains('gizli')) { $('perde').classList.add('gizli'); return; }
+    if (i < 0) return;
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); ileri(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); geri(); }
+    else if (e.key === 'Escape') liste(); else if (e.key === 'h' || e.key === 'H') hepsi();
+  });
+  liste();
+  if (/[?&]denetim/.test(location.search)) { // araç için: her ekran sığıyor mu, hata var mı?
+    const sorun = [];
+    E.forEach((e, k) => { ac(k); if (!sigdir()) sorun.push(e.no + (e.alt ? ' (' + e.alt + ')' : '') + ' sığmıyor'); });
+    document.body.dataset.sorun = sorun.join(' | '); document.body.dataset.hazir = '1';
+  }
+}
+
+function belge(k, ad) {
+  const [dersAd, renk, ik] = DERS[k.ders] || [k.ders, '#3a86ff', '📘'];
+  const E = ekranlar(k);
+  const TUR = { bosluk: 'Boşluk doldurma', dy: 'Doğru / yanlış', eslestir: 'Eşleştirme', coktan: 'Çoktan seçmeli', tablo: 'Tablo', yaz: 'Yazma', islem: 'İşlemler', problem: 'Problem', siniflandir: 'Sınıflandırma', kelimeavi: 'Kelime avı', html: 'Şekil' };
+  const js = s => JSON.stringify(s).replace(/</g, '\\u003c');
+  return `<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · ${kac(k.baslik)}</title>
+<!-- 4/D akıllı tahta: "${ad}" etkinlik sayfasının tahta sürümü. tools/tahta-sunum-yap.mjs üretir; elle değiştirmeyin,
+     konu dosyasını (tools/etkinlik-sayfasi/${ad}.mjs) değiştirip aracı yeniden çalıştırın. İnternetsiz çalışır.
+     Şanslı numara için öğrenci adı ve okul numarası içerir: yalnız öğretmenin bilgisayarında/Drive'ında durur, GitHub'a gitmez. -->
+<style>${CSS}${k.tahtaCss || ''}</style>
+</head>
+<body style="--c:${renk}">
+<section class="ekran" id="ana">
+  <header><h1>${ik} ${kac(k.baslik)}<small>${dersAd} · Etkinlik sayfası · Hangi bölümü birlikte yapalım?</small></h1></header>
+  <div class="kartlar" id="kartlar"></div>
+</section>
+<section class="ekran gizli" id="sunum">
+  <div class="ust">
+    <button class="dg" id="geriBtn" type="button">← Bölümler</button><span class="rozet" id="rozet"></span><h2 id="baslik"></h2>
+    <span class="sag"><button class="dg ana gizli" id="metinBtn" type="button">📄 Metin</button><span class="sans" id="sans"></span><button class="dg" id="sansBtn" type="button">🎲</button>
+    <button class="dg" id="s1" type="button">⏱ 1</button><button class="dg" id="s3" type="button">3</button><button class="dg" id="s5" type="button">5 dk</button><span class="sayac" id="sayac"></span></span>
+  </div>
+  <p class="yon" id="yon"></p>
+  <div class="kutuk" id="kutuk"><div class="icerik" id="icerik"></div></div>
+  <div class="alt"><span class="ilerleme" id="ilerleme"></span><button class="buyuk ik2" id="geri" type="button">◀ Geri</button><button class="buyuk ik2" id="hepsi" type="button">Hepsini göster</button><button class="buyuk" id="ileri" type="button"></button></div>
+</section>
+<div class="perde gizli" id="perde"><div id="perdeIc"></div></div>
+<script>
+'use strict';
+const E = ${js(E)};
+const TUR = ${js(TUR)};
+const SINIF = ${SINIF ? js(SINIF) : 'null'};
+const KCSS = ${js(KAGIT_CSS + (k.css || ''))};
+(${motor.toString()})();
+</script>
+</body>
+</html>
+`;
+}
+
+// ---------- denetim (Edge) ----------
+const TAR = [process.env.SKETCHNOTE_TARAYICI, 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe', '/usr/bin/chromium', '/usr/bin/google-chrome']
+  .find(p => p && fs.existsSync(p));
+const denetle = dosya => execFileSync(TAR, ['--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1920,1080', '--virtual-time-budget=8000', ...(process.platform === 'win32' ? [] : ['--no-sandbox']), '--dump-dom', pathToFileURL(dosya).href + '?denetim'],
+  { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 });
+const ozellik = (dom, ad) => { const m = (dom.match(/<body[^>]*>/) || [''])[0].match(new RegExp(`data-${ad}="([^"]*)"`)); return m ? m[1] : null; };
+
+fs.mkdirSync(HEDEF, { recursive: true });
+let hataVar = false;
+for (const dosya of dosyalar) {
+  const ad = path.basename(dosya, '.mjs');
+  try {
+    const k = (await import(pathToFileURL(dosya).href + '?t=' + Date.now())).default;
+    const yol = path.join(HEDEF, ad + '.html');
+    fs.writeFileSync(yol, belge(k, ad));
+    let not = '';
+    if (TAR && !arg.includes('--denetimsiz')) {
+      const dom = denetle(yol);
+      if (ozellik(dom, 'hazir') !== '1') { not = '  ⚠ sayfa açılamadı (betik hatası?)'; hataVar = true; }
+      else if (ozellik(dom, 'sorun')) not = '  ⚠ kaydırma gerekir: ' + ozellik(dom, 'sorun');
+    }
+    console.log(`${not.includes('açılamadı') ? '✗' : '✓'} ${ad}${not}`);
+  } catch (e) { console.error(`✗ ${ad}: ${e.message}`); hataVar = true; }
+}
+process.exit(hataVar ? 2 : 0);
