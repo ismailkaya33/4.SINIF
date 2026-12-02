@@ -98,6 +98,9 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - [ ] T10. (2026-12-02, yayında) 12. hafta etkinlikleri: "Bu Haftanın Etkinlikleri"nden Matematik "Uzay Kargo: Çarp ve Tahmin Et"i
   açın → 2 soru → "Portala Dön" → yeniden açın (2 soru kilitli mi?) → "Bitir / karnemi gör" → `ETKINLIK_SONUCLARI`'nda satır var mı?
   Sosyal "Çevre Kâşifleri" ve İnsan Hakları "Saygı Yolu" ders listesinde görünüyor mu? Sahte portalda 51 açılış testi geçti.
+  — 2026-12-02 öğretmen denedi: 2 soru kilitlendi ✓; ama yeniden açıp "Bitir"de karne 0/0 gösterdi ve bitiş bildirimi gitmedi
+  (24 etkinlikte ortak motor hatası: karne yalnız o açılışın sorularını sayıyordu). 2026-12-03 düzeltildi (karne ve bitiş kayıtlı
+  soruları da sayar). **Yeniden denenecek:** aynı etkinliği açıp hemen "Bitir" → karnede "2 soru da sayıldı" yazıyor mu, panelde Yarım (2/20)?
 - [ ] T7. (2026-11-29) Eski 12 etkinlikte cevap defteri: ör. Türkçe "İkileme Dedektifi"nde 2 soru cevaplayın → "Portala Dön" → yeniden açın:
   "Daha önce 2 soruyu cevaplamışsın" yazıyor, o 2 soru kilitli mi? Sonra "Bitir / karnemi gör" → panelde "Yarım (2/20)" görünüyor mu?
 - [x] T8. (2026-11-29 TAMAM: Claude canlıda TEST40 ile denedi, öğretmen giriş yaptı — Çocuk Yaşantıları 1 cevap → "Yarım kaldı"; Cümle Kasabası girişte

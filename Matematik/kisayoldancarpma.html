@@ -224,9 +224,26 @@ const RaporMotoru = (() => {
     return 'destek';
   }
 
+  /** Önceki açılışlarda kaydedilmiş, bu açılışta yeniden çözülmeyen maddeler: karnede ve bitişte sayılır (2026-12-02). */
+  function oncekiKayitlar() {
+    if (!meta) return [];
+    const bu = new Set(kayit.map(x => x.m)), harita = {};
+    try {
+      const ms = (typeof OYUN !== 'undefined' && OYUN && Array.isArray(OYUN.maddeler)) ? OYUN.maddeler : [];
+      ms.forEach(m => { if (m && m.id != null) harita[String(m.id)] = String(m.kaz || m.kazanim || ''); });
+    } catch (e) { /* OYUN yok */ }
+    return Object.keys(kayitliCevaplar).filter(q => !bu.has(q)).map(q => {
+      const a = kayitliCevaplar[q];
+      let k = meta.kazanimlar.findIndex(z => z.kod === harita[q]);
+      if (k < 0 && meta.kazanimlar.length === 1) k = 0;
+      return { k, m: q, y: '', i: a.firstTry ? 1 : 0, d: a.firstTry ? 1 : 2, h: 0, c: a.correct ? 0 : 1, s: 0, r: 0, once: 1 };
+    });
+  }
+
   function ozet() {
+    const tum = kayit.concat(oncekiKayitlar());
     return meta.kazanimlar.map((k, idx) => {
-      const hepsi = kayit.filter(x => x.k === idx), a = hepsi.filter(x => !x.r);
+      const hepsi = tum.filter(x => x.k === idx), a = hepsi.filter(x => !x.r);
       const yan = {};
       hepsi.forEach(x => { if (x.y) yan[x.y] = (yan[x.y] || 0) + 1; });
       return {
@@ -241,7 +258,7 @@ const RaporMotoru = (() => {
   /** Oyun sonu: portaldaki mevcut sonuç kaydı için tek mesaj (çift gönderim yok). */
   function bitir() {
     if (!meta || bitisGonderildi) return;
-    const a = kayit.filter(x => !x.r);
+    const a = kayit.filter(x => !x.r).concat(oncekiKayitlar());
     if (!a.length) return;
     bitisGonderildi = true;
     const toplam = a.length, ilk = a.filter(x => x.i).length, cozulen = a.filter(x => !x.c).length;
@@ -279,6 +296,9 @@ const RaporMotoru = (() => {
       h += '<div class="rm-k"><b>' + esc(x.ad) + '</b><div class="rm-bar" role="img" aria-label="ilk denemede doğru: %' + yuzde + '"><i style="width:' + yuzde + '%;background:' + e[1] + '"></i></div>' +
         '<span class="rm-m" style="color:' + e[1] + '">' + e[0] + '</span> <span class="rm-d">(' + x.dogru + '/' + x.n + ' ilk denemede doğru)</span></div>';
     });
+    const once = oncekiKayitlar();
+    if (once.length) h += '<p class="rm-d">Bu karnede daha önce cevaplayıp kilitlenen ' + once.length + ' soru da sayıldı (' +
+      once.filter(x => x.i).length + ' tanesi ilk denemede doğru).</p>';
     h += '<p class="rm-d">' + (window.parent !== window ? 'Sonucun öğretmenine gönderildi.' : 'Sonucunun öğretmenine gitmesi için etkinliği öğrenci portalından aç.') + '</p></div>';
     el.innerHTML = h;
   }
