@@ -25,7 +25,10 @@ node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs   # tek konu
 node tools/tahta-sunum-yap.mjs --hepsi                           # hepsi
 ```
 
-Çıktı: `Baski/tahta/etkinlik-sayfalari/<ad>.html`. Aynı konu dosyasını okur; eşleştirme harfleri, kelime avı ve
+Çıktı (2026-12-02'den beri ders ders): `Baski/tahta/<Ders>/<Başlık> (etkinlik).html`; konu dosyasında
+`tahtaTur: 'ödev'` ya da `'değerlendirme'` türü, `tahtaAd` dosya adını değiştirir. Kâğıdı elle yapılmış ödev/değerlendirmelerin
+tahta konu dosyaları `tools/tahta-sunum/` içindedir (`--hepsi` onları da üretir; kâğıt basılmaz). Bloğa `ustHtml` (SVG
+harita/şema) ve `ustYan: true` yazılabilir. Aynı konu dosyasını okur; eşleştirme harfleri, kelime avı ve
 sınıflandırma sırası kâğıttakiyle aynıdır (`karistir`/`kelimeAvi` iki araçta da aynı kalmalı). Çok sorulu bloklarda
 her soru ayrı ekrandır. `kaydırma gerekir` uyarısı hata değildir (tahtada kaydırılır). Şanslı numara listesi
 `Baski/tahta/sinif-listesi.json` (yerel; depoya girmez). Konu dosyasına `tahtaCss` yazılırsa yalnız tahtaya eklenir.

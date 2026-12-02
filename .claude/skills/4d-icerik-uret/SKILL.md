@@ -228,17 +228,23 @@ tablo, alt alta işlem, problem, kelime avı; zorluk kuralı (çok adımlı, hat
 `tools/etkinlik-sayfasi/OKU-BENI.md`. Çıktı `Baski/<Ders>/etkinlik-sayfalari/` (portala gitmez). Yeni defter notu
 eklenince aynı konunun etkinlik dosyası da yazılır.
 
-### 6.0b Tahta sürümü — HER etkinlik kâğıdı ve ev ödevi için (öğretmenin kararı, 2026-11-30)
-Basılı her etkinlik kâğıdı, sınıf içi çalışma kâğıdı ve ev ödevi **tahta sürümüyle birlikte** teslim edilir: kâğıt
-dağıtılırken tahtada bölüm bölüm ilerlenir, cevaplar tek tek (ya da dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
+### 6.0b Tahta sürümü — HER etkinlik kâğıdı, ev ödevi VE değerlendirme için (öğretmenin kararı, 2026-11-30; değerlendirme 2026-12-02)
+Basılı her etkinlik kâğıdı, sınıf içi çalışma kâğıdı, ev ödevi ve değerlendirme (sınav) **tahta sürümüyle birlikte** teslim
+edilir: kâğıt dağıtılırken / sınav birlikte kontrol edilirken tahtada bölüm bölüm ilerlenir, cevaplar tek tek (ya da
+dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
+- **Klasör düzeni (öğretmenin kararı, 2026-12-02):** `Baski/tahta/<Ders>/<Başlık> (<tür>).html` — ders klasörleri
+  `Türkçe`, `Matematik`, `Fen Bilimleri`, `Sosyal Bilgiler`, `İnsan Hakları`; tür `etkinlik` / `ödev` / `değerlendirme` /
+  `ödev çözümü` / `çıkış kartı`. Günün sorusu: `Baski/tahta/Günün Sorusu/<N>. Hafta (günün sorusu).html`. Kökte yalnız
+  `sinif-listesi.json` durur; başka dosya kökte bırakılmaz.
 - **Varsayılan yol:** kâğıdı `tools/etkinlik-sayfasi/<ad>.mjs` konu dosyasıyla yaz (ev ödevi de; 2 sayfa şartı ödevde
   yok), sonra `node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs`. Aynı dosyadan çıktığı için sıralar ve
-  harfler kâğıtla aynıdır. Ev ödevinde konu dosyasına `tahta: 'odevler'` yaz → `Baski/tahta/odevler/<ad>.html`
-  (varsayılan `Baski/tahta/etkinlik-sayfalari/`).
-- **Çok adımlı matematik problemi ödevi:** ek olarak `Baski/tahta/mat-problemler-odev-cozum.html` düzeninde
-  (Anla → Planla/şerit şema → Çöz/alt alta işlem → Kontrol et + Dikkat) çözüm sunumu; veri `SORULAR` nesnesinde.
-- Kâğıt konu dosyası dışında (Codex'in tek HTML'i gibi) yazıldıysa tahta sürümü de aynı soru/cevaplarla hazırlanır;
-  soru ve cevaplar kâğıtla birebir aynı olmalı (denetim: Claude ikisini karşılaştırır).
+  harfler kâğıtla aynıdır. Ev ödevinde konu dosyasına `tahtaTur: 'ödev'` yaz (dosya adı `baslik`tan; çakışırsa `tahtaAd`).
+- **Kâğıt elle/Codex ile tek HTML olarak yapıldıysa** (çoğu değerlendirme böyle): soru ve cevaplar kâğıttan aynen
+  `tools/tahta-sunum/<ad>.mjs` dosyasına yazılır (`tahtaTur: 'değerlendirme'`; orada kâğıt basılmaz), aynı araçla
+  üretilir. Harita/şema bloğun `ustHtml`'ine SVG olarak konur (`ustYan: true` = şekil solda, soru sağda). Soru ve
+  cevaplar kâğıtla birebir aynı olmalı (Claude ikisini karşılaştırır). Örnek: `sos-milli-mucadele-kahramanlari-degerlendirme.mjs`.
+- **Çok adımlı matematik problemi ödevi:** ek olarak `Baski/tahta/Matematik/Toplama ve Çıkarma Problemleri (ödev çözümü).html`
+  düzeninde (Anla → Planla/şerit şema → Çöz/alt alta işlem → Kontrol et + Dikkat) çözüm sunumu; veri `SORULAR` nesnesinde.
 - Araç sonunda "✓" görülmeden teslim edilmez; "kaydırma gerekir" uyarısı hata değildir. Tahtada öğrenci adı/şanslı
   numara yalnız `Baski/` altında (`Baski/tahta/sinif-listesi.json`), depoya girmez.
 

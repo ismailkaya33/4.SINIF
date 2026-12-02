@@ -5,9 +5,12 @@
 //
 // Kullanım:
 //   node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs   → tek konu
-//   node tools/tahta-sunum-yap.mjs --hepsi                           → bütün konular
+//   node tools/tahta-sunum-yap.mjs --hepsi                           → bütün konular (+ tools/tahta-sunum/ içindekiler)
 //   ek: --denetimsiz (Edge ile taşma denetimi yapmaz)
-// Çıktı: Baski/tahta/etkinlik-sayfalari/<ad>.html (internetsiz çalışır; Baski/ GitHub'a gitmez).
+// Çıktı (öğretmenin isteği 2026-12-02: ders ders düzenli): Baski/tahta/<Ders>/<Başlık> (<tür>).html
+//   tür: konu dosyasında tahtaTur: 'etkinlik' (varsayılan) | 'ödev' | 'değerlendirme'. İnternetsiz; Baski/ GitHub'a gitmez.
+// Kâğıdı elle (Codex/tek HTML) yapılmış ödev ve değerlendirmelerin tahta konu dosyaları tools/tahta-sunum/ klasöründedir
+//   (orada kâğıt basılmaz). Bloğa ustHtml: '<svg…>' yazılırsa (harita, şema) ekranın üstünde gösterilir.
 // Şanslı numara için sınıf listesi Baski/tahta/sinif-listesi.json'dan okunur (yoksa düğme çıkmaz). Liste depoya YAZILMAZ.
 // Tahtada: Boşluk / → sonraki cevap, ← geri al, H hepsini göster, Esc bölümler. Cevaba dokunmak onu tek başına açar/kapatır.
 import fs from 'node:fs';
@@ -17,10 +20,12 @@ import { pathToFileURL } from 'node:url';
 
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const KLASOR = path.join(KOK, 'tools', 'etkinlik-sayfasi');
-const HEDEF = path.join(KOK, 'Baski', 'tahta', 'etkinlik-sayfalari');
+const KLASOR2 = path.join(KOK, 'tools', 'tahta-sunum');
+const HEDEF = path.join(KOK, 'Baski', 'tahta');
 const arg = process.argv.slice(2);
+const mjsler = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.mjs')).sort().map(f => path.join(d, f)) : [];
 const dosyalar = arg.includes('--hepsi')
-  ? fs.readdirSync(KLASOR).filter(f => f.endsWith('.mjs')).sort().map(f => path.join(KLASOR, f))
+  ? [...mjsler(KLASOR), ...mjsler(KLASOR2)]
   : arg.filter(a => !a.startsWith('--')).map(a => path.resolve(a));
 if (!dosyalar.length) { console.error('Konu dosyası verin ya da --hepsi yazın.'); process.exit(1); }
 
@@ -138,6 +143,9 @@ function ekranlar(k) {
       no++;
       const f = BLOK[b.tur]; if (!f) throw new Error('Bilinmeyen blok türü: ' + b.tur);
       ADIM = 0; const parcalar = f(b); // cevaplar data-s sırasıyla açılır (ekran içinde artan sıra yeter)
+      if (b.ustHtml) parcalar[0] = b.ustYan // ustYan: şekil solda, soru sağda (geniş harita için)
+        ? `<div class="yanyana"><div class="ustsekil">${b.ustHtml}</div><div>${parcalar[0]}</div></div>`
+        : `<div class="ustsekil">${b.ustHtml}</div>` + parcalar[0];
       parcalar.forEach((html, i) => liste.push({
         no, tur: b.tur, ik: TUR_IK[b.tur] || '•', baslik: b.baslik === false ? '' : (b.baslik || ''), yonerge: b.yonerge || '',
         alt: parcalar.length > 1 ? `Soru ${i + 1}/${parcalar.length}` : '', sayfa: si + 1, html,
@@ -216,7 +224,7 @@ h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.
 .islem .op{float:left;margin-right:.3em}.islem hr{border:0;border-top:.1em solid var(--yazi);margin:.1em 0}
 .gruplar{display:grid;gap:.8em}.grup{border:.08em solid #9aa6c4;border-radius:.5em;padding:.3em .6em}.grup h4{margin:0 0 .2em;text-align:center;font-size:.95em}
 .izgara{border-collapse:collapse;font-family:Consolas,monospace;font-weight:700;margin-bottom:.6em}.izgara td{width:1.5em;height:1.5em;text-align:center;border:.04em solid #c5cde0;padding:0}
-.okuma p{margin:0 0 .6em;text-indent:1.5em;text-align:justify}
+.okuma p{margin:0 0 .6em;text-indent:1.5em;text-align:justify}.ustsekil{margin:0 0 .5em}.ustsekil svg{display:block;width:auto;max-width:100%;height:40vh;margin:0 auto}.yanyana{display:grid;grid-template-columns:1.25fr 1fr;gap:1.2em;align-items:center}.yanyana .ustsekil svg{height:auto;max-height:62vh;width:100%}
 
 .perde{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:5}
 .perde>div{background:#fffdf7;border-radius:3vh;padding:3vh 3vw;width:min(90vw,1400px);max-height:88vh;overflow:auto;font-size:3.4vh;line-height:1.5;position:relative}
@@ -326,8 +334,8 @@ function belge(k, ad) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahta · ${kac(k.baslik)}</title>
-<!-- 4/D akıllı tahta: "${ad}" etkinlik sayfasının tahta sürümü. tools/tahta-sunum-yap.mjs üretir; elle değiştirmeyin,
-     konu dosyasını (tools/etkinlik-sayfasi/${ad}.mjs) değiştirip aracı yeniden çalıştırın. İnternetsiz çalışır.
+<!-- 4/D akıllı tahta: "${ad}" kâğıdının tahta sürümü. tools/tahta-sunum-yap.mjs üretir; elle değiştirmeyin,
+     konu dosyasını (tools/etkinlik-sayfasi/ ya da tools/tahta-sunum/ içinde ${ad}.mjs) değiştirip aracı yeniden çalıştırın. İnternetsiz çalışır.
      Şanslı numara için öğrenci adı ve okul numarası içerir: yalnız öğretmenin bilgisayarında/Drive'ında durur, GitHub'a gitmez. -->
 <style>${CSS}${k.tahtaCss || ''}</style>
 </head>
@@ -367,15 +375,19 @@ const denetle = dosya => execFileSync(TAR, ['--headless', '--disable-gpu', '--hi
   { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 });
 const ozellik = (dom, ad) => { const m = (dom.match(/<body[^>]*>/) || [''])[0].match(new RegExp(`data-${ad}="([^"]*)"`)); return m ? m[1] : null; };
 
-fs.mkdirSync(HEDEF, { recursive: true });
+// "Sebep mi, Amaç mı? — Sınıf İçi" → "Sebep mi, Amaç mı - Sınıf İçi" (Windows dosya adında olmayan işaretler atılır)
+const dosyaAdi = s => String(s).replace(/\*\*|__/g, '').replace(/\s*[—–]\s*/g, ' - ').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+const yazilan = new Map();
 let hataVar = false;
 for (const dosya of dosyalar) {
   const ad = path.basename(dosya, '.mjs');
   try {
     const k = (await import(pathToFileURL(dosya).href + '?t=' + Date.now())).default;
-    const klasor = k.tahta ? path.join(KOK, 'Baski', 'tahta', ...k.tahta.split('/')) : HEDEF; // ev ödevi: tahta: 'odevler'
+    const klasor = path.join(HEDEF, (DERS[k.ders] || [k.ders])[0]);
     fs.mkdirSync(klasor, { recursive: true });
-    const yol = path.join(klasor, ad + '.html');
+    const yol = path.join(klasor, `${dosyaAdi(k.tahtaAd || k.baslik)} (${k.tahtaTur || 'etkinlik'}).html`);
+    if (yazilan.has(yol)) throw new Error(`aynı dosya adı: ${path.basename(yol)} (${yazilan.get(yol)} ile); konu dosyasına tahtaAd yazın`);
+    yazilan.set(yol, ad);
     fs.writeFileSync(yol, belge(k, ad));
     let not = '';
     if (TAR && !arg.includes('--denetimsiz')) {
@@ -383,7 +395,7 @@ for (const dosya of dosyalar) {
       if (ozellik(dom, 'hazir') !== '1') { not = '  ⚠ sayfa açılamadı (betik hatası?)'; hataVar = true; }
       else if (ozellik(dom, 'sorun')) not = '  ⚠ kaydırma gerekir: ' + ozellik(dom, 'sorun');
     }
-    console.log(`${not.includes('açılamadı') ? '✗' : '✓'} ${ad}${not}`);
+    console.log(`${not.includes('açılamadı') ? '✗' : '✓'} ${ad} → ${path.relative(HEDEF, yol)}${not}`);
   } catch (e) { console.error(`✗ ${ad}: ${e.message}`); hataVar = true; }
 }
 process.exit(hataVar ? 2 : 0);
