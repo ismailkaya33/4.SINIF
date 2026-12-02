@@ -39,7 +39,10 @@
       {"id": "mat-carpma-atolyesi", "yol": "Matematik/carpmaatolyesi.html", "ad": "Matematik • Çarpma Atölyesi: Alt Alta Çarpma", "konu": "Matematik", "kazanim": "M.4.1.4.1 Üç basamaklı ile iki basamaklı doğal sayıları çarpma", "maxTotal": 200, "dersListesinde": true, "soruSayisi": 10},
     {"id": "fen-kuvvetin-etkileri", "yol": "Fen/kuvvetparki.html", "ad": "Fen Bilimleri • Kuvvet Parkı: Kuvvetin Etkileri", "konu": "Fen Bilimleri", "kazanim": "Kuvvetin etkileri (kazanım kodu doğrulanmalı)", "maxTotal": 200, "dersListesinde": true, "soruSayisi": 20},
     {"id": "fen-miknatislar", "yol": "Fen/miknatislaboratuvari.html", "ad": "Fen Bilimleri • Mıknatıs Laboratuvarı", "konu": "Fen Bilimleri", "kazanim": "Mıknatıslar (kazanım kodu doğrulanmalı)", "maxTotal": 200, "dersListesinde": true, "soruSayisi": 16},
-    {"id": "tur-ana-fikir-duygu", "yol": "Turkce/anafikiranaduygu.html", "ad": "Türkçe • Ana Fikir ve Ana Duygu Dedektifi", "konu": "Türkçe", "kazanim": "Ana fikir ve ana duygu (kazanım kodu doğrulanmalı)", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 15}
+    {"id": "tur-ana-fikir-duygu", "yol": "Turkce/anafikiranaduygu.html", "ad": "Türkçe • Ana Fikir ve Ana Duygu Dedektifi", "konu": "Türkçe", "kazanim": "Ana fikir ve ana duygu (kazanım kodu doğrulanmalı)", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 15},
+    {"id": "sos-dogal-beseri", "yol": "Sosyal/dogalbeseri.html", "ad": "Sosyal Bilgiler • Çevre Kâşifleri: Doğal ve Beşerî Unsurlar", "konu": "Sosyal Bilgiler", "kazanim": "SB.4.3.3 Doğal ve beşerî unsurları ayırt etme", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 20},
+    {"id": "insan-hak-saygi", "yol": "Insanhaklari/saygiyolu.html", "ad": "İnsan Hakları • Saygı Yolu", "konu": "İnsan Hakları, Yurttaşlık ve Demokrasi", "kazanim": "Y.4.2.6 Hak ve özgürlüklere saygı", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 16},
+    {"id": "mat-carpma-tahmin", "yol": "Matematik/carpmatahmin.html", "ad": "Matematik • Uzay Kargo: Çarp ve Tahmin Et", "konu": "Matematik", "kazanim": "M.4.1.4.4 / M.4.1.4.5 10, 100, 1000 ile zihinden çarpma; çarpımı tahmin", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 20}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -80,6 +83,9 @@
     {"yol": "Fen/kuvvetparki.html", "ad": "Fen • Kuvvet Parkı"},
     {"yol": "Fen/miknatislaboratuvari.html", "ad": "Fen • Mıknatıs Laboratuvarı"},
     {"yol": "Insanhaklari/cocukveyetiskinfarklar.html", "ad": "İnsan Hakları • Yetişkinler ve Çocuklar"},
-    {"yol": "Turkce/anafikiranaduygu.html", "ad": "Türkçe • Ana Fikir ve Ana Duygu Dedektifi"}
+    {"yol": "Turkce/anafikiranaduygu.html", "ad": "Türkçe • Ana Fikir ve Ana Duygu Dedektifi"},
+    {"yol": "Sosyal/dogalbeseri.html", "ad": "Sosyal Bilgiler • Çevre Kâşifleri: Doğal ve Beşerî Unsurlar"},
+    {"yol": "Insanhaklari/saygiyolu.html", "ad": "İnsan Hakları • Saygı Yolu"},
+    {"yol": "Matematik/carpmatahmin.html", "ad": "Matematik • Uzay Kargo: Çarp ve Tahmin Et"}
   ]
 }

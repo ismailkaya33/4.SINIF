@@ -41,7 +41,10 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-carpma-atolyesi': Object.freeze({konu:'Matematik',kazanim:'M.4.1.4.1 Üç basamaklı ile iki basamaklı doğal sayıları çarpma',maxTotal:200,tur:'etkinlik',soruSayisi:10}),
   'fen-kuvvetin-etkileri': Object.freeze({konu:'Fen Bilimleri',kazanim:'Kuvvetin etkileri (kazanım kodu doğrulanmalı)',maxTotal:200,tur:'etkinlik',soruSayisi:20}),
   'fen-miknatislar': Object.freeze({konu:'Fen Bilimleri',kazanim:'Mıknatıslar (kazanım kodu doğrulanmalı)',maxTotal:200,tur:'etkinlik',soruSayisi:16}),
-  'tur-ana-fikir-duygu': Object.freeze({konu:'Türkçe',kazanim:'Ana fikir ve ana duygu (kazanım kodu doğrulanmalı)',maxTotal:200,tur:'etkinlik',soruSayisi:15})
+  'tur-ana-fikir-duygu': Object.freeze({konu:'Türkçe',kazanim:'Ana fikir ve ana duygu (kazanım kodu doğrulanmalı)',maxTotal:200,tur:'etkinlik',soruSayisi:15}),
+  'sos-dogal-beseri': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.3 Doğal ve beşerî unsurları ayırt etme',maxTotal:200,tur:'etkinlik',soruSayisi:20}),
+  'insan-hak-saygi': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.2.6 Hak ve özgürlüklere saygı',maxTotal:200,tur:'etkinlik',soruSayisi:16}),
+  'mat-carpma-tahmin': Object.freeze({konu:'Matematik',kazanim:'M.4.1.4.4 / M.4.1.4.5 10, 100, 1000 ile zihinden çarpma; çarpımı tahmin',maxTotal:200,tur:'etkinlik',soruSayisi:20})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
