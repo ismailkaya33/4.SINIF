@@ -1,0 +1,95 @@
+# Eksik içerik ve sonuç kodu planı (2026-12-02)
+
+Öğretmenin isteği: "Tüm etkinlikleri tara; etkinlik kâğıdı ve tahta dokümanı olmayan konular için hazırlama planı yap;
+dönem başından beri hazırlanmamış içerikleri belirle; portalda sonucu gelmeyen içerikler için yapım planı hazırla, kotaya
+uygun uygula."
+
+Tarama dayanağı: `YillikPlan/yillik-plan.json` (1–11. hafta + 12–13. hafta önü), `Baski/<Ders>/etkinlik-sayfalari/`,
+`Baski/tahta/`, `icerik-katalogu.json`, `node tools/sonuc-takip-kontrol.mjs --hepsi`, `node tools/kazanim-haritasi.mjs`.
+Oyunlar hariç (karar). İnsan Hakları ve Trafik'e defter notu yapılmaz (karar); kâğıt yapılıp yapılmayacağı aşağıda soru.
+
+## 1. Durum özeti
+
+| | Var | Eksik |
+|---|---|---|
+| Konu etkinlik kâğıdı (2 sayfa + cevap) | 37 konu | 15 konu (aşağıda) + İH/Trafik kararı |
+| Kâğıdın tahta sürümü | Her konu kâğıdının tahtası var | Elle yapılmış 4–5 kâğıt/ödev (Bölüm 3) |
+| Sonuç kodu olan etkinlik | 36 (hepsi takipte) | **43 eski etkinlik** (Bölüm 4) |
+
+## 2. Kâğıdı olmayan konular (dönem başından bu yana)
+
+| Ders | Hafta | Kazanım | Konu | Parti |
+|---|---|---|---|---|
+| Fen | 1 | F.4.1.1.1 | Yer kabuğu ve kayaçlar | **1 (yapılıyor)** |
+| Fen | 2 | F.4.1.1.2–3 | Madenler ve fosiller | **1** |
+| Fen | 3–4 | F.4.1.2.1–2 | Dünya'nın hareketleri | **1** |
+| Matematik | 1–2 | M.4.1.1.1–3 | Doğal sayılar: okuma, yazma, basamak, bölük | **1** |
+| Matematik | 3 | M.4.1.1.4–5 | Yuvarlama ve sıralama | **1** |
+| Matematik | 4 | M.4.1.1.6 | Sayı örüntüleri | **1** |
+| Sosyal | 1 | SB.4.1.1 | Kimlik belgem | 2 |
+| Sosyal | 2 | SB.4.1.2 | Yaşamımdaki olaylar (kronoloji) | 2 |
+| Sosyal | 3 | SB.4.1.3–4 | İlgi, ihtiyaç, yetenek; kendini başkasının yerine koyma | 2 |
+| Türkçe | — | söz varlığı | Eş sesli sözcükler | 2 |
+| Türkçe | — | söz varlığı | Eş ve zıt anlamlı sözcükler | 2 |
+| Türkçe | — | yazım | Sözcüklerin doğru yazımı (yazım kuralları) | 3 |
+| Türkçe | — | noktalama | Noktalama işaretleri | 3 |
+| Türkçe | — | okuma | Metnin konusu, ana fikir, ana duygu | 3 |
+| Türkçe | — | okuma | Hikâye unsurları (yer, zaman, kişi, olay) | 3 |
+
+Not: Matematikte toplama/çıkarma/çarpmada tahmin mevcut kâğıtların içinde (mat-toplama, mat-cikarma, mat-carpma) olduğu
+için ayrı kâğıt açılmadı. Harf-hece (3. sınıf tekrarı) önerilmedi.
+
+**Öğretmenin kararı (2026-12-02):** İnsan Hakları ve Trafik için kâğıt yapılmaz.
+
+**Önümüzdeki hafta (12–13):** SB.4.3.3 doğal–beşerî, Y.4.2.6, M.4.1.4.3–5 → `docs/codex-brif-hafta12.md` (taslak, onay bekliyor);
+kâğıtları haftalık hazırlıkla birlikte yapılır.
+
+Her parti: Codex konu dosyasını yazar (`tools/etkinlik-sayfasi/<ad>.mjs`) → Claude `etkinlik-sayfasi-yap` (doluluk, hesap) +
+içerik/cevap okuması → bir pedagojik denetim (partinin hepsi birden) → `tahta-sunum-yap` → öğretmene PDF. Portala gitmez.
+
+## 3. Tahta sürümü eksik olanlar
+
+| Kâğıt | Durum |
+|---|---|
+| ZEP kâğıtları | Tahta yapılmaz (öğretmenin kararı 2026-12-02: masada çalışılıyor) |
+| Mıknatıslar kâğıdı (tahtası vardı, PDF basılmamıştı) | **Basıldı 2026-12-02** |
+| `Baski/Matematik/carpma-atolyesi`, `carpmaodev`, `problem-atolyesi-semayla-coz` | Parti 3 (tahta konu dosyası `tools/tahta-sunum/`) |
+| `Baski/Turkce/atasozudeyim` (ödev) | Parti 3 |
+
+## 4. Portala sonucu gelmeyen 43 eski etkinlik
+
+Bunlar yalnız "bitirdim" bildirimi gönderiyor; öğretmen panelinde doğru/yanlış görünmüyor. Yapılacak (her biri):
+rapor motoru v3 (`4d:answer` soru soru kayıt + `4d:activity-finished`), sabit soru kimliği, her zaman görünen
+"Bitir / karnemi gör", dosya adı DEĞİŞMEZ (kimlik). Sonra portal takip listesine `tur` + `soruSayisi` ile alınır.
+
+| Dalga | Etkinlikler | Sayı |
+|---|---|---|
+| R1 Matematik | sayilar, sayilarikarsilastirsirala, yuvarlama, yuvarlama2, oruntuler, toplama, toplama2, zihindentoplama, zihindencikarma, kayipsayilar, sayiproblemleri | 11 |
+| R2 Türkçe | essesli, essesli2, eszitanlam, gercekmecazterim, gercekmecazterim2, dogrusunuyaz, dilkoruyucusu, noktalamaisaretleri, harfhece, metninkonusu, metninbolumleri, metinmimarlari, hikayededektifi | 13 |
+| R3 Fen | madenler, madenler2, fosiller, fosiller2, dunyaninhareketleri, dunyaninhareketleri2, dunyaninhareketleri3, besinakademisi, unitedegerlendirme1 | 9 |
+| R4 Sosyal + İH + Trafik | ailetarihi, ilgiihtiyacyetenek, kendinionunyerinekoy, kurtulus, millikultur, millimucadele, cocukveyetiskinfarklar, hakozgurluksorumluluk, temelkavramlar | 9 |
+| — | `Fen/gecegunduz3d.html` (3B simülasyon, sorusu yok) | sonuç kodu almaz (karar 2026-12-02) |
+
+Dalga akışı: Codex 3–4 dosyalık gruplar hâlinde dönüştürür (brif: `docs/codex-brif-cevap-defteri.md` A/B biçimi) →
+Claude `sonuc-takip-kontrol`, `cevap-defteri-testi`, sahte portal (`portal-sonuc-testi`) → takip listesi
+(`4d-etkinlik-takibe-al`) → **öğretmen onayıyla** main + portal dalı birlikte yayın → TEST40 deneme listesine bir madde.
+
+Önerilen sıra: R1 (12. haftaya kadar), R2 (13. hafta), R3–R4 (14. hafta). Kural gereği dalga arası tek yayın.
+Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de istenebilir (karar A14: şimdilik küçültülmez).
+
+## 5. Kota düzeni
+- Uzun üretim Codex'te (ChatGPT Plus); Claude brif + araç denetimi + yayın. Aynı anda tek Codex işi.
+- Pedagojik denetçi parti başına bir kez; kâğıtlarda hesap denetimini araç yapar.
+- Her parti bitince bu belgedeki tablo güncellenir.
+
+## 6. İlerleme
+- 2026-12-02: tarama; Mıknatıslar PDF; Parti 1 Codex'e verildi; ZEP tahtaları üretildi, sonra kararla silindi
+- 2026-12-02: **Parti 1 tamam** (6 kâğıt + cevap + tahta). Codex yazdı; Claude hesapları ve içeriği okudu, doluluk için
+  5 kâğıda kısa soru ekledi (hepsi %85–98, taşma yok). Pedagojik denetçi çalıştırılmadı (portala gitmeyen kâğıt).
+  Sıradaki: Parti 2 (`docs/codex-brif-eksik-kagitlar-2.md`).
+- 2026-12-02: **Parti 2 tamam** (Sosyal 3 + Türkçe 2; kâğıt + cevap + tahta). Claude okudu, 2 dil düzeltmesi + doluluk
+  eklemeleri; hepsi %86–98, taşma yok. Sıradaki: Parti 3 (Türkçe 4 konu + elle kâğıtların tahtası).
+- 2026-12-02: **Parti 3 tamam** (Türkçe 4; kâğıt + cevap + tahta). Claude: taşmalar giderildi, şiir kısa dizelere
+  çevrildi, "Ali, eve gitti mi." sorusu netleştirildi. **15 eksik konunun hepsi kapandı.** Kalan: elle kâğıtların tahtası
+  (Çarpma Atölyesi, çarpma ödevi, problem atölyesi, atasözü-deyim ödevi) ve R1–R4 sonuç kodu dalgaları.
+  (`docs/codex-brif-eksik-kagitlar-1.md`).

@@ -53,6 +53,9 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - 2026-11-26: Etkinliklerde okul/öğretmen/öğrenci adı geçmez; açık kütüphane anonim.
 - 2026-11-30: **Her etkinlik kâğıdı ve ev ödevinin tahta sürümü de hazırlanır:** kâğıt dağıtılırken tahtada bölüm bölüm, cevaplar tek tek açılır (`tools/tahta-sunum-yap.mjs`; çok adımlı matematik problemlerinde Anla → Planla → Çöz → Kontrol et düzeni). Çıktı `Baski/tahta/`.
 - 2026-12-02: **Değerlendirmelerin (sınavların) de tahta sürümü yapılır.** `Baski/tahta/` **ders ders** düzenlenir: `<Ders>/<Başlık> (<tür>).html` (tür: etkinlik, ödev, değerlendirme, ödev çözümü, çıkış kartı), günün sorusu `Günün Sorusu/` klasöründe; kökte yalnız sınıf listesi.
+- 2026-12-02: **ZEP kâğıtlarının tahta sürümü yapılmaz** (masada çalışılıyor).
+- 2026-12-02: İnsan Hakları ve Trafik için **etkinlik kâğıdı da yapılmaz** (mevcut "Hak ihlali" kâğıdı kalır).
+- 2026-12-02: `Fen/gecegunduz3d.html` (3B canlandırma, sorusu yok) **sonuç kodu almaz**; "bitirdim" bildirimiyle kalır.
 
 **Portal, veri, KVKK**
 - 2026-11-10: Öğrenci 6 haneli kodla girer; EKR1/kod kopyalama yolu yok.
@@ -83,11 +86,18 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   — 2026-11-29: Codex yazdı; Claude denetledi (sonuc-takip-kontrol: cevap defteri YOK kalmadı; sahte portalda 12/12 "2 kayıtlı soru kilitli";
   portal-sonuc-testi 47/47). Soru sayıları takip listesinde. **Hazır, TEST40 ile denenmedi** → T7.
 
+- [ ] (2026-12-02, öğretmen istedi) Eksik kâğıt/tahta + 43 eski etkinliğe sonuç kodu: plan `docs/HAZIRLAMA-PLANI-2026-12-02.md`
+  (15 kâğıt 3 partide; R1–R4 dönüşüm dalgaları). Parti 1 (Fen 3 + Mat 3) , Parti 2 (Sosyal 3 + Türkçe 2) ve Parti 3 (Türkçe 4) basıldı + tahta, 2026-12-02 — 15 konu kapandı.
+  Kalan: elle kâğıtların tahtası, R1–R4 sonuç kodu dalgaları.
+
 - [ ] (2026-11-30, öğretmen istedi; **11 Aralık sonrası**) "📊 Aylık Portal Karnem": öğrenci ve veli portal kullanımını ve
   doğruluğu kendi kodlarıyla görür. Plan: `docs/plan-aylik-portal-karnesi.md` (KVKK 3 soru: evet/evet/ders yılı sonu).
   Kararlar tamam: doğruluk yüzde + söz; öğretmen notu yok. Yapıma hazır.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T10. (2026-12-02, yayında) 12. hafta etkinlikleri: "Bu Haftanın Etkinlikleri"nden Matematik "Uzay Kargo: Çarp ve Tahmin Et"i
+  açın → 2 soru → "Portala Dön" → yeniden açın (2 soru kilitli mi?) → "Bitir / karnemi gör" → `ETKINLIK_SONUCLARI`'nda satır var mı?
+  Sosyal "Çevre Kâşifleri" ve İnsan Hakları "Saygı Yolu" ders listesinde görünüyor mu? Sahte portalda 51 açılış testi geçti.
 - [ ] T7. (2026-11-29) Eski 12 etkinlikte cevap defteri: ör. Türkçe "İkileme Dedektifi"nde 2 soru cevaplayın → "Portala Dön" → yeniden açın:
   "Daha önce 2 soruyu cevaplamışsın" yazıyor, o 2 soru kilitli mi? Sonra "Bitir / karnemi gör" → panelde "Yarım (2/20)" görünüyor mu?
 - [x] T8. (2026-11-29 TAMAM: Claude canlıda TEST40 ile denedi, öğretmen giriş yaptı — Çocuk Yaşantıları 1 cevap → "Yarım kaldı"; Cümle Kasabası girişte
