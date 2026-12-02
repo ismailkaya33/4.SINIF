@@ -108,7 +108,13 @@ node tools/gorsel-uret.mjs --istem <istem.txt> --cikti Baski/<Ders>/<konu>-boyam
 `--modeller` ile güncel görsel modeli bulunur, `--model` ile verilir. Yedek: `--saglayici openai` (`OPENAI_API_KEY`).
 Çıktı resmi Claude açıp (Read) bölüm 3'teki gibi kontrol eder.
 
-**Çizim tarzı = KARİKATÜR (öğretmenin kararı, 2026-11-21; 2026-11-12'deki "olgun, karakter yok" kuralının yerine):**
+**Çizim tarzı = MİNİMALİST ÇİZİM (öğretmenin kararı, 2026-12-03; aşağıdaki karikatür kuralının yerine):** sade çizgi,
+beyaz zemin, az ve büyük öğe, arka plan yok ya da çok az, dikkat çeken tek bir fikir; renk yalnız bilgi taşıyorsa.
+Şema ve nesne görselleri önce **kodla** (4.3, sketchnote; örnek `tools/sketchnote/notlar/fen-miknatislar.js`); ChatGPT yalnız kodla
+anlatılamayan sahnede. ChatGPT istemindeki tarz cümlesi: "Tarz: minimalist el çizimi; beyaz zemin, net siyah çizgi, az sayıda
+büyük öğe, arka plan ve süs yok; [renk gerekiyorsa yalnız şu öğe:] …; etkileyici ve sade, kalabalık değil; yazı/harf/sayı yok."
+Eski kural (yalnız geçmiş çizimler için):
+**~~Çizim tarzı = KARİKATÜR~~ (öğretmenin kararı, 2026-11-21; 2026-11-12'deki "olgun, karakter yok" kuralının yerine):**
 ChatGPT'ye çizdirilen her sahne/nesne resmi (kes-yapıştır görseli, poster, resimli kâğıt) **renkli karikatür** tarzında
 olur. İstemdeki tarz cümlesi (not dosyalarında `ORTAK`): "Tarz: renkli karikatür tarzı (çocuk dergisindeki esprili
 karikatürler gibi); karakterlerin yüz ifadeleri abartılı ve canlı, başları ve elleri biraz büyük, pozları hareketli ve

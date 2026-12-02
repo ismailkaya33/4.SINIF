@@ -45,7 +45,8 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - 2026-11-13: Sorular kolay olmasın: kazanımın üst sınırı, çok adımlı, tersine çalışma, hata bulma; en kolayı da iki adımlı.
 - 2026-11-13: Büyük eski dosyalar şimdilik küçültülmez; yeni etkinlik < 500 KB.
 - 2026-11-13: Kavram haritası/şema kodla çizilir (`sketchnote-yap.mjs`), ChatGPT'ye değil.
-- 2026-11-14: Resmi ChatGPT çizer (yedek Gemini web), Claude indirir. 2026-11-21: tarz karikatür; kes-yapıştır varsayılan siyah-beyaz.
+- 2026-11-14: Resmi ChatGPT çizer (yedek Gemini web), Claude indirir. ~~2026-11-21: tarz karikatür~~; kes-yapıştır varsayılan siyah-beyaz.
+- 2026-12-03: **Çizim tarzı: minimalist ama etkileyici çizim** (kalabalık, her yeri boyalı renkli karikatür değil): sade çizgi, beyaz zemin, az ve büyük öğe, arka plan yok ya da çok az; renk yalnız bilgi taşıyorsa (ör. mıknatısın kırmızı-mavi uçları). Şema/nesne çizimleri önce kodla (sketchnote) yapılır; ChatGPT yalnız kodla anlatılamayan sahnede, aynı sade tarzla.
 - 2026-11-20: İnsan Hakları ve Trafik için defter notu yok.
 - 2026-11-21: Her defter notu konusuna 2 sayfa A4 etkinlik sayfası + cevap anahtarı; sayfa dolu, satır arası sıkı.
 - 2026-11-22: Tahta sorularında gerçek öğrenci adı (yalnız ad) + okul no, yalnız `Baski/` altında, olumlu rolde.

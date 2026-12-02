@@ -1,8 +1,39 @@
 // Fen — Mıknatıslar: 4 alt konu (öğretmen seçti 2026-11-13; kazanım kodları doğrulanmalı).
-// Görsel 3, 5, 8 kodla (şema); 1, 2, 4, 6, 7 ChatGPT (resim yuvası). Resimler: Baski/Fen/resimler/ (GitHub'a gitmez).
+// 8 görselin hepsi kodla, sade çizgi tarzında (öğretmenin kararı 2026-12-03: kalabalık renkli karikatür yerine minimalist
+// ama etkileyici çizim). Renk yalnız mıknatısın kırmızı (N) – mavi (S) uçlarında; bilgi taşıdığı için.
 // Bilgi kontrolü: anahtarların çoğu pirinçtir (çekilmez) → örnek olarak kullanılmadı; alüminyum kutu, bakır, altın çekilmez;
 // mıknatıs etkisi kâğıt/cam/su/plastikten geçer; çekim kutuplarda en güçlü.
-const ORTAK = ' Yatay 3:2. Tarz: renkli karikatür tarzı (çocuk dergisindeki esprili karikatürler gibi); karakterlerin yüz ifadeleri abartılı ve canlı, başları ve elleri biraz büyük, pozları hareketli ve neşeli; canlı doygun renkler, yumuşak gölge, orta kalınlıkta koyu kontur, sade açık arka plan; 10–13 yaş için eğlenceli ama özenli. Boyama sayfası gibi renksiz olmasın; bilinen bir çizgi film karakterine ya da stüdyo tarzına benzemesin; kimseyle alay eden ya da korkutucu öğe olmasın. Resimde hiçbir yazı, harf (mıknatıs üzerinde N ve S harfleri dahil), sayı ya da ok olmasın; mıknatısın iki ucu kırmızı ve mavi renkle ayrılsın. Alt kenarda yazı için sade boşluk bırak.';
+
+// --- ortak küçük çizimler (S = çizim bağlamı) ---
+function cubukMiknatis(S, x, y, w, h) {   // sol yarı N (kırmızı), sağ yarı S (mavi)
+  const { rc, o, ekle, yazi } = S, R = Sketchnote.R;
+  ekle(rc.rectangle(x, y, w / 2, h, o({ fill: S.r(R.kirmizi), fillStyle: 'hachure', hachureGap: 5, strokeWidth: 2.4 })));
+  ekle(rc.rectangle(x + w / 2, y, w / 2, h, o({ fill: S.r(R.mavi), fillStyle: 'hachure', hachureGap: 5, strokeWidth: 2.4 })));
+  yazi(x + w / 4, y + h / 2 + 8, 'N', 22, { class: 'kalin', 'text-anchor': 'middle' });
+  yazi(x + 3 * w / 4, y + h / 2 + 8, 'S', 22, { class: 'kalin', 'text-anchor': 'middle' });
+}
+function atas(S, x, y, aci = 0, k = 1) {   // dikey ataş; (x, y) üst uç
+  const { rc, o, ekle } = S;
+  const d = `M ${x} ${y} l 0 ${22 * k} a ${4.5 * k} ${4.5 * k} 0 0 0 ${9 * k} 0 l 0 ${-24 * k} a ${3.5 * k} ${3.5 * k} 0 0 0 ${-6.5 * k} 0 l 0 ${18 * k}`;
+  const g = rc.path(d, o({ strokeWidth: 1.6, roughness: 0.5 }));
+  if (aci) g.setAttribute('transform', `rotate(${aci} ${x} ${y})`);
+  ekle(g);
+}
+function igne(S, x, y, aci = 0) {          // toplu iğne
+  const { rc, o, ekle } = S;
+  const g1 = rc.line(x, y + 6, x, y + 44, o({ strokeWidth: 1.8, roughness: 0.4 }));   // başı mıknatısa değer
+  const g2 = rc.circle(x, y + 5, 10, o({ fill: '#111', fillStyle: 'solid', strokeWidth: 1 }));
+  for (const g of [g1, g2]) { if (aci) g.setAttribute('transform', `rotate(${aci} ${x} ${y})`); ekle(g); }
+}
+function civi(S, x, y, aci = 0) {          // demir çivi: üstte baş
+  const { rc, o, ekle } = S;
+  const g1 = rc.line(x - 8, y + 1, x + 8, y + 1, o({ strokeWidth: 3.4, roughness: 0.3 }));
+  const g2 = rc.path(`M ${x} ${y} L ${x} ${y + 44} L ${x + 1.5} ${y + 52}`, o({ strokeWidth: 2.8, roughness: 0.4 }));
+  for (const g of [g1, g2]) { if (aci) g.setAttribute('transform', `rotate(${aci} ${x} ${y})`); ekle(g); }
+}
+function etiket(S, t, boy = 20) {
+  S.yazi(255, 338, t, boy, { class: 'kalin', 'text-anchor': 'middle', fill: S.m(Sketchnote.R.lacivert) });
+}
 
 Sketchnote.defterNotu({
   baslik: 'MIKNATISLAR',
@@ -35,12 +66,44 @@ Sketchnote.defterNotu({
   ],
 
   gorseller: [
-    { ad: 'Mıknatısın çektikleri', resim: 'Baski/Fen/resimler/miknatis-1-ceker.png',
-      istem: 'Bir görsel oluştur: Masanın üzerinde bir el, kırmızı-mavi bir çubuk mıknatısı tutuyor; mıknatısın uçlarına ataşlar, toplu iğneler ve küçük demir çiviler yapışmış, bir kısmı havada asılı duruyor.' + ORTAK,
-      etiketler: [{ x: 255, y: 336, t: 'ÇEKER: ataş, toplu iğne, demir çivi', boy: 21, renk: '#2a9d8f' }] },
-    { ad: 'Mıknatısın çekmedikleri', resim: 'Baski/Fen/resimler/miknatis-2-cekmez.png',
-      istem: 'Bir görsel oluştur: Masanın üzerinde kırmızı-mavi bir çubuk mıknatıs ve hemen yanında, ona yapışmadan duran tahta kurşun kalem, plastik silgi, cam bilye, kâğıt parçası, paket lastiği ve gümüş renkli alüminyum içecek kutusu.' + ORTAK,
-      etiketler: [{ x: 255, y: 336, t: 'ÇEKMEZ: tahta, plastik, cam, kâğıt, alüminyum', boy: 20 }] },
+    // 1 — Çektikleri: havada tutulan mıknatısın altında asılı ataş, iğne, çivi
+    { ad: 'Mıknatısın çektikleri', ciz(S) {
+      const { rc, o, ekle, yazi } = S, R = Sketchnote.R;
+      yazi(255, 36, 'Mıknatıs ÇEKER', 26, { class: 'kalin', 'text-anchor': 'middle', fill: S.m(R.yesil) });
+      cubukMiknatis(S, 95, 62, 320, 58);
+      // sol uç (N): üç ataşlık zincir ve çivi
+      atas(S, 112, 120, 0, 1.5); atas(S, 113, 158, 5, 1.5); atas(S, 115, 196, -4, 1.5);
+      civi(S, 160, 121, -6);
+      // sağ uç (S): toplu iğneler ve çivi (hepsi mıknatısa değiyor)
+      igne(S, 362, 120, -10); igne(S, 380, 120, 4); igne(S, 398, 120, 14); civi(S, 340, 121, 5);
+      yazi(135, 290, 'ataş zinciri', 19, { class: 'kalin', 'text-anchor': 'middle' });
+      yazi(255, 200, 'demir çivi', 19, { class: 'kalin', 'text-anchor': 'middle' });
+      S.ok([[214, 192], [190, 180], [172, 166]], S.m(R.lacivert)); S.ok([[296, 192], [318, 186], [334, 190]], S.m(R.lacivert));
+      yazi(380, 290, 'toplu iğne', 19, { class: 'kalin', 'text-anchor': 'middle' });
+      etiket(S, 'Demir, nikel, kobalt içeren cisimleri çeker');
+    } },
+    // 2 — Çekmedikleri: mıknatısın yanında yapışmadan duran nesneler
+    { ad: 'Mıknatısın çekmedikleri', ciz(S) {
+      const { rc, o, ekle, yazi } = S, R = Sketchnote.R;
+      yazi(255, 36, 'Mıknatıs ÇEKMEZ', 26, { class: 'kalin', 'text-anchor': 'middle', fill: S.m(R.kirmizi) });
+      // mıknatıs ortada; çevresinde çekmediği nesneler, aralarında kırmızı çarpı
+      cubukMiknatis(S, 195, 150, 120, 46);
+      const lbl = (x, y, t) => yazi(x, y, t, 18, { class: 'kalin', 'text-anchor': 'middle' });
+      const carpi = (x, y) => { ekle(rc.line(x - 7, y - 7, x + 7, y + 7, o({ strokeWidth: 2.4, stroke: S.r(R.kirmizi) }))); ekle(rc.line(x + 7, y - 7, x - 7, y + 7, o({ strokeWidth: 2.4, stroke: S.r(R.kirmizi) }))); };
+      // sol üst: kurşun kalem (tahta)
+      ekle(rc.path('M 40 92 L 140 92 L 158 82 L 140 72 L 40 72 Z', o({ strokeWidth: 2.2 }))); ekle(rc.line(140, 72, 140, 92, o({ strokeWidth: 1.4 })));
+      lbl(98, 118, 'tahta kalem'); carpi(176, 128);
+      // sol alt: silgi (plastik)
+      ekle(rc.rectangle(70, 214, 62, 36, o({ strokeWidth: 2.2 }))); lbl(101, 274, 'plastik silgi'); carpi(168, 222);
+      // sağ üst: alüminyum kutu
+      ekle(rc.rectangle(392, 52, 52, 80, o({ strokeWidth: 2.2 }))); ekle(rc.ellipse(418, 52, 52, 14, o({ strokeWidth: 1.6 })));
+      lbl(418, 154, 'alüminyum kutu'); carpi(344, 136);
+      // sağ alt: cam bilye ve kâğıt
+      ekle(rc.circle(372, 238, 40, o({ strokeWidth: 2.2 }))); ekle(rc.arc(372, 238, 22, 22, Math.PI, Math.PI * 1.5, false, o({ strokeWidth: 1.4 })));
+      lbl(372, 282, 'cam bilye'); carpi(338, 214);
+      ekle(rc.path('M 440 260 L 440 206 L 474 206 L 486 218 L 486 260 Z', o({ strokeWidth: 2 }))); lbl(463, 282, 'kâğıt');
+      etiket(S, 'Tahta, plastik, cam, kâğıt ve alüminyumu çekmez');
+    } },
     // 3 — Kutupların etkileşimi (kodla)
     { ad: 'Kutuplar: iter mi, çeker mi?', ciz(S) {
       const { rc, o, ekle, yazi, ok } = S, R = Sketchnote.R;
@@ -66,9 +129,24 @@ Sketchnote.defterNotu({
       satir(244, 'S', 'N', 'İTER', false);
       yazi(255, 340, 'N: kuzey kutbu (kırmızı)  •  S: güney kutbu (mavi)', 18, { 'text-anchor': 'middle', fill: S.m(R.lacivert) });
     } },
-    { ad: 'Çekim kutuplarda güçlü', resim: 'Baski/Fen/resimler/miknatis-4-kutuplar.png',
-      istem: 'Bir görsel oluştur: Kırmızı-mavi bir çubuk mıknatıs, bir ataş yığınına batırılıp yukarı kaldırılmış; ataşlar mıknatısın iki ucunda salkım gibi toplanmış, mıknatısın ortasında neredeyse hiç ataş yok. Mıknatıs yatay, resmin ortasında.' + ORTAK,
-      etiketler: [{ x: 255, y: 336, t: 'Çekim kutuplarda en güçlü, ortada en zayıf', boy: 20 }] },
+    // 4 — Çekim kutuplarda güçlü: uçlarda ataş salkımı, ortada boş
+    { ad: 'Çekim kutuplarda güçlü', ciz(S) {
+      const { rc, o, ekle, yazi } = S, R = Sketchnote.R;
+      cubukMiknatis(S, 105, 120, 300, 50);
+      // sol uç salkımı
+      [[110, 170, 0], [122, 170, 12], [100, 172, -14], [114, 196, 8], [128, 198, -6], [104, 222, 4], [118, 226, 15],
+       [112, 92, 180], [126, 94, 168], [98, 96, 192]].forEach(([x, y, a]) => atas(S, x, y, a, 0.9));
+      // sağ uç salkımı
+      [[392, 170, 0], [404, 170, -12], [380, 172, 14], [396, 196, -8], [384, 198, 6], [404, 222, -4], [390, 226, -15],
+       [396, 92, 180], [410, 94, 192], [382, 96, 168]].forEach(([x, y, a]) => atas(S, x, y, a, 0.9));
+      // ortada tek ataş bile yok → kesik çizgili boş alan
+      ekle(rc.rectangle(205, 184, 100, 46, o({ strokeWidth: 1.4, strokeLineDash: [5, 5], roughness: 0.6 })));
+      yazi(255, 214, 'boş', 19, { 'text-anchor': 'middle', fill: S.m(R.lacivert) });
+      yazi(112, 290, 'güçlü', 21, { class: 'kalin', 'text-anchor': 'middle', fill: S.m(R.yesil) });
+      yazi(398, 290, 'güçlü', 21, { class: 'kalin', 'text-anchor': 'middle', fill: S.m(R.yesil) });
+      yazi(255, 290, 'zayıf', 21, { class: 'kalin', 'text-anchor': 'middle', fill: S.m(R.kirmizi) });
+      etiket(S, 'Çekim kutuplarda en güçlü, ortada en zayıf');
+    } },
     // 5 — Mıknatıs şekilleri (kodla)
     { ad: 'Mıknatıs şekilleri', ciz(S) {
       const { rc, o, ekle, yazi } = S, R = Sketchnote.R;
@@ -91,12 +169,53 @@ Sketchnote.defterNotu({
       ekle(rc.path('M 295 282 A 55 20 0 0 0 405 282', o({ fill: S.r(R.mavi), fillStyle: 'hachure', hachureGap: 6 })));
       yazi(350, 340, 'disk', 22, { class: 'kalin', 'text-anchor': 'middle', fill: S.m(R.kirmizi) });
     } },
-    { ad: 'Etki kartondan geçer', resim: 'Baski/Fen/resimler/miknatis-6-aradan.png',
-      istem: 'Bir görsel oluştur: Bir çocuk bir eliyle, üzerine labirent çizilmiş bir kartonu yatay tutuyor; öteki eliyle kartonun altında küçük bir mıknatısı gezdiriyor, kartonun üstündeki ataş labirentin yolunda ilerliyor. Kartonun altı ve üstü yandan bakınca birlikte görünsün.' + ORTAK,
-      etiketler: [{ x: 255, y: 336, t: 'Mıknatısın etkisi kartonun içinden geçer', boy: 21 }] },
-    { ad: 'Mıknatıslı vinç', resim: 'Baski/Fen/resimler/miknatis-7-vinc.png',
-      istem: 'Bir görsel oluştur: Bir hurdalıkta, vincin ucundaki büyük yuvarlak mıknatıs, yerdeki karışık hurda yığınından demir parçalarını kaldırıyor; yerde tahta ve plastik atıklar kalıyor. Gündüz, sade gökyüzü.' + ORTAK,
-      etiketler: [{ x: 255, y: 336, t: 'Mıknatıslı vinç demir parçalarını ayırır', boy: 21 }] },
+    // 6 — Etki kartondan geçer: yandan kesit; üstte ataş, altta mıknatıs birlikte ilerler
+    { ad: 'Etki kartondan geçer', ciz(S) {
+      const { rc, o, ekle, yazi, ok } = S, R = Sketchnote.R;
+      yazi(255, 36, 'Yandan bakış', 22, { class: 'kalin', 'text-anchor': 'middle', fill: S.m(R.lacivert) });
+      ekle(rc.rectangle(30, 160, 450, 14, o({ fill: S.r('#d9b98c'), fillStyle: 'hachure', hachureGap: 6, strokeWidth: 2.4 })));
+      yazi(478, 150, 'karton', 19, { class: 'kalin', 'text-anchor': 'end' });
+      // eski konum (kesik çizgili)
+      ekle(rc.rectangle(92, 132, 60, 22, o({ strokeWidth: 1.2, strokeLineDash: [4, 4] })));
+      ekle(rc.rectangle(92, 180, 64, 40, o({ strokeWidth: 1.2, strokeLineDash: [4, 4] })));
+      // ataş (yatay, büyük) kartonun üstünde
+      ekle(rc.path('M 292 154 l 54 0 a 8 8 0 0 0 0 -16 l -58 0 a 6 6 0 0 0 0 12 l 48 0', o({ strokeWidth: 2.2, roughness: 0.5 })));
+      yazi(318, 122, 'ataş', 20, { class: 'kalin', 'text-anchor': 'middle' });
+      // mıknatıs kartonun altında
+      ekle(rc.rectangle(286, 180, 32, 40, o({ fill: S.r(R.kirmizi), fillStyle: 'hachure', hachureGap: 4, strokeWidth: 2.2 })));
+      ekle(rc.rectangle(318, 180, 32, 40, o({ fill: S.r(R.mavi), fillStyle: 'hachure', hachureGap: 4, strokeWidth: 2.2 })));
+      yazi(318, 244, 'mıknatıs', 20, { class: 'kalin', 'text-anchor': 'middle' });
+      // birlikte hareket okları
+      ok([[150, 100], [210, 98], [270, 100]], S.m(R.yesil));
+      ok([[150, 262], [210, 264], [270, 262]], S.m(R.yesil));
+      // etkinin geçtiğini gösteren kesik çizgiler
+      for (const x of [300, 318, 336]) ekle(rc.line(x, 178, x, 158, o({ strokeWidth: 1.4, strokeLineDash: [3, 3], stroke: S.r(R.mavi) })));
+      etiket(S, 'Mıknatısın etkisi kartonun içinden geçer');
+    } },
+    // 7 — Mıknatıslı vinç: demirler yukarı, tahta ve plastik yerde
+    { ad: 'Mıknatıslı vinç', ciz(S) {
+      const { rc, o, ekle, yazi } = S, R = Sketchnote.R;
+      // vinç
+      ekle(rc.line(70, 300, 70, 50, o({ strokeWidth: 4 }))); ekle(rc.line(70, 54, 330, 54, o({ strokeWidth: 4 })));
+      ekle(rc.line(70, 110, 130, 54, o({ strokeWidth: 2 }))); ekle(rc.rectangle(40, 270, 60, 30, o({ strokeWidth: 2.4 })));
+      ekle(rc.line(300, 54, 300, 120, o({ strokeWidth: 1.6 })));
+      // yuvarlak mıknatıs (disk)
+      ekle(rc.ellipse(300, 132, 90, 26, o({ fill: S.r(R.kirmizi), fillStyle: 'hachure', hachureGap: 5, strokeWidth: 2.4 })));
+      ekle(rc.path('M 255 132 L 255 146 A 45 13 0 0 0 345 146 L 345 132', o({ fill: S.r(R.mavi), fillStyle: 'hachure', hachureGap: 5, strokeWidth: 2.4 })));
+      // yapışan demir parçalar
+      [[272, 160, 18, 8], [296, 162, 22, 9], [322, 159, 14, 12]].forEach(([x, y, w, h]) => ekle(rc.rectangle(x, y, w, h, o({ fill: '#111', fillStyle: 'cross-hatch', hachureGap: 3, strokeWidth: 1.6 }))));
+      // yükselen demir (hareket çizgili)
+      ekle(rc.rectangle(292, 214, 18, 9, o({ fill: '#111', fillStyle: 'cross-hatch', hachureGap: 3, strokeWidth: 1.6 })));
+      for (const x of [294, 301, 308]) ekle(rc.line(x, 230, x, 244, o({ strokeWidth: 1.2 })));
+      yazi(380, 200, 'demir', 19, { class: 'kalin', fill: S.m(R.yesil) });
+      // yerde kalanlar
+      ekle(rc.line(150, 300, 490, 300, o({ strokeWidth: 2.4 })));
+      ekle(rc.rectangle(200, 282, 70, 14, o({ strokeWidth: 2 }))); ekle(rc.line(208, 289, 262, 289, o({ strokeWidth: 1 })));
+      yazi(235, 276, 'tahta', 17, { 'text-anchor': 'middle' });
+      ekle(rc.path('M 400 298 L 400 270 Q 400 262 408 260 L 408 252 L 418 252 L 418 260 Q 426 262 426 270 L 426 298 Z', o({ strokeWidth: 2 })));
+      yazi(413, 244, 'plastik', 17, { 'text-anchor': 'middle' });
+      etiket(S, 'Mıknatıslı vinç demir parçalarını ayırır');
+    } },
     // 8 — Kullanım alanları (kodla)
     { ad: 'Mıknatıs nerede kullanılır?', ciz(S) {
       const { rc, o, ekle, yazi, ok, genislik } = S, R = Sketchnote.R, SARI = Sketchnote.SARI, MAVI = Sketchnote.MAVI;
