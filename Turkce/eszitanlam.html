@@ -76,6 +76,97 @@ pre{white-space:pre-wrap;background:var(--chip);border-radius:10px;padding:12px;
 <body>
 <div id="app"></div>
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
 const DATA=(function(){
 const L='abcd';
 function M(id,p,c,w,e){return{id,type:'mc',prompt:p,opts:[c,...w].map((t,i)=>({id:L[i],t})),correct:'a',explain:e};}
@@ -119,14 +210,19 @@ function freshState(){
     pool: d.type==='classify'?shuffle(d.items.map(i=>i.id)):null,
     placed: d.type==='classify'?{}:null, selItem:null}))};
 }
+const book=createResultBook('tur-es-zit-anlam',DATA.filter(d=>d.type!=='reflect').map(d=>'anlam-'+d.id));
+function restoreProgress(){ST.tasks.forEach((t,i)=>{const a=book.get('anlam-'+DATA[i].id);if(a){t.status=a.correct?'correct':a.answer==='Geçildi'?'skipped':'wrong';t.firstTry=a.firstTry;t.savedAnswer=a.answer;}});if(!ST.started)return;const i=DATA.findIndex(d=>d.type!=='reflect'&&!book.has('anlam-'+d.id));ST.idx=i<0?DATA.length:i;render();}
+function finishActivity(){const a=book.end();if(!a)return;ST.started=true;ST.start=ST.start||Date.now();ST.end=Date.now();ST.idx=DATA.length;render();}
+book.configure(restoreProgress,finishActivity);
 ST=freshState();
 function T(i){return ST.tasks[i];}
 function D(i){return DATA[i];}
 function el(html){const d=document.createElement('div');d.innerHTML=html;return d;}
 function render(){
+ if(ST.started&&ST.idx<DATA.length){const t=T(ST.idx),d=D(ST.idx);if(d.type!=='reflect'&&t.status==='correct'&&!book.has('anlam-'+d.id))book.save('anlam-'+d.id,true,t.firstTry===true,d.type==='mc'?d.opts.find(o=>o.id===t.answer)?.t:d.type==='tf'?(t.answer==='true'?'Doğru':'Yanlış'):'Eşleştirme/sınıflandırma tamamlandı');}
  const app=document.getElementById('app');
  if(!ST.started){app.innerHTML=intro();bind();return;}
- if(ST.idx>=DATA.length){app.innerHTML=report();bind();return;}
+ if(ST.idx>=DATA.length){book.end();app.innerHTML=report();bind();return;}
  app.innerHTML=taskView();bind();
 }
 function intro(){
@@ -145,6 +241,7 @@ function progressBar(){
 }
 function taskView(){
  const d=D(ST.idx),t=T(ST.idx);
+ if(book.has('anlam-'+d.id)||book.finished){const a=book.get('anlam-'+d.id);return progressBar()+'<div class="card"><p>'+d.prompt+'</p><p>'+ (a?'Kayıtlı cevap: '+a.answer+' · Kilitli':'Bu soru henüz cevaplanmadı.')+'</p></div><button class="navbtn primary" id="nextBtn">Sonraki →</button>'; }
  let body='';
  if(d.type==='mc') body=mcView(d,t);
  else if(d.type==='tf') body=tfView(d,t);
@@ -223,7 +320,7 @@ function report(){
  const dur=ST.end-ST.start; const mm=Math.floor(dur/60000),ss=Math.floor((dur%60000)/1000);
  const wrongList=ST.tasks.map((t,i)=>({t,d:D(i)})).filter(x=>x.d.type!=='reflect'&&x.t.status!=='correct');
  const reflects=ST.tasks.map((t,i)=>({t,d:D(i)})).filter(x=>x.d.type==='reflect');
- const reviewHtml=wrongList.length?wrongList.map(x=>`<div class="reviewitem"><b>${x.t.status==='skipped'?'Geçildi':'Yanlış kaldı'}:</b> ${x.d.prompt}${x.d.explain?` — <i>${x.d.explain}</i>`:''}</div>`).join(''):'<div class="sub">Yanlış kalan veya geçilen görev yok.</div>';
+ const reviewHtml=wrongList.length?wrongList.map(x=>`<div class="reviewitem"><b>${x.t.status==='skipped'?'Geçildi':'Yanlış kaldı'}:</b> ${x.d.prompt}${x.t.status==='pending'||x.t.status==='retry'?' — Henüz cevaplanmadı; yeniden açınca devam edebilirsin.':x.d.explain?` — <i>${x.d.explain}</i>`:''}</div>`).join(''):'<div class="sub">Yanlış kalan veya geçilen görev yok.</div>';
  const reflectHtml=reflects.map(x=>`<div class="reviewitem"><b>${x.d.prompt}</b><br>${x.t.text.trim()||'(boş bırakıldı)'}</div>`).join('');
  const reflectSection = reflects.length ? `<h3>Yansıtma Cevapların</h3>${reflectHtml}` : '';
  const reflectSummary = reflects.length ? `\n\nYansıtma cevapları:\n${reflects.map(x=>`- ${x.d.prompt}\n  ${x.t.text.trim()||'(boş)'}`).join('\n')}` : '';
@@ -241,8 +338,8 @@ function report(){
   ${reflectSection}
   <h3>Yanlış / Geçilen Görevleri İncele</h3>
   ${reviewHtml}
-  <h3>Öğretmenine Gönder</h3>
-  <div class="sub">Aşağıdaki metni kopyala ve WhatsApp'tan öğretmenine gönder.</div>
+  <h3>Çalışma özeti</h3>
+  <div class="sub">${window.parent!==window?'Sonuçların portal üzerinden öğretmenine iletilir.':'Bu özet yalnız bu cihazda gösterilir.'}</div>
   <pre id="summaryText">${summary}</pre>
   <div class="nav"><button class="navbtn" id="copyBtn">Panoya Kopyala</button><button class="navbtn primary" id="replayBtn">Baştan Başla</button></div>
  </div>`;
@@ -251,16 +348,16 @@ function bind(){
  const startBtn=document.getElementById('startBtn');
  if(startBtn) startBtn.onclick=()=>{
    const v=document.getElementById('nameInput').value.trim();
-   ST.name=v; ST.started=true; ST.start=Date.now(); render();
+   ST.name=v; ST.started=true; ST.start=Date.now(); restoreProgress();
  };
  const prevBtn=document.getElementById('prevBtn');
  if(prevBtn) prevBtn.onclick=()=>{ if(ST.idx>0){ST.idx--; render();} };
  const nextBtn=document.getElementById('nextBtn');
  if(nextBtn) nextBtn.onclick=()=>{ ST.idx++; if(ST.idx>=DATA.length) ST.end=Date.now(); render(); };
  const skipBtn=document.getElementById('skipBtn');
- if(skipBtn) skipBtn.onclick=()=>{ const t=T(ST.idx); t.status='skipped'; t.skipped=true; ST.idx++; if(ST.idx>=DATA.length) ST.end=Date.now(); render(); };
+ if(skipBtn) skipBtn.onclick=()=>{ const t=T(ST.idx);if(!book.ready||book.finished||book.has('anlam-'+D(ST.idx).id))return;book.save('anlam-'+D(ST.idx).id,false,false,'Geçildi');t.status='skipped'; t.skipped=true; ST.idx++; if(ST.idx>=DATA.length) ST.end=Date.now(); render(); };
  document.querySelectorAll('button[data-opt]').forEach(b=>b.onclick=()=>{
-  const d=D(ST.idx),t=T(ST.idx); if(t.status==='correct') return;
+  const d=D(ST.idx),t=T(ST.idx); if(!book.ready||book.finished||book.has('anlam-'+d.id)||t.status==='correct') return;
   const val=b.getAttribute('data-opt'); t.answer=val; t.attempts++;
   const isCorrect = d.type==='tf' ? ((val==='true')===d.correct) : (val===d.correct);
   if(isCorrect){ t.status='correct'; if(t.firstTry===null) t.firstTry=true; }
@@ -268,10 +365,10 @@ function bind(){
   render();
  });
  document.querySelectorAll('button[data-l]').forEach(b=>b.onclick=()=>{
-  const t=T(ST.idx); const id=b.getAttribute('data-l'); if(t.matched.has(id)) return; t.sel=id; render();
+  const t=T(ST.idx);if(!book.ready||book.finished||book.has('anlam-'+D(ST.idx).id))return;const id=b.getAttribute('data-l'); if(t.matched.has(id)) return; t.sel=id; render();
  });
  document.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>{
-  const t=T(ST.idx); const id=b.getAttribute('data-r'); if(t.matched.has(id)||!t.sel) return;
+  const t=T(ST.idx);if(!book.ready||book.finished||book.has('anlam-'+D(ST.idx).id))return;const id=b.getAttribute('data-r'); if(t.matched.has(id)||!t.sel) return;
   t.attempts++;
   if(t.sel===id){ t.matched.add(id); t.sel=null; t.lastWrong=false;
     if(t.matched.size===D(ST.idx).pairs.length){ t.status='correct'; t.firstTry=t.wrong===0; }
@@ -279,10 +376,10 @@ function bind(){
   render();
  });
  document.querySelectorAll('button[data-item]').forEach(b=>b.onclick=()=>{
-  const t=T(ST.idx); t.selItem=b.getAttribute('data-item'); render();
+  const t=T(ST.idx);if(!book.ready||book.finished||book.has('anlam-'+D(ST.idx).id))return;t.selItem=b.getAttribute('data-item'); render();
  });
  document.querySelectorAll('.catbtn').forEach(b=>b.onclick=()=>{
-  const d=D(ST.idx),t=T(ST.idx); if(!t.selItem) return;
+  const d=D(ST.idx),t=T(ST.idx);if(!book.ready||book.finished||book.has('anlam-'+d.id)||!t.selItem)return;
   const cat=b.getAttribute('data-cat'); const item=d.items.find(i=>i.id===t.selItem);
   t.attempts++;
   if(item.cat===cat){
@@ -300,7 +397,7 @@ function bind(){
    navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{copyBtn.textContent='Kopyalandı ✓';}).catch(()=>{});
  };
  const replayBtn=document.getElementById('replayBtn');
- if(replayBtn) replayBtn.onclick=()=>{ ST=freshState(); render(); };
+ if(replayBtn) replayBtn.onclick=()=>{ book.restart();ST=freshState(); render(); };
 }
 render();
 </script>

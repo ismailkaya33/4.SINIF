@@ -84,6 +84,8 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 
 ## 6. İlerleme
 
+- 2026-12-03 güncel: R1'in 11 Matematik etkinliği yayında (`d381f48` dahil); otomatik ve canlı kodsuz kontroller geçti. R2a Türkçe ilk üçü (Eş Sesli 1/2, Eş/Zıt Anlam: 16/18/22) yayın paketi, portal `9f566f7` iki aktarımı başarılı. 15 senaryo, 65 açılış ve üç kayıt/geri yükleme testi geçti; T15 açık. Toplam 14 dönüşüm, 28 aday kaldı. Türkçe'de kalan 10. Öğretmenin genel yayın yetkisi geçerli; yeniden grup onayı istenmez. Eski ilerleme kayıtları tarihçedir.
+
 - 2026-12-03 R1c yayında (`d0f96d2`), otomatik ve canlı kodsuz kontroller geçti. R1d son Matematik grubu hazır: Sayılar 14, Karşılaştır/Sırala 41; 8 senaryo + 62 portal açılışı + iki kayıt/geri yükleme ve bütün portal testleri geçti. Portal `01c2f9a` gönderildi, T14 açık. R1'in 11 etkinliği dönüşür; diğer derslerde 31 aday kalır.
 - 2026-12-03 R1b yayında (`27790e4` / `b2a16e1`), otomatik ve canlı kodsuz kontroller başarılı; T12 açık. R1c: Örüntüler, Kayıp Sayılar, Sayı Problemleri (20/20/16) hazır; portal `32ce4c2`. 15 senaryo, 60 portal açılışı, kayıt/geri yükleme ve negatif cevap kontrolleri geçti. T13 açık. R1'de kalan 2, bütün dalgalarda kalan 33 adaydır (R1c yayınıyla).
 - 2026-12-03 R1b: Zihinden Toplama (15), Zihinden Çıkarma (13), Uzay Gemisi Tamiri (16) hazır. 15 senaryo, 57 portal açılışı, üç kayıt/geri yükleme ve entegrasyon kontrolü geçti. Portal kaydı `b2a16e1` ile gönderildi; öğretmenin genel devam/yayın onayı var. T12 canlı denemesi açık. R1'de 5, bütün dalgalarda 36 aday kalır.

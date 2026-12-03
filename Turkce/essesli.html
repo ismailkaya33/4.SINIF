@@ -379,6 +379,97 @@
 </div>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
     // --- 1. VERİ & GÖREV TANIMLARI ---
     // MEB 4. sınıf düzeyine uygun, "Eş sesli kelimeler sözlüğü.pdf" kaynağından alınmış veriler.
     const rawTasks = [
@@ -580,6 +671,14 @@
         tempClassifySelected: null
     };
 
+    const book=createResultBook('tur-es-sesli-1',rawTasks.map(t=>'sestes-'+t.id));
+    function restoreProgress(){
+      if(!state.results.length||book.finished)return;
+      state.results.forEach((r,i)=>{const a=book.get('sestes-'+state.tasks[i].id);if(a){r.status=a.correct?'correct':a.answer==='Geçildi'?'skipped':'wrong';r.firstTry=a.firstTry;r.answer=a.answer;}});
+      state.score=[...book.rows.values()].reduce((n,a)=>n+(a.correct?(a.firstTry?10:5):0),0);
+      const i=state.tasks.findIndex(t=>!book.has('sestes-'+t.id));if(i<0)return finishGame();state.currentIndex=i;renderTask();
+    }
+    book.configure(restoreProgress,finishGame);
     // --- 3. YARDIMCI FONKSİYONLAR ---
     function shuffleArray(array) {
         let newArr = [...array];
@@ -596,6 +695,7 @@
 
     // --- 4. OYUN MOTORU ---
     function initGame() {
+        book.restart();
         state.tasks = JSON.parse(JSON.stringify(rawTasks));
         state.results = state.tasks.map(t => ({
             id: t.id,
@@ -606,7 +706,7 @@
         }));
         state.startTime = new Date();
         updateUI();
-        renderTask();
+        restoreProgress();
     }
 
     function updateUI() {
@@ -647,6 +747,8 @@
         const res = state.results[state.currentIndex];
         const container = document.getElementById('game-area');
         container.innerHTML = '';
+        const saved=book.get('sestes-'+task.id);
+        if(saved||book.finished){const q=document.createElement('p'),a=document.createElement('p');q.textContent=task.question;a.textContent=saved?'Kayıtlı cevap: '+saved.answer+' · Kilitli':'Bu soru henüz cevaplanmadı. Yeniden açınca devam edebilirsin.';container.append(q,a);updateUI();if(book.finished)document.getElementById('btn-next').disabled=true;return;}
 
         let html = `<div class="task-container active">
                         <div class="question-text">${task.question}</div>`;
@@ -696,7 +798,7 @@
             if (!task._shuffledLeft) {
                 task._shuffledLeft = shuffleArray(task.pairs.map((p,i) => ({text: p.text, id: i})));
                 task._shuffledRight = shuffleArray(task.pairs.map((p,i) => ({text: p.match, id: i})));
-                task._matchedIds = [];
+                task._matchedIds = [];task._matchedLeft=[];task._matchedRight=[];
             }
             // Geri dönüldüğünde bitmiş mi kontrolü
             if(res.status === 'correct') {
@@ -706,12 +808,12 @@
             html += `<div class="match-container">
                         <div class="match-col" id="match-left">`;
             task._shuffledLeft.forEach(item => {
-                let isMatched = task._matchedIds.includes(item.id);
+                let isMatched = (task._matchedLeft||task._matchedIds).includes(item.id);
                 html += `<div class="match-item ${isMatched?'matched':''}" data-id="${item.id}" ${isMatched?'':'onclick="handleMatchClick(this, \'left\')"'} >${item.text}</div>`;
             });
             html += `</div><div class="match-col" id="match-right">`;
             task._shuffledRight.forEach(item => {
-                let isMatched = task._matchedIds.includes(item.id);
+                let isMatched = (task._matchedRight||task._matchedIds).includes(item.id);
                 html += `<div class="match-item ${isMatched?'matched':''}" data-id="${item.id}" ${isMatched?'':'onclick="handleMatchClick(this, \'right\')"'} >${item.text}</div>`;
             });
             html += `</div></div>`;
@@ -782,13 +884,14 @@
                 state.tempMatchSelected = { id, side, el };
             } else {
                 // Karşılaştırma yap
-                if(state.tempMatchSelected.id === id) {
+                const leftId=Number(side==='left'?id:state.tempMatchSelected.id),rightId=Number(side==='right'?id:state.tempMatchSelected.id);
+                if(task.pairs[leftId].text===task.pairs[rightId].text) {
                     // Doğru eşleşme
                     el.classList.remove('active');
                     el.classList.add('matched');
                     state.tempMatchSelected.el.classList.remove('active');
                     state.tempMatchSelected.el.classList.add('matched');
-                    task._matchedIds.push(parseInt(id));
+                    task._matchedIds.push(leftId);task._matchedLeft.push(leftId);task._matchedRight.push(rightId);
                     state.tempMatchSelected = null;
 
                     if(task._matchedIds.length === task.pairs.length) {
@@ -798,9 +901,11 @@
                     // Yanlış eşleşme
                     el.classList.add('shake');
                     state.tempMatchSelected.el.classList.add('shake');
+                    const previous=state.tempMatchSelected,index=state.currentIndex;
                     setTimeout(() => {
+                        if(index!==state.currentIndex)return;
                         el.classList.remove('shake', 'active');
-                        state.tempMatchSelected.el.classList.remove('shake', 'active');
+                        previous.el.classList.remove('shake', 'active');
                         state.tempMatchSelected = null;
                         processAnswer(false, null);
                     }, 400);
@@ -833,8 +938,10 @@
             }
         } else {
             state.tempClassifySelected.classList.add('shake');
+            const selected=state.tempClassifySelected,index=state.currentIndex;
             setTimeout(() => {
-                state.tempClassifySelected.classList.remove('shake', 'selected');
+                if(index!==state.currentIndex)return;
+                selected.classList.remove('shake', 'selected');
                 state.tempClassifySelected = null;
                 processAnswer(false, null);
             }, 400);
@@ -843,10 +950,13 @@
 
     // --- 6. CEVAP İŞLEME VE DÖNÜT (YANLIŞ CEVAP AKIŞI) ---
     function processAnswer(isCorrect, element) {
+        if(!book.ready||book.finished||book.has('sestes-'+state.tasks[state.currentIndex].id))return;
         const res = state.results[state.currentIndex];
         const task = state.tasks[state.currentIndex];
         
         res.attempts++;
+        const answer=res.answer||element?.value||element?.innerText||(isCorrect?'Eşleştirme/sınıflandırma tamamlandı':'Hatalı eşleştirme/sınıflandırma');
+        book.save('sestes-'+task.id,isCorrect,isCorrect&&res.firstTry&&!res.hintUsed,answer);
 
         if (isCorrect) {
             if(element && element.classList) {
@@ -860,13 +970,13 @@
             }
             document.getElementById('btn-next').disabled = false;
         } else {
-            res.firstTry = false;
+            res.status='wrong';res.firstTry = false;
             state.wrongCount++;
             if(element && element.classList) {
                 element.classList.add('shake');
                 setTimeout(()=>element.classList.remove('shake'), 400);
             }
-            showModal("Biraz Daha Düşünelim", "Yanlış bir seçim yaptın.<br><br><strong>Neden mi?</strong><br>" + task.explanation + "<br><br>Hadi, tekrar dene!", "error");
+            showModal("Biraz Daha Düşünelim", "Yanlış bir seçim yaptın.<br><br><strong>Neden mi?</strong><br>" + task.explanation + "<br><br>Açıklamayı inceleyip sonraki soruya geçebilirsin.", "error");
         }
     }
 
@@ -880,7 +990,7 @@
             modalBtn.innerText = "İlerle";
         } else {
             modalBtn.style.background = "var(--danger)";
-            modalBtn.innerText = "Tekrar Dene";
+            modalBtn.innerText = "Sonraki";
         }
         document.getElementById('feedback-modal').style.display = 'flex';
     }
@@ -888,12 +998,13 @@
     function closeModal() {
         document.getElementById('feedback-modal').style.display = 'none';
         const res = state.results[state.currentIndex];
-        if(res.status === 'correct') {
+        if(res.status === 'correct'||res.status==='wrong') {
             nextTask();
         }
     }
 
     function skipTask() {
+        if(!book.ready||book.finished||book.has('sestes-'+state.tasks[state.currentIndex].id))return;book.save('sestes-'+state.tasks[state.currentIndex].id,false,false,'Geçildi');
         const res = state.results[state.currentIndex];
         res.status = 'skipped';
         state.skippedCount++;
@@ -910,6 +1021,7 @@
     }
 
     function nextTask() {
+        if(book.finished)return;
         if (state.currentIndex < state.tasks.length - 1) {
             state.currentIndex++;
             state.tempMatchSelected = null;
@@ -922,6 +1034,7 @@
 
     // --- 8. FİNAL RAPORU VE REPLAY ---
     function finishGame() {
+        const summary=book.end();if(!summary)return;document.getElementById('feedback-modal').style.display='none';
         document.getElementById('world-banner').style.display = 'none';
         document.getElementById('game-area').style.display = 'none';
         document.getElementById('nav-footer').style.display = 'none';
@@ -954,7 +1067,7 @@
                         <h4>Görev ${index + 1}</h4>
                         <p><strong>Durum:</strong> ${statusText}</p>
                         <p><strong>Doğrusu / Açıklama:</strong> ${task.explanation}</p>
-                        ${res.status !== 'correct' ? `<button style="margin-top:10px; padding:5px 10px; cursor:pointer;" onclick="jumpToTask(${index})">Şimdi Çöz</button>` : `<span style="color:var(--success); font-weight:bold;">Sonradan Doğru Çözüldü ✓</span>`}
+                        ${res.status !== 'correct' ? `<button style="margin-top:10px; padding:5px 10px; cursor:pointer;" onclick="jumpToTask(${index})">İncele</button>` : `<span style="color:var(--success); font-weight:bold;">Sonradan Doğru Çözüldü ✓</span>`}
                     </div>
                 `;
             }

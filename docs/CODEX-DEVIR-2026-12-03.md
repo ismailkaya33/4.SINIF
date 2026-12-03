@@ -4,6 +4,10 @@
 
 ### Son ilerleme
 
+R1d `d381f481b37f5b69fc42cf65c6a679f3384b9538` yayında; iki portal aktarımı ve main kontrolleri başarılı, iki canlı kaynak yerelle aynı ve kodsuz cevap/erken bitirme geçti. Matematik R1'in 11 dönüşümü yayınlandı; gerçek portal denemesi T14 açık.
+
+R2a Türkçe yayın paketi: Eş Sesli 1 (`tur-es-sesli-1`, 16), Eş Sesli 2 (`tur-es-sesli-2`, 18), Eş/Zıt Anlam (`tur-es-zit-anlam`, 22). Portal `9f566f7ff8f43456d4a47cb55bafdff71f06816b` öğrenci ve öğretmen aktarımı başarılı. 15 senaryo, 65 portal açılışı, üç gerçek portal HTML'iyle sahte sunucuda kayıt/geri yükleme ve bütün portal testleri geçti. Tam ekran bekleme uyarısı yok. İlk sayfada açıklama gösterilen yanlış kesinleşir; diğer ikisinde çözüm açıklanmadan ikinci şans korunur. Kayıtlı cevaplar kilitlidir; erken bitişte boş soruların çözümleri gösterilmez. Eş Sesli 1'de aynı yazılan sözcüklerin eşleştirmeleri ve gecikmeli yanlış geri bildirimi, Eş Sesli 2'de kısa cevabın tam kelime karşılaştırması düzeltildi. Mevcut cevap anahtarları otomasyonla denendi; bu test bağımsız dil denetimi değildir. R2a ile 14/42 dönüşüm yayın paketine girdi; 28 aday kalır. Gerçek portal denemesi T15 açık.
+
 R1c main commit'i `d0f96d2e103480fbc3515c2a7741e037cda641c9` yayında; Pages `47189560342` başarılı. Üç canlı kaynak yerel dosyalarla aynı; kodsuz cevaplama/bitirme denendi, JavaScript hatası yok. R1d son Matematik grubu: Sayılar (`mat-sayilar`, 14 madde) ve Karşılaştır/Sırala (`mat-karsilastir-sirala`, 41 madde). Portal `01c2f9afd7c7097c762aa276ca43b22da01dc354` gönderildi; main yayın paketinde iki ders dosyası ve ilgili test/tarif/devir değişiklikleri var.
 
 - Sayılar: 10 sabit basamak sorusu + 4 sabit tablo görevi; sayı kurma/çözümleme/bölükleri inceleme sekmeleri serbest öğretici alan olarak korunur, bunların örneği açılması doğru cevap sayılmaz. Basamak kimlikleri sayı ve basamak konumundan, tablo kimlikleri sayıdan gelir. Tablonun çözümü açılırsa yanlış kesinleşir; hatalı eşleştirmeden sonra tamamlanan doğru ikinci şanstır.

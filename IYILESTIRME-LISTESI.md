@@ -7,6 +7,10 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- Güncel: R1 Matematik'in 11 dönüşümü yayında (`d381f48` dahil), canlı kodsuz kontroller başarılı. R2a Eş Sesli 1/2 ve Eş/Zıt Anlam (16/18/22) yayın paketi; portal `9f566f7` iki aktarımı başarılı. 15 senaryo, 65 açılış ve üç kayıt/geri yükleme testi geçti. Toplam 14 dönüşüm, kalan 28 aday; Türkçe'de kalan 10. T11–T15 gerçek portal denemeleri açık. Aşağıdaki önceki sayımlar tarihçedir.
+
+- [ ] T15. Eş Sesli 1/2 ve Eş/Zıt Anlam: ikişer cevap ver, portala dönüp yeniden aç. Cevaplar korunmalı ve kilitli olmalı; kalanlardan devam etmeli. Erken bitirince önceki cevaplar karnede sayılmalı ve Google tablosuna yazılmalı. Toplamlar 16/18/22. Otomatik kayıt/geri yükleme testleri geçti; gerçek portal denemesi açık.
+
 - R1c yayında (`d0f96d2` / portal `32ce4c2` + test düzeltmesi `8f882dc`); otomatik aktarım ve üç canlı kodsuz kontrol geçti. R1d son Matematik grubu hazır: Sayılar (14 madde), Karşılaştır/Sırala (41); portal `01c2f9a`, 8 senaryo + 62 portal açılışı + iki kayıt/geri yükleme testi + bütün portal testleri geçti. R1d yayınlandığında Matematikteki 11 eski etkinlik dönüşümü kapanır; diğer derslerde 31 aday kalır. Canlı öğrenci denemeleri T11–T14 açık.
 - R1b yayında (`27790e4` / portal `b2a16e1`): Zihinden Toplama/Çıkarma ve Uzay Gemisi Tamiri. Otomatik yayınlar ve üç canlı kodsuz kontrol geçti; T12 açık. R1c hazır (portal `32ce4c2`): Örüntüler, Kayıp Sayılar, Sayı Problemleri; 15 senaryo, 60 portal açılışı ve üç kayıt/geri yükleme testi geçti. Eski test sayfalarının kimlikleri korunur; asıl sayfalar ayrı kimliklidir. R1a–c sonunda 33 dönüşüm adayı kalır; Matematikte yalnız Sayılar ve Karşılaştır/Sırala. Ayrıntılar devir notunun en üstünde.
 - R1a açılış düzeltmesi: öğretmen sonuç kaydının çalıştığını, tam ekran “Kayıtlı cevapların bekleniyor” uyarısının rahatsız edici olduğunu bildirdi. Bu ekran ve yükleme uyarısı üç etkinlikten kaldırıldı; kayıtlar arka planda yüklenir, kayıt gelmeden cevap/bitirme gönderme koruması ve cevap kilitleri korunur. Portal/soru kimliği değişikliği yok. T11 tam kapat-aç-bitir denemesi açık.
