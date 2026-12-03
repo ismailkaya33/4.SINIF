@@ -42,7 +42,10 @@
     {"id": "tur-ana-fikir-duygu", "yol": "Turkce/anafikiranaduygu.html", "ad": "Türkçe • Ana Fikir ve Ana Duygu Dedektifi", "konu": "Türkçe", "kazanim": "Ana fikir ve ana duygu (kazanım kodu doğrulanmalı)", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 15},
     {"id": "sos-dogal-beseri", "yol": "Sosyal/dogalbeseri.html", "ad": "Sosyal Bilgiler • Çevre Kâşifleri: Doğal ve Beşerî Unsurlar", "konu": "Sosyal Bilgiler", "kazanim": "SB.4.3.3 Doğal ve beşerî unsurları ayırt etme", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 20},
     {"id": "insan-hak-saygi", "yol": "Insanhaklari/saygiyolu.html", "ad": "İnsan Hakları • Saygı Yolu", "konu": "İnsan Hakları, Yurttaşlık ve Demokrasi", "kazanim": "Y.4.2.6 Hak ve özgürlüklere saygı", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 16},
-    {"id": "mat-carpma-tahmin", "yol": "Matematik/carpmatahmin.html", "ad": "Matematik • Uzay Kargo: Çarp ve Tahmin Et", "konu": "Matematik", "kazanim": "M.4.1.4.4 / M.4.1.4.5 10, 100, 1000 ile zihinden çarpma; çarpımı tahmin", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 20}
+    {"id": "mat-carpma-tahmin", "yol": "Matematik/carpmatahmin.html", "ad": "Matematik • Uzay Kargo: Çarp ve Tahmin Et", "konu": "Matematik", "kazanim": "M.4.1.4.4 / M.4.1.4.5 10, 100, 1000 ile zihinden çarpma; çarpımı tahmin", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 20},
+    {"id":"mat-yuvarlama","yol":"Matematik/yuvarlama.html","ad":"Matematik • Yuvarlama Ustası","konu":"Matematik","kazanim":"Onluğa ve yüzlüğe yuvarlama (kazanım kodu doğrulanmalı)","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
+    {"id":"mat-yuvarlama2","yol":"Matematik/yuvarlama2.html","ad":"Matematik • Yuvarlama Operasyonu","konu":"Matematik","kazanim":"Onluğa ve yüzlüğe yuvarlama (kazanım kodu doğrulanmalı)","maxTotal":12,"dersListesinde":true,"tur":"etkinlik","soruSayisi":12},
+    {"id":"mat-toplama","yol":"Matematik/toplama.html","ad":"Matematik • Toplama Yapalım","konu":"Matematik","kazanim":"Doğal sayılarla toplama (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -86,6 +89,9 @@
     {"yol": "Turkce/anafikiranaduygu.html", "ad": "Türkçe • Ana Fikir ve Ana Duygu Dedektifi"},
     {"yol": "Sosyal/dogalbeseri.html", "ad": "Sosyal Bilgiler • Çevre Kâşifleri: Doğal ve Beşerî Unsurlar"},
     {"yol": "Insanhaklari/saygiyolu.html", "ad": "İnsan Hakları • Saygı Yolu"},
-    {"yol": "Matematik/carpmatahmin.html", "ad": "Matematik • Uzay Kargo: Çarp ve Tahmin Et"}
+    {"yol": "Matematik/carpmatahmin.html", "ad": "Matematik • Uzay Kargo: Çarp ve Tahmin Et"},
+    {"yol":"Matematik/yuvarlama.html","ad":"Matematik • Yuvarlama Ustası"},
+    {"yol":"Matematik/yuvarlama2.html","ad":"Matematik • Yuvarlama Operasyonu"},
+    {"yol":"Matematik/toplama.html","ad":"Matematik • Toplama Yapalım"}
   ]
 }

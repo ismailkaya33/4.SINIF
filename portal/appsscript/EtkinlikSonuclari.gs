@@ -137,7 +137,10 @@ const paths = {
     'tur-ana-fikir-duygu':'Turkce/anafikiranaduygu.html',
     'sos-dogal-beseri':'Sosyal/dogalbeseri.html',
     'insan-hak-saygi':'Insanhaklari/saygiyolu.html',
-    'mat-carpma-tahmin':'Matematik/carpmatahmin.html'
+    'mat-carpma-tahmin':'Matematik/carpmatahmin.html',
+    'mat-yuvarlama':'Matematik/yuvarlama.html',
+    'mat-yuvarlama2':'Matematik/yuvarlama2.html',
+    'mat-toplama':'Matematik/toplama.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
