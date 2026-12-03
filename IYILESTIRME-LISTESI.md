@@ -5,6 +5,18 @@ Durum: [ ] bekliyor · [~] sürüyor · [x] bitti · [!] öğretmen kararı bekl
 
 Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` + `sonuc-takip-kontrol.mjs --hepsi`; katalogda 83 kayıt, **gizli 0**; origin portal dalında takipli 38 — yalnız okundu; canlı site/portal bu taramada denenmedi). Ayrıntılı denetim: `C:\Users\ismai\Projeler\4D_ARASTIRMA_RAPORLARI\`.
 
+### 3 Aralık 2026 doğrulama eki (Codex)
+
+- R1a: Yuvarlama 1 (20 soru), Yuvarlama 2 (12), Toplama (16) cevap defteri ve erken bitirme akışına dönüştürüldü. Öğretmen 3 Aralık'ta yayını açıkça onayladı. Portal kaydı `46ad163` ile gönderildi; etkinlikler onaylı main yayın paketinde. 12 senaryo, takip/entegrasyon, 54 açılış ve gerçek portal HTML'i + sahte sunucuda üç etkinliğin cevapla-kapat-aç kontrolleri geçti. Canlı öğrenci denemesi T11'de bekliyor; bu üç etkinlik için “tamamlandı” denmez.
+- Aşağıdaki 39/43 sayımı dönüşüm öncesidir. Yeni sayım 42 sonuç kodlu dosya, simülasyon dahil 40 kodsuz dosya; simülasyon hariç 39 dönüşüm adayı kalır.
+- Güncel yerel sayım: 86 etkinlik/katalog kaydı, 0 gizli, 61 defter notu görseli. İçerik denetimi: 0 HATA, 12 UYARI, 24 BİLGİ.
+- Sonuç gönderen 39 etkinliğin kimliği takip listesiyle uyumlu. Araç 43 eski sonuç kodsuz dosya sayıyor; buna dönüşüm dışında bırakılan `Fen/gecegunduz3d.html` de dahil. Gerçek dönüşüm adayı 42; R1–R4 planı buna göre uzlaştırılmalı.
+- A19/A25 içindeki Sosyal doğal–beşerî unsurlar, İnsan Hakları Y.4.2.6 ve Matematik çarpmada tahmin için “etkinlik yok” bilgileri eskidi: dosyalar mevcut, sonuç takip denetimi geçti. Sosyal defter notunun iki görseli de mevcut. T10, 3 Aralık öğretmen denemesiyle kapandı.
+- A11'deki “yalnız 3 ödev” bilgisi eskidi: 2 Aralık planının ilerleme bölümüne göre 15 eksik konu kâğıdı tamamlandı. Elle hazırlanmış dört kâğıdın tahta sürümü işi açık.
+- A18'de Trafik defter notu eksik sayılmaz; 23 Kasım kararı geçerli. İnsan Hakları için de defter notu/kâğıt üretilmez (20 Kasım/2 Aralık kararları).
+- T7, T9 ve T10: 3 Aralık 2026 öğretmen “hepsi tamam denedim sorun yok” bildirdi; öğretmen beyanıyla kapatıldı. Codex Google tablosundaki satırları ayrıca incelemedi.
+- Devir ve devam adımları: `docs/CODEX-DEVIR-2026-12-03.md`. Eski tarihli maddeler geçmiş kayıt olarak korundu; bu ek güncel dosya durumunu belirtir.
+
 ## Öğretmen kararları (ajan bunlara uyar)
 - Türkçe'de ders kitabı metinleri ve kitap çalışmaları sınıfta KİTAPTAN yapılır; portala metne özel etkinlik yapılmaz (ör. Çanakkale Türküsü, Yılın Babası için etkinlik gerekmez).
 - Türkçe etkinlik önerileri yalnızca DİL BİLGİSİ ve OKUMA ANLAMA (kazanım temelli, metinden bağımsız/özgün kısa metinli) alanlarında üretilir.
@@ -85,7 +97,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   İnsan Olma Sorumluluğu, Yaya Kuralları, Farklı Yaşamlar. Codex yazar (`docs/codex-brif-cevap-defteri.md` B), Claude denetler;
   `soruSayisi` takip listesine yazılır; yayın onaylı; sonra TEST40 deneme listesine.
   — 2026-11-29: Codex yazdı; Claude denetledi (sonuc-takip-kontrol: cevap defteri YOK kalmadı; sahte portalda 12/12 "2 kayıtlı soru kilitli";
-  portal-sonuc-testi 47/47). Soru sayıları takip listesinde. **Hazır, TEST40 ile denenmedi** → T7.
+  portal-sonuc-testi 47/47). Soru sayıları takip listesinde. **3 Aralık: öğretmen denedi, sorun yok** → T7 kapandı.
 
 - [ ] (2026-12-02, öğretmen istedi) Eksik kâğıt/tahta + 43 eski etkinliğe sonuç kodu: plan `docs/HAZIRLAMA-PLANI-2026-12-02.md`
   (15 kâğıt 3 partide; R1–R4 dönüşüm dalgaları). Parti 1 (Fen 3 + Mat 3) , Parti 2 (Sosyal 3 + Türkçe 2) ve Parti 3 (Türkçe 4) basıldı + tahta, 2026-12-02 — 15 konu kapandı.
@@ -96,20 +108,21 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Kararlar tamam: doğruluk yüzde + söz; öğretmen notu yok. Yapıma hazır.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
-- [ ] T10. (2026-12-02, yayında) 12. hafta etkinlikleri: "Bu Haftanın Etkinlikleri"nden Matematik "Uzay Kargo: Çarp ve Tahmin Et"i
+- [ ] T11. (2026-12-03, R1a onaylı yayın paketi) Matematik Yuvarlama 1, Yuvarlama 2 ve Toplama: her birinde 2 görev cevapla → portala dön → yeniden aç. İki kayıt kilitli görünmeli, kalan görevden devam etmeli. Hemen “Bitir / karnemi gör” de; önceki iki cevap karnede sayılmalı. `ETKINLIK_CEVAPLARI` ve `ETKINLIK_SONUCLARI` kayıtlarını kontrol et (TEST40 öğretmen panelinde görünmez). Soru sayıları 20 / 12 / 16. T7/T9/T10 onayı bu yeni üç etkinliğin denemesi yerine geçmez.
+- [x] T10. (2026-12-03: öğretmen denedi, sorun yok; öğretmen beyanı) (2026-12-02, yayında) 12. hafta etkinlikleri: "Bu Haftanın Etkinlikleri"nden Matematik "Uzay Kargo: Çarp ve Tahmin Et"i
   açın → 2 soru → "Portala Dön" → yeniden açın (2 soru kilitli mi?) → "Bitir / karnemi gör" → `ETKINLIK_SONUCLARI`'nda satır var mı?
   Sosyal "Çevre Kâşifleri" ve İnsan Hakları "Saygı Yolu" ders listesinde görünüyor mu? Sahte portalda 51 açılış testi geçti.
   — 2026-12-02 öğretmen denedi: 2 soru kilitlendi ✓; ama yeniden açıp "Bitir"de karne 0/0 gösterdi ve bitiş bildirimi gitmedi
   (24 etkinlikte ortak motor hatası: karne yalnız o açılışın sorularını sayıyordu). 2026-12-03 düzeltildi (karne ve bitiş kayıtlı
-  soruları da sayar). **Yeniden denenecek:** aynı etkinliği açıp hemen "Bitir" → karnede "2 soru da sayıldı" yazıyor mu, panelde Yarım (2/20)?
-- [ ] T7. (2026-11-29) Eski 12 etkinlikte cevap defteri: ör. Türkçe "İkileme Dedektifi"nde 2 soru cevaplayın → "Portala Dön" → yeniden açın:
+  soruları da sayar). **3 Aralık öğretmen yeniden denedi, sorun yok. Deneme adımı:** aynı etkinliği açıp hemen "Bitir" → karnede "2 soru da sayıldı" yazıyor mu, panelde Yarım (2/20)?
+- [x] T7. (2026-12-03: öğretmen denedi, sorun yok; öğretmen beyanı) (2026-11-29) Eski 12 etkinlikte cevap defteri: ör. Türkçe "İkileme Dedektifi"nde 2 soru cevaplayın → "Portala Dön" → yeniden açın:
   "Daha önce 2 soruyu cevaplamışsın" yazıyor, o 2 soru kilitli mi? Sonra "Bitir / karnemi gör" → panelde "Yarım (2/20)" görünüyor mu?
 - [x] T8. (2026-11-29 TAMAM: Claude canlıda TEST40 ile denedi, öğretmen giriş yaptı — Çocuk Yaşantıları 1 cevap → "Yarım kaldı"; Cümle Kasabası girişte
   sunucudan "Yarım kaldı"; Yetişkinler ve Çocuklar "✓ Bildirim kaydedildi"; Besinler 1 cevap + "Bitir" → kart "✓ Bitirdin".) (2026-11-29, yayında; "bitirdim ama bitmemiş görünüyor" düzeltmesi) a) İnsan Hakları "Çocuk Yaşantıları"nda 2–3 soru cevaplayın → "Portala Dön" →
   çıkış yapıp yeniden girin: kart "⏳ Yarım kaldı / Devam et" yazıyor mu (eskiden önce "Bitirdin" yazıp sonra siliyordu)? b) "Yetişkinler ve Çocuklar"ı açın →
   altında "✓ Çalışmayı bitirdim — bildir" düğmesi çıkıyor mu, basınca "Bitirdin" oluyor mu? c) Fen "Besinler Değerlendirme"de birkaç soru → "Kontrol et" →
   "Bitir / karnemi gör" → `ETKINLIK_SONUCLARI`'nda satır (toplam 136) düşüyor mu? Sahte veriyle test geçti (portal-sonuc-testi 41/41, tests/cevap-defteri-bitti.cjs).
-- [ ] T9. (2026-11-30, yayında; veli şikâyeti: "kapatıp açınca seçilen şık değişiyor") Fen "Besinler Değerlendirme"de 1. soruda bir şık seçin →
+- [x] T9. (2026-12-03: öğretmen denedi, sorun yok; öğretmen beyanı) (2026-11-30, yayında; veli şikâyeti: "kapatıp açınca seçilen şık değişiyor") Fen "Besinler Değerlendirme"de 1. soruda bir şık seçin →
   "Kontrol et" → "Portala Dön" → etkinliği 2–3 kez yeniden açın: hep aynı şık mı işaretli? (Eski kayıtlarda yanlış sorular şıksız, "kaydedildi: yanlış" notuyla gelir.)
   Sahte portalda 4 yeniden açılış + iki oturumda bitirme testi geçti.
 Nasıl: telefonda portala TEST40 koduyla girin → maddeyi açın → sonunu getirin → Claude'a "denedim" deyin; Claude tabloda satırı kontrol eder.

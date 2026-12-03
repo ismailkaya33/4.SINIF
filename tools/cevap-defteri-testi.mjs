@@ -7,6 +7,7 @@
 //   --tarif : her etkinlik için {soruSayisi, baslat(fr), cevapla(fr,n), kilitliSayisi(fr)} veren modül
 //   --kok   : etkinlik dosyalarının okunacağı klasör (varsayılan: depo). Orada olmayan dosya depodan okunur.
 //   --ekran : (isteğe bağlı) 2. açılışın ekran görüntülerinin kaydedileceği klasör
+//   --dosya : (isteğe bağlı) origin yerine hazırlanmış yerel portal HTML dosyası
 // Gerçek Google sunucusu ve öğrenci verisi KULLANILMAZ: sunucu sahtedir, cevapları bellekte tutar.
 import {readFileSync, existsSync, statSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -25,8 +26,12 @@ const ekranKlasoru = arg('--ekran');   // verilirse 2. açılışın ekran gör�
 const tarifler = (await import(pathToFileURL(resolve(tarifYolu)).href)).default;
 
 const git = (...a) => execFileSync('git', a, {cwd: KOK, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 << 20});
-try { git('fetch', '-q', 'origin', `${PORTAL_DALI}:refs/remotes/origin/${PORTAL_DALI}`); } catch (e) { /* çevrimdışı */ }
-const portalHtml = git('show', `origin/${PORTAL_DALI}:portal/appsscript/OgrenciGiris_Guncel.html`);
+let portalHtml;
+if (arg('--dosya')) portalHtml = readFileSync(resolve(arg('--dosya')), 'utf8');
+else {
+  try { git('fetch', '-q', 'origin', `${PORTAL_DALI}:refs/remotes/origin/${PORTAL_DALI}`); } catch (e) { /* çevrimdışı */ }
+  portalHtml = git('show', `origin/${PORTAL_DALI}:portal/appsscript/OgrenciGiris_Guncel.html`);
+}
 let chromium;
 try { chromium = createRequire(import.meta.url)('playwright').chromium; }
 catch (e) { console.error('Playwright bulunamadı. Kurulum: npm i -g playwright'); process.exit(2); }
@@ -39,6 +44,7 @@ function yanit(n,a){
  if(n==='etkinlikSonucuKaydet')return{basarili:true,tekrar:false};
  if(n==='seciliEtkinlikDurumum')return{basarili:true,tamamlananlar:[]};
  if(n==='etkinlikCevaplarim'){const d=window.__defter[a[1]]||{};return{basarili:true,cevaplar:Object.values(d)};}
+ if(n==='etkinlikCevaplariniKaydet')return{basarili:true,sonuclar:a[1].map(v=>yanit('etkinlikCevabiKaydet',[a[0],v]))};
  if(n==='etkinlikCevabiKaydet'){const v=a[1];const d=window.__defter[v.activityId]=window.__defter[v.activityId]||{};
   if(d[v.questionId])return{basarili:true,kilitli:true,kayit:d[v.questionId]};
   d[v.questionId]={questionId:v.questionId,correct:v.correct,firstTry:v.firstTry,answer:v.answer||''};return{basarili:true,kilitli:false,kayit:d[v.questionId]};}
@@ -84,7 +90,7 @@ async function ac(yol) {
   throw Error('portal içinde açılmadı');
 }
 const kayitlar = id => pg.evaluate(id => Object.keys(window.__defter[id] || {}), id);
-const kayitCagrilari = id => pg.evaluate(id => window.__calls.filter(c => c.n === 'etkinlikCevabiKaydet' && c.a[1].activityId === id).map(c => c.a[1].questionId), id);
+const kayitCagrilari = id => pg.evaluate(id => window.__calls.flatMap(c => c.n === 'etkinlikCevabiKaydet' ? [c.a[1]] : c.n === 'etkinlikCevaplariniKaydet' ? c.a[1] : []).filter(v => v.activityId === id).map(v => v.questionId), id);
 
 const sonuc = [];
 for (const [yol, t] of Object.entries(tarifler)) {

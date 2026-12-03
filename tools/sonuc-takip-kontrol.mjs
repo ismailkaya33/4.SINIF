@@ -3,6 +3,7 @@
 // Kullanım (depo klasöründe, main dalında):
 //   node tools/sonuc-takip-kontrol.mjs            -> tabloyu yazar; kurala aykırı yeni etkinlik varsa hata kodu 1
 //   node tools/sonuc-takip-kontrol.mjs --hepsi    -> eski (kural öncesi) takipsiz etkinlikleri de tek tek listeler
+//   --portal-list <json> -> yayından önce hazırlanmış yerel portal listesiyle denetim; origin değişmez
 //
 // Ne bakar? icerik-katalogu.json'daki her etkinlik (Oyunlar ve gizli olanlar hariç) için:
 //   1. Dosya oyun sonunda '4d:activity-finished' mesajı gönderiyor mu?
@@ -21,9 +22,15 @@ const PORTAL_DALI = 'hazirlik/kazanim-takibi-20261101';
 // Bu tarihten (dahil) sonra eklenen etkinlik takipsiz kalamaz. Öncekiler "eski" sayılır, yalnız listelenir.
 const KURAL_TARIHI = '2026-11-28';
 const hepsi = process.argv.includes('--hepsi');
+const listeArg = process.argv.indexOf('--portal-list');
+if (listeArg >= 0 && (!process.argv[listeArg + 1] || process.argv[listeArg + 1].startsWith('--'))) throw Error('--portal-list için JSON dosyası gerekli');
 
 const git = (...a) => execFileSync('git', a, {cwd: KOK, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
 function portalListesi() {
+  if (listeArg >= 0) {
+    console.log('YEREL TASLAK DENETİMİ (canlı takip listesi değil): ' + process.argv[listeArg + 1]);
+    return JSON.parse(readFileSync(process.argv[listeArg + 1], 'utf8'));
+  }
   try { git('fetch', '-q', 'origin', `${PORTAL_DALI}:refs/remotes/origin/${PORTAL_DALI}`); } catch (e) { /* çevrimdışı */ }
   try { return JSON.parse(git('show', `origin/${PORTAL_DALI}:portal/etkinlik-kayitlari.json`)); }
   catch (e) { throw Error('Portal takip listesi okunamadı (origin/' + PORTAL_DALI + '). İnternet bağlantısını kontrol edin.'); }
@@ -38,6 +45,7 @@ function kimlikler(s) {
   for (const r of [/activityId\s*:\s*['"]([a-z0-9-]{3,60})['"]/g, /(?:ACTIVITY_ID|DORTD_ACTIVITY)\s*=\s*['"]([a-z0-9-]{3,60})['"]/g]) for (const m of s.matchAll(r)) k.add(m[1]);
   const oyun = /const OYUN\s*=\s*\{\s*["']?id["']?\s*:\s*["']([a-z0-9-]{3,60})["']/.exec(s);
   if (oyun) k.add(oyun[1]);
+  for (const m of s.matchAll(/createResultBook\(\s*['"]([a-z0-9-]{3,60})['"]/g)) k.add(m[1]);
   return k;
 }
 // Sonuç mesajı "her görev başarılı" şartına bağlıysa (geçilen görev varken sonuç hiç gitmez) uyarı verir.

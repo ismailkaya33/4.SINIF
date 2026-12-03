@@ -1,0 +1,90 @@
+# Codex çalışma ve Claude devir notu — 3 Aralık 2026
+
+## Güncel yayın durumu
+
+Öğretmen R1a yayınına 3 Aralık'ta “onaylıyorum” dedi. Portal kayıt commit'i `46ad163e509be7f6fe40fd0e74988e5bb4768ec3` uzak portal dalına gönderildi. Main paketi aşağıdaki üç etkinlik, ilgili araçlar ve takip belgelerinden oluşur. Yayın akışlarının nihai sonucu bu bölümde güncellenir. Canlı öğrenci denemesi **T11 açık**; T7/T9/T10 önceki sürümlere aittir.
+
+Aşağıdaki “yayınlanmadı” ifadeleri hazırlık aşamasının tarihçesidir; bu bölüm güncel durum için önceliklidir.
+
+## Yetki ve çalışma sırası
+
+Öğretmen, klasör incelemesindeki önceliklerin sırayla ele alınmasını istedi. Yayın ve veri silme yapılmadı. TEST40 denemelerini öğretmen tamamladı; Codex canlı deneme yapmadı. Mevcut öğretmen kararları geçerlidir. Aynı dosyalar üzerinde eş zamanlı değişiklik yapmadan önce bu not ve `git status --short` okunmalı.
+
+## Doğrulanan durum
+
+Bu bölüm ilk taramayı gösterir. Sonraki yerel değişiklikler aşağıdaki R1a bölümündedir; ilk sayımları canlı durumla karıştırma.
+
+- `node tools/icerik-denetle.mjs`: 86 etkinlik, 86 katalog kaydı, 61 defter notu görseli; 0 hata, 12 uyarı, 24 bilgi.
+- `node tools/sonuc-takip-kontrol.mjs`: 39 sonuç kodlu etkinlik takip listesiyle uyumlu; 43 eski dosyada sonuç kodu yok. Bu 43 dosyanın içinde öğretmen kararıyla dönüşüm dışında tutulan `Fen/gecegunduz3d.html` de var; dönüşüm adayı sayı 42. Önceki sohbet raporundaki “43 + simülasyon” ifadesi yanlıştı.
+- Sosyal doğal–beşerî unsurlar, Saygı Yolu ve çarpmada tahmin dosyaları mevcut ve sonuç takibi kontrolünden geçiyor. Sosyal defter notunun iki görseli de mevcut.
+- Canlı portal/Google tablosu denenmedi; uzaktaki takip listesi okunamazsa kontrol aracı yerel origin kopyasına döner. Bu kontrol canlı yayın kanıtı değildir.
+
+## TEST40 — öğretmen denemesi tamamlandı
+
+Öğretmenin kendi girişiyle yapılacak; gerçek öğrenci verisi kullanılmayacak.
+
+1. T7: İkilemeler etkinliğinde iki soruyu cevapla, portala dön, yeniden aç. Cevaplar korunmalı ve kilitli olmalı; kalan sorulardan devam etmeli. Erken bitirince sonuç Google tablosuna düşmeli.
+2. T9: Fen Besinler Değerlendirme'de bir şık seç, Kontrol Et'e bas, portala dönüp 2–3 kez yeniden aç. Seçilen cevap değişmemeli; cevap kaydı korunmalı.
+3. T10: 2 Aralık denemesinde iki soru korunmuş, fakat yeniden açılışta Bitir'e basınca 0/0 ve eksik bitiş bildirimi görülmüş. Belgede 3 Aralık düzeltmesi kayıtlı; yeniden deneme öğretmen tarafından sorunsuz tamamlandı (3 Aralık). Matematik Uzay Kargo'yu kayıtlı iki cevapla açıp hemen Bitir'e bas: karne kayıtlı iki soruyu da saymalı ve Google tablosunda Yarım (2/20) kaydı olmalı. Sosyal Çevre Kâşifleri ve İnsan Hakları Saygı Yolu ders listesinde görünmeli.
+
+TEST40 öğretmen panelinde bilerek gizlenir; kayıt kanıtı Google tablosundaki `ETKINLIK_SONUCLARI` / `ETKINLIK_CEVAPLARI` satırlarıdır.
+
+3 Aralık 2026: öğretmen “hepsi tamam denedim sorun yok” bildirdi. T7/T9/T10 öğretmen beyanıyla kapatıldı; Codex Google tablosunu bağımsız incelemedi. Yukarıdaki adımlar deneme geçmişidir. Sıradaki iş R1–R4 listesini güncel adaylarla uzlaştırmaktır.
+
+## Sonraki işler
+
+- R1–R4 listesini güncel 42 dönüşüm adayıyla karşılaştır; simülasyonu çıkar, küçük gruplarla ilerle.
+- Elle hazırlanmış dört kâğıt/ödevin tahta sürümünü dosya içeriğiyle eşleştirerek doğrula ve eksikleri tamamla.
+- Portal penceresinde engellenebilen alert/confirm/prompt kullanımları ve dış kaynak bağımlılıkları.
+- KVKK açık maddelerinin durumunu öğretmenden öğren; bu not veri silme yetkisi değildir.
+- Eski büyük dosyaları küçültme ve yeni özellik molası kararlarını koru.
+
+## Önceden bulunan, bu çalışmada üretilmeyen dosyalar
+
+Şu üç dosya başlangıçta Git takibinde değildi; silinmedi, değiştirilmedi, eklenmedi:
+
+- `tools/etkinlik-sayfasi/mat-5-25-50-kisa-yol.mjs`
+- `tools/hafta12-test.cjs`
+- `tools/hafta12-uret.mjs`
+
+Commit/push yapılmadı. Canlıya çıkmış kabul edilmemeli.
+
+## R1a — ilk dönüşüm grubu (yerelde, yayınlanmadı)
+
+| Dosya | Etkinlik kimliği | Soru sayısı | Soru kimliği |
+|---|---|---|---|
+| `Matematik/yuvarlama.html` | `mat-yuvarlama` | 20 | `yuvarla-<sayı>-<basamak>` |
+| `Matematik/yuvarlama2.html` | `mat-yuvarlama2` | 12 | Her görevde açık `id`; ör. `onluk-462`, `hata-650` |
+| `Matematik/toplama.html` | `mat-toplama` | 16 | Mevcut sabit görev kimliğinden `toplama-<id>` |
+
+- Yuvarlama 1: sonsuz rastgele sayı üretimi yerine 20 sabit soru, karışık gösterim sırası. Onluk/yüzlük filtreleri aynı havuzda; mod değiştirmek kayıtlı soruları sıfırlamaz.
+- Yuvarlama 2: yanlış denemeden sonra ipucuyla doğruyu bulma `firstTry:false`; tamamlanan görev bir kez kaydedilir. Kalan görevler yeniden açılınca yüklenir.
+- Toplama: yanlış cevapta açıklama/çözüm gösterildiği için cevap yanlış olarak kesinleştirilir; aynı soru tekrar puanlanmaz. Geçilen görev yanlış kaydedilir. Eşleştirme/sıralama görev başına bir maddedir.
+- Ortak gömülü kaynak: `tools/sonuc-defteri.js`. Üç HTML kendi kopyasını içerir; tarayıcı bu dosyayı ağdan yüklemez. Kaynak değiştirilirse gömülü kopyalar da birlikte güncellenmeli.
+- Açılışta kayıtlar gelene kadar cevaplama engellenir; kayıtlı cevaplar kilitli listede görünür. Onaysız cevap 5 saniyede yeniden gönderilir. Her bitiş tek mesajdır; toplam önceki açılışın kayıtlarını da içerir. Boş sorular bitiş özetinde yanlış toplamına dahil edilir; soru bazlı kayıtta boş kalır.
+- Yeni kaynaklar canlı portal listesinde henüz yok. Varsayılan `sonuc-takip-kontrol.mjs` bu üç dosya için TAKİP LİSTESİNDE YOK demelidir. Bu, eksik yayın adımını doğru yakalar; hata gizlenmemeli.
+
+### Yerel portal taslağı ve yayın sırası
+
+`node tools/r1a-portal-hazirla.cjs` mevcut yerel origin portal ref'inden, sadece `Baski/Kontrol/R1a/portal-hazir/` altında taslak üretir. Dala geçmez, commit/push yapmaz. Taslakta üç otomatik sonuç kaydı ve seçili liste kaydı vardır; katalog eşitleme aracı ilgili sunucu/öğrenci/öğretmen bölümlerini üretir. Kazanım kodu uydurulmadı; konu adı + “kazanım kodu doğrulanmalı” yazıldı.
+
+Taslağın ilk kaynağı: `origin/hazirlik/kazanim-takibi-20261101` / `b9d0585a4625a99e3cfed84f05d56e763356130d`. Yayın öncesi güncel ref ile yeniden üret ve farkları kontrol et. Eski taslağı yeni portal dosyalarının üstüne topluca kopyalama.
+
+1. Öğretmene üç etkinliği, 20/12/16 soru sayılarını ve Yuvarlama 1'in sabit havuzunu göster; açık yayın onayını al.
+2. Güncel portal dalındaki tek listeye yalnız üç kaydı ekle; `katalog-esitle.mjs` ile üret. Entegrasyon ve sahte portal testlerini çalıştır.
+3. Önce portal kaydını yayınla, sonra main etkinlik dosyalarını yayınla. Main'e bu üç dosyayı portal kaydı olmadan gönderme.
+4. Canlıda TEST40 ile yeni bir deneme maddesi oluştur. Eski T7/T9/T10 bu üç etkinliğin yayın sonrası denemesi yerine geçmez.
+5. R1'de kalan 8, diğer dalgalarda 31 olmak üzere 39 dönüşüm adayı kalır. Bu sayı ancak R1a yayınlanınca canlı ilerleme sayısı olur.
+
+### Kontroller
+
+- `node tools/r1a-sonuc-testi.cjs`: üç dosyada tüm doğru cevaplar, yanlış/ikinci şans, erken bitirme, iki cevapla kapat-aç ve üçüncü cevap, gecikmeli ilk yükleme, onaysız cevabın yeniden gönderilmesi; depolama kapalı. Gerçek öğrenci verisi yok.
+  Son çalıştırma: 12 senaryo geçti; bitiş düğmesine tekrar olay gönderilince ikinci sonuç üretilmedi. Mobil ekran görüntüleri incelendi; yeniden açılışta yatay taşma kontrolü geçti.
+- `node tools/sonuc-takip-kontrol.mjs --portal-list Baski/Kontrol/R1a/portal-hazir/portal/etkinlik-kayitlari.json`: yerel taslakla geçti; 42 sonuç kodlu dosya, 40 kodsuz dosya (simülasyon dahil).
+- Taslakta `.github/scripts/verify-appsscript-integration.mjs`: geçti.
+- `portal-sonuc-testi.mjs --dosya <taslak öğrenci HTML'i>`: 42 takipli etkinlik, 12 haftalık kart, 54 açılış geçti.
+- `icerik-denetle.mjs`: 0 hata, 12 uyarı, 24 bilgi; 42 sonuç mesajlı dosya.
+- Cevap defteri test aracı artık `--dosya` ile yerel portalı seçebiliyor; sahte sunucusuna güncel `etkinlikCevaplariniKaydet` toplu kayıt desteği eklendi. Önceki betik yalnız eski tekli çağrıyı taklit ettiği için güncel portalda sıfır kayıt görüyordu.
+- Ek tarif: `tools/r1a-cevap-tarifi.mjs`; portal içinde 2 cevap → yeniden aç → 1 yeni cevap → yeniden aç ve kodsuz açılış kontrolü için.
+- `cevap-defteri-testi.mjs --tarif tools/r1a-cevap-tarifi.mjs --dosya Baski/Kontrol/R1a/portal-hazir/portal/appsscript/OgrenciGiris_Guncel.html`: üç etkinlikte 2 → 3 kayıt ve kilitler doğrulandı; kodsuz açılış da geçti. 3 etkinlik, 0 başarısız.
+- Test çıktıları ve ekran görüntüleri `Baski/Kontrol/R1a/` altında; yerel ve Git dışında.

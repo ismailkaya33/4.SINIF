@@ -306,6 +306,99 @@
 </div>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    panel.querySelector('[data-status]').textContent = !ready ? 'Kayıtlı cevapların bekleniyor…' :
+      rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+    const waiting = document.getElementById('defter-bekleniyor');
+    if (waiting) waiting.hidden = ready;
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}#defter-bekleniyor:not([hidden]){position:fixed;inset:0;z-index:2000;background:#fffffff5;display:grid;place-items:center;padding:24px;font:20px Arial;text-align:center}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    const waiting = document.createElement('div'); waiting.id = 'defter-bekleniyor';
+    waiting.setAttribute('role', 'status'); waiting.textContent = 'Kayıtlı cevapların bekleniyor. Bağlantı gelince devam edebilirsin.';
+    document.body.append(waiting); refresh(); announce();
+  });
+  return book;
+}
+
     let playerName = "";
     let currentTaskIndex = 0;
     let correctCount = 0;
@@ -315,7 +408,7 @@
     const tasks = [
         // Aşama 1: Sürükle-Bırak (Onluğa Yuvarlama)
         { 
-            type: 'drag', 
+            id: 'onluk-462', type: 'drag',
             text: 'Sistem uyarısı: Maden ocağından <strong>462 kg Linyit</strong> çıkarıldı. Maden vagonunu yola çıkarmak için bu değeri <strong>en yakın onluğa</strong> yuvarla. Cevheri doğru vagona yükle! <br><span style="font-size:1rem; color:#777;">(Cevheri sürükleyebilir veya önce cevhere sonra vagona tıklayabilirsin)</span>', 
             number: 462, 
             options: [460, 470], 
@@ -323,7 +416,7 @@
             hint: "Birler basamağına bak: 2. Birler basamağı 5'ten küçük olduğu için sayı kendi onluğunda kalmalı." 
         },
         { 
-            type: 'drag', 
+            id: 'onluk-815', type: 'drag',
             text: 'Kazılarda <strong>815 gram Mermer</strong> parçası bulundu. <strong>En yakın onluğa</strong> yuvarlayarak doğru vagona sürükle.', 
             number: 815, 
             options: [810, 820], 
@@ -331,7 +424,7 @@
             hint: "Birler basamağına bak: 5. Birler basamağı 5 ve 5'ten büyükse sayı bir sonraki onluğa yuvarlanır." 
         },
         { 
-            type: 'drag', 
+            id: 'onluk-2394', type: 'drag',
             text: 'Ülkemizden <strong>2394 ton Bor</strong> madeni çıkarıldı. Taşıma bandı için <strong>en yakın onluğa</strong> yuvarla.', 
             number: 2394, 
             options: [2390, 2400], 
@@ -339,7 +432,7 @@
             hint: "Birler basamağına bak: 4. Birler basamağı 5'ten küçük olduğu için onluk değişmez." 
         },
         { 
-            type: 'drag', 
+            id: 'onluk-5078', type: 'drag',
             text: 'Kuyumcuda <strong>5078 mg Altın</strong> işlendi. Kasaya kaldırmak için <strong>en yakın onluğa</strong> yuvarla.', 
             number: 5078, 
             options: [5070, 5080], 
@@ -348,7 +441,7 @@
         },
         // Aşama 2: Buton Seçimi (Yüzlüğe Yuvarlama)
         { 
-            type: 'button', 
+            id: 'yuzluk-648', type: 'button',
             text: 'Kazı alanında <strong>648 yıllık bir yaprak fosili</strong> bulundu. Veriyi laboratuvara göndermek için <strong>en yakın yüzlüğe</strong> yuvarla.', 
             number: 648,
             options: [600, 700], 
@@ -356,7 +449,7 @@
             hint: "Yüzlüğe yuvarlarken onlar basamağına bak: 4. Onlar basamağı 5'ten küçükse sayı kendi yüzlüğünde kalır." 
         },
         { 
-            type: 'button', 
+            id: 'yuzluk-1250', type: 'button',
             text: 'Buzulların içinde <strong>1250 yıllık bir hayvan kalıntısı</strong> bulundu. Raporlamak için <strong>en yakın yüzlüğe</strong> yuvarla.', 
             number: 1250,
             options: [1200, 1300], 
@@ -364,7 +457,7 @@
             hint: "Yüzlüğe yuvarlarken onlar basamağına bak: 5. Onlar basamağı 5 ve daha büyükse bir sonraki yüzlüğe yuvarlanır." 
         },
         { 
-            type: 'button', 
+            id: 'yuzluk-8935', type: 'button',
             text: 'Taşlaşmış bir ağaç reçinesi (kehribar) <strong>8935 metre</strong> derinde bulundu. Çıkarım planı için <strong>en yakın yüzlüğe</strong> yuvarla.', 
             number: 8935,
             options: [8900, 9000], 
@@ -372,7 +465,7 @@
             hint: "Yüzlüğe yuvarlarken onlar basamağına bak: 3. Onlar basamağı 5'ten küçük olduğu için kendi yüzlüğünde kalır." 
         },
         { 
-            type: 'button', 
+            id: 'yuzluk-4082', type: 'button',
             text: 'Paleontologlar <strong>4082 gram</strong> ağırlığında bir kemik fosili buldu. Arşive kaldırmak için <strong>en yakın yüzlüğe</strong> yuvarla.', 
             number: 4082,
             options: [4000, 4100], 
@@ -381,20 +474,20 @@
         },
         // Aşama 3: Sayı Girişi (Karışık)
         { 
-            type: 'input', 
+            id: 'onluk-785', type: 'input',
             text: "Dünya Güneş etrafında dolanırken yörüngesinde yaklaşık <strong>785 saatlik</strong> bir bölümü detaylı inceledik. Bu sayıyı <strong>en yakın onluğa</strong> yuvarlayarak kasanın şifresini çöz.", 
             answer: 790, 
             hint: "Onluğa yuvarlamak için birler basamağına bakmalısın (5). Bir sonraki onluğa yuvarlaman gerekiyor." 
         },
         { 
-            type: 'input', 
+            id: 'yuzluk-3449', type: 'input',
             text: "Kayaçların sertleşmesi için bulunduğumuz bölgede <strong>3449 yıl</strong> geçti. Bu sayıyı <strong>en yakın yüzlüğe</strong> yuvarlayarak gizli bölmeyi aç.", 
             answer: 3400, 
             hint: "Yüzlüğe yuvarlamak için onlar basamağına bakmalısın (4). 5'ten küçük olduğu için kendi yüzlüğünde kalmalı." 
         },
         // Aşama 4: Hata Bulma
         { 
-            type: 'error', 
+            id: 'hata-650', type: 'error',
             text: 'Aşağıdaki bilim insanlarının notlarından <strong>hatalı yuvarlanmış</strong> olanı bul ve tıkla.', 
             items: [
                 { text: 'Uzman Almila: "142 kg Bakır, en yakın onluğa yuvarlanırsa 140 kg olur."', isError: false },
@@ -404,7 +497,7 @@
             hint: "Melih'in notuna dikkat et. Onlar basamağı 5 olan sayılar yüzlüğe yuvarlanırken bir alt yüzlüğe mi yoksa bir üst yüzlüğe mi yuvarlanır?" 
         },
         { 
-            type: 'error', 
+            id: 'hata-704', type: 'error',
             text: 'Aşağıdaki maden raporlarından <strong>hatalı yuvarlanmış</strong> olanı bul ve tıkla.', 
             items: [
                 { text: '"3499 kg Taş Kömürü ➔ en yakın yüzlüğe 3500 kg olarak kaydedildi."', isError: false },
@@ -415,6 +508,17 @@
         }
     ];
 
+    const book = createResultBook('mat-yuvarlama2', tasks.map(t=>t.id));
+    let advanceTimer=null, taskWrong=false, active=false;
+    function restoreProgress(){
+        if(!active||book.finished)return;
+        clearTimeout(advanceTimer);
+        correctCount=[...book.rows.values()].filter(a=>a.correct).length;
+        currentTaskIndex=tasks.findIndex(t=>!book.has(t.id));
+        if(currentTaskIndex<0)currentTaskIndex=tasks.length;
+        renderTask();
+    }
+    book.configure(restoreProgress, showFinalReport);
     const DOM = {
         app: document.getElementById('app-container'),
         header: document.getElementById('header'),
@@ -447,6 +551,7 @@
     }
 
     function startGame() {
+        if(!book.ready)return;clearTimeout(advanceTimer);book.restart();active=true;
         const nameInput = document.getElementById('player-name').value.trim();
         playerName = nameInput || "Araştırmacı";
         DOM.playerDisplay.innerText = `👤 ${playerName}`;
@@ -458,10 +563,13 @@
         DOM.inventory.innerHTML = "";
         
         DOM.header.classList.remove('hidden');
-        renderTask();
+        restoreProgress();
     }
 
     function renderTask() {
+        if(book.finished)return;
+        while(currentTaskIndex<tasks.length&&book.has(tasks[currentTaskIndex].id))currentTaskIndex++;
+        taskWrong=false;
         if(currentTaskIndex >= tasks.length) {
             showFinalReport();
             return;
@@ -552,7 +660,7 @@
                 if (e.key === 'Enter') submitLogic();
             });
 
-            setTimeout(() => document.getElementById('task-input').focus(), 100);
+            setTimeout(() => document.getElementById('task-input')?.focus(), 100);
 
         } else if (task.type === 'error') {
             DOM.taskArea.innerHTML = `
@@ -613,6 +721,7 @@
     }
 
     function checkAnswer(selected, correct, hint, task) {
+        if(!book.ready||book.finished||book.has(task.id))return;
         if(selected === correct) {
             handleCorrect(task);
         } else {
@@ -621,6 +730,9 @@
     }
 
     function handleCorrect(task) {
+        if(!book.ready||book.finished||book.has(task.id))return;
+        const answer=task.type==='error'?task.items.find(x=>x.isError).text:String(task.answer);
+        if(!book.save(task.id,true,!taskWrong,answer))return;
         correctCount++;
         let collectedItem = "";
         
@@ -634,13 +746,16 @@
         DOM.taskArea.innerHTML = `<div class="success-msg">Harika! Doğru tespit. <br><br><span style="font-size:3rem;">${collectedItem}</span> <br>Koleksiyonuna eklendi!</div>`;
         DOM.feedback.innerHTML = '';
         
-        setTimeout(() => {
+        advanceTimer=setTimeout(() => {
+            if(book.finished)return;
             currentTaskIndex++;
             renderTask();
         }, 1800);
     }
 
     function handleWrong(hint) {
+        if(!book.ready||book.finished||currentTaskIndex>=tasks.length||book.has(tasks[currentTaskIndex].id))return;
+        taskWrong=true;
         errorCount++;
         hintCount++;
         DOM.feedback.style.color = "var(--danger)";
@@ -648,9 +763,11 @@
     }
 
     function showFinalReport() {
+        clearTimeout(advanceTimer);const summary=book.end();if(!summary)return;
+        active=false;correctCount=summary.correct;
         DOM.header.classList.add('hidden');
         const total = tasks.length;
-        const accuracy = Math.round((correctCount / (correctCount + errorCount)) * 100) || 100;
+        const accuracy = Math.round(correctCount / total * 100);
         
         let message = accuracy >= 80 
             ? `Harika bir iş çıkardın ${playerName}! Sen bir yuvarlama uzmanısın!` 
@@ -661,8 +778,8 @@
             <p style="font-size: 1.4rem;">${message}</p>
             
             <div style="text-align: left; background: #f0f4c3; padding: 25px; border-radius: 15px; margin: 25px 0; font-size:1.3rem; display: inline-block;">
-                <p style="margin: 10px 0;">🎯 <strong>Doğru Tamamlanan Görev:</strong> ${total}</p>
-                <p style="margin: 10px 0;">❌ <strong>Yapılan Hata Sayısı:</strong> ${errorCount}</p>
+                <p style="margin: 10px 0;">🎯 <strong>Doğru Tamamlanan Görev:</strong> ${correctCount}</p>
+                <p>Boş: ${summary.blank} · Kayıtlı yanlış: ${summary.answered-summary.correct}</p><p style="margin: 10px 0;">❌ <strong>Yapılan Hata Sayısı:</strong> ${errorCount}</p>
                 <p style="margin: 10px 0;">💡 <strong>Kullanılan İpucu:</strong> ${hintCount}</p>
                 <p style="margin: 10px 0;">📊 <strong>Başarı Oranı:</strong> %${accuracy}</p>
             </div>

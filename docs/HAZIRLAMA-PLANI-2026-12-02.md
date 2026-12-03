@@ -12,9 +12,9 @@ Oyunlar hariç (karar). İnsan Hakları ve Trafik'e defter notu yapılmaz (karar
 
 | | Var | Eksik |
 |---|---|---|
-| Konu etkinlik kâğıdı (2 sayfa + cevap) | 37 konu | 15 konu (aşağıda) + İH/Trafik kararı |
+| Konu etkinlik kâğıdı (2 sayfa + cevap) | Başlangıçtaki 37 + ilerleme kaydında tamamlanan 15 konu | Listedeki 15 konu kapandı; İH/Trafik kâğıdı yapılmaz (2 Aralık kararı) |
 | Kâğıdın tahta sürümü | Her konu kâğıdının tahtası var | Elle yapılmış 4–5 kâğıt/ödev (Bölüm 3) |
-| Sonuç kodu olan etkinlik | 36 (hepsi takipte) | **43 eski etkinlik** (Bölüm 4) |
+| Sonuç kodu olan etkinlik | 39 (3 Aralık yerel denetimi, hepsi takipte) | Araçta 43 kodsuz dosya; simülasyon hariç **42 dönüşüm adayı** (Bölüm 4 listesiyle uzlaştırılacak) |
 
 ## 2. Kâğıdı olmayan konular (dönem başından bu yana)
 
@@ -64,7 +64,7 @@ rapor motoru v3 (`4d:answer` soru soru kayıt + `4d:activity-finished`), sabit s
 
 | Dalga | Etkinlikler | Sayı |
 |---|---|---|
-| R1 Matematik | sayilar, sayilarikarsilastirsirala, yuvarlama, yuvarlama2, oruntuler, toplama, toplama2, zihindentoplama, zihindencikarma, kayipsayilar, sayiproblemleri | 11 |
+| R1 Matematik | sayilar, sayilarikarsilastirsirala, yuvarlama, yuvarlama2, oruntuler, toplama, toplama2, zihindentoplama, zihindencikarma, kayipsayilar, sayiproblemleri | 11 (3 Aralık: yuvarlama, yuvarlama2, toplama yerelde dönüşümde; yayınlanmadı) |
 | R2 Türkçe | essesli, essesli2, eszitanlam, gercekmecazterim, gercekmecazterim2, dogrusunuyaz, dilkoruyucusu, noktalamaisaretleri, harfhece, metninkonusu, metninbolumleri, metinmimarlari, hikayededektifi | 13 |
 | R3 Fen | madenler, madenler2, fosiller, fosiller2, dunyaninhareketleri, dunyaninhareketleri2, dunyaninhareketleri3, besinakademisi, unitedegerlendirme1 | 9 |
 | R4 Sosyal + İH + Trafik | ailetarihi, ilgiihtiyacyetenek, kendinionunyerinekoy, kurtulus, millikultur, millimucadele, cocukveyetiskinfarklar, hakozgurluksorumluluk, temelkavramlar | 9 |
@@ -83,6 +83,9 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 - Her parti bitince bu belgedeki tablo güncellenir.
 
 ## 6. İlerleme
+
+- 2026-12-03: Öğretmen R1a yayınını onayladı. Üç portal kaydı `46ad163` ile gönderildi; main paketi Yuvarlama 1/2 ve Toplama (20/12/16 soru). Canlı sonuç denemesi T11 açık. Yayın durumu devir notunun en üstünde tutulur; aşağıdaki ilk hazırlık kaydı tarihçedir.
+- 2026-12-03 (Codex): R1–R4 tablosu 11+13+9+9 = 42 dönüşüm adayı içeriyor; araçtaki 43'e simülasyon da dahildi. R1a ilk grup: `yuvarlama.html` (20 soru), `yuvarlama2.html` (12), `toplama.html` (16). Yerel dosyalara cevap defteri, sabit kimlik ve erken bitirme eklendi. Portal kaydı yalnız `Baski/Kontrol/R1a/portal-hazir/` taslağında hazır; yayınlanmadı. Son doğrulama ve yayın sırası: `docs/CODEX-DEVIR-2026-12-03.md` R1a bölümü.
 - 2026-12-02: tarama; Mıknatıslar PDF; Parti 1 Codex'e verildi; ZEP tahtaları üretildi, sonra kararla silindi
 - 2026-12-02: **Parti 1 tamam** (6 kâğıt + cevap + tahta). Codex yazdı; Claude hesapları ve içeriği okudu, doluluk için
   5 kâğıda kısa soru ekledi (hepsi %85–98, taşma yok). Pedagojik denetçi çalıştırılmadı (portala gitmeyen kâğıt).

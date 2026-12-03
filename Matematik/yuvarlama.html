@@ -90,146 +90,153 @@ h1{margin:0;font-size:clamp(24px,4vw,38px)}
 </div>
 
 <script>
+
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    panel.querySelector('[data-status]').textContent = !ready ? 'Kayıtlı cevapların bekleniyor…' :
+      rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+    const waiting = document.getElementById('defter-bekleniyor');
+    if (waiting) waiting.hidden = ready;
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}#defter-bekleniyor:not([hidden]){position:fixed;inset:0;z-index:2000;background:#fffffff5;display:grid;place-items:center;padding:24px;font:20px Arial;text-align:center}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    const waiting = document.createElement('div'); waiting.id = 'defter-bekleniyor';
+    waiting.setAttribute('role', 'status'); waiting.textContent = 'Kayıtlı cevapların bekleniyor. Bağlantı gelince devam edebilirsin.';
+    document.body.append(waiting); refresh(); announce();
+  });
+  return book;
+}
+
 (() => {
   const $ = id => document.getElementById(id);
-  let mode = "mixed", q = 0, score = 0, streak = 0, answered = false, current = null;
-  const total = 20;
-
-  const fmt = n => n.toLocaleString("tr-TR");
-  const roundTo = (n, p) => Math.floor((n + p / 2) / p) * p;
-
-  function randomNumber() {
-    const digits = 3 + Math.floor(Math.random() * 4); // 3,4,5,6 basamak
-    const min = 10 ** (digits - 1);
-    const max = 10 ** digits - 1;
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-  }
-
-  function makeQuestion() {
-    if (q >= total) return finish();
-
-    answered = false;
-    $("next").disabled = true;
-    $("feedback").textContent = "";
-    $("feedback").style.color = "";
-
-    q++;
-    $("bar").style.width = ((q - 1) / total * 100) + "%";
-
-    const place = mode === "mixed" ? (Math.random() < 0.5 ? 10 : 100) : Number(mode);
-    const n = randomNumber();
-    const ans = roundTo(n, place);
-
-    current = { n, place, ans };
-
-    $("number").textContent = fmt(n);
-    $("task").textContent = "En yakın " + (place === 10 ? "onluğa" : "yüzlüğe") + " yuvarla:";
-    $("rule").innerHTML = place === 10
-      ? "Onluğa yuvarlarken <b>birler basamağına</b> bak."
-      : "Yüzlüğe yuvarlarken <b>onlar basamağına</b> bak.";
-
-    const values = new Set([ans]);
-    const step = place;
-
-    while (values.size < 4) {
-      const delta = (Math.floor(Math.random() * 5) + 1) * step;
-      const v = Math.max(step, ans + (Math.random() < 0.5 ? -delta : delta));
-      values.add(v);
+  // İçerik sabit, kimlik sayı ve yuvarlama basamağından gelir. Sıra/şık karıştırması kimliği değiştirmez.
+  const bank = [[462,10],[815,10],[2394,10],[5078,10],[785,10],[12456,10],[99995,10],[34002,10],[67849,10],[123455,10],
+    [648,100],[1250,100],[8935,100],[4082,100],[3449,100],[149950,100],[999949,100],[504050,100],[765432,100],[100001,100]]
+    .map(([n,place])=>({id:'yuvarla-'+n+'-'+place,n,place,ans:Math.floor((n+place/2)/place)*place}));
+  const book = createResultBook('mat-yuvarlama', bank.map(x=>x.id));
+  let mode='mixed', current=null, answered=false;
+  const fmt=n=>n.toLocaleString('tr-TR');
+  function makeQuestion(){
+    if(book.finished)return;
+    const pool=bank.filter(x=>(mode==='mixed'||x.place===Number(mode))&&!book.has(x.id));
+    if(!pool.length){
+      if(book.rows.size===bank.length)return finish();
+      current=null;$('choices').replaceChildren();$('number').textContent='✓';
+      $('task').textContent='Bu bölüm tamamlandı. Diğer yuvarlama bölümüne geçebilirsin.';
+      $('next').disabled=true;return;
     }
-
-    $("choices").innerHTML = "";
-    [...values].sort(() => Math.random() - 0.5).forEach(v => {
-      const b = document.createElement("button");
-      b.className = "choice";
-      b.textContent = fmt(v);
-      b.dataset.value = v;
-      b.addEventListener("click", () => answer(b, v));
-      $("choices").appendChild(b);
-    });
-
-    $("next").textContent = q === total ? "🏁 Sonucu gör" : "➡️ Sonraki soru";
-    $("result").style.display = "none";
+    current=pool[Math.floor(Math.random()*pool.length)]; answered=false;
+    $('next').disabled=true;$('feedback').textContent='';$('result').style.display='none';
+    $('bar').style.width=(book.rows.size/bank.length*100)+'%';
+    $('number').textContent=fmt(current.n);
+    $('task').textContent='En yakın '+(current.place===10?'onluğa':'yüzlüğe')+' yuvarla:';
+    $('rule').innerHTML=current.place===10?'Onluğa yuvarlarken <b>birler basamağına</b> bak.':'Yüzlüğe yuvarlarken <b>onlar basamağına</b> bak.';
+    const values=[current.ans,current.ans+current.place,current.ans+2*current.place,Math.max(0,current.ans-current.place)];
+    $('choices').replaceChildren();
+    values.sort(()=>Math.random()-.5).forEach(v=>{const b=document.createElement('button');b.className='choice';b.dataset.value=v;b.textContent=fmt(v);b.onclick=()=>answer(b,v);$('choices').append(b)});
+    $('next').textContent='➡️ Sonraki soru';
   }
-
-  function answer(btn, value) {
-    if (answered) return;
-    answered = true;
-
-    const correct = value === current.ans;
-    const buttons = document.querySelectorAll(".choice");
-
-    buttons.forEach(b => {
-      b.disabled = true;
-      if (Number(b.dataset.value) === current.ans) b.classList.add("correct");
-    });
-
-    if (correct) {
-      btn.classList.add("correct");
-      streak++;
-      score += 10 + (streak > 1 ? 5 : 0);
-      $("feedback").textContent =
-        "✅ Doğru! " + fmt(current.n) + " → " + fmt(current.ans) +
-        (streak > 1 ? " 🔥 Seri devam ediyor!" : "");
-      $("feedback").style.color = "#14663f";
-    } else {
-      btn.classList.add("wrong");
-      streak = 0;
-      $("feedback").textContent =
-        "❌ Doğru cevap: " + fmt(current.ans);
-      $("feedback").style.color = "#982b2b";
-    }
-
-    $("score").textContent = "⭐ " + score + " puan";
-    $("streak").textContent = "🔥 Seri: " + streak;
-    $("next").disabled = false;
+  function stats(){const a=book.summary();$('score').textContent='⭐ '+a.correct+' doğru';$('streak').textContent='📝 '+a.answered+'/'+a.total+' cevap';$('bar').style.width=(a.answered/a.total*100)+'%';}
+  function answer(btn,value){
+    if(answered||!current||!book.ready||book.finished||book.has(current.id))return;
+    const correct=value===current.ans;
+    if(!book.save(current.id,correct,correct,fmt(value)))return;
+    answered=true;
+    document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(Number(b.dataset.value)===current.ans)b.classList.add('correct')});
+    btn.classList.add(correct?'correct':'wrong');
+    $('feedback').textContent=correct?'✅ Doğru! '+fmt(current.n)+' → '+fmt(current.ans):'❌ Doğru cevap: '+fmt(current.ans);
+    $('feedback').style.color=correct?'#14663f':'#982b2b';$('next').disabled=false;stats();
   }
-
-  function finish() {
-    $("bar").style.width = "100%";
-    $("choices").innerHTML = "";
-    $("number").textContent = "🏆";
-    $("task").textContent = "Tur tamamlandı!";
-    $("feedback").textContent = "";
-
-    const correctCount = Math.round(score / 10);
-    $("result").style.display = "block";
-    $("result").innerHTML =
-      "<h2>🎉 Tebrikler!</h2>" +
-      "<p>20 soruluk turu tamamladın.</p>" +
-      "<p><strong>" + score + " puan</strong> topladın.</p>" +
-      "<p>Yeni sayılarla tekrar denemek için <b>Yeni Tur</b> düğmesine bas.</p>";
-
-    $("next").disabled = true;
+  function finish(){
+    const a=book.end();if(!a)return;
+    $('choices').replaceChildren();$('number').textContent='🏆';$('task').textContent=a.blank?'Bugünlük çalışman tamamlandı.':'Tur tamamlandı!';
+    $('feedback').textContent='';$('next').disabled=true;$('result').style.display='block';
+    $('result').innerHTML='<h2>Karnen</h2><p>'+a.total+' soruda '+a.correct+' doğru, '+(a.answered-a.correct)+' yanlış, '+a.blank+' boş.</p><p>Portaldan yeniden açınca kalan soruları çözebilirsin.</p>';
   }
-
-  $("next").addEventListener("click", makeQuestion);
-
-  $("newRound").addEventListener("click", () => {
-    q = 0;
-    score = 0;
-    streak = 0;
-    $("score").textContent = "⭐ 0 puan";
-    $("streak").textContent = "🔥 Seri: 0";
-    makeQuestion();
-  });
-
-  document.querySelectorAll(".mode").forEach(btn => {
-    if (btn.id === "newRound") return;
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".mode").forEach(x => x.classList.remove("active"));
-      btn.classList.add("active");
-      mode = btn.dataset.mode;
-      q = 0;
-      score = 0;
-      streak = 0;
-      $("score").textContent = "⭐ 0 puan";
-      $("streak").textContent = "🔥 Seri: 0";
-      makeQuestion();
-    });
-  });
-
-  makeQuestion();
+  $('next').onclick=makeQuestion;
+  $('newRound').onclick=()=>{book.restart();stats();makeQuestion()};
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(book.finished)return;mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));makeQuestion()});
+  book.configure(()=>{stats();makeQuestion()},finish);
+  $('feedback').setAttribute('aria-live','polite');makeQuestion();
 })();
+
 </script>
 </body>
 </html>
