@@ -55,7 +55,10 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-kayipsayilar-ana': Object.freeze({konu:'Matematik',kazanim:'Çıkarmada verilmeyen sayılar (kazanım kodu doğrulanmalı)',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
   'mat-sayi-problemleri': Object.freeze({konu:'Matematik',kazanim:'Doğal sayılar ve sayı problemleri (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'mat-sayilar': Object.freeze({konu:'Matematik',kazanim:'Doğal sayılar ve basamak değeri (kazanım kodu doğrulanmalı)',maxTotal:14,tur:'etkinlik',soruSayisi:14}),
-  'mat-karsilastir-sirala': Object.freeze({konu:'Matematik',kazanim:'Sayıları karşılaştırma ve sıralama (kazanım kodu doğrulanmalı)',maxTotal:41,tur:'etkinlik',soruSayisi:41})
+  'mat-karsilastir-sirala': Object.freeze({konu:'Matematik',kazanim:'Sayıları karşılaştırma ve sıralama (kazanım kodu doğrulanmalı)',maxTotal:41,tur:'etkinlik',soruSayisi:41}),
+  'tur-es-sesli-1': Object.freeze({konu:'Türkçe',kazanim:'Eş sesli sözcükler (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'tur-es-sesli-2': Object.freeze({konu:'Türkçe',kazanim:'Eş sesli sözcükler (kazanım kodu doğrulanmalı)',maxTotal:18,tur:'etkinlik',soruSayisi:18}),
+  'tur-es-zit-anlam': Object.freeze({konu:'Türkçe',kazanim:'Eş ve zıt anlamlı sözcükler (kazanım kodu doğrulanmalı)',maxTotal:22,tur:'etkinlik',soruSayisi:22})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

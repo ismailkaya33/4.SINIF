@@ -53,7 +53,10 @@
     {"id":"mat-kayipsayilar-ana","yol":"Matematik/kayipsayilar.html","ad":"Matematik • Gizemli Hazine Kasası","konu":"Matematik","kazanim":"Çıkarmada verilmeyen sayılar (kazanım kodu doğrulanmalı)","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
     {"id":"mat-sayi-problemleri","yol":"Matematik/sayiproblemleri.html","ad":"Matematik • Sayı Problemleri Atölyesi","konu":"Matematik","kazanim":"Doğal sayılar ve sayı problemleri (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"mat-sayilar","yol":"Matematik/sayilar.html","ad":"Matematik • Sayılar","konu":"Matematik","kazanim":"Doğal sayılar ve basamak değeri (kazanım kodu doğrulanmalı)","maxTotal":14,"dersListesinde":true,"tur":"etkinlik","soruSayisi":14},
-    {"id":"mat-karsilastir-sirala","yol":"Matematik/sayilarikarsilastirsirala.html","ad":"Matematik • Sayıları Karşılaştır ve Sırala","konu":"Matematik","kazanim":"Sayıları karşılaştırma ve sıralama (kazanım kodu doğrulanmalı)","maxTotal":41,"dersListesinde":true,"tur":"etkinlik","soruSayisi":41}
+    {"id":"mat-karsilastir-sirala","yol":"Matematik/sayilarikarsilastirsirala.html","ad":"Matematik • Sayıları Karşılaştır ve Sırala","konu":"Matematik","kazanim":"Sayıları karşılaştırma ve sıralama (kazanım kodu doğrulanmalı)","maxTotal":41,"dersListesinde":true,"tur":"etkinlik","soruSayisi":41},
+    {"id":"tur-es-sesli-1","yol":"Turkce/essesli.html","ad":"Türkçe • Eş Sesli Sözcükler","konu":"Türkçe","kazanim":"Eş sesli sözcükler (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"tur-es-sesli-2","yol":"Turkce/essesli2.html","ad":"Türkçe • Eş Sesli Sözcükler 2","konu":"Türkçe","kazanim":"Eş sesli sözcükler (kazanım kodu doğrulanmalı)","maxTotal":18,"dersListesinde":true,"tur":"etkinlik","soruSayisi":18},
+    {"id":"tur-es-zit-anlam","yol":"Turkce/eszitanlam.html","ad":"Türkçe • Eş ve Zıt Anlamlı Sözcükler","konu":"Türkçe","kazanim":"Eş ve zıt anlamlı sözcükler (kazanım kodu doğrulanmalı)","maxTotal":22,"dersListesinde":true,"tur":"etkinlik","soruSayisi":22}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -108,6 +111,9 @@
     {"yol":"Matematik/kayipsayilar.html","ad":"Matematik • Gizemli Hazine Kasası"},
     {"yol":"Matematik/sayiproblemleri.html","ad":"Matematik • Sayı Problemleri Atölyesi"},
     {"yol":"Matematik/sayilar.html","ad":"Matematik • Sayılar"},
-    {"yol":"Matematik/sayilarikarsilastirsirala.html","ad":"Matematik • Sayıları Karşılaştır ve Sırala"}
+    {"yol":"Matematik/sayilarikarsilastirsirala.html","ad":"Matematik • Sayıları Karşılaştır ve Sırala"},
+    {"yol":"Turkce/essesli.html","ad":"Türkçe • Eş Sesli Sözcükler"},
+    {"yol":"Turkce/essesli2.html","ad":"Türkçe • Eş Sesli Sözcükler 2"},
+    {"yol":"Turkce/eszitanlam.html","ad":"Türkçe • Eş ve Zıt Anlamlı Sözcükler"}
   ]
 }

@@ -148,7 +148,10 @@ const paths = {
     'mat-kayipsayilar-ana':'Matematik/kayipsayilar.html',
     'mat-sayi-problemleri':'Matematik/sayiproblemleri.html',
     'mat-sayilar':'Matematik/sayilar.html',
-    'mat-karsilastir-sirala':'Matematik/sayilarikarsilastirsirala.html'
+    'mat-karsilastir-sirala':'Matematik/sayilarikarsilastirsirala.html',
+    'tur-es-sesli-1':'Turkce/essesli.html',
+    'tur-es-sesli-2':'Turkce/essesli2.html',
+    'tur-es-zit-anlam':'Turkce/eszitanlam.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
