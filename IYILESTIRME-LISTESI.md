@@ -7,6 +7,8 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- R2a yayında: main `9406c6b`, portal `9f566f7`. Öğrenci/öğretmen aktarımı, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi, kodsuz cevap/erken bitirme geçti; T15 gerçek portal denemesi açık. 14/42 dönüşüm yayınlandı, 28 aday kaldı. Devir notunun ilk bölümü güncel durumdur.
+
 - Güncel: R1 Matematik'in 11 dönüşümü yayında (`d381f48` dahil), canlı kodsuz kontroller başarılı. R2a Eş Sesli 1/2 ve Eş/Zıt Anlam (16/18/22) yayın paketi; portal `9f566f7` iki aktarımı başarılı. 15 senaryo, 65 açılış ve üç kayıt/geri yükleme testi geçti. Toplam 14 dönüşüm, kalan 28 aday; Türkçe'de kalan 10. T11–T15 gerçek portal denemeleri açık. Aşağıdaki önceki sayımlar tarihçedir.
 
 - [ ] T15. Eş Sesli 1/2 ve Eş/Zıt Anlam: ikişer cevap ver, portala dönüp yeniden aç. Cevaplar korunmalı ve kilitli olmalı; kalanlardan devam etmeli. Erken bitirince önceki cevaplar karnede sayılmalı ve Google tablosuna yazılmalı. Toplamlar 16/18/22. Otomatik kayıt/geri yükleme testleri geçti; gerçek portal denemesi açık.
