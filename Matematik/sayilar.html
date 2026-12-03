@@ -246,6 +246,105 @@ footer { text-align: center; color: #64748b; padding: 25px 15px 15px; font-size:
 </div>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
+const placeBank=[[4821,0],[57304,2],[196853,0],[420865,3],[90571,4],[672048,2],[3841,2],[612047,4],[83062,0],[749315,1]].map(([n,index])=>({n,index,id:'basamak-'+n+'-'+index}));
+const tableBank=[126345,907162,4825,53071];
+const book=createResultBook('mat-sayilar',placeBank.map(q=>q.id).concat(tableBank.map(n=>'tablo-'+n)));
+let placeIndex=-1,tableIndex=-1,placeWrong=false,tableWrong=false;
+function nextPending(items,index,id){for(let k=1;k<=items.length;k++){const i=(index+k)%items.length;if(!book.has(id(items[i])))return i;}return -1;}
+function restoreProgress(){placeIndex=-1;tableIndex=-1;newPlace();newTableGame();}
+function finishActivity(){const a=book.end();if(!a)return;document.getElementById('placeMsg').textContent=a.correct+' doğru, '+(a.answered-a.correct)+' yanlış, '+a.blank+' boş.';document.querySelectorAll('#choices button').forEach(b=>b.disabled=true);document.getElementById('dragBank').inert=true;}
+book.configure(restoreProgress,finishActivity);
 let score = 0, buildN, splitN, placeN, groupsN, tableN;
 const names = ["Birler", "Onlar", "Yüzler", "Binler", "On Binler", "Yüz Binler"];
 const vals = [1, 10, 100, 1000, 10000, 100000];
@@ -285,16 +384,20 @@ function revealBuild() { if (!buildN) newBuild(); let ds = digits(buildN); docum
 function newSplit() { splitN = randNum(); document.getElementById('splitNumber').textContent = splitN; document.getElementById('splitCards').innerHTML = cardsFor(splitN); document.getElementById('splitSolution').innerHTML = ''; document.getElementById('splitMsg').textContent = 'Değeri görmek için kartlara tıkla.'; }
 function revealSplit() { if (!splitN) newSplit(); let ds = digits(splitN); document.getElementById('splitSolution').innerHTML = ds.map((d, i) => `<span class="term p${ds.length - 1 - i}">${d} × ${vals[ds.length - 1 - i]}</span>`).join(' + ') + `<span class="term"> = ${splitN}</span>`; document.getElementById('splitMsg').textContent = 'Çözümleme: Sayı, basamak değerlerinin toplamıdır.'; addPoint(); }
 
-function newPlace() {
-  placeN = randNum(); let ds = digits(placeN); let i = Math.floor(Math.random() * ds.length); let place = ds.length - 1 - i; let d = ds[i]; let value = d * vals[place];
-  document.getElementById('placeQuestion').innerHTML = `<div class="bigNumber">${placeN}</div>Bu sayıda <b>${d}</b> rakamının <b>basamak değeri</b> nedir?`;
-  let opts = new Set([value]); let attempts = 0;
-  while(opts.size < 3 && attempts < 20) { let p = Math.floor(Math.random() * ds.length); opts.add(ds[p] * vals[ds.length - 1 - p]); attempts++; }
-  let dummyMult = 1; while(opts.size < 3) { if(dummyMult !== d) opts.add(dummyMult * vals[place]); dummyMult++; }
-  document.getElementById('choices').innerHTML = [...opts].sort(() => Math.random() - .5).map(x => `<button class="choice" onclick="checkPlace(${x},${value})">${x}</button>`).join('');
-  document.getElementById('placeMsg').textContent = '';
+function newPlace(){
+ if(book.finished)return;
+ placeIndex=nextPending(placeBank,placeIndex,q=>q.id);placeWrong=false;
+ if(placeIndex<0){document.getElementById('choices').replaceChildren();document.getElementById('placeQuestion').textContent='Basamak sorularının tamamı cevaplandı.';return;}
+ const q=placeBank[placeIndex];placeN=q.n;const ds=digits(placeN),place=ds.length-1-q.index,d=ds[q.index],value=d*vals[place];
+ document.getElementById('placeQuestion').innerHTML='<div class="bigNumber">'+placeN+'</div>'+names[place]+' basamağındaki '+d+' rakamının basamak değeri nedir?';
+ const opts=[value,value+vals[place],value+2*vals[place]];
+ document.getElementById('choices').innerHTML=opts.sort(()=>Math.random()-.5).map(x=>'<button class="choice" onclick="checkPlace('+x+','+value+')">'+x+'</button>').join('');document.getElementById('placeMsg').textContent='';
 }
-function checkPlace(x, correct) { if(x === correct) { document.getElementById('placeMsg').innerHTML = '✅ <b>Doğru!</b> Rakamın değeri ile basamak değeri aynı şey değildir.'; addPoint(2); } else { document.getElementById('placeMsg').innerHTML = '❌ <b>Bir daha düşün:</b> Rakam hangi basamakta yer alıyor?'; } }
+function checkPlace(x,correct){
+ if(!book.ready||book.finished||placeIndex<0||book.has(placeBank[placeIndex].id))return;
+ if(x===correct){book.save(placeBank[placeIndex].id,true,!placeWrong,String(x));document.getElementById('placeMsg').textContent='✓ Doğru! Cevabın kaydedildi.';document.querySelectorAll('#choices button').forEach(b=>b.disabled=true);addPoint(2);}
+ else{placeWrong=true;document.getElementById('placeMsg').textContent='Henüz doğru değil. Rakamın bulunduğu basamağı yeniden incele.';}
+}
 
 function newGroups() { groupsN = randNum(); document.getElementById('groupsNumber').textContent = groupsN; document.getElementById('groupBoard').innerHTML = ''; document.getElementById('groupsMsg').textContent = 'Sayıyı üçlü gruplara ayır: sağdan başlayarak her 3 basamak bir bölük oluşturur.'; }
 function revealGroups() {
@@ -389,6 +492,7 @@ function dragBitir(e) {
 }
 
 function handleTableDrop(zone) {
+    if(!book.ready||book.finished||tableIndex<0||book.has('tablo-'+tableBank[tableIndex]))return false;
     if (zone.dataset.expected === aktifKart.dataset.val) {
         zone.innerHTML = aktifKart.innerText;
         zone.classList.add('filled');
@@ -398,17 +502,19 @@ function handleTableDrop(zone) {
         
         if(document.querySelectorAll('.dnd-dropzone:not(.filled):not(.disabled)').length === 0) {
             document.getElementById('tableMsg').innerHTML = '🎉 <b>TEBRİKLER!</b> Tablonun tamamını doğru doldurdun!';
-            addPoint(10);
+            addPoint(10);book.save('tablo-'+tableN,true,!tableWrong,'Tablo tamamlandı: '+tableN);document.getElementById('dragBank').inert=true;
         }
         return true;
     } else {
-        document.getElementById('tableMsg').innerHTML = '❌ <b>Yanlış eşleştirme!</b> Bu değer buraya ait değil.';
+        tableWrong=true;document.getElementById('tableMsg').innerHTML = '❌ <b>Yanlış eşleştirme!</b> Bu değer buraya ait değil.';
         return false;
     }
 }
 
 function newTableGame() {
-  tableN = randNum();
+  if(book.finished)return;tableIndex=nextPending(tableBank,tableIndex,n=>'tablo-'+n);tableWrong=false;
+  if(tableIndex<0){document.getElementById('tableGrid').replaceChildren();document.getElementById('dragBank').replaceChildren();document.getElementById('tableMsg').textContent='Tüm tablo görevleri cevaplandı.';return;}
+  tableN = tableBank[tableIndex];document.getElementById('dragBank').inert=false;
   let ds = digits(tableN);
   let len = ds.length;
   let hasYuzBin = len >= 6;
@@ -490,6 +596,7 @@ function newTableGame() {
 }
 
 function solveTableGame() {
+    if(!book.ready||book.finished||tableIndex<0||book.has('tablo-'+tableN))return;book.save('tablo-'+tableN,false,false,'Çözüm gösterildi');
     document.querySelectorAll('.dnd-dropzone:not(.disabled)').forEach(zone => {
         zone.innerHTML = zone.dataset.expected;
         zone.classList.add('filled');

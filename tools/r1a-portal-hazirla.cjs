@@ -2,14 +2,17 @@
 const fs=require('fs'),cp=require('child_process'),path=require('path');
 const ref='origin/hazirlik/kazanim-takibi-20261101';
 const groupIndex=process.argv.indexOf('--grup'),group=groupIndex>=0?process.argv[groupIndex+1]:'R1a';
-if(!['R1a','R1b','R1c'].includes(group))throw Error('Bilinmeyen grup: '+group);
+if(!['R1a','R1b','R1c','R1d'].includes(group))throw Error('Bilinmeyen grup: '+group);
 const root=path.resolve(__dirname,'..'),out=path.join(root,'Baski/Kontrol',group,'portal-hazir');
 const git=(...args)=>cp.execFileSync('git',args,{cwd:root,maxBuffer:32*1024*1024});
 const files=git('ls-tree','-r','--name-only',ref).toString('utf8').trim().split('\n').filter(p=>p.startsWith('portal/')||['tools/katalog-esitle.mjs','.github/scripts/verify-appsscript-integration.mjs','Fen/besinlerdegerlendirme.html','test/oruntuler.html'].includes(p));
 for(const p of files){const dest=path.join(out,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,git('show',ref+':'+p));}
 const file=path.join(out,'portal/etkinlik-kayitlari.json'),original=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'),catalog=JSON.parse(original);
 const oldAutomatic=new Set(catalog.otomatikSonuc.map(e=>e.id)),oldSelected=new Set(catalog.seciliEtkinlikler.map(e=>e.yol));
-const additions=group==='R1c'?[
+const additions=group==='R1d'?[
+  ['mat-sayilar','Matematik/sayilar.html','Matematik • Sayılar','Doğal sayılar ve basamak değeri (kazanım kodu doğrulanmalı)',14],
+  ['mat-karsilastir-sirala','Matematik/sayilarikarsilastirsirala.html','Matematik • Sayıları Karşılaştır ve Sırala','Sayıları karşılaştırma ve sıralama (kazanım kodu doğrulanmalı)',41]
+]:group==='R1c'?[
   ['mat-oruntuler-ana','Matematik/oruntuler.html','Matematik • Sayı Örüntüsü Laboratuvarı','Sayı örüntüleri (kazanım kodu doğrulanmalı)',20],
   ['mat-kayipsayilar-ana','Matematik/kayipsayilar.html','Matematik • Gizemli Hazine Kasası','Çıkarmada verilmeyen sayılar (kazanım kodu doğrulanmalı)',20],
   ['mat-sayi-problemleri','Matematik/sayiproblemleri.html','Matematik • Sayı Problemleri Atölyesi','Doğal sayılar ve sayı problemleri (kazanım kodu doğrulanmalı)',16]

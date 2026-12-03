@@ -188,6 +188,114 @@ Basamak sayısı fazla olan doğal sayı <b>daha büyüktür.</b><br><br>
 <footer>🎯 Amaç: Sayıyı sadece doğru bulmak değil, <b>neden doğru olduğunu açıklayabilmek.</b></footer>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
+let book=null;
+const cmpBank=[[542100,54210],[90876,901234],[234567,234576],[405060,405060],[99999,100000],[670215,670205],[123450,123405],[800001,800010]].map(([a,b])=>({a,b,ans:a>b?'>':a<b?'<':'=',id:'karsilastir-'+a+'-'+b}));
+const ordBank=[[542100,54210,5421,54201],[908765,908756,908675,908567],[102345,123450,120345,103245],[99999,100001,100010,99990],[670215,672015,670125,671205]];
+const ordId=arr=>'sirala-'+[...arr].sort((a,b)=>a-b).join('-');
+const labBank=[[654321,1],[902145,2],[739405,0],[546210,3],[821763,5]].map(([n,pos])=>({n,pos,id:'deger-'+n+'-'+pos}));
+function hashId(value){let h=2166136261;for(const c of value){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return(h>>>0).toString(36);}
+const dailyId=d=>'gunluk-'+hashId(d[1]);
+const answerLabel=value=>String(value).replace(/</g,' küçüktür ').replace(/>/g,' büyüktür ');
+const testBank=[{a:542100,b:54210},{n:721546,pos:1},{order:[45012,45120,40512]},{big:[90123,900123]},{a:405060,b:405060},{n:685241,pos:0},{order:[90876,98760,98076]},{big:[543210,543201]},{a:739405,b:739450},{n:821763,pos:1}];
+function fixedTest(item){
+ if(item.a!==undefined){const a=item.a,b=item.b;return{q:fmt(a)+' ile '+fmt(b)+' karşılaştırıldığında hangisi doğrudur?',opts:[fmt(a)+' > '+fmt(b),fmt(a)+' < '+fmt(b),fmt(a)+' = '+fmt(b)],ans:a>b?0:a<b?1:2};}
+ if(item.n){const n=item.n,ds=String(n),d=Number(ds[item.pos]),v=d*10**(ds.length-item.pos-1);return{q:fmt(n)+' sayısında '+d+' rakamının basamak değeri nedir?',opts:[fmt(v),fmt(v/10),fmt(v*10),String(d)],ans:0};}
+ if(item.order){const a=[...item.order].sort((a,b)=>a-b),b=[a[1],a[0],a[2]];return{q:'Hangisi bu sayıların küçükten büyüğe doğru sıralanışıdır?',opts:[a.map(fmt).join(' < '),b.map(fmt).join(' < '),[...a].reverse().map(fmt).join(' < ')],ans:0};}
+ const [a,b]=item.big;return{q:fmt(a)+' ve '+fmt(b)+' sayılarından büyük olan hangisidir?',opts:[fmt(Math.max(a,b)),fmt(Math.min(a,b)),fmt(Math.max(a,b)+1),fmt(Math.min(a,b)-1)],ans:0};
+}
+const testId=q=>'final-'+hashId(q.q+'|'+[...q.opts].sort().join('|'));
+
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const fmt=n=>Number(n).toLocaleString('tr-TR');
 function shuffle(a){return a.sort(()=>Math.random()-.5)}
@@ -209,14 +317,16 @@ function addContinue(container, label, target){
   container.appendChild(b);
 }
 
-function choiceButtons(el,arr,answer,fb,next){
+function choiceButtons(el,arr,answer,fb,next,id){
  el.innerHTML='';
  shuffle([...arr]).forEach(x=>{
    let b=document.createElement('button');b.className='choice';b.textContent=x;
    b.onclick=()=>{
-     if(el.dataset.done)return;
+     if(!book?.ready||book.finished||book.has(id)||el.dataset.done)return;
      el.dataset.done=1;
-     let ok=String(x)===String(answer);
+     let ok=String(x)===String(answer);book.save(id,ok,ok,answerLabel(x));
+     if(ok&&el.id==='cmpChoices'){cmp.score++;$('#cmpScore').textContent=cmp.score;}
+     if(ok&&el.id==='labChoices')labScore++;
      b.classList.add(ok?'correct':'wrong');
      fb.className='feedback show '+(ok?'good':'bad');
      fb.textContent=ok?'✅ Harika! Doğru düşünme adımını yakaladın.':'❌ Bir daha düşün: önce basamak sayılarını, eşitse soldan sağa ilk farklı basamağı karşılaştır.';
@@ -239,10 +349,10 @@ $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('a
    b.className='choice';
    b.textContent=text;
    b.onclick=()=>{
-     if(area.dataset.done)return;
+     if(!book?.ready||book.finished||book.has('okunus-542100')||area.dataset.done)return;
      area.dataset.done='1';
      $$('.choice',area).forEach(x=>x.disabled=true);
-     const ok=text==='542 100';
+     const ok=text==='542 100';book.save('okunus-542100',ok,ok,text);
      b.classList.add(ok?'correct':'wrong');
      fb.className='feedback show '+(ok?'good':'bad');
      fb.textContent=ok
@@ -330,8 +440,8 @@ function dailyRender(){
    b.className='choice';
    b.textContent=o.text;
    b.onclick=()=>{
-     if(choiceArea.dataset.done)return;
-     choiceArea.dataset.done='1';
+     if(!book?.ready||book.finished||book.has(dailyId(s))||choiceArea.dataset.done)return;
+     choiceArea.dataset.done='1';book.save(dailyId(s),o.correct,o.correct,o.text);
      $$('.choice',box).forEach(x=>x.disabled=true);
      b.classList.add(o.correct?'correct':'wrong');
      let df=$('#df',box);
@@ -358,12 +468,8 @@ dailyRender();
 
 // comparison
 let cmp={n:0,score:0,items:[]};
-function makeCmp(){
- let a=Math.floor(Math.random()*900000)+100000,b=Math.floor(Math.random()*900000)+100000;
- if(Math.random()<.35){a=Math.floor(Math.random()*90000)+10000;b=Math.floor(Math.random()*900000)+100000}
- let ans=a>b?'>':a<b?'<':'=';
- return {a,b,ans};
-}
+function makeCmp(){return cmpBank[cmp.n-1];}
+
 function cmpRender(){
  if(cmp.n>=8){
   $('#cmpQuestion').textContent=`🏁 Karşılaştırma tamamlandı: ${cmp.score}/8 doğru.`;
@@ -377,11 +483,10 @@ function cmpRender(){
 }
  cmp.n++;let q=makeCmp();cmp.items.push(q);$('#cmpN').textContent=cmp.n;$('#cmpScore').textContent=cmp.score;$('#cmpProg').style.width=(cmp.n-1)/8*100+'%';$('#cmpQuestion').textContent=`${fmt(q.a)}  ?  ${fmt(q.b)}`;
  let fb=$('#cmpFb'),next=$('#cmpNext');fb.className='feedback';next.style.display='none';$('#cmpChoices').dataset.done='';
- choiceButtons($('#cmpChoices'),['>','<','='],q.ans,fb,next);
+ choiceButtons($('#cmpChoices'),['>','<','='],q.ans,fb,next,q.id);
  next.onclick=cmpRender;
  let old=cmp.score; next.onclick=()=>{cmpRender()};
  // score through wrapping click once
- $('#cmpChoices').onclick=(e)=>{if(e.target.classList.contains('choice') && !e.target.dataset.counted){e.target.dataset.counted=1;if(e.target.textContent===q.ans){cmp.score++;$('#cmpScore').textContent=cmp.score}}}
 }
 cmpRender();
 
@@ -392,21 +497,22 @@ function ordNew(){
   $('#ordQuestion').textContent=`🏁 Sıralama tamamlandı: ${ord.score}/5 doğru.`;
   $('#ordPool').innerHTML='';$('#ordDrop').innerHTML='';
   $('#ordCheck').style.display='none';$('#ordNext').style.display='none';
-  let fb=$('#ordFb');fb.className='feedback show good';fb.textContent='Sıradaki görev: Basamak Değeri Laboratuvarı.';
+ let fb=$('#ordFb');fb.className='feedback show good';fb.textContent='Sıradaki görev: Basamak Değeri Laboratuvarı.';
   if(!$('#ordContinue')){let b=document.createElement('button');b.id='ordContinue';b.className='btn green';b.textContent='Laboratuvara Geç →';b.style.marginLeft='8px';b.onclick=()=>goToSection('basamak');fb.appendChild(b);}
   return;
 }
  ord.n++;$('#ordN').textContent=ord.n;$('#ordScore').textContent=ord.score;
- let base=Math.floor(Math.random()*800000)+100000;
- let arr=[base,base+Math.floor(Math.random()*7000)+100,Math.floor(base/10),base+Math.floor(Math.random()*20000)+1000];
- arr=shuffle([...new Set(arr)]);ord.current=arr;$('#ordQuestion').textContent='Bu sayıları küçükten büyüğe sırala.';
+ let arr=shuffle([...ordBank[ord.n-1]]);ord.current=arr;$('#ordQuestion').textContent='Bu sayıları küçükten büyüğe sırala.';
  let pool=$('#ordPool');pool.innerHTML='';$('#ordDrop').innerHTML='';$('#ordFb').className='feedback';$('#ordCheck').style.display='inline-block';$('#ordNext').style.display='none';
  arr.forEach((n,i)=>{let b=document.createElement('button');b.className='numchip';b.textContent=fmt(n);b.onclick=()=>{if(b.classList.contains('placed'))return;b.classList.add('placed');let c=b.cloneNode(true);c.classList.remove('placed');c.onclick=null;$('#ordDrop').appendChild(c)};pool.appendChild(b)})
 }
 $('#ordCheck').onclick=()=>{
+ if(!book?.ready||book.finished||book.has(ordId(ord.current)))return;
  let got=[...$('#ordDrop').children].map(x=>Number(x.textContent.replace(/\./g,'')));
+ if(!got.length){$('#ordFb').textContent='Önce kartları sıralama alanına yerleştir.';return;}
  let correct=[...ord.current].sort((a,b)=>a-b);
  let ok=got.length===correct.length&&got.every((x,i)=>x===correct[i]);
+ book.save(ordId(ord.current),ok,ok,got.map(fmt).join(' → '));
  let fb=$('#ordFb');fb.className='feedback show '+(ok?'good':'bad');fb.textContent=ok?'🎉 Sıralama doğru!':'❌ Sıralamayı soldan başlayarak basamak sayısı ve ilk farklı basamak kuralıyla kontrol et.';
  if(ok)ord.score++;$('#ordScore').textContent=ord.score;$('#ordCheck').style.display='none';$('#ordNext').style.display='inline-block';
 };$('#ordNext').onclick=ordNew;ordNew();
@@ -425,7 +531,7 @@ function labNew(){
    return;
  }
  labCount++;
- let n=Math.floor(Math.random()*900000)+100000,s=String(n),pos=Math.floor(Math.random()*s.length),digit=s[pos],val=Number(digit)*10**(s.length-pos-1);
+ const item=labBank[labCount-1];let n=item.n,s=String(n),pos=item.pos,digit=s[pos],val=Number(digit)*10**(s.length-pos-1);
  labQ={n,digit,val,pos};
  let highlighted=[...s].map((ch,i)=>i===pos?`<span class="target-digit">${ch}</span>`:ch).join('');
  $('#labNum').innerHTML=highlighted;
@@ -433,36 +539,29 @@ function labNew(){
  $('#labChoices').dataset.counted='';
  let opts=new Set([val,val/10,val*10,Number(digit)]);while(opts.size<4)opts.add(val*Math.floor(Math.random()*5+2));
  let arr=shuffle([...opts].map(fmt));let fb=$('#labFb');fb.className='feedback';$('#labChoices').dataset.done='';
- choiceButtons($('#labChoices'),arr,fmt(val),fb,$('#labNext'));
+ choiceButtons($('#labChoices'),arr,fmt(val),fb,$('#labNext'),item.id);
 }$('#labNext').onclick=labNew;
-$('#labChoices').addEventListener('click',e=>{
-  if(!e.target.classList.contains('choice') || $('#labChoices').dataset.counted) return;
-  $('#labChoices').dataset.counted='1';
-  if(String(e.target.textContent)===fmt(labQ.val)) labScore++;
-});
+
 labNew();
 
 // memory
 const pairs=[['1 000','1000'],['20 000','20000'],['300','300'],['40','40'],['500 000','500000'],['6','6']];
 function memStart(){
- let cards=[];pairs.forEach((p,i)=>{cards.push({id:i,text:p[0]});cards.push({id:i,text:p[0]})});shuffle(cards);
- let grid=$('#memoryGrid');grid.innerHTML='';let open=[];let lock=false,moves=0,matched=0;$('#memMoves').textContent=0;$('#memPairs').textContent=0;$('#memFb').className='feedback';
- cards.forEach((c,i)=>{let b=document.createElement('button');b.className='mem';b.textContent='?';b.dataset.i=i;b.onclick=()=>{if(lock||b.classList.contains('matched')||open.includes(i))return;b.classList.add('open');b.textContent=c.text;open.push(i);if(open.length===2){moves++;$('#memMoves').textContent=moves;let [x,y]=open;if(cards[x].id===cards[y].id){[x,y].forEach(k=>{let q=grid.children[k];q.classList.add('matched')});matched++;$('#memPairs').textContent=matched;open=[];if(matched===pairs.length){
-  $('#memFb').className='feedback show good';
-  $('#memFb').textContent=`🏆 Harika! ${moves} hamlede tüm basamak değerlerini eşleştirdin.`;
-  if(!$('#memContinue')){let n=document.createElement('button');n.id='memContinue';n.className='btn green';n.textContent='Büyük Göreve Geç →';n.style.marginLeft='8px';n.onclick=()=>goToSection('test');$('#memFb').appendChild(n);}
-}}else{lock=true;setTimeout(()=>{[x,y].forEach(k=>{let q=grid.children[k];q.classList.remove('open');q.textContent='?'});open=[];lock=false},700)}}};grid.appendChild(b)})
-}$('#memRestart').onclick=memStart;memStart();
+ const cards=shuffle(pairs.flatMap((p,i)=>[{id:i,text:p[0]},{id:i,text:p[0]}]));
+ const grid=$('#memoryGrid');grid.replaceChildren();let open=[],lock=false,moves=0;const wrong=new Set();
+ let matched=pairs.filter(p=>book?.has('eslestir-'+p[1])).length;$('#memMoves').textContent=0;$('#memPairs').textContent=matched;$('#memFb').className='feedback';
+ cards.forEach((c,i)=>{const saved=book?.has('eslestir-'+pairs[c.id][1]);const button=document.createElement('button');button.className='mem'+(saved?' matched':'');button.textContent=saved?c.text:'?';button.dataset.i=i;button.dataset.pair=c.id;
+ button.onclick=()=>{if(!book?.ready||book.finished||lock||button.classList.contains('matched')||open.includes(i))return;button.classList.add('open');button.textContent=c.text;open.push(i);if(open.length!==2)return;
+ moves++;$('#memMoves').textContent=moves;const [x,y]=open;if(cards[x].id===cards[y].id){const id=cards[x].id;book.save('eslestir-'+pairs[id][1],true,!wrong.has(id),pairs[id][0]);[x,y].forEach(k=>grid.children[k].classList.add('matched'));matched++;$('#memPairs').textContent=matched;open=[];if(matched===pairs.length){$('#memFb').textContent='Tüm eşleştirmeler tamamlandı.';$('#memFb').className='feedback show good';}}
+ else{wrong.add(cards[x].id);wrong.add(cards[y].id);lock=true;setTimeout(()=>{[x,y].forEach(k=>{grid.children[k].classList.remove('open');grid.children[k].textContent='?'});open=[];lock=false},700);}};
+ grid.append(button);});
+}
+$('#memRestart').onclick=memStart;memStart();
 
 // test
 let test={n:0,score:0,types:{},q:null};
-function testMake(){
- let type=Math.floor(Math.random()*4);
- if(type===0){let a=Math.floor(Math.random()*900000)+100000,b=Math.floor(Math.random()*900000)+100000;return {type,q:`${fmt(a)} ile ${fmt(b)} karşılaştırıldığında hangisi doğrudur?`,opts:[`${fmt(a)} > ${fmt(b)}`,`${fmt(a)} < ${fmt(b)}`,`${fmt(a)} = ${fmt(b)}`],ans:a>b?0:a<b?1:2}}
- if(type===1){let n=Math.floor(Math.random()*900000)+100000,s=String(n),p=Math.floor(Math.random()*s.length),d=s[p],v=Number(d)*10**(s.length-p-1);return {type,q:`${fmt(n)} sayısında ${d} rakamının basamak değeri nedir?`,opts:[fmt(v),fmt(v/10),fmt(v*10),d],ans:0}}
- if(type===2){let arr=[Math.floor(Math.random()*90000)+10000,Math.floor(Math.random()*900000)+100000,Math.floor(Math.random()*900000)+100000];let sorted=[...arr].sort((a,b)=>a-b);return {type,q:`Hangisi bu sayıların küçükten büyüğe doğru sıralanışıdır?`,opts:[sorted.map(fmt).join(' < '),shuffle([...arr]).map(fmt).join(' < '),[...arr].sort((a,b)=>b-a).map(fmt).join(' < ')],ans:0}}
- let a=Math.floor(Math.random()*900000)+100000,b=Math.floor(Math.random()*900000)+100000;let big=a>b?a:b;return {type,q:`${fmt(a)} ve ${fmt(b)} sayılarından büyük olan hangisidir?`,opts:[fmt(big),fmt(Math.min(a,b)),fmt(big+1),fmt(big-1)],ans:0}
-}
+function testMake(){return fixedTest(testBank[test.n-1]);}
+
 function testRender(){
  if(test.n>=10){$('#testQ').textContent='🎉 Değerlendirme tamamlandı!';$('#testChoices').innerHTML='';$('#testNext').style.display='none';let pct=Math.round(test.score/10*100);let msg=pct>=90?'Mükemmel!':pct>=70?'Çok iyi!':'Biraz daha pratikle güçlenir.';$('#finalReport').style.display='block';$('#finalReport').innerHTML=`<div class="card"><h2>📊 Performans Raporun</h2><p class="big">${test.score}/10</p><p><b>${pct}% başarı</b></p><p>${msg}</p><p>Tekrar etmen gereken temel nokta: <b>Önce basamak sayısı; eşitse soldan sağa ilk farklı basamak.</b></p></div>`;return}
  test.n++;$('#testN').textContent=test.n;$('#testScore').textContent=test.score;$('#testProg').style.width=(test.n-1)/10*100+'%';test.q=testMake();
@@ -472,9 +571,10 @@ function testRender(){
  shuffle(testOptions).forEach(o=>{
    let b=document.createElement('button');b.className='choice';b.textContent=o.text;
    b.onclick=()=>{
-     if(el.dataset.done)return;
+     if(!book?.ready||book.finished||book.has(testId(test.q))||el.dataset.done)return;
      el.dataset.done=1;
      b.classList.add(o.correct?'correct':'wrong');
+     book.save(testId(test.q),o.correct,o.correct,answerLabel(o.text));
      if(o.correct)test.score++;
      $('#testScore').textContent=test.score;
      fb.className='feedback show '+(o.correct?'good':'bad');
@@ -486,6 +586,20 @@ function testRender(){
  next.onclick=testRender;
 }
 testRender();
+const allIds=['okunus-542100',...daily.map(dailyId),...cmpBank.map(q=>q.id),...ordBank.map(ordId),...labBank.map(q=>q.id),...pairs.map(p=>'eslestir-'+p[1]),...testBank.map(q=>testId(fixedTest(q)))];
+if(new Set(allIds).size!==41)throw Error('Soru kimliği/sayısı uyuşmazlığı');
+book=createResultBook('mat-karsilastir-sirala',allIds);
+function finishActivity(){const a=book.end();if(!a)return;$('#finalReport').style.display='block';$('#finalReport').textContent=a.correct+' doğru, '+(a.answered-a.correct)+' yanlış, '+a.blank+' boş. Yeniden açınca kalan sorulara devam edebilirsin.';}
+function restoreProgress(){
+ const first=(items,id)=>{const i=items.findIndex(x=>!book.has(id(x)));return i<0?items.length:i;};
+ const warm=book.get('okunus-542100');if(warm){$('#warmChoices').querySelectorAll('button').forEach(b=>b.disabled=true);$('#warmFb').textContent='Kayıtlı cevap: '+warm.answer+' · Kilitli';}
+ di=first(daily,dailyId);if(di>=daily.length){$('#dailyBox').textContent='Günlük yaşam sorularının tamamı cevaplandı.';}else dailyRender();
+ cmp.n=first(cmpBank,q=>q.id);cmp.score=cmpBank.filter(q=>book.get(q.id)?.correct).length;cmpRender();
+ ord.n=first(ordBank,ordId);ord.score=ordBank.filter(q=>book.get(ordId(q))?.correct).length;ordNew();
+ labCount=first(labBank,q=>q.id);labScore=labBank.filter(q=>book.get(q.id)?.correct).length;labNew();memStart();
+ test.n=first(testBank,q=>testId(fixedTest(q)));test.score=testBank.filter(q=>book.get(testId(fixedTest(q)))?.correct).length;testRender();
+}
+book.configure(restoreProgress,finishActivity);
 </script>
 </body>
 </html>

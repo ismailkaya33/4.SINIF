@@ -4,6 +4,13 @@
 
 ### Son ilerleme
 
+R1c main commit'i `d0f96d2e103480fbc3515c2a7741e037cda641c9` yayında; Pages `47189560342` başarılı. Üç canlı kaynak yerel dosyalarla aynı; kodsuz cevaplama/bitirme denendi, JavaScript hatası yok. R1d son Matematik grubu: Sayılar (`mat-sayilar`, 14 madde) ve Karşılaştır/Sırala (`mat-karsilastir-sirala`, 41 madde). Portal `01c2f9afd7c7097c762aa276ca43b22da01dc354` gönderildi; main yayın paketinde iki ders dosyası ve ilgili test/tarif/devir değişiklikleri var.
+
+- Sayılar: 10 sabit basamak sorusu + 4 sabit tablo görevi; sayı kurma/çözümleme/bölükleri inceleme sekmeleri serbest öğretici alan olarak korunur, bunların örneği açılması doğru cevap sayılmaz. Basamak kimlikleri sayı ve basamak konumundan, tablo kimlikleri sayıdan gelir. Tablonun çözümü açılırsa yanlış kesinleşir; hatalı eşleştirmeden sonra tamamlanan doğru ikinci şanstır.
+- Karşılaştır/Sırala: 1 başlangıç + 6 günlük yaşam + 8 karşılaştırma + 5 sıralama + 5 basamak + 6 hafıza eşleştirmesi + 10 final = 41 madde. Sorular sabit havuza bağlandı; seçenek/kart sırası karışır. Kimlikler işlem sayıları veya yönerge+seçenek içeriği özetinden gelir. Aynı yönergeyle farklı seçenekli iki sorunun kimliği ayrıdır. Hafızada yanlış eşleştirme sonrası doğru çift ikinci şanstır; diğer tek cevaplı soruların ilk cevabı kesinleşir.
+- `tools/r1d-sonuc-testi.cjs`: 8 senaryo, tüm 55 madde doğru çözüm, erken bitirme, yanlış/ikinci şans, yeniden açılış, mobil taşma ve JavaScript hatası kontrolü geçti. `tools/r1d-cevap-tarifi.mjs`: gerçek portal HTML'iyle iki etkinlikte 2 → 3 kayıt ve kilitler, kodsuz açılış geçti. 50 takipli etkinlik, 12 haftalık kart, 62 açılış testi geçti. Yayın kopyasında bütün portal `tests/*.cjs` ve entegrasyon geçti.
+- Matematik R1'in 11 eski etkinliğinin dönüşümü böylece tamamlanmış olur; diğer derslerde 31 aday kalır. Gerçek portal denemesi **T14 açık**. R1d yayını sonrası R2 Türkçe sırasına geçilir.
+
 R1b main commit'i `27790e4dc7d5cc0fcb8e537201bef838892a936a` yayında; iki portal aktarımı, Pages (`47184838167`), içerik bekçisi (`47184841377`) ve katalog kontrolü (`47184841502`) başarılı. Üç canlı sayfa yerel kaynakla aynı; kodsuz bir doğru cevap/erken bitirme doğrulandı. T12 gerçek portal denemesi açık.
 
 R1c: Örüntüler (20), Kayıp Sayılar (20), Sayı Problemleri (16) yerelde hazır. Portal kayıt commit'i `32ce4c22ffd09999629d617badce22a52d08e6e6` gönderildi; main yayın paketinde bu üç dosya ve test/devir araçları bulunur. Eski `test/` sayfalarının `mat-oruntuler` ve `mat-kayipsayilar` kimlikleri ve geçmiş sonuçları korundu; asıl ders dosyalarının kimlikleri `mat-oruntuler-ana` ve `mat-kayipsayilar-ana`. Sayı Problemleri `mat-sayi-problemleri` olarak kayıtlıdır.
