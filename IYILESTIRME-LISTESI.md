@@ -19,6 +19,7 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 - Devir ve devam adımları: `docs/CODEX-DEVIR-2026-12-03.md`. Eski tarihli maddeler geçmiş kayıt olarak korundu; bu ek güncel dosya durumunu belirtir.
 
 ## Öğretmen kararları (ajan bunlara uyar)
+- 2026-12-03: Öğretmen “Tüm görevler için onay almadan devam et” dedi. Mevcut eksik listesi kapsamındaki hazırlık, düzeltme ve yayın adımları için her grupta yeniden onay istenmez. Yeni kapsam/özellik eklenmez; giriş gerektiren canlı öğrenci denemeleri öğretmene bırakılır.
 - Türkçe'de ders kitabı metinleri ve kitap çalışmaları sınıfta KİTAPTAN yapılır; portala metne özel etkinlik yapılmaz (ör. Çanakkale Türküsü, Yılın Babası için etkinlik gerekmez).
 - Türkçe etkinlik önerileri yalnızca DİL BİLGİSİ ve OKUMA ANLAMA (kazanım temelli, metinden bağımsız/özgün kısa metinli) alanlarında üretilir.
 - 2026-11-10: `Turkce/sozavcıları.html` **eski adında kalır** (öğretmen kararı; ASCII'ye çevirme geri alındı). Etkinliğin dosya yolu
@@ -109,6 +110,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Kararlar tamam: doğruluk yüzde + söz; öğretmen notu yok. Yapıma hazır.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T12. (2026-12-03, R1b yayın paketi) Matematik Zihinden Toplama (15), Zihinden Çıkarma (13), Uzay Gemisi Tamiri (16): 2 görev çöz → kapat/aç → kayıtlı cevapların kilitli olduğunu ve kalan sorudan devam ettiğini gör → hemen bitir. Karnede önceki cevaplar sayılmalı; Google tablosunda sonuç bulunmalı. Yerelde 15 senaryo, 57 portal açılışı ve gerçek portal HTML'iyle üç kayıt/geri yükleme testi geçti. Canlı öğretmen denemesi henüz yapılmadı.
 - [ ] T11. (2026-12-03, R1a yayında) Matematik Yuvarlama 1, Yuvarlama 2 ve Toplama: her birinde 2 görev cevapla → portala dön → yeniden aç. İki kayıt kilitli görünmeli, kalan görevden devam etmeli. Hemen “Bitir / karnemi gör” de; önceki iki cevap karnede sayılmalı. `ETKINLIK_CEVAPLARI` ve `ETKINLIK_SONUCLARI` kayıtlarını kontrol et (TEST40 öğretmen panelinde görünmez). Soru sayıları 20 / 12 / 16. T7/T9/T10 onayı bu yeni üç etkinliğin denemesi yerine geçmez.
 - [x] T10. (2026-12-03: öğretmen denedi, sorun yok; öğretmen beyanı) (2026-12-02, yayında) 12. hafta etkinlikleri: "Bu Haftanın Etkinlikleri"nden Matematik "Uzay Kargo: Çarp ve Tahmin Et"i
   açın → 2 soru → "Portala Dön" → yeniden açın (2 soru kilitli mi?) → "Bitir / karnemi gör" → `ETKINLIK_SONUCLARI`'nda satır var mı?

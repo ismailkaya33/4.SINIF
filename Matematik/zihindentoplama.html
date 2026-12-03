@@ -122,6 +122,97 @@ input{min-height:46px}textarea{min-height:76px;resize:vertical}
 </section>
 </div>
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
 (function(){
 "use strict";
 const strategies=[
@@ -151,6 +242,19 @@ const rawTasks=[
 ];
 const tasks=rawTasks.map(t=>({...t,status:"pending",selected:null,answerText:"",notes:"",attempts:0,firstTry:false,hintUsed:false,wrongFirst:"",lastResult:"",rewardGranted:false,locked:false,stepCurrent:t.a,stepHistory:[],balanced:null,partsDone:[],partInputs:[],partFinalText:""}));
 const state={currentIndex:0,score:0,energy:3,wrongCount:0,skippedCount:0,hintCount:0,tasks,history:[],startedAt:Date.now(),finalReviewIndex:null};
+const qid=t=>'topla-'+t.a+'-'+t.b;
+const book=createResultBook('mat-zihinden-toplama',rawTasks.map(qid));
+let finalTimer=null;
+function restoreProgress(){
+ clearTimeout(finalTimer);
+ for(const t of state.tasks){const a=book.get(qid(t));if(!a)continue;
+ t.status=a.correct?'success':a.answer==='Geçildi'?'skipped':'wrong';t.answerText=a.answer;t.firstTry=a.firstTry;t.rewardGranted=true;t.locked=true;
+ t.lastResult=(a.correct?'✓ ':'✗ ')+'Kayıtlı cevap: '+a.answer+' · Kilitli';
+ }
+ state.score=[...book.rows.values()].reduce((n,a)=>n+(a.correct?(a.firstTry?10:6):0),0);
+ const index=state.tasks.findIndex(t=>!book.has(qid(t)));if(index<0)return showFinal();state.currentIndex=index;render();
+}
+book.configure(restoreProgress,showFinal);
 const $=id=>document.getElementById(id);
 function normalizeNumber(v){return String(v??"").trim().replace(/[٬,\s]/g,"").replace(/[−–]/g,"-");}
 function current(){return state.tasks[state.currentIndex]}
@@ -173,14 +277,20 @@ $("strategyGrid").innerHTML=strategies.map(s=>`<button type="button" class="stra
 $("strategyGrid").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>selectStrategy(Number(b.dataset.strategy))));
 $("workNotes").value=t.notes;$("answerInput").value=t.answerText;
 $("prevBtn").disabled=state.currentIndex===0;
-$("nextBtn").disabled=!(t.status==="success"||t.status==="skipped")||state.currentIndex===state.tasks.length-1;
+$("nextBtn").disabled=t.status==="pending"||state.currentIndex===state.tasks.length-1;
 $("skipBtn").disabled=t.status==="success";
 $("checkBtn").disabled=t.status==="success";
 $("hintBtn").disabled=t.hintUsed||t.status==="success";
 if(t.selected) renderWork(t); else {$("workTitle").textContent="Önce stratejini seç!";$("workHelp").textContent="Yukarıdaki stratejilerden birine dokun. Ardından toplama adımlarını uygula.";$("stepsArea").innerHTML="";}
 if(t.lastResult){showFeedback(t.lastResult,t.status==="success"?"good":t.status==="skipped"?"neutral":t.attempts?"bad":"neutral")}else clearFeedback();
+const saved=book.get(qid(t)),locked=!!saved||book.finished;
+if(saved){$("taskStatus").textContent="🔒 Kayıtlı cevap";$("workTitle").textContent="Kaydedilmiş cevap";$("workHelp").textContent="Cevabın: "+saved.answer+" · Değiştirilemez";$("interactiveArea").replaceChildren();}
+for(const id of ["strategyGrid","interactiveArea"]){$(id).querySelectorAll("button,input,select,textarea").forEach(el=>el.disabled=locked);}
+for(const id of ["answerInput","workNotes","checkBtn","skipBtn","clearBtn"]){$(id).disabled=locked;}
+$("hintBtn").disabled=locked||t.hintUsed;
+
 }
-function selectStrategy(id){const t=current();if(t.status==="success")return;if(t.selected!==id){t.stepCurrent=t.a;t.stepHistory=[];t.balanced=null;}t.selected=id;render();$("workNotes").focus()}
+function selectStrategy(id){const t=current();if(book.finished||book.has(qid(t)))return;if(t.selected!==id){t.stepCurrent=t.a;t.stepHistory=[];t.balanced=null;}t.selected=id;render();$("workNotes").focus()}
 function renderWork(t){
 const s=strategies.find(x=>x.id===t.selected);
 $("workTitle").textContent="Seçtiğin strateji: "+s.name;
@@ -249,15 +359,16 @@ if(t.selected===5||t.selected===6||t.selected===1||t.selected===2){
 }
 }
 function check(){
-const t=current();if(t.status==="success"||!t.selected)return;
+const t=current();if(!book.ready||book.finished||book.has(qid(t))||!t.selected)return;
 t.answerText=$("answerInput").value;t.notes=$("workNotes").value.trim();t.attempts++;
 const ans=normalizeNumber(t.answerText);
 if(ans!==""&&Number(ans)===t.answer){
+book.save(qid(t),true,t.attempts===1&&!t.hintUsed,t.answerText);
 t.status="success";t.lastResult="✓ Doğru! "+t.explain;
 if(!t.rewardGranted){state.score+=t.attempts===1&&!t.hintUsed?10:6;t.rewardGranted=true;t.locked=true;if(t.attempts===1&&!t.hintUsed)t.firstTry=true;}
 state.history.push({id:t.id,result:"success",answer:t.answerText,attempts:t.attempts});
 render();
-if(state.tasks.every(x=>x.status!=="pending"))setTimeout(showFinal,120);
+if(state.tasks.every(x=>x.status!=="pending"))(finalTimer=setTimeout(showFinal,120));
 }else{
 if(!t.wrongFirst)t.wrongFirst=t.answerText||"(cevap yazılmadı)";
 state.wrongCount++;state.energy=Math.max(0,state.energy-1);
@@ -267,20 +378,21 @@ state.history.push({id:t.id,result:"wrong",answer:t.answerText,attempts:t.attemp
 render();
 }
 }
-function hint(){const t=current();if(t.hintUsed||t.status==="success")return;t.hintUsed=true;state.hintCount++;t.lastResult="💡 İpucu: "+t.hint;render();showFeedback(t.lastResult,"neutral")}
-function clearWork(){const t=current();if(t.status==="success")return;t.answerText="";t.notes="";$("answerInput").value="";$("workNotes").value="";clearFeedback()}
-function skip(){const t=current();if(t.status==="success")return;t.status="skipped";t.lastResult="Bu görev geçildi. İstersen sonuç raporundan geri dönüp çözebilirsin.";state.skippedCount++;state.history.push({id:t.id,result:"skipped"});if(state.currentIndex<state.tasks.length-1){state.currentIndex++;render()}else showFinal()}
-function navigate(index){if(index<0||index>=state.tasks.length)return;const t=current();if(index>state.currentIndex&&t.status!=="success"&&t.status!=="skipped")return;state.currentIndex=index;render()}
+function hint(){const t=current();if(book.finished||book.has(qid(t))||t.hintUsed)return;t.hintUsed=true;state.hintCount++;t.lastResult="💡 İpucu: "+t.hint;render();showFeedback(t.lastResult,"neutral")}
+function clearWork(){const t=current();if(book.finished||book.has(qid(t)))return;t.answerText="";t.notes="";$("answerInput").value="";$("workNotes").value="";clearFeedback()}
+function skip(){const t=current();if(!book.ready||book.finished||book.has(qid(t)))return;book.save(qid(t),false,false,"Geçildi");t.status="skipped";t.lastResult="Bu görev geçildi; cevabın kaydedildi ve değiştirilemez.";state.skippedCount++;state.history.push({id:t.id,result:"skipped"});if(state.currentIndex<state.tasks.length-1){state.currentIndex++;render()}else showFinal()}
+function navigate(index){if(index<0||index>=state.tasks.length)return;const t=current();if(index>state.currentIndex&&t.status==="pending")return;state.currentIndex=index;render()}
 function showFinal(){
+clearTimeout(finalTimer);const summary=book.end();if(!summary)return;
 $("taskPanel").classList.add("hidden");$("finalPanel").classList.add("show");$("progressFill").style.width="100%";
 const done=state.tasks.filter(t=>t.status==="success").length;
 const first=state.tasks.filter(t=>t.firstTry).length;
 const wrong=state.tasks.reduce((n,t)=>n+Math.max(0,t.attempts-(t.status==="success"&&t.firstTry?1:0)-(t.status==="success"&&!t.firstTry?1:0)),0);
 const elapsed=Math.max(0,Math.round((Date.now()-state.startedAt)/1000));
-const values=[["Toplam görev",state.tasks.length],["Tamamlanan",done],["İlk denemede doğru",first],["Yanlış deneme",state.wrongCount],["Geçilen",state.tasks.filter(t=>t.status==="skipped").length],["İpucu",state.hintCount],["Puan",state.score],["Süre",Math.floor(elapsed/60)+" dk "+elapsed%60+" sn"]];
+const values=[["Toplam görev",state.tasks.length],["Cevaplanmayan",summary.blank],["Tamamlanan",done],["İlk denemede doğru",first],["Bu açılışta yanlış deneme",state.wrongCount],["Geçilen",state.tasks.filter(t=>t.status==="skipped").length],["İpucu",state.hintCount],["Puan",state.score],["Süre",Math.floor(elapsed/60)+" dk "+elapsed%60+" sn"]];
 $("resultGrid").innerHTML=values.map(([a,b])=>`<div class="result"><span>${a}</span><strong>${b}</strong></div>`).join("");
 const needs=state.tasks.filter(t=>t.status!=="success"||t.attempts>1);
-$("reviewList").innerHTML=needs.length?needs.map(t=>`<div class="review-item"><strong>${t.expr} · ${t.status==="skipped"?"Geçildi":"Tekrar incelenebilir"}</strong><div>Öğrenci cevabı: ${t.answerText?escapeHtml(t.answerText):"Cevap verilmedi"}</div><div>Doğru sonuç: ${t.answer}</div><div>Neden doğru? ${escapeHtml(t.explain)}</div>${t.wrongFirst?`<div>İlk yanlış cevap: ${escapeHtml(t.wrongFirst)}</div>`:""}<button class="btn secondary" data-review="${t.id}">Bu göreve dön</button></div>`).join(""):"Tüm görevleri ilk denemede doğru tamamladın. Harika iş!";
+$("reviewList").innerHTML=needs.length?needs.map(t=>t.status==="pending"?`<div class="review-item"><strong>${t.expr}</strong><p>Bu soru henüz cevaplanmadı; yeniden açınca devam edebilirsin.</p></div>`:`<div class="review-item"><strong>${t.expr} · ${t.status==="skipped"?"Geçildi":"Tekrar incelenebilir"}</strong><div>Öğrenci cevabı: ${t.answerText?escapeHtml(t.answerText):"Cevap verilmedi"}</div><div>Doğru sonuç: ${t.answer}</div><div>Neden doğru? ${escapeHtml(t.explain)}</div>${t.wrongFirst?`<div>İlk yanlış cevap: ${escapeHtml(t.wrongFirst)}</div>`:""}<button class="btn secondary" data-review="${t.id}">Bu göreve dön</button></div>`).join(""):"Tüm görevleri ilk denemede doğru tamamladın. Harika iş!";
 $("reviewList").querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",()=>{const idx=state.tasks.findIndex(t=>t.id===b.dataset.review);state.currentIndex=idx;$("finalPanel").classList.remove("show");$("taskPanel").classList.remove("hidden");render()}));
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}

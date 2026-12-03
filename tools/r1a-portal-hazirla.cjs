@@ -1,13 +1,19 @@
-// Yalnız yerel Baski/Kontrol/R1a/portal-hazir taslağını oluşturur; dal, commit ve yayın değiştirmez.
+// Yalnız yerel portal taslağını oluşturur; dal, commit ve yayın değiştirmez. --grup R1b ikinci grubu seçer.
 const fs=require('fs'),cp=require('child_process'),path=require('path');
 const ref='origin/hazirlik/kazanim-takibi-20261101';
-const root=path.resolve(__dirname,'..'),out=path.join(root,'Baski/Kontrol/R1a/portal-hazir');
+const groupIndex=process.argv.indexOf('--grup'),group=groupIndex>=0?process.argv[groupIndex+1]:'R1a';
+if(!['R1a','R1b'].includes(group))throw Error('Bilinmeyen grup: '+group);
+const root=path.resolve(__dirname,'..'),out=path.join(root,'Baski/Kontrol',group,'portal-hazir');
 const git=(...args)=>cp.execFileSync('git',args,{cwd:root,maxBuffer:32*1024*1024});
 const files=git('ls-tree','-r','--name-only',ref).toString('utf8').trim().split('\n').filter(p=>p.startsWith('portal/')||['tools/katalog-esitle.mjs','.github/scripts/verify-appsscript-integration.mjs','Fen/besinlerdegerlendirme.html','test/oruntuler.html'].includes(p));
 for(const p of files){const dest=path.join(out,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,git('show',ref+':'+p));}
 const file=path.join(out,'portal/etkinlik-kayitlari.json'),original=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'),catalog=JSON.parse(original);
 const oldAutomatic=new Set(catalog.otomatikSonuc.map(e=>e.id)),oldSelected=new Set(catalog.seciliEtkinlikler.map(e=>e.yol));
-const additions=[
+const additions=group==='R1b'?[
+  ['mat-zihinden-toplama','Matematik/zihindentoplama.html','Matematik • Zihinden Toplama Ustaları','Zihinden toplama (kazanım kodu doğrulanmalı)',15],
+  ['mat-zihinden-cikarma','Matematik/zihindencikarma.html','Matematik • Zihinden Çıkarma Ustaları','Zihinden çıkarma (kazanım kodu doğrulanmalı)',13],
+  ['mat-toplama2','Matematik/toplama2.html','Matematik • Uzay Gemisi Tamiri','Doğal sayılarla toplama ve tahmin (kazanım kodu doğrulanmalı)',16]
+]:[
   ['mat-yuvarlama','Matematik/yuvarlama.html','Matematik • Yuvarlama Ustası','Onluğa ve yüzlüğe yuvarlama (kazanım kodu doğrulanmalı)',20],
   ['mat-yuvarlama2','Matematik/yuvarlama2.html','Matematik • Yuvarlama Operasyonu','Onluğa ve yüzlüğe yuvarlama (kazanım kodu doğrulanmalı)',12],
   ['mat-toplama','Matematik/toplama.html','Matematik • Toplama Yapalım','Doğal sayılarla toplama (kazanım kodu doğrulanmalı)',16]

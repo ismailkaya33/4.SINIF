@@ -2,6 +2,21 @@
 
 ## Güncel yayın durumu
 
+### R1b ve devam yetkisi (3 Aralık)
+
+Öğretmen “Tüm görevler için onay almadan devam et” diyerek mevcut iş listesindeki yayınlar dahil adımlar için tekrar onay istemeden devam edilmesini istedi. Kullanıcının bu talimatı gruplar arası yayın onayı şartının yerine geçer. Canlı giriş ve kişisel veri silme konularında mevcut kapsam korunur.
+
+İkinci grup: `Matematik/zihindentoplama.html` / `mat-zihinden-toplama` / 15 soru; `Matematik/zihindencikarma.html` / `mat-zihinden-cikarma` / 13; `Matematik/toplama2.html` / `mat-toplama2` / 16. Zihinden işlem kimlikleri işlem sayılarından (`topla-738-50`, `cikar-738-50`), gemi kimlikleri mevcut sabit görev kimliklerinden (`gemi-t1`) gelir. Soru sırası veya seçenek değişimi kimliği etkilemez.
+
+- Bekleme ekranı yok. Kayıtlar arka planda yüklenir; kayıtlı cevaplar değiştirilemez. Erken bitirme her zaman görünür. Cevaplanmayan soruların çözümleri erken bitiş raporunda gösterilmez.
+- Zihinden işlemlerde yanlış denemeden sonra çözüm gösterilmediği için ikinci şans geçerli; sonradan bulunan doğru `firstTry:false` kaydolur. Geçilen görev yanlış kaydedilir. Uzay Gemisi yanlışta çözümü gösterdiği için ilk yanlış kesinleşir.
+- Uzay Gemisi sınıflandırma kategorisindeki kesme işaretinin onclick ifadesini bozması ve başlıkta pointer-events engeli düzeltildi. Eşleştirme, sıralama ve sınıflandırma her görev için bir soru kabul edilir.
+- `tools/r1b-sonuc-testi.cjs`: 15 senaryo geçti (tam çözüm, yeniden açılış, yanlış/ikinci şans, geçme, sıfır cevapla bitirme). Hesaplar cevap anahtarından bağımsız hesaplandı. Mobil taşma kontrolü ve JavaScript hata kontrolü geçti.
+- `tools/r1b-cevap-tarifi.mjs` + cevap defteri testi: üç etkinlikte 2 cevap → yeniden aç → 3. cevap → yeniden aç; kayıtlar ve kilitler doğru. Kodsuz açılış geçti.
+- `tools/r1a-portal-hazirla.cjs --grup R1b`: yerel taslak üretir. 45 takipli etkinlik ve 12 haftalık kartta 57 açılış testi geçti; entegrasyon kontrolü geçti.
+- Portal kayıt commit'i: `b2a16e14f4bba0cef106a35abc1b5ed4734af837` uzak portal dalına gönderildi. Main yayın paketi bu dosyalar ve ilgili test/devir araçlarıdır. Gerçek portal denemesi **T12 açık**. Ana klasör main dalında kalır; önceden var olan üç takipsiz dosya dahil edilmez.
+- R1a + R1b sonrasında 6 eski etkinlik dönüştürülmüş olur; 36 dönüşüm adayı kalır. Matematik R1'de kalan 5: sayilar, sayilarikarsilastirsirala, oruntuler, kayipsayilar, sayiproblemleri.
+
 ### Açılış ekranı düzeltmesi (3 Aralık)
 
 Öğretmen sonuçların kaydedildiğini, fakat her açılışta “Kayıtlı cevapların bekleniyor. Bağlantı gelince devam edebilirsin.” ekranının rahatsız edici olduğunu bildirdi. Bu ekran diğer takipli etkinliklerde yoktu; R1a'nın ortak yardımcısında eklenmişti. Tam ekran katmanı ve yükleme uyarısı üç etkinlikten de kaldırıldı. İçerik açılışta görünür; kayıtlar arka planda gelir. Kayıtlar gelmeden cevap/bitirme mesajı gönderilmesini önleyen mevcut korumalar, kayıtlı cevap kilitleri ve yeniden gönderme korunur. Portal kaydı ve soru kimlikleri değişmedi.
