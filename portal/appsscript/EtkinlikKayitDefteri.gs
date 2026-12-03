@@ -50,7 +50,10 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-toplama': Object.freeze({konu:'Matematik',kazanim:'Doğal sayılarla toplama (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'mat-zihinden-toplama': Object.freeze({konu:'Matematik',kazanim:'Zihinden toplama (kazanım kodu doğrulanmalı)',maxTotal:15,tur:'etkinlik',soruSayisi:15}),
   'mat-zihinden-cikarma': Object.freeze({konu:'Matematik',kazanim:'Zihinden çıkarma (kazanım kodu doğrulanmalı)',maxTotal:13,tur:'etkinlik',soruSayisi:13}),
-  'mat-toplama2': Object.freeze({konu:'Matematik',kazanim:'Doğal sayılarla toplama ve tahmin (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16})
+  'mat-toplama2': Object.freeze({konu:'Matematik',kazanim:'Doğal sayılarla toplama ve tahmin (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'mat-oruntuler-ana': Object.freeze({konu:'Matematik',kazanim:'Sayı örüntüleri (kazanım kodu doğrulanmalı)',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
+  'mat-kayipsayilar-ana': Object.freeze({konu:'Matematik',kazanim:'Çıkarmada verilmeyen sayılar (kazanım kodu doğrulanmalı)',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
+  'mat-sayi-problemleri': Object.freeze({konu:'Matematik',kazanim:'Doğal sayılar ve sayı problemleri (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

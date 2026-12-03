@@ -137,7 +137,10 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Matematik/toplama.html',
  'Matematik/zihindentoplama.html',
  'Matematik/zihindencikarma.html',
- 'Matematik/toplama2.html'
+ 'Matematik/toplama2.html',
+ 'Matematik/oruntuler.html',
+ 'Matematik/kayipsayilar.html',
+ 'Matematik/sayiproblemleri.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

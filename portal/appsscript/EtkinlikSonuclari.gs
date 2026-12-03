@@ -143,7 +143,10 @@ const paths = {
     'mat-toplama':'Matematik/toplama.html',
     'mat-zihinden-toplama':'Matematik/zihindentoplama.html',
     'mat-zihinden-cikarma':'Matematik/zihindencikarma.html',
-    'mat-toplama2':'Matematik/toplama2.html'
+    'mat-toplama2':'Matematik/toplama2.html',
+    'mat-oruntuler-ana':'Matematik/oruntuler.html',
+    'mat-kayipsayilar-ana':'Matematik/kayipsayilar.html',
+    'mat-sayi-problemleri':'Matematik/sayiproblemleri.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

@@ -48,7 +48,10 @@
     {"id":"mat-toplama","yol":"Matematik/toplama.html","ad":"Matematik • Toplama Yapalım","konu":"Matematik","kazanim":"Doğal sayılarla toplama (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"mat-zihinden-toplama","yol":"Matematik/zihindentoplama.html","ad":"Matematik • Zihinden Toplama Ustaları","konu":"Matematik","kazanim":"Zihinden toplama (kazanım kodu doğrulanmalı)","maxTotal":15,"dersListesinde":true,"tur":"etkinlik","soruSayisi":15},
     {"id":"mat-zihinden-cikarma","yol":"Matematik/zihindencikarma.html","ad":"Matematik • Zihinden Çıkarma Ustaları","konu":"Matematik","kazanim":"Zihinden çıkarma (kazanım kodu doğrulanmalı)","maxTotal":13,"dersListesinde":true,"tur":"etkinlik","soruSayisi":13},
-    {"id":"mat-toplama2","yol":"Matematik/toplama2.html","ad":"Matematik • Uzay Gemisi Tamiri","konu":"Matematik","kazanim":"Doğal sayılarla toplama ve tahmin (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
+    {"id":"mat-toplama2","yol":"Matematik/toplama2.html","ad":"Matematik • Uzay Gemisi Tamiri","konu":"Matematik","kazanim":"Doğal sayılarla toplama ve tahmin (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"mat-oruntuler-ana","yol":"Matematik/oruntuler.html","ad":"Matematik • Sayı Örüntüsü Laboratuvarı","konu":"Matematik","kazanim":"Sayı örüntüleri (kazanım kodu doğrulanmalı)","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
+    {"id":"mat-kayipsayilar-ana","yol":"Matematik/kayipsayilar.html","ad":"Matematik • Gizemli Hazine Kasası","konu":"Matematik","kazanim":"Çıkarmada verilmeyen sayılar (kazanım kodu doğrulanmalı)","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
+    {"id":"mat-sayi-problemleri","yol":"Matematik/sayiproblemleri.html","ad":"Matematik • Sayı Problemleri Atölyesi","konu":"Matematik","kazanim":"Doğal sayılar ve sayı problemleri (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -98,6 +101,9 @@
     {"yol":"Matematik/toplama.html","ad":"Matematik • Toplama Yapalım"},
     {"yol":"Matematik/zihindentoplama.html","ad":"Matematik • Zihinden Toplama Ustaları"},
     {"yol":"Matematik/zihindencikarma.html","ad":"Matematik • Zihinden Çıkarma Ustaları"},
-    {"yol":"Matematik/toplama2.html","ad":"Matematik • Uzay Gemisi Tamiri"}
+    {"yol":"Matematik/toplama2.html","ad":"Matematik • Uzay Gemisi Tamiri"},
+    {"yol":"Matematik/oruntuler.html","ad":"Matematik • Sayı Örüntüsü Laboratuvarı"},
+    {"yol":"Matematik/kayipsayilar.html","ad":"Matematik • Gizemli Hazine Kasası"},
+    {"yol":"Matematik/sayiproblemleri.html","ad":"Matematik • Sayı Problemleri Atölyesi"}
   ]
 }
