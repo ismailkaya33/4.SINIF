@@ -122,6 +122,97 @@ body{background:radial-gradient(ellipse at 13% 3%,color-mix(in srgb,var(--realm-
 <body>
 <div aria-live="off" class="app" id="app"></div>
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
 'use strict';
 (() => {
   const RAW = [
@@ -181,6 +272,10 @@ body{background:radial-gradient(ellipse at 13% 3%,color-mix(in srgb,var(--realm-
   }
   function digitsFor(task){const n=task.kind==='min'?task.a:task.b;const ds=String(n).split('');let distractor=0;while(ds.includes(String(distractor)))distractor++;return shuffled([...ds,String(distractor)].map((digit,i)=>({id:`tile-${task.id}-${i}`,digit})));}
   function createState(){const tasks=RAW.map((r,i)=>({...r,...WORLDS[i],id:i+1,options:[],tiles:[],choiceSets:[]}));for(const t of tasks){if(t.kind==='boss'||t.kind==='fragments')continue;t.options=optionsFor(t);t.tiles=digitsFor(t);t.choiceSets=choiceDigitsFor(t);}return {currentIndex:0,maxUnlocked:0,score:0,wrongCount:0,skippedCount:0,tasks,results:tasks.map(()=>({status:'pending',wrong:0,attempts:[],answer:null,points:0,firstTry:false})),drafts:tasks.map(()=>({input:'',digits:[],phase:0,bossPhase:0,bossFirst:null,scratch:{}})),feedback:null,finished:false,startedAt:Date.now(),endedAt:null,advanceTimer:null,suppressCardClickBefore:0};}
+  const qid=t=>'kasa-'+t.kind+'-'+t.a+'-'+t.b+'-'+t.d;
+  const book=createResultBook('mat-kayipsayilar-ana',RAW.map(qid));
+  function restoreProgress(){clearTimeout(state.advanceTimer);state.tasks.forEach((t,i)=>{const a=book.get(qid(t));if(!a)return;state.results[i]={status:a.correct?'solved':a.answer==='Geçildi'?'skipped':'wrong',wrong:0,attempts:[],answer:a.answer,points:a.correct?(t.kind==='boss'?200:100)*(a.firstTry?1:0.6):0,firstTry:a.firstTry};});state.score=state.results.reduce((n,r)=>n+r.points,0);const i=state.tasks.findIndex(t=>!book.has(qid(t)));if(i<0)return finishGame();state.currentIndex=i;state.maxUnlocked=Math.max(state.maxUnlocked,i);render();}
+  book.configure(restoreProgress,finishGame);
   let state=createState();let ghost=null;const root=$('app');
   function elapsed(){return Math.max(0,Math.floor(((state.endedAt??Date.now())-state.startedAt)/1000));}
   function timeText(){const s=elapsed();return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
@@ -276,8 +371,8 @@ body{background:radial-gradient(ellipse at 13% 3%,color-mix(in srgb,var(--realm-
   }
     function ruleHint(task,phase=0){if(task.kind==='fragments')return 'Birler basamağından başla. Üstteki rakam küçükse soldan 1 onluk al; örneğin 2 birlik, 1 onluk alınca 12 birlik olur. Her sütunu ayrı kontrol et.';if(task.kind==='boss')return phase===0?'Çıkanı bulmak için eksilenden farkı çıkar: 7.142 − 3.865.':'Eksileni bulmak için çıkan ile farkı topla: 1.894 + 3.277.';return task.kind==='min'?`Eksileni bulmak için çıkan ile farkı toplamalısın: ${fmt(task.b)} + ${fmt(task.d)}.`:`Çıkanı bulmak için eksilenden farkı çıkarmalısın: ${fmt(task.a)} − ${fmt(task.d)}.`;}
   function fail(answer){const r=result(),t=current();r.wrong++;r.attempts.push(String(answer));state.wrongCount++;draft().input='';draft().digits=[];feedback('bad',`Bu şifre kasayı açmadı. ${ruleHint(t,draft().bossPhase)} Aynı kasada yeniden dene.`);render();}
-  function finishSuccess(answer){const t=current(),r=result();if(r.status!=='pending')return;r.status='solved';r.answer=answer;r.firstTry=r.wrong===0;r.points=(t.kind==='boss'?200:100)*(r.firstTry?1:0.6);state.score+=r.points;draft().input='';draft().digits=[];feedback('good',t.kind==='boss'?`İki kilit de açıldı! Efsanevi hazine senin. +${r.points} puan!`:`Kasa açıldı! ${t.kind==='fragments'?answerLabel(t):fmt(answer)}. +${r.points} puan!`);render();const onIndex=state.currentIndex;clearTimeout(state.advanceTimer);state.advanceTimer=setTimeout(()=>{if(!state.finished&&state.currentIndex===onIndex&&state.results[onIndex].status==='solved')next();},1450);}
-  function submitCode(code){const t=current(),r=result();if(r.status!=='pending')return;if(code===''||code===null||code===undefined){feedback('info','Önce şifreyi oluştur. Sonra kasayı dene.');render();return;}const num=Number(code);if(!Number.isInteger(num)){fail(code);return;}if(t.kind==='boss') {const phase=draft().bossPhase,expected=phase===0?3277:5171;if(num!==expected){fail(code);return;}if(phase===0){draft().bossFirst=3277;draft().bossPhase=1;draft().input='';draft().scratch={};feedback('good','Birinci kilit açıldı! 3.277 sayısını kullanarak ikinci kilidin eksilenini bul.');render();return;}finishSuccess(num);return;}
+  function finishSuccess(answer){const t=current(),r=result();if(!book.ready||book.finished||r.status!=='pending')return;book.save(qid(t),true,r.wrong===0,t.kind==='boss'?'3277;5171':String(answer));r.status='solved';r.answer=answer;r.firstTry=r.wrong===0;r.points=(t.kind==='boss'?200:100)*(r.firstTry?1:0.6);state.score+=r.points;draft().input='';draft().digits=[];feedback('good',t.kind==='boss'?`İki kilit de açıldı! Efsanevi hazine senin. +${r.points} puan!`:`Kasa açıldı! ${t.kind==='fragments'?answerLabel(t):fmt(answer)}. +${r.points} puan!`);render();const onIndex=state.currentIndex;clearTimeout(state.advanceTimer);state.advanceTimer=setTimeout(()=>{if(!state.finished&&state.currentIndex===onIndex&&state.results[onIndex].status==='solved')next();},1450);}
+  function submitCode(code){const t=current(),r=result();if(!book.ready||book.finished||r.status!=='pending')return;if(code===''||code===null||code===undefined){feedback('info','Önce şifreyi oluştur. Sonra kasayı dene.');render();return;}const num=Number(code);if(!Number.isInteger(num)){fail(code);return;}if(t.kind==='boss') {const phase=draft().bossPhase,expected=phase===0?3277:5171;if(num!==expected){fail(code);return;}if(phase===0){draft().bossFirst=3277;draft().bossPhase=1;draft().input='';draft().scratch={};feedback('good','Birinci kilit açıldı! 3.277 sayısını kullanarak ikinci kilidin eksilenini bul.');render();return;}finishSuccess(num);return;}
     if(t.kind==='fragments'){if(code===getAnswer(t))finishSuccess(code);else fail(code);return;}
     if(num===getAnswer(t))finishSuccess(num);else fail(code);
   }
@@ -325,9 +420,9 @@ body{background:radial-gradient(ellipse at 13% 3%,color-mix(in srgb,var(--realm-
     function go(index){if(state.finished||index<0||index>state.maxUnlocked||index>=state.tasks.length)return;clearTimeout(state.advanceTimer);state.currentIndex=index;state.feedback=null;render();}
   function next(){clearTimeout(state.advanceTimer);if(state.finished||result().status==='pending')return;if(state.currentIndex===state.tasks.length-1){if(state.results.every(r=>r.status!=='pending'))finishGame();return;}state.currentIndex++;state.maxUnlocked=Math.max(state.maxUnlocked,state.currentIndex);state.feedback=null;render();}
   function previous(){go(state.currentIndex-1);}
-  function skip(){if(result().status!=='pending')return;result().status='skipped';result().answer=writtenCode(current())||null;state.skippedCount++;feedback('info','Bu kasa geçildi. Puan veya yanlış eklenmedi. Dilersen sonuç raporunda inceleyebilirsin.');render();const n=state.currentIndex;clearTimeout(state.advanceTimer);state.advanceTimer=setTimeout(()=>{if(state.currentIndex===n&&result().status==='skipped')next();},700);}
-  function finishGame(){state.finished=true;state.endedAt=Date.now();state.feedback=null;clearTimeout(state.advanceTimer);render();window.dispatchEvent(new CustomEvent('portal:finished',{detail:{activityId:'mat-kayipsayilar',correct:state.results.filter(r=>r.status==='solved').length,wrong:state.results.filter(r=>r.status==='skipped').length,total:state.tasks.length,wrongAttempts:state.wrongCount,firstTry:state.results.filter(r=>r.firstTry).length,durationSeconds:elapsed()}}));window.scrollTo({top:0,behavior:'smooth'});}
-  function replay(){clearTimeout(state.advanceTimer);state=createState();render();window.scrollTo({top:0,behavior:'smooth'});}
+  function skip(){if(!book.ready||book.finished||result().status!=='pending')return;book.save(qid(current()),false,false,'Geçildi');result().status='skipped';result().answer=writtenCode(current())||null;state.skippedCount++;feedback('info','Bu kasa geçildi; yanlış olarak kaydedildi. Dilersen sonuç raporunda inceleyebilirsin.');render();const n=state.currentIndex;clearTimeout(state.advanceTimer);state.advanceTimer=setTimeout(()=>{if(state.currentIndex===n&&result().status==='skipped')next();},700);}
+  function finishGame(){const summary=book.end();if(!summary)return;state.finished=true;state.endedAt=Date.now();state.feedback=null;clearTimeout(state.advanceTimer);render();window.dispatchEvent(new CustomEvent('portal:finished',{detail:{activityId:'mat-kayipsayilar',correct:state.results.filter(r=>r.status==='solved').length,wrong:state.results.filter(r=>r.status==='skipped').length,total:state.tasks.length,wrongAttempts:state.wrongCount,firstTry:state.results.filter(r=>r.firstTry).length,durationSeconds:elapsed()}}));window.scrollTo({top:0,behavior:'smooth'});}
+  function replay(){clearTimeout(state.advanceTimer);book.restart();state=createState();restoreProgress();window.scrollTo({top:0,behavior:'smooth'});}
   function keypadUI(){
     const t=current(),count=enteredDigits(t).length,total=passwordLength(t);
     return `<div class="entry-layout"><div class="entry-left"><div class="screen" aria-live="polite"><span class="digits">${count===total?'✅ Şifre tamamlandı':t.kind==='fragments'?`🔎 ${holeLabel(t,count)}`:`◀ ${positionName(count).toLocaleUpperCase('tr-TR')} BASAMAĞI`}</span><small>${count} / ${total} RAKAM</small></div>

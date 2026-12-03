@@ -2,6 +2,20 @@
 
 ## Güncel yayın durumu
 
+### Son ilerleme
+
+R1b main commit'i `27790e4dc7d5cc0fcb8e537201bef838892a936a` yayında; iki portal aktarımı, Pages (`47184838167`), içerik bekçisi (`47184841377`) ve katalog kontrolü (`47184841502`) başarılı. Üç canlı sayfa yerel kaynakla aynı; kodsuz bir doğru cevap/erken bitirme doğrulandı. T12 gerçek portal denemesi açık.
+
+R1c: Örüntüler (20), Kayıp Sayılar (20), Sayı Problemleri (16) yerelde hazır. Portal kayıt commit'i `32ce4c22ffd09999629d617badce22a52d08e6e6` gönderildi; main yayın paketinde bu üç dosya ve test/devir araçları bulunur. Eski `test/` sayfalarının `mat-oruntuler` ve `mat-kayipsayilar` kimlikleri ve geçmiş sonuçları korundu; asıl ders dosyalarının kimlikleri `mat-oruntuler-ana` ve `mat-kayipsayilar-ana`. Sayı Problemleri `mat-sayi-problemleri` olarak kayıtlıdır.
+
+- R1c soru kimlikleri: örüntüde mevcut sabit görev `oruntu-t01`; kayıp sayılarda görev türü ve sabit işlem sayıları `kasa-out-865-243-622`; problemlerde sabit problem numarası `problem-1`. Tamamlanan sorular kilitli, kayıtlar arka planda gelir; tam ekran bekleme yok.
+- Örüntüde yanlışta açıklama gösterildiği için ilk yanlış kesin; diğer ikisinde çözüm gösterilmediği sürece ikinci şans geçerli. Sayı Problemleri “Çözüm fikri” açılırsa cevap yanlış kesinleşir. Portal oturumunda bu sayfanın eski ortak localStorage kaydı kullanılmaz; öğrenciye diğer öğrencinin yerel cevabı yüklenmez. Kodsuz yerel kullanım eski önbelleğini korur.
+- Problem 3'ün veri alanındaki 800000, açıklama ve mevcut doğrulayıcıyla tutarlı 300000 olarak düzeltildi. Problem 14'te bölüklerin basamak değerleri ile bölüklerdeki sayıların toplamı ayrımı netleştirildi. Çok parçalı cevaplarda hatalı alt dize eşleşmeleri kaldırıldı; 6/8/15/16. problemlerde yanlış örneklerin reddedildiği test edildi.
+- `tools/r1c-sonuc-testi.cjs`: 15 senaryo geçti; tüm 56 soru doğru çözümle doğrulandı; yanlış/ikinci şans, geçme, sıfır cevapla erken bitirme ve yeniden açılışlar kontrol edildi. Problem düzeltmeleri ayrıca beş senaryo + negatif örneklerle doğrulandı.
+- `tools/r1c-cevap-tarifi.mjs`: gerçek portal HTML'i ve sahte sunucuda üç etkinlikte 2 → 3 kayıt/geri yükleme, kodsuz açılış geçti. Entegrasyon geçti. 48 takipli etkinlik ve 12 haftalık kartta 60 açılış geçti.
+- R1a–c toplam 9 eski etkinlik dönüşümü; geriye 33 dönüşüm adayı kalır. Matematikte yalnız Sayılar ve Sayıları Karşılaştır/Sırala kaldı. Gerçek portal denemesi **T13 açık**.
+- R1c portal yayını önce `tests/progress-notices.cjs` içindeki “bir tamamlamada tam sayı yüzde mutlaka artar” varsayımında durdu. 114 çalışma için 4 ve 5 tamamlamanın yüzdesi ikisinde de %4 olduğundan üretim hesabı doğruydu. Test `8f882dcdd52080c5e2cfec2ca4724c0b75851347` ile tam sayı yuvarlamasını ve azalmama koşulunu denetleyecek şekilde düzeltildi; üretim hesabı değiştirilmedi. Bütün `tests/*.cjs` geçti. Başarısız iki akış yeniden çalıştırıldı: öğrenci `47187741223`, öğretmen `47187741415` başarılı. Portal kayıtları böylece canlıya geçti.
+
 ### R1b ve devam yetkisi (3 Aralık)
 
 Öğretmen “Tüm görevler için onay almadan devam et” diyerek mevcut iş listesindeki yayınlar dahil adımlar için tekrar onay istemeden devam edilmesini istedi. Kullanıcının bu talimatı gruplar arası yayın onayı şartının yerine geçer. Canlı giriş ve kişisel veri silme konularında mevcut kapsam korunur.

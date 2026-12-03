@@ -8,6 +8,7 @@
 :root{--blue:#315bd6;--green:#168b61;--red:#c83f50;--ink:#17233c;--mut:#627089;--line:#d9e2ee;--soft:#f5f8fc;--cyan:#0e8298;--gold:#b56b00}
 *{box-sizing:border-box}body{margin:0;background:#edf3fa;color:var(--ink);font-family:Arial,Helvetica,sans-serif}.app{max-width:1100px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{display:flex;gap:10px;align-items:center}.logo{background:var(--ink);color:#fff;padding:13px 15px;border-radius:14px;font-weight:900}.sub,.small{font-size:13px;color:var(--mut)}h1{font-size:21px;margin:0}.stats{display:flex;gap:7px;flex-wrap:wrap}.pill{background:#fff;border:1px solid var(--line);padding:8px 11px;border-radius:999px;font-weight:800;font-size:13px}.bar{height:8px;background:#d9e3ef;border-radius:99px;margin:12px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}section{display:none}.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 28px #17233c12}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}.k{color:var(--blue);font-weight:900;font-size:12px;letter-spacing:.08em}.hero h2{font-size:31px;margin:8px 0}.lead{line-height:1.55;color:#526079}.btn,.dark,.navbtn{border:0;border-radius:12px;padding:12px 16px;font-weight:900;cursor:pointer}.btn{background:var(--blue);color:#fff}.dark{background:var(--ink);color:#fff}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.feature{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:13px}.feature b{display:block;margin-bottom:4px}.stage{display:flex;justify-content:space-between;gap:10px;align-items:end}.stage h2{margin:0;font-size:23px}.taskno{display:inline-block;background:#edf2ff;color:var(--blue);padding:5px 8px;border-radius:8px;font-size:12px;font-weight:900;margin-bottom:7px}.task h3{font-size:20px;margin:4px 0 10px}.pattern{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.num{background:#fff;border:2px solid #dce5ef;border-radius:10px;padding:10px 13px;font-weight:900}.blank{color:var(--blue);background:#eef3ff}.choicegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.choice{padding:13px;border:2px solid #dfe6ef;background:#fff;border-radius:12px;text-align:left;cursor:pointer;color:var(--ink);font-size:15px;min-height:50px}.choice:hover{border-color:#9fb2df}.choice.correct{border-color:var(--green);background:#ecfaf4}.choice.wrong{border-color:var(--red);background:#fff0f2}.choice:disabled{cursor:default}.inputrow{display:flex;gap:8px;flex-wrap:wrap}.inp{padding:12px;border:2px solid #cfd9e7;border-radius:11px;font-size:17px;width:260px;text-align:center;font-weight:800;color:var(--ink);background:#fff}.inp:focus{outline:3px solid #c9d7ff}.hint{margin-top:12px;padding:11px;border-left:4px solid var(--cyan);background:#eefafd;border-radius:8px}.fb{display:none;margin-top:12px;padding:12px;border-radius:10px;line-height:1.5}.show{display:block}.ok{background:#ecfaf4;color:#126347}.no{background:#fff0f2;color:#8f2935}.warn{background:#fff8e9;color:#805100}.nav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap}.navgroup{display:flex;gap:8px;flex-wrap:wrap}.navbtn{background:#eef2f7;color:var(--ink);border:1px solid var(--line)}.navbtn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}.navbtn:disabled{opacity:.45;cursor:not-allowed}.navbtn.skip{background:#fff8e9;border-color:#eed9a5;color:#704900}.navbtn.next{background:var(--blue);color:#fff;border-color:var(--blue)}.orderlist{display:grid;gap:8px;margin:12px 0}.orderitem,.matchitem,.target{appearance:none;-webkit-appearance:none;font-family:inherit;color:#17233c!important;opacity:1!important;text-shadow:none!important;box-shadow:none}.orderitem{display:flex;align-items:center;gap:8px;width:100%;padding:14px;border:2px solid #b9c6d8;border-radius:12px;background:#fff!important;cursor:pointer;min-height:56px;font-weight:900;font-size:16px;text-align:left}.orderitem.selected{border-color:var(--blue);background:#eef3ff!important}.orderitem.locked{border-color:var(--green);background:#ecfaf4!important}.ordercontrols{display:flex;gap:8px;flex-wrap:wrap}.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.matchcol{display:grid;gap:8px}.matchitem{display:block;width:100%;padding:14px;border:2px solid #b9c6d8;border-radius:12px;background:#fff!important;cursor:pointer;font-weight:900;min-height:56px;font-size:15px;text-align:left}.matchitem.selected{border-color:var(--blue);background:#eef3ff!important}.matchitem.matched{border-color:var(--green);background:#ecfaf4!important;cursor:default}.targets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.target{display:block;width:100%;min-height:70px;padding:12px;border:2px dashed #8fa2bb;border-radius:12px;background:#fff!important;cursor:pointer;text-align:center;font-size:15px}.target b{display:block;color:#17233c!important;font-size:17px}.target .small{color:#526079!important}.target.selected{border-color:var(--blue);background:#eef3ff!important}.target.filled{border-style:solid;border-color:var(--green);background:#ecfaf4!important}.draghint{font-size:13px;color:var(--mut);margin-top:8px}.review{margin-top:18px;text-align:left}.review h3{margin-bottom:8px}.reviewcard{border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0;background:#fff}.reviewcard strong{display:block;margin-bottom:5px}.report{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.box{background:var(--soft);padding:12px;border:1px solid var(--line);border-radius:12px}.box b{display:block;font-size:22px;margin-bottom:3px}.result{text-align:center}.ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;margin:10px auto;background:conic-gradient(var(--blue) var(--p,0%),#e4ebf4 0)}.inner{width:100px;height:100px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:900}.tag{display:inline-block;padding:4px 7px;border-radius:8px;font-size:12px;font-weight:900}.tag.skip{background:#fff3d7;color:#7a4b00}.tag.done{background:#e8f7f0;color:#146347}.hidden{display:none!important}
 @media(max-width:720px){.hero,.features,.choicegrid,.report,.matchgrid,.targets{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.card{padding:15px}.hero h2{font-size:26px}.choice{min-height:56px}.nav{align-items:stretch}.navgroup{width:100%}.navbtn{flex:1}.inp{width:100%;max-width:340px}}
+#answer-book{display:block}
 </style>
 </head>
 <body>
@@ -19,6 +20,97 @@
 <section id="result"><div class="card result"><div class="k">LABORATUVAR RAPORU</div><h2>Örüntü Motoru Tamamlandı! 🎉</h2><div class="ring" id="ring"><div class="inner"><span id="pct">0%</span></div></div><div class="report"><div class="box"><b id="rtotal">20</b>Toplam görev</div><div class="box"><b id="rcompleted">0</b>Tamamlanan</div><div class="box"><b id="rfirst">0</b>İlk denemede doğru</div><div class="box"><b id="rwrong">0</b>Yanlış deneme</div><div class="box"><b id="rskip">0</b>Geçilen</div><div class="box"><b id="rhint">0</b>İpucu</div><div class="box"><b id="rscore">0</b>Puan</div><div class="box"><b id="rtime">0:00</b>Süre</div></div><p class="lead" id="rt"></p><div class="navgroup" style="justify-content:center"><button class="btn" id="reviewBtn">Yanlış/Geçilen Görevleri İncele</button><button class="navbtn primary" id="again">Baştan Oyna ↻</button></div><div class="review hidden" id="review"></div></div></section>
 </div>
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
 'use strict';
 const TASKS=[
 {id:'t01',stage:1,type:'choice',prompt:'18, 25, 32, 39, 46, … kuralı nedir?',instruction:'Doğru kuralı seç.',data:{options:[{id:'a',text:'7’şer artıyor'},{id:'b',text:'7’şer azalıyor'},{id:'c',text:'8’er artıyor'},{id:'d',text:'6’şar artıyor'}]},correctAnswer:'a',acceptedAnswers:['a'],explanation:'25−18=7 ve diğer adımlarda da 7 ekleniyor.',hint:'Ardışık iki terim arasındaki farkı bul.'},
@@ -51,22 +143,30 @@ const STAGES=[
 ];
 const freshState=()=>({currentIndex:0,score:0,energy:5,wrongCount:0,skippedCount:0,hintCount:0,tasks:TASKS.map(t=>({id:t.id,status:'pending',answer:null,attempts:0,firstTry:false,hintUsed:false,lastResult:null,firstWrong:null,rewardGranted:false,locked:false})),history:[],startedAt:Date.now()});
 let state=freshState();
+const book=createResultBook('mat-oruntuler-ana',TASKS.map(t=>'oruntu-'+t.id));
+let started=false;
+function restoreProgress(){
+ state.tasks.forEach((r,i)=>{const a=book.get('oruntu-'+TASKS[i].id);if(!a)return;r.status=a.correct?'success':a.answer==='Geçildi'?'skipped':'wrong';r.locked=true;r.firstTry=a.firstTry;r.rewardGranted=true;r.firstWrong=a.correct?null:a.answer;});
+ state.score=book.summary().correct*10;
+ const i=TASKS.findIndex(t=>!book.has('oruntu-'+t.id));if(!started){header();return;}if(i<0)return finishGame();state.currentIndex=i;renderTask();
+}
+book.configure(restoreProgress,finishGame);
 const $=id=>document.getElementById(id);const task=()=>TASKS[state.currentIndex];const result=()=>state.tasks[state.currentIndex];
 function normText(v){return String(v??'').normalize('NFKC').trim().toLocaleLowerCase('tr-TR').replace(/[’‘´`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').replace(/\s*,\s*/g,',')}
 function normSeq(v){return normText(v).replace(/[;|/]+/g,',').replace(/,+/g,',').replace(/^,|,$/g,'')}
 function equalSeq(a,b){return normSeq(a)===normSeq(b)}
-function answerText(t,r){if(t.type==='choice'||t.type==='wrongNumber'){const o=t.data.options.find(x=>x.id===r.answer);return o?o.text:String(r.answer??'—')}if(t.type==='input')return r.answer||'—';if(t.type==='order'){const arr=Array.isArray(r.answer)?r.answer:[];return arr.map(id=>t.data.items.find(x=>x.id===id)?.text||'').join(' → ')||'—'}if(t.type==='match'){return Object.entries(r.answer||{}).map(([a,b])=>a+'→'+b).join(', ')||'—'}if(t.type==='classify'){return Object.entries(r.answer||{}).map(([a,b])=>a+'→'+b).join(', ')||'—'}return '—'}
+function answerText(t,r){const a=book.get('oruntu-'+t.id);if(a)return a.answer;if(t.type==='choice'||t.type==='wrongNumber'){const o=t.data.options.find(x=>x.id===r.answer);return o?o.text:String(r.answer??'—')}if(t.type==='input')return r.answer||'—';if(t.type==='order'){const arr=Array.isArray(r.answer)?r.answer:[];return arr.map(id=>t.data.items.find(x=>x.id===id)?.text||'').join(' → ')||'—'}if(t.type==='match'){return Object.entries(r.answer||{}).map(([a,b])=>a+'→'+b).join(', ')||'—'}if(t.type==='classify'){return Object.entries(r.answer||{}).map(([a,b])=>a+'→'+b).join(', ')||'—'}return '—'}
 function correctText(t){if(t.type==='choice'||t.type==='wrongNumber')return t.data.options.find(x=>x.id===t.correctAnswer)?.text||'—';if(t.type==='input')return t.correctAnswer;if(t.type==='order')return t.data.correctOrder.map(id=>t.data.items.find(x=>x.id===id)?.text||'').join(' → ');if(t.type==='match')return Object.entries(t.data.pairs).map(([a,b])=>a+'→'+b).join(', ');if(t.type==='classify')return Object.entries(t.data.correct).map(([a,b])=>a+'→'+b).join(', ');return '—'}
 function header(){const i=state.currentIndex;$('score').textContent=state.score;$('energy').textContent=state.energy;$('tn').textContent=Math.min(i+1,TASKS.length);$('bar').style.width=((i)/TASKS.length*100)+'%';$('stage').textContent=i<TASKS.length?STAGES[task().stage-1].title:'Rapor'}
 function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
 function setFeedback(ok,text,cls){const f=$('fb');f.className='fb show '+(cls|| (ok?'ok':'no'));f.innerHTML='<b>'+(ok?'✓ Doğru!':'✗ Henüz değil.')+'</b> '+text}
-function giveHint(){const r=result(),t=task();if(r.hintUsed){setFeedback(false,'Bu görevde ipucu zaten kullanıldı.','warn');return}r.hintUsed=true;state.hintCount++;$('hintBox').textContent='💡 İpucu: '+t.hint;$('hintBox').classList.remove('hidden');renderNav();header()}
-function attempt(ok,answer){const t=task(),r=result();if(r.locked)return false;r.attempts++;r.answer=answer;r.lastResult=ok?'success':'wrong';if(!ok){state.wrongCount++;state.energy=Math.max(0,state.energy-1);if(r.firstWrong===null)r.firstWrong=answer;setFeedback(false,'Cevabını tekrar kontrol et. '+t.explanation);header();return false}if(!r.rewardGranted){r.rewardGranted=true;state.score+=10}if(r.attempts===1)r.firstTry=true;r.status='success';r.locked=true;r.lastResult='success';state.history.push({taskId:t.id,result:'success',at:r.attempts});setFeedback(true,t.explanation);header();renderNav();return true}
-function skipTask(){const r=result();if(r.locked)return; r.status='skipped';r.lastResult='skipped';r.answer=null;state.skippedCount++;state.history.push({taskId:task().id,result:'skipped',at:r.attempts});setFeedback(false,'Görev geçildi. Bu yanlış sayılmaz; daha sonra geri dönüp çözebilirsin.','warn');renderNav();}
+function giveHint(){const r=result(),t=task();if(book.finished||book.has('oruntu-'+t.id))return;if(r.hintUsed){setFeedback(false,'Bu görevde ipucu zaten kullanıldı.','warn');return}r.hintUsed=true;state.hintCount++;$('hintBox').textContent='💡 İpucu: '+t.hint;$('hintBox').classList.remove('hidden');renderNav();header()}
+function attempt(ok,answer){const t=task(),r=result();if(!book.ready||book.finished||r.locked)return false;r.attempts++;r.answer=answer;r.lastResult=ok?'success':'wrong';book.save('oruntu-'+t.id,ok,ok&&r.attempts===1&&!r.hintUsed,answerText(t,r));if(!ok){r.status='wrong';r.locked=true;state.wrongCount++;state.energy=Math.max(0,state.energy-1);if(r.firstWrong===null)r.firstWrong=answer;setFeedback(false,'Cevabını tekrar kontrol et. '+t.explanation);header();renderNav();return false}if(!r.rewardGranted){r.rewardGranted=true;state.score+=10}if(r.attempts===1)r.firstTry=true;r.status='success';r.locked=true;r.lastResult='success';state.history.push({taskId:t.id,result:'success',at:r.attempts});setFeedback(true,t.explanation);header();renderNav();return true}
+function skipTask(){const r=result();if(!book.ready||book.finished||r.locked)return;book.save('oruntu-'+task().id,false,false,'Geçildi');r.locked=true; r.status='skipped';r.lastResult='skipped';r.answer=null;state.skippedCount++;state.history.push({taskId:task().id,result:'skipped',at:r.attempts});setFeedback(false,'Görev geçildi; yanlış olarak kaydedildi. Çözümünü inceleyebilirsin.','warn');renderNav();}
 function goPrev(){if(state.currentIndex>0){state.currentIndex--;renderTask()}}
 function goNext(){const r=result();if(r.status==='pending')return;if(state.currentIndex<TASKS.length-1){state.currentIndex++;renderTask()}else finishGame()}
 function nav(){return `<div class="nav"><div class="navgroup"><button class="navbtn" id="prev">⬅️ Önceki Soru</button><button class="navbtn skip" id="skip">⏭️ Soruyu Geç</button></div><div class="navgroup"><button class="navbtn next" id="next">➡️ Sonraki Soru</button></div></div>`}
-function renderNav(){const r=result();$('prev').disabled=state.currentIndex===0;$('next').disabled=!(r.status==='success'||r.status==='skipped');$('skip').disabled=r.status==='success';$('prev').onclick=goPrev;$('next').onclick=goNext;$('skip').onclick=skipTask}
+function renderNav(){const r=result();$('prev').disabled=state.currentIndex===0;$('next').disabled=r.status==='pending';$('skip').disabled=r.status==='success';$('prev').onclick=goPrev;$('next').onclick=goNext;$('skip').onclick=skipTask}
 function shell(t){$('host').innerHTML=`<div class="card task"><div class="taskno">GÖREV ${state.currentIndex+1} / ${TASKS.length}</div><h3>${t.prompt}</h3><div class="small">${t.instruction}</div><div id="body"></div><div id="fb" class="fb"></div><div id="hintBox" class="hint hidden"></div>${nav()}</div>`;renderNav();}
 function renderChoice(t){const b=$('body'),r=result();let opts=t.data.options.map(x=>({...x}));if(!t._optionOrder){t._optionOrder=opts.map(x=>x.id).sort(()=>Math.random()-.5)}const by=new Map(opts.map(x=>[x.id,x]));opts=t._optionOrder.map(id=>by.get(id));b.innerHTML='<div class="choicegrid">'+opts.map(x=>`<button class="choice" data-id="${x.id}">${x.text}</button>`).join('')+'</div>';
  document.querySelectorAll('.choice').forEach(btn=>{btn.onclick=()=>{if(r.locked)return;const id=btn.dataset.id;const ok=id===t.correctAnswer;document.querySelectorAll('.choice').forEach(x=>x.disabled=ok);btn.classList.add(ok?'correct':'wrong');attempt(ok,id);if(ok)document.querySelectorAll('.choice').forEach(x=>x.disabled=true)}});if(r.status==='success'){document.querySelectorAll('.choice').forEach(x=>{x.disabled=true;if(x.dataset.id===r.answer)x.classList.add('correct')});setFeedback(true,t.explanation)}else if(r.status==='skipped'&&r.answer===null){setFeedback(false,'Bu görev daha önce geçildi. İstersen şimdi çözebilirsin.','warn')}}
@@ -78,11 +178,11 @@ function renderMatch(t){const b=$('body'),r=result();r.answer=r.answer||{};r.mat
  document.querySelectorAll('#leftcol .matchitem').forEach(btn=>btn.onclick=()=>{if(r.answer[btn.dataset.id])return;r.matchLeft=btn.dataset.id;document.querySelectorAll('#leftcol .matchitem').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')});document.querySelectorAll('#rightcol .matchitem').forEach(btn=>btn.onclick=()=>{if(!r.matchLeft||Object.values(r.answer).includes(btn.dataset.id))return;r.answer[r.matchLeft]=btn.dataset.id;r.matchLeft=null;renderMatch(t);if(Object.keys(r.answer).length===t.data.left.length){const ok=Object.entries(t.data.pairs).every(([a,b])=>r.answer[a]===b);attempt(ok,{...r.answer});}});if(r.status==='success')setFeedback(true,t.explanation);else if(r.status==='skipped')setFeedback(false,'Bu görev daha önce geçildi. İstersen şimdi çözebilirsin.','warn')}
 function renderClassify(t){const b=$('body'),r=result();r.answer=r.answer||{};r.selectedCard=r.selectedCard||null;b.innerHTML='<div class="hint" style="margin-top:0"><b>🗂️ Sınıflandırma:</b> Önce kartı, sonra uygun hedefi seç.</div><div class="matchcol">'+t.data.cards.map(c=>`<button class="matchitem ${r.answer[c.id]?'matched':''}" data-card="${c.id}">${c.text}</button>`).join('')+'</div><div class="targets">'+t.data.targets.map(x=>`<button class="target ${Object.values(r.answer).includes(x.id)?'filled':''}" data-target="${x.id}"><b>${x.text}</b><div class="small">Kartı seç → hedefi seç</div></button>`).join('')+'</div>';
  document.querySelectorAll('[data-card]').forEach(btn=>btn.onclick=()=>{if(r.answer[btn.dataset.card])return;r.selectedCard=btn.dataset.card;document.querySelectorAll('[data-card]').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')});document.querySelectorAll('[data-target]').forEach(btn=>btn.onclick=()=>{if(!r.selectedCard)return;const target=btn.dataset.target;r.answer[r.selectedCard]=target;r.selectedCard=null;renderClassify(t);if(Object.keys(r.answer).length===t.data.cards.length){const ok=Object.entries(t.data.correct).every(([a,b])=>r.answer[a]===b);attempt(ok,{...r.answer});}});if(r.status==='success')setFeedback(true,t.explanation);else if(r.status==='skipped')setFeedback(false,'Bu görev daha önce geçildi. İstersen şimdi çözebilirsin.','warn')}
-function renderTask(){const t=task();show('game');$('stitle').textContent=STAGES[t.stage-1].title;$('sdesc').textContent=STAGES[t.stage-1].desc;$('scount').textContent=(state.currentIndex+1)+'/20';header();shell(t);if(t.type==='choice')renderChoice(t);else if(t.type==='input')renderInput(t);else if(t.type==='wrongNumber')renderWrong(t);else if(t.type==='order')renderOrder(t);else if(t.type==='match')renderMatch(t);else if(t.type==='classify')renderClassify(t);renderNav();}
+function renderTask(){const t=task();show('game');$('stitle').textContent=STAGES[t.stage-1].title;$('sdesc').textContent=STAGES[t.stage-1].desc;$('scount').textContent=(state.currentIndex+1)+'/20';header();shell(t);if(t.type==='choice')renderChoice(t);else if(t.type==='input')renderInput(t);else if(t.type==='wrongNumber')renderWrong(t);else if(t.type==='order')renderOrder(t);else if(t.type==='match')renderMatch(t);else if(t.type==='classify')renderClassify(t);renderNav();const saved=book.get('oruntu-'+t.id);if(saved||book.finished){$('body').querySelectorAll('button,input,select,textarea').forEach(e=>e.disabled=true);$('skip').disabled=true;if(saved)setFeedback(saved.correct,'Kayıtlı cevap: '+saved.answer+' · Kilitli');}}
 function reviewHTML(){const list=state.tasks.filter(r=>r.status==='skipped'||r.firstWrong!==null);if(!list.length)return '<p class="lead">İncelenecek yanlış veya geçilen görev yok. 🎉</p>';return '<h3>Yanlış/Geçilen Görevler</h3>'+list.map(r=>{const t=TASKS.find(x=>x.id===r.id);return `<div class="reviewcard"><strong>Görev ${TASKS.indexOf(t)+1}: ${t.prompt}</strong><span class="tag ${r.status==='skipped'?'skip':'done'}">${r.status==='skipped'?'GEÇİLDİ':'TAMAMLANDI'}</span><p><b>Öğrenci cevabı:</b> ${r.status==='skipped'?'Geçildi':answerText(t,r)}</p><p><b>Doğru cevap:</b> ${correctText(t)}</p><p><b>Neden doğru?</b> ${t.explanation}</p>${r.firstWrong!==null?`<p><b>İlk yanlış cevap:</b> ${typeof r.firstWrong==='object'?JSON.stringify(r.firstWrong):answerText(t,{answer:r.firstWrong})}</p>`:''}<button class="navbtn" data-review="${t.id}">Bu göreve dön</button></div>`}).join('')}
-function finishGame(){const completed=state.tasks.filter(r=>r.status==='success').length,first=state.tasks.filter(r=>r.firstTry).length,wrong=state.wrongCount,skipped=state.skippedCount,pct=Math.round(completed/TASKS.length*100),elapsed=Math.max(0,Math.floor((Date.now()-state.startedAt)/1000));$('rtotal').textContent=TASKS.length;$('rcompleted').textContent=completed;$('rfirst').textContent=first;$('rwrong').textContent=wrong;$('rskip').textContent=skipped;$('rhint').textContent=state.hintCount;$('rscore').textContent=state.score;$('rtime').textContent=Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0');$('pct').textContent=pct+'%';$('ring').style.setProperty('--p',pct+'%');$('rt').textContent=pct>=85?'Örüntü kurallarını güvenle kullanıyorsun. Hatalı terimi bulma ve değişen yönlü örüntülerde işlem sırasını korumaya özellikle dikkat ettin.':pct>=65?'Temel örüntü becerilerin gelişiyor. Kuralı bulduktan sonra her adımı tek tek kontrol et.':'Ardışık terimler arasındaki işlemi belirle; değişen örüntülerde işlemleri sırayla uygula.';show('result');$('review').classList.add('hidden');header()}
+function finishGame(){const summary=book.end();if(!summary)return;const completed=state.tasks.filter(r=>r.status==='success').length,first=state.tasks.filter(r=>r.firstTry).length,wrong=state.wrongCount,skipped=state.skippedCount,pct=Math.round(completed/TASKS.length*100),elapsed=Math.max(0,Math.floor((Date.now()-state.startedAt)/1000));$('rtotal').textContent=TASKS.length;$('rcompleted').textContent=completed;$('rfirst').textContent=first;$('rwrong').textContent=wrong;$('rskip').textContent=skipped;$('rhint').textContent=state.hintCount;$('rscore').textContent=state.score;$('rtime').textContent=Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0');$('pct').textContent=pct+'%';$('ring').style.setProperty('--p',pct+'%');$('rt').textContent=pct>=85?'Örüntü kurallarını güvenle kullanıyorsun. Hatalı terimi bulma ve değişen yönlü örüntülerde işlem sırasını korumaya özellikle dikkat ettin.':pct>=65?'Temel örüntü becerilerin gelişiyor. Kuralı bulduktan sonra her adımı tek tek kontrol et.':'Ardışık terimler arasındaki işlemi belirle; değişen örüntülerde işlemleri sırayla uygula.';show('result');$('review').classList.add('hidden');header()}
 $('reviewBtn').onclick=()=>{$('review').innerHTML=reviewHTML();$('review').classList.toggle('hidden');document.querySelectorAll('[data-review]').forEach(btn=>btn.onclick=()=>{const idx=TASKS.findIndex(t=>t.id===btn.dataset.review);if(idx>=0){state.currentIndex=idx;renderTask()}})};
-function reset(){state=freshState();TASKS.forEach(t=>delete t._optionOrder);show('game');renderTask()}
+function reset(){book.restart();started=true;state=freshState();TASKS.forEach(t=>delete t._optionOrder);show('game');restoreProgress()}
 $('go').onclick=reset;$('again').onclick=reset;header();
 </script>
 </body></html>

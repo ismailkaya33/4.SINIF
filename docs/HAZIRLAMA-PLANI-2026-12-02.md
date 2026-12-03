@@ -84,6 +84,7 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 
 ## 6. İlerleme
 
+- 2026-12-03 R1b yayında (`27790e4` / `b2a16e1`), otomatik ve canlı kodsuz kontroller başarılı; T12 açık. R1c: Örüntüler, Kayıp Sayılar, Sayı Problemleri (20/20/16) hazır; portal `32ce4c2`. 15 senaryo, 60 portal açılışı, kayıt/geri yükleme ve negatif cevap kontrolleri geçti. T13 açık. R1'de kalan 2, bütün dalgalarda kalan 33 adaydır (R1c yayınıyla).
 - 2026-12-03 R1b: Zihinden Toplama (15), Zihinden Çıkarma (13), Uzay Gemisi Tamiri (16) hazır. 15 senaryo, 57 portal açılışı, üç kayıt/geri yükleme ve entegrasyon kontrolü geçti. Portal kaydı `b2a16e1` ile gönderildi; öğretmenin genel devam/yayın onayı var. T12 canlı denemesi açık. R1'de 5, bütün dalgalarda 36 aday kalır.
 - 2026-12-03: Öğretmen R1a yayınını onayladı. Üç portal kaydı `46ad163`, Yuvarlama 1/2 ve Toplama (20/12/16 soru) main `cc75a17` ile yayında. Aktarım, Pages, içerik kontrolleri ve canlı kodsuz açılış geçti. Canlı sonuç denemesi T11 açık. Yayın durumu devir notunun en üstünde tutulur; aşağıdaki ilk hazırlık kaydı tarihçedir.
 - 2026-12-03 (Codex): R1–R4 tablosu 11+13+9+9 = 42 dönüşüm adayı içeriyor; araçtaki 43'e simülasyon da dahildi. R1a ilk grup: `yuvarlama.html` (20 soru), `yuvarlama2.html` (12), `toplama.html` (16). Yerel dosyalara cevap defteri, sabit kimlik ve erken bitirme eklendi. Portal kaydı yalnız `Baski/Kontrol/R1a/portal-hazir/` taslağında hazır; yayınlanmadı. Son doğrulama ve yayın sırası: `docs/CODEX-DEVIR-2026-12-03.md` R1a bölümü.
