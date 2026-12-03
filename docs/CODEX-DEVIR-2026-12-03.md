@@ -2,7 +2,14 @@
 
 ## Güncel yayın durumu
 
-Öğretmen R1a yayınına 3 Aralık'ta “onaylıyorum” dedi. Portal kayıt commit'i `46ad163e509be7f6fe40fd0e74988e5bb4768ec3` uzak portal dalına gönderildi. Main paketi aşağıdaki üç etkinlik, ilgili araçlar ve takip belgelerinden oluşur. Yayın akışlarının nihai sonucu bu bölümde güncellenir. Canlı öğrenci denemesi **T11 açık**; T7/T9/T10 önceki sürümlere aittir.
+Öğretmen R1a yayınına 3 Aralık'ta “onaylıyorum” dedi. **Üç etkinlik yayında.** Portal kayıt commit'i `46ad163e509be7f6fe40fd0e74988e5bb4768ec3`; main etkinlik commit'i `cc75a175aa440146dae0d4efee9f2c2ee80a3e94`. Öğrenci ve öğretmen aktarımı, GitHub Pages yayını ve main içerik kontrolleri başarılı. Canlı öğrenci denemesi **T11 açık**; T7/T9/T10 önceki sürümlere aittir.
+
+- Öğrenci portalı aktarımı: Actions `47176853039` başarılı; mevcut web uygulaması dağıtımı güncellendi.
+- Öğretmen kaynak aktarımı: Actions `47176853080` başarılı. Bu iş akışı kaynak aktarır; özel öğretmen web uygulaması oturumuna girilmedi.
+- Main içerik bekçisi `47177100821`, katalog denetimi `47177100845`, Pages yayını `47177098707`: başarılı.
+- Üç canlı HTML'in içeriği yerel yayın dosyalarıyla birebir karşılaştırıldı. Her biri telefonda kodsuz açıldı, bir doğru cevap ve erken bitirme denendi; JavaScript hatası yok. Çıktı `Baski/Kontrol/R1a/canli-sonuc.json` (yerel).
+- Gerçek öğrenci verisi kullanılmadı; canlı Google tablosuna giriş ve gerçek portalda yeni sonuç kaydı denemesi yapılmadı. T11 öğretmen tarafından yapılacak.
+- Çalışma klasörü main dalında bırakıldı. Başlangıçta mevcut üç takipsiz dosya bu yayına dahil edilmedi.
 
 Aşağıdaki “yayınlanmadı” ifadeleri hazırlık aşamasının tarihçesidir; bu bölüm güncel durum için önceliklidir.
 

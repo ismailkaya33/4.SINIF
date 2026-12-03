@@ -7,7 +7,7 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
-- R1a: Yuvarlama 1 (20 soru), Yuvarlama 2 (12), Toplama (16) cevap defteri ve erken bitirme akışına dönüştürüldü. Öğretmen 3 Aralık'ta yayını açıkça onayladı. Portal kaydı `46ad163` ile gönderildi; etkinlikler onaylı main yayın paketinde. 12 senaryo, takip/entegrasyon, 54 açılış ve gerçek portal HTML'i + sahte sunucuda üç etkinliğin cevapla-kapat-aç kontrolleri geçti. Canlı öğrenci denemesi T11'de bekliyor; bu üç etkinlik için “tamamlandı” denmez.
+- R1a: Yuvarlama 1 (20 soru), Yuvarlama 2 (12), Toplama (16) cevap defteri ve erken bitirme akışıyla **yayında** (portal `46ad163`, main `cc75a17`; öğretmen onayı 3 Aralık). Öğrenci/öğretmen aktarımı, Pages ve içerik kontrolleri başarılı. 12 senaryo, takip/entegrasyon, 54 açılış ve gerçek portal HTML'i + sahte sunucuda cevapla-kapat-aç kontrolleri geçti. Üç canlı sayfanın kaynak eşleşmesi, kodsuz cevaplama/erken bitirme kontrolü de geçti. Canlı öğrenci denemesi T11'de bekliyor; bu üç etkinlik için “tamamlandı” denmez.
 - Aşağıdaki 39/43 sayımı dönüşüm öncesidir. Yeni sayım 42 sonuç kodlu dosya, simülasyon dahil 40 kodsuz dosya; simülasyon hariç 39 dönüşüm adayı kalır.
 - Güncel yerel sayım: 86 etkinlik/katalog kaydı, 0 gizli, 61 defter notu görseli. İçerik denetimi: 0 HATA, 12 UYARI, 24 BİLGİ.
 - Sonuç gönderen 39 etkinliğin kimliği takip listesiyle uyumlu. Araç 43 eski sonuç kodsuz dosya sayıyor; buna dönüşüm dışında bırakılan `Fen/gecegunduz3d.html` de dahil. Gerçek dönüşüm adayı 42; R1–R4 planı buna göre uzlaştırılmalı.
@@ -108,7 +108,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Kararlar tamam: doğruluk yüzde + söz; öğretmen notu yok. Yapıma hazır.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
-- [ ] T11. (2026-12-03, R1a onaylı yayın paketi) Matematik Yuvarlama 1, Yuvarlama 2 ve Toplama: her birinde 2 görev cevapla → portala dön → yeniden aç. İki kayıt kilitli görünmeli, kalan görevden devam etmeli. Hemen “Bitir / karnemi gör” de; önceki iki cevap karnede sayılmalı. `ETKINLIK_CEVAPLARI` ve `ETKINLIK_SONUCLARI` kayıtlarını kontrol et (TEST40 öğretmen panelinde görünmez). Soru sayıları 20 / 12 / 16. T7/T9/T10 onayı bu yeni üç etkinliğin denemesi yerine geçmez.
+- [ ] T11. (2026-12-03, R1a yayında) Matematik Yuvarlama 1, Yuvarlama 2 ve Toplama: her birinde 2 görev cevapla → portala dön → yeniden aç. İki kayıt kilitli görünmeli, kalan görevden devam etmeli. Hemen “Bitir / karnemi gör” de; önceki iki cevap karnede sayılmalı. `ETKINLIK_CEVAPLARI` ve `ETKINLIK_SONUCLARI` kayıtlarını kontrol et (TEST40 öğretmen panelinde görünmez). Soru sayıları 20 / 12 / 16. T7/T9/T10 onayı bu yeni üç etkinliğin denemesi yerine geçmez.
 - [x] T10. (2026-12-03: öğretmen denedi, sorun yok; öğretmen beyanı) (2026-12-02, yayında) 12. hafta etkinlikleri: "Bu Haftanın Etkinlikleri"nden Matematik "Uzay Kargo: Çarp ve Tahmin Et"i
   açın → 2 soru → "Portala Dön" → yeniden açın (2 soru kilitli mi?) → "Bitir / karnemi gör" → `ETKINLIK_SONUCLARI`'nda satır var mı?
   Sosyal "Çevre Kâşifleri" ve İnsan Hakları "Saygı Yolu" ders listesinde görünüyor mu? Sahte portalda 51 açılış testi geçti.
