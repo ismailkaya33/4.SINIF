@@ -46,9 +46,17 @@ async function next(frame,t){
       async function open(delay=0){await page.evaluate(({file,delay})=>{window.delay=delay;document.querySelector('iframe').src='https://ismailkaya33.github.io/4.SINIF/'+file+'?t='+Date.now();},{file:t.file,delay});
         let frame;for(let i=0;i<40;i++){frame=page.frames().find(f=>f.url().includes('/4.SINIF/'));if(frame)break;await page.waitForTimeout(50);}assert(frame,'iframe açılmalı');
         await frame.waitForSelector('#answer-book');
-        if(delay)assert(await frame.locator('#defter-bekleniyor').isVisible(),'kayıt gelmeden etkileşim engellenmeli');
-        await frame.waitForFunction(()=>document.querySelector('#defter-bekleniyor').hidden);await start(frame,t);return frame;}
-      let frame=await open(scenario==='resume'?500:0);
+        assert.equal(await frame.locator('#defter-bekleniyor').count(),0,'açılışta tam ekran bekleme katmanı olmamalı');
+        assert(!(await frame.locator('body').innerText()).includes('Kayıtlı cevapların bekleniyor'),'bekleme uyarısı gösterilmemeli');
+        if(delay){
+          assert(await frame.locator('#answer-book button').isDisabled(),'kayıtlar gelmeden bitiş özeti gönderilmemeli');
+          const content=frame.locator(t.id==='mat-yuvarlama'?'#number':t.id==='mat-yuvarlama2'?'#task-area':'#task-content');
+          assert(await content.isVisible(),'etkinlik içeriği kayıtlar gelmeden görünmeli');
+          if(t.id!=='mat-yuvarlama2')await solve(frame,t);
+          assert.equal(await page.evaluate(()=>Object.keys(rows).length),0,'kayıtlar gelmeden yeni cevap eski kaydı değiştirememeli');
+        }
+        await frame.waitForFunction(()=>!document.querySelector('#answer-book button').disabled);await start(frame,t);return frame;}
+      let frame=await open(scenario==='resume'?1500:0);
       if(scenario==='full'){
         for(let n=0;n<t.total;n++){await solve(frame,t);await next(frame,t);}
         await page.waitForTimeout(100);const rows=await page.evaluate(()=>Object.values(rows));assert.equal(rows.length,t.total);assert(rows.every(a=>a.correct&&a.firstTry));

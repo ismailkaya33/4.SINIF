@@ -2,6 +2,16 @@
 
 ## Güncel yayın durumu
 
+### Açılış ekranı düzeltmesi (3 Aralık)
+
+Öğretmen sonuçların kaydedildiğini, fakat her açılışta “Kayıtlı cevapların bekleniyor. Bağlantı gelince devam edebilirsin.” ekranının rahatsız edici olduğunu bildirdi. Bu ekran diğer takipli etkinliklerde yoktu; R1a'nın ortak yardımcısında eklenmişti. Tam ekran katmanı ve yükleme uyarısı üç etkinlikten de kaldırıldı. İçerik açılışta görünür; kayıtlar arka planda gelir. Kayıtlar gelmeden cevap/bitirme mesajı gönderilmesini önleyen mevcut korumalar, kayıtlı cevap kilitleri ve yeniden gönderme korunur. Portal kaydı ve soru kimlikleri değişmedi.
+
+Testte özellikle gecikmeli kayıt yüklemesi sırasında içeriğin görünmesi, hiçbir bekleme uyarısı olmaması ve bu sırada eski kaydı değiştiren yeni cevap gönderilmemesi kontrol edilir. Tam TEST40 kapat-aç-bitir denemesi T11'de açık tutulur; öğretmenin “sonucu kaydediyor” bildirimi ayrıca kayda geçmiştir.
+
+Yerel doğrulama: güncellenmiş 12 R1a senaryosu geçti; sonuç takip denetimi geçti; içerik denetiminde 0 hata. Üç HTML'in gömülü yardımcısı ortak kaynakla aynı, eski bekleme metni ve katmanı HTML'lerde yok.
+
+### İlk R1a yayını
+
 Öğretmen R1a yayınına 3 Aralık'ta “onaylıyorum” dedi. **Üç etkinlik yayında.** Portal kayıt commit'i `46ad163e509be7f6fe40fd0e74988e5bb4768ec3`; main etkinlik commit'i `cc75a175aa440146dae0d4efee9f2c2ee80a3e94`. Öğrenci ve öğretmen aktarımı, GitHub Pages yayını ve main içerik kontrolleri başarılı. Canlı öğrenci denemesi **T11 açık**; T7/T9/T10 önceki sürümlere aittir.
 
 - Öğrenci portalı aktarımı: Actions `47176853039` başarılı; mevcut web uygulaması dağıtımı güncellendi.

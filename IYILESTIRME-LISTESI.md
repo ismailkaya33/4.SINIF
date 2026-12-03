@@ -7,6 +7,7 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- R1a açılış düzeltmesi: öğretmen sonuç kaydının çalıştığını, tam ekran “Kayıtlı cevapların bekleniyor” uyarısının rahatsız edici olduğunu bildirdi. Bu ekran ve yükleme uyarısı üç etkinlikten kaldırıldı; kayıtlar arka planda yüklenir, kayıt gelmeden cevap/bitirme gönderme koruması ve cevap kilitleri korunur. Portal/soru kimliği değişikliği yok. T11 tam kapat-aç-bitir denemesi açık.
 - R1a: Yuvarlama 1 (20 soru), Yuvarlama 2 (12), Toplama (16) cevap defteri ve erken bitirme akışıyla **yayında** (portal `46ad163`, main `cc75a17`; öğretmen onayı 3 Aralık). Öğrenci/öğretmen aktarımı, Pages ve içerik kontrolleri başarılı. 12 senaryo, takip/entegrasyon, 54 açılış ve gerçek portal HTML'i + sahte sunucuda cevapla-kapat-aç kontrolleri geçti. Üç canlı sayfanın kaynak eşleşmesi, kodsuz cevaplama/erken bitirme kontrolü de geçti. Canlı öğrenci denemesi T11'de bekliyor; bu üç etkinlik için “tamamlandı” denmez.
 - Aşağıdaki 39/43 sayımı dönüşüm öncesidir. Yeni sayım 42 sonuç kodlu dosya, simülasyon dahil 40 kodsuz dosya; simülasyon hariç 39 dönüşüm adayı kalır.
 - Güncel yerel sayım: 86 etkinlik/katalog kaydı, 0 gizli, 61 defter notu görseli. İçerik denetimi: 0 HATA, 12 UYARI, 24 BİLGİ.

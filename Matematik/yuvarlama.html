@@ -109,14 +109,13 @@ function createResultBook(activityId, questionIds) {
   }
   function refresh() {
     if (!panel) return;
-    panel.querySelector('[data-status]').textContent = !ready ? 'Kayıtlı cevapların bekleniyor…' :
-      rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.';
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
     panel.querySelector('button').disabled = !ready || finished;
     const list = panel.querySelector('[data-rows]'); list.replaceChildren();
     rows.forEach(a => { const p = document.createElement('p');
       p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
-    const waiting = document.getElementById('defter-bekleniyor');
-    if (waiting) waiting.hidden = ready;
   }
   function accept(a) {
     if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
@@ -172,14 +171,13 @@ function createResultBook(activityId, questionIds) {
   setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
   window.addEventListener('load', () => {
     const style = document.createElement('style');
-    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}#defter-bekleniyor:not([hidden]){position:fixed;inset:0;z-index:2000;background:#fffffff5;display:grid;place-items:center;padding:24px;font:20px Arial;text-align:center}';
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
     document.head.append(style);
     panel = document.createElement('section'); panel.id = 'answer-book';
     panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
     panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
-    const waiting = document.createElement('div'); waiting.id = 'defter-bekleniyor';
-    waiting.setAttribute('role', 'status'); waiting.textContent = 'Kayıtlı cevapların bekleniyor. Bağlantı gelince devam edebilirsin.';
-    document.body.append(waiting); refresh(); announce();
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
   });
   return book;
 }
