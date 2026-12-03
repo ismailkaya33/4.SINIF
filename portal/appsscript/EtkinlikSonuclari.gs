@@ -146,7 +146,9 @@ const paths = {
     'mat-toplama2':'Matematik/toplama2.html',
     'mat-oruntuler-ana':'Matematik/oruntuler.html',
     'mat-kayipsayilar-ana':'Matematik/kayipsayilar.html',
-    'mat-sayi-problemleri':'Matematik/sayiproblemleri.html'
+    'mat-sayi-problemleri':'Matematik/sayiproblemleri.html',
+    'mat-sayilar':'Matematik/sayilar.html',
+    'mat-karsilastir-sirala':'Matematik/sayilarikarsilastirsirala.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
