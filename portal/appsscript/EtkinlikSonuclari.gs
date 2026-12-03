@@ -140,7 +140,10 @@ const paths = {
     'mat-carpma-tahmin':'Matematik/carpmatahmin.html',
     'mat-yuvarlama':'Matematik/yuvarlama.html',
     'mat-yuvarlama2':'Matematik/yuvarlama2.html',
-    'mat-toplama':'Matematik/toplama.html'
+    'mat-toplama':'Matematik/toplama.html',
+    'mat-zihinden-toplama':'Matematik/zihindentoplama.html',
+    'mat-zihinden-cikarma':'Matematik/zihindencikarma.html',
+    'mat-toplama2':'Matematik/toplama2.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

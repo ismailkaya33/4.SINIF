@@ -47,7 +47,10 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-carpma-tahmin': Object.freeze({konu:'Matematik',kazanim:'M.4.1.4.4 / M.4.1.4.5 10, 100, 1000 ile zihinden çarpma; çarpımı tahmin',maxTotal:200,tur:'etkinlik',soruSayisi:20}),
   'mat-yuvarlama': Object.freeze({konu:'Matematik',kazanim:'Onluğa ve yüzlüğe yuvarlama (kazanım kodu doğrulanmalı)',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
   'mat-yuvarlama2': Object.freeze({konu:'Matematik',kazanim:'Onluğa ve yüzlüğe yuvarlama (kazanım kodu doğrulanmalı)',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
-  'mat-toplama': Object.freeze({konu:'Matematik',kazanim:'Doğal sayılarla toplama (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16})
+  'mat-toplama': Object.freeze({konu:'Matematik',kazanim:'Doğal sayılarla toplama (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'mat-zihinden-toplama': Object.freeze({konu:'Matematik',kazanim:'Zihinden toplama (kazanım kodu doğrulanmalı)',maxTotal:15,tur:'etkinlik',soruSayisi:15}),
+  'mat-zihinden-cikarma': Object.freeze({konu:'Matematik',kazanim:'Zihinden çıkarma (kazanım kodu doğrulanmalı)',maxTotal:13,tur:'etkinlik',soruSayisi:13}),
+  'mat-toplama2': Object.freeze({konu:'Matematik',kazanim:'Doğal sayılarla toplama ve tahmin (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

@@ -45,7 +45,10 @@
     {"id": "mat-carpma-tahmin", "yol": "Matematik/carpmatahmin.html", "ad": "Matematik • Uzay Kargo: Çarp ve Tahmin Et", "konu": "Matematik", "kazanim": "M.4.1.4.4 / M.4.1.4.5 10, 100, 1000 ile zihinden çarpma; çarpımı tahmin", "maxTotal": 200, "dersListesinde": true, "tur": "etkinlik", "soruSayisi": 20},
     {"id":"mat-yuvarlama","yol":"Matematik/yuvarlama.html","ad":"Matematik • Yuvarlama Ustası","konu":"Matematik","kazanim":"Onluğa ve yüzlüğe yuvarlama (kazanım kodu doğrulanmalı)","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
     {"id":"mat-yuvarlama2","yol":"Matematik/yuvarlama2.html","ad":"Matematik • Yuvarlama Operasyonu","konu":"Matematik","kazanim":"Onluğa ve yüzlüğe yuvarlama (kazanım kodu doğrulanmalı)","maxTotal":12,"dersListesinde":true,"tur":"etkinlik","soruSayisi":12},
-    {"id":"mat-toplama","yol":"Matematik/toplama.html","ad":"Matematik • Toplama Yapalım","konu":"Matematik","kazanim":"Doğal sayılarla toplama (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
+    {"id":"mat-toplama","yol":"Matematik/toplama.html","ad":"Matematik • Toplama Yapalım","konu":"Matematik","kazanim":"Doğal sayılarla toplama (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"mat-zihinden-toplama","yol":"Matematik/zihindentoplama.html","ad":"Matematik • Zihinden Toplama Ustaları","konu":"Matematik","kazanim":"Zihinden toplama (kazanım kodu doğrulanmalı)","maxTotal":15,"dersListesinde":true,"tur":"etkinlik","soruSayisi":15},
+    {"id":"mat-zihinden-cikarma","yol":"Matematik/zihindencikarma.html","ad":"Matematik • Zihinden Çıkarma Ustaları","konu":"Matematik","kazanim":"Zihinden çıkarma (kazanım kodu doğrulanmalı)","maxTotal":13,"dersListesinde":true,"tur":"etkinlik","soruSayisi":13},
+    {"id":"mat-toplama2","yol":"Matematik/toplama2.html","ad":"Matematik • Uzay Gemisi Tamiri","konu":"Matematik","kazanim":"Doğal sayılarla toplama ve tahmin (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -92,6 +95,9 @@
     {"yol": "Matematik/carpmatahmin.html", "ad": "Matematik • Uzay Kargo: Çarp ve Tahmin Et"},
     {"yol":"Matematik/yuvarlama.html","ad":"Matematik • Yuvarlama Ustası"},
     {"yol":"Matematik/yuvarlama2.html","ad":"Matematik • Yuvarlama Operasyonu"},
-    {"yol":"Matematik/toplama.html","ad":"Matematik • Toplama Yapalım"}
+    {"yol":"Matematik/toplama.html","ad":"Matematik • Toplama Yapalım"},
+    {"yol":"Matematik/zihindentoplama.html","ad":"Matematik • Zihinden Toplama Ustaları"},
+    {"yol":"Matematik/zihindencikarma.html","ad":"Matematik • Zihinden Çıkarma Ustaları"},
+    {"yol":"Matematik/toplama2.html","ad":"Matematik • Uzay Gemisi Tamiri"}
   ]
 }
