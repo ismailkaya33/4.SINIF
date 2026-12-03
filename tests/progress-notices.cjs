@@ -15,7 +15,9 @@ data.ETKINLIK_SONUCLARI=[['40','mat-toplamacikarma-1','',5,5,10,0,0,1],['40','ma
 assert.equal(run().tamamlananCalisma,4);assert.equal(run().denemeSayisi,2);assert.equal(run().oran,50);
 const before=run().tamamlamaOrani;
 data.ETKINLIK_SONUCLARI.push(['40','mat-oruntuler','',5,5,10,0,0,1]);
-assert.equal(run().tamamlananCalisma,5);assert.equal(run().oran,50);assert.ok(run().tamamlamaOrani>before);assert.equal(run().toplamCalisma,total);
+assert.equal(run().tamamlananCalisma,5);assert.equal(run().oran,50);
+// Yüzde tam sayıya yuvarlanır: katalog büyüdüğünde 4 ve 5 tamamlamanın yüzdesi aynı olabilir.
+assert.equal(run().tamamlamaOrani,Math.round(5*100/total));assert.ok(run().tamamlamaOrani>=before);assert.equal(run().toplamCalisma,total);
 vm.runInContext("globalThis.noticeDate=new Date(2026,10,5)",ctx);
 data.DUYURULAR=[[1,ctx.noticeDate,'Metin','YAYINDA',''],[2,'Başlık','Diğer','YAYINDA',''],[3,'Arşiv','Gizli','ARSIV','']];
 const notices=ctx.ogrenciDuyurulari('valid');assert.equal(notices.duyurular.length,2);assert.equal(notices.duyurular[1].baslik,'05.11.2026');assert.equal(notices.duyurular[0].baslik,'Başlık');
