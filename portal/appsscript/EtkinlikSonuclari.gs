@@ -165,7 +165,10 @@ const paths = {
     'fen-madenler-1':'Fen/madenler.html',
     'fen-madenler-2':'Fen/madenler2.html',
     'fen-fosiller-1':'Fen/fosiller.html',
-    'fen-fosiller-2':'Fen/fosiller2.html'
+    'fen-fosiller-2':'Fen/fosiller2.html',
+    'fen-dunya-hareketleri-1':'Fen/dunyaninhareketleri.html',
+    'fen-dunya-hareketleri-2':'Fen/dunyaninhareketleri2.html',
+    'fen-dunya-hareketleri-3':'Fen/dunyaninhareketleri3.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

@@ -72,7 +72,10 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'fen-madenler-1': Object.freeze({konu:'Fen Bilimleri',kazanim:'Madenler ve fosiller (kazanım kodu doğrulanmalı)',maxTotal:18,tur:'etkinlik',soruSayisi:18}),
   'fen-madenler-2': Object.freeze({konu:'Fen Bilimleri',kazanim:'Madenler (kazanım kodu doğrulanmalı)',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
   'fen-fosiller-1': Object.freeze({konu:'Fen Bilimleri',kazanim:'Fosiller (kazanım kodu doğrulanmalı)',maxTotal:13,tur:'etkinlik',soruSayisi:13}),
-  'fen-fosiller-2': Object.freeze({konu:'Fen Bilimleri',kazanim:'Fosiller (kazanım kodu doğrulanmalı)',maxTotal:11,tur:'etkinlik',soruSayisi:11})
+  'fen-fosiller-2': Object.freeze({konu:'Fen Bilimleri',kazanim:'Fosiller (kazanım kodu doğrulanmalı)',maxTotal:11,tur:'etkinlik',soruSayisi:11}),
+  'fen-dunya-hareketleri-1': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.1.2.1 - F.4.1.2.2',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'fen-dunya-hareketleri-2': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.1.2.1 - F.4.1.2.2',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'fen-dunya-hareketleri-3': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.1.2.1 - F.4.1.2.2',maxTotal:20,tur:'etkinlik',soruSayisi:20})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

@@ -70,7 +70,10 @@
     {"id":"fen-madenler-1","yol":"Fen/madenler.html","ad":"Fen • Madenler ve Fosiller","konu":"Fen Bilimleri","kazanim":"Madenler ve fosiller (kazanım kodu doğrulanmalı)","maxTotal":18,"dersListesinde":true,"tur":"etkinlik","soruSayisi":18},
     {"id":"fen-madenler-2","yol":"Fen/madenler2.html","ad":"Fen • Maden Kaşifleri","konu":"Fen Bilimleri","kazanim":"Madenler (kazanım kodu doğrulanmalı)","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
     {"id":"fen-fosiller-1","yol":"Fen/fosiller.html","ad":"Fen • Paleontolog Akademisi","konu":"Fen Bilimleri","kazanim":"Fosiller (kazanım kodu doğrulanmalı)","maxTotal":13,"dersListesinde":true,"tur":"etkinlik","soruSayisi":13},
-    {"id":"fen-fosiller-2","yol":"Fen/fosiller2.html","ad":"Fen • Fosil Laboratuvarı","konu":"Fen Bilimleri","kazanim":"Fosiller (kazanım kodu doğrulanmalı)","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11}
+    {"id":"fen-fosiller-2","yol":"Fen/fosiller2.html","ad":"Fen • Fosil Laboratuvarı","konu":"Fen Bilimleri","kazanim":"Fosiller (kazanım kodu doğrulanmalı)","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11},
+    {"id":"fen-dunya-hareketleri-1","yol":"Fen/dunyaninhareketleri.html","ad":"Fen • Dünya’nın Hareketleri 1","konu":"Fen Bilimleri","kazanim":"F.4.1.2.1 - F.4.1.2.2","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"fen-dunya-hareketleri-2","yol":"Fen/dunyaninhareketleri2.html","ad":"Fen • Dünya’nın Hareketleri 2","konu":"Fen Bilimleri","kazanim":"F.4.1.2.1 - F.4.1.2.2","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"fen-dunya-hareketleri-3","yol":"Fen/dunyaninhareketleri3.html","ad":"Fen • Dünya’nın Hareketleri 3","konu":"Fen Bilimleri","kazanim":"F.4.1.2.1 - F.4.1.2.2","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -142,6 +145,9 @@
     {"yol":"Fen/madenler.html","ad":"Fen • Madenler ve Fosiller"},
     {"yol":"Fen/madenler2.html","ad":"Fen • Maden Kaşifleri"},
     {"yol":"Fen/fosiller.html","ad":"Fen • Paleontolog Akademisi"},
-    {"yol":"Fen/fosiller2.html","ad":"Fen • Fosil Laboratuvarı"}
+    {"yol":"Fen/fosiller2.html","ad":"Fen • Fosil Laboratuvarı"},
+    {"yol":"Fen/dunyaninhareketleri.html","ad":"Fen • Dünya’nın Hareketleri 1"},
+    {"yol":"Fen/dunyaninhareketleri2.html","ad":"Fen • Dünya’nın Hareketleri 2"},
+    {"yol":"Fen/dunyaninhareketleri3.html","ad":"Fen • Dünya’nın Hareketleri 3"}
   ]
 }
