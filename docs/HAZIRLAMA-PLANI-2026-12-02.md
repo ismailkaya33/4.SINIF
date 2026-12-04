@@ -84,6 +84,8 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 
 ## 6. İlerleme
 
+- 2026-12-04 R2c yayında (`489c559` / `1ad6ee0`); portal aktarımları, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi ve kodsuz cevap/erken bitirme geçti. 20/42 dönüşüm yayında, 22 aday kaldı. T17 gerçek portal denemesi açık; sırada Türkçe'deki dört metin etkinliği var.
+
 - 2026-12-04 R2c: Dil Muhafızları, Yazım Laboratuvarı ve Harf–Hece (20/16/64) yayın paketi; portal `1ad6ee0`. 19 senaryo, 100 madde tam çözüm, bağımsız 45 hece sınırı kontrolü, üç kayıt/geri yükleme, 71 portal açılışı ve bütün portal testleri geçti. T17 açık. Toplam 20/42 dönüşüm, kalan 22. Türkçe'de kalan 4 metin etkinliği sırada.
 
 - 2026-12-04 R2b yayında (`af2ca5c` / `9938fa7`); portal aktarımları, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi ve kodsuz cevap/erken bitirme geçti. 17/42 dönüşüm yayında, 25 aday kaldı; T16 gerçek portal denemesi açık. Sırada Türkçe'deki kalan 7 etkinlik var.

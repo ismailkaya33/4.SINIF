@@ -4,6 +4,8 @@
 
 ### Son ilerleme
 
+**4 Aralık — R2c yayında:** main `489c559d9097c77d722f10a332c3043779461518`, portal `1ad6ee0fe3f43b0be046533afa217bb97a68619f`. Öğrenci aktarımı `47281421590`, öğretmen aktarımı `47281421367`, Pages `47281546715`, içerik bekçisi `47281548057`, katalog `47281548192` başarılı. Üç canlı kaynak yerel HTML ile aynı; telefonda kodsuz bir cevap/erken bitirme geçti, JavaScript hatası yok. 20/42 dönüşüm yayında, 22 aday kaldı. T17 gerçek öğrenci/Google tablosu denemesi açık. Sırada Türkçe'nin dört metin etkinliği: metninkonusu, metninbolumleri, metinmimarlari, hikayededektifi; bu dosyalara henüz dokunulmadı. Aşağıdaki paket ifadeleri hazırlık tarihçesidir.
+
 **4 Aralık — R2c yayın paketi:** Dil Muhafızları (`tur-dil-koruyucusu`, 20), Yazım Laboratuvarı (`tur-noktalama-isaretleri`, 16), Harf–Hece (`tur-harf-hece`, 64 = 45 hece + 8 sözlük grubu + 11 harf ayrımı). Portal `1ad6ee0fe3f43b0be046533afa217bb97a68619f`. 19 senaryo geçti: bütün 100 madde, üç kayıt/geri yükleme, yanlış/ikinci şans/geçme/boş bitirme, yanlış eşleştirme, gerçek fare sürüklemesi ve iki yeniden oyna. Ayrıca üç gerçek portal HTML'iyle 2 → 3 kayıt/geri yükleme ve kodsuz açılış, 71 portal açılışı, bütün portal testleri ve entegrasyon geçti. İçerik denetiminde hata yok. Tam ekran bekleme uyarısı yok; ortak yardımcılar kaynakla aynı.
 
 - Dil Muhafızları'nda yanlış eşleştirme artık ilk deneme doğrusunu kaldırır; aynı çift tekrar sayılmaz. Yönergeler aranan Türkçe karşılığı belirtir; başka yabancı kökenli sözcüğün seçilmesi haksızca köken yanlışı sayılmaz. Yanlış geri bildirimi çözümü açıklamadan tekrar denetir. Kayıtlı cevap ve geçilen soru kilitli.
