@@ -73,7 +73,9 @@
     {"id":"fen-fosiller-2","yol":"Fen/fosiller2.html","ad":"Fen • Fosil Laboratuvarı","konu":"Fen Bilimleri","kazanim":"Fosiller (kazanım kodu doğrulanmalı)","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11},
     {"id":"fen-dunya-hareketleri-1","yol":"Fen/dunyaninhareketleri.html","ad":"Fen • Dünya’nın Hareketleri 1","konu":"Fen Bilimleri","kazanim":"F.4.1.2.1 - F.4.1.2.2","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"fen-dunya-hareketleri-2","yol":"Fen/dunyaninhareketleri2.html","ad":"Fen • Dünya’nın Hareketleri 2","konu":"Fen Bilimleri","kazanim":"F.4.1.2.1 - F.4.1.2.2","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
-    {"id":"fen-dunya-hareketleri-3","yol":"Fen/dunyaninhareketleri3.html","ad":"Fen • Dünya’nın Hareketleri 3","konu":"Fen Bilimleri","kazanim":"F.4.1.2.1 - F.4.1.2.2","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20}
+    {"id":"fen-dunya-hareketleri-3","yol":"Fen/dunyaninhareketleri3.html","ad":"Fen • Dünya’nın Hareketleri 3","konu":"Fen Bilimleri","kazanim":"F.4.1.2.1 - F.4.1.2.2","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
+    {"id":"fen-besin-akademisi","yol":"Fen/besinakademisi.html","ad":"Fen • Besin Akademisi","konu":"Fen Bilimleri","kazanim":"Besin içerikleri (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"fen-unite-degerlendirme-1","yol":"Fen/unitedegerlendirme1.html","ad":"Fen • 1. Ünite Değerlendirme","konu":"Fen Bilimleri","kazanim":"F.4.1","maxTotal":24,"dersListesinde":true,"tur":"degerlendirme","soruSayisi":24}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -148,6 +150,8 @@
     {"yol":"Fen/fosiller2.html","ad":"Fen • Fosil Laboratuvarı"},
     {"yol":"Fen/dunyaninhareketleri.html","ad":"Fen • Dünya’nın Hareketleri 1"},
     {"yol":"Fen/dunyaninhareketleri2.html","ad":"Fen • Dünya’nın Hareketleri 2"},
-    {"yol":"Fen/dunyaninhareketleri3.html","ad":"Fen • Dünya’nın Hareketleri 3"}
+    {"yol":"Fen/dunyaninhareketleri3.html","ad":"Fen • Dünya’nın Hareketleri 3"},
+    {"yol":"Fen/besinakademisi.html","ad":"Fen • Besin Akademisi"},
+    {"yol":"Fen/unitedegerlendirme1.html","ad":"Fen • 1. Ünite Değerlendirme"}
   ]
 }
