@@ -151,7 +151,10 @@ const paths = {
     'mat-karsilastir-sirala':'Matematik/sayilarikarsilastirsirala.html',
     'tur-es-sesli-1':'Turkce/essesli.html',
     'tur-es-sesli-2':'Turkce/essesli2.html',
-    'tur-es-zit-anlam':'Turkce/eszitanlam.html'
+    'tur-es-zit-anlam':'Turkce/eszitanlam.html',
+    'tur-gercek-mecaz-terim-1':'Turkce/gercekmecazterim.html',
+    'tur-gercek-mecaz-terim-2':'Turkce/gercekmecazterim2.html',
+    'tur-dogrusunu-yaz':'Turkce/dogrusunuyaz.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

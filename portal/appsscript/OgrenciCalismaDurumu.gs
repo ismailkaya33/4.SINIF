@@ -145,7 +145,10 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Matematik/sayilarikarsilastirsirala.html',
  'Turkce/essesli.html',
  'Turkce/essesli2.html',
- 'Turkce/eszitanlam.html'
+ 'Turkce/eszitanlam.html',
+ 'Turkce/gercekmecazterim.html',
+ 'Turkce/gercekmecazterim2.html',
+ 'Turkce/dogrusunuyaz.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

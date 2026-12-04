@@ -58,7 +58,10 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-karsilastir-sirala': Object.freeze({konu:'Matematik',kazanim:'Sayıları karşılaştırma ve sıralama (kazanım kodu doğrulanmalı)',maxTotal:41,tur:'etkinlik',soruSayisi:41}),
   'tur-es-sesli-1': Object.freeze({konu:'Türkçe',kazanim:'Eş sesli sözcükler (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'tur-es-sesli-2': Object.freeze({konu:'Türkçe',kazanim:'Eş sesli sözcükler (kazanım kodu doğrulanmalı)',maxTotal:18,tur:'etkinlik',soruSayisi:18}),
-  'tur-es-zit-anlam': Object.freeze({konu:'Türkçe',kazanim:'Eş ve zıt anlamlı sözcükler (kazanım kodu doğrulanmalı)',maxTotal:22,tur:'etkinlik',soruSayisi:22})
+  'tur-es-zit-anlam': Object.freeze({konu:'Türkçe',kazanim:'Eş ve zıt anlamlı sözcükler (kazanım kodu doğrulanmalı)',maxTotal:22,tur:'etkinlik',soruSayisi:22}),
+  'tur-gercek-mecaz-terim-1': Object.freeze({konu:'Türkçe',kazanim:'Gerçek, mecaz ve terim anlam (kazanım kodu doğrulanmalı)',maxTotal:18,tur:'etkinlik',soruSayisi:18}),
+  'tur-gercek-mecaz-terim-2': Object.freeze({konu:'Türkçe',kazanim:'T.4.3.10',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
+  'tur-dogrusunu-yaz': Object.freeze({konu:'Türkçe',kazanim:'Yazım kuralları (kazanım kodu doğrulanmalı)',maxTotal:120,tur:'etkinlik',soruSayisi:120})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
