@@ -84,7 +84,103 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);letter-spacing:.5px}
 </div>
 
 <script>
-const WORDS = [{"correct": "herkes", "wrong": "herkez"}, {"correct": "yalnız", "wrong": "yanlız"}, {"correct": "kibrit", "wrong": "kiprit"}, {"correct": "orijinal", "wrong": "orjinal"}, {"correct": "art arda", "wrong": "ard arda"}, {"correct": "güneydoğu", "wrong": "Güney Doğu"}, {"correct": "kirpik", "wrong": "kiprik"}, {"correct": "birdenbire", "wrong": "birden bire"}, {"correct": "pek çok", "wrong": "pekçok"}, {"correct": "hiçbir şey", "wrong": "hiç bir şey"}, {"correct": "emretmek", "wrong": "emir etmek"}, {"correct": "her ne kadar", "wrong": "hernekadar"}, {"correct": "terk etti", "wrong": "terketti"}, {"correct": "günaydın", "wrong": "gün aydın"}, {"correct": "dil bilimi", "wrong": "dilbilimi"}, {"correct": "yemekhane", "wrong": "yemek hane"}, {"correct": "doğumevi", "wrong": "doğum evi"}, {"correct": "çikolata", "wrong": "çukulata"}, {"correct": "entelektüel", "wrong": "entellektüel"}, {"correct": "kırmızıbiber", "wrong": "kırmızı biber"}, {"correct": "açıkgöz", "wrong": "açık göz"}, {"correct": "grup", "wrong": "gurup"}, {"correct": "vazgeçti", "wrong": "vaz geçti"}, {"correct": "unvan", "wrong": "ünvan"}, {"correct": "anaokulu", "wrong": "ana okulu"}, {"correct": "başsavcı", "wrong": "baş savcı"}, {"correct": "uluslararası", "wrong": "uluslar arası"}, {"correct": "gözyaşı", "wrong": "göz yaşı"}, {"correct": "parşömen", "wrong": "parşümen"}, {"correct": "makine", "wrong": "makina"}, {"correct": "egzoz", "wrong": "egsoz"}, {"correct": "atölye", "wrong": "atelye"}, {"correct": "hafriyat", "wrong": "harfiyat"}, {"correct": "şoför", "wrong": "şöför"}, {"correct": "ateş böceği", "wrong": "ateşböceği"}, {"correct": "yüzükoyun", "wrong": "yüzü koyun"}, {"correct": "köpek balığı", "wrong": "köpekbalığı"}, {"correct": "açık yürekli", "wrong": "açıkyürekli"}, {"correct": "cankurtaran", "wrong": "can kurtaran"}, {"correct": "hafta sonu", "wrong": "haftasonu"}, {"correct": "kuru yemiş", "wrong": "kuruyemiş"}, {"correct": "oysaki", "wrong": "oysa ki"}, {"correct": "her gün", "wrong": "hergün"}, {"correct": "dolma biber", "wrong": "dolmabiber"}, {"correct": "hâlbuki", "wrong": "hâlbu ki"}, {"correct": "peşi sıra", "wrong": "peşisira"}, {"correct": "karakter", "wrong": "karekter"}, {"correct": "konservatuvar", "wrong": "konservatuar"}, {"correct": "müteahhit", "wrong": "mütahit"}, {"correct": "ana düşünce", "wrong": "anadüşünce"}, {"correct": "arabozucu", "wrong": "ara bozucu"}, {"correct": "fark etmek", "wrong": "farketmek"}, {"correct": "iç işleri", "wrong": "içişleri"}, {"correct": "buzdolabı", "wrong": "buz dolabı"}, {"correct": "kurt köpeği", "wrong": "kurtköpeği"}, {"correct": "akşamüstü", "wrong": "akşam üstü"}, {"correct": "affedersin", "wrong": "afedersin"}, {"correct": "affedersiniz", "wrong": "afedersiniz"}, {"correct": "birçok", "wrong": "bir çok"}, {"correct": "birkaç", "wrong": "bir kaç"}, {"correct": "herhangi", "wrong": "her hangi"}, {"correct": "her şey", "wrong": "herşey"}, {"correct": "birtakım", "wrong": "bir takım"}, {"correct": "göz göze", "wrong": "gözgöze"}, {"correct": "başvurmak", "wrong": "baş vurmak"}, {"correct": "gökkuşağı", "wrong": "gök kuşağı"}, {"correct": "yeraltı", "wrong": "yer altı"}, {"correct": "yeryüzü", "wrong": "yer yüzü"}, {"correct": "karasinek", "wrong": "kara sinek"}, {"correct": "gökdelen", "wrong": "gök delen"}, {"correct": "ayaküstü", "wrong": "ayak üstü"}, {"correct": "Türkçeye", "wrong": "Türkçe'ye"}, {"correct": "KKTC'ye", "wrong": "KKTC'na"}, {"correct": "inisiyatif", "wrong": "insiyatif"}, {"correct": "ara söz", "wrong": "arasöz"}, {"correct": "gardırop", "wrong": "gardrop"}, {"correct": "pardösü", "wrong": "pardesü"}, {"correct": "perhiz", "wrong": "pehriz"}, {"correct": "açık görüş", "wrong": "açıkgörüş"}, {"correct": "laboratuvar", "wrong": "labaratuvar"}, {"correct": "poğaça", "wrong": "poaça"}, {"correct": "travma", "wrong": "tıravma"}, {"correct": "Hristiyan", "wrong": "Hıristiyan"}, {"correct": "Azerbaycan", "wrong": "Azarbaycan"}, {"correct": "şefkat", "wrong": "şevkat"}, {"correct": "öz güven", "wrong": "özgüven"}, {"correct": "sıra dışı", "wrong": "sıradışı"}, {"correct": "yanı sıra", "wrong": "yanısıra"}, {"correct": "yurt dışı", "wrong": "yurtdışı"}, {"correct": "yurt içi", "wrong": "yurtiçi"}, {"correct": "peş peşe", "wrong": "peşpeşe"}, {"correct": "üst üste", "wrong": "üstüste"}, {"correct": "yan yana", "wrong": "yanyana"}, {"correct": "baş başa", "wrong": "başbaşa"}, {"correct": "el ele", "wrong": "elele"}, {"correct": "omuz omuza", "wrong": "omuzomuza"}, {"correct": "iç içe", "wrong": "içiçe"}, {"correct": "altüst", "wrong": "alt üst"}, {"correct": "başucu", "wrong": "baş ucu"}, {"correct": "başöğretmen", "wrong": "baş öğretmen"}, {"correct": "başkent", "wrong": "baş kent"}, {"correct": "başhekim", "wrong": "baş hekim"}, {"correct": "başkanlık", "wrong": "baş kanlık"}, {"correct": "çevrim içi", "wrong": "çevrimiçi"}, {"correct": "çevrim dışı", "wrong": "çevrimdışı"}, {"correct": "ön yargı", "wrong": "önyargı"}, {"correct": "önsezi", "wrong": "ön sezi"}, {"correct": "ara sıra", "wrong": "arasıra"}, {"correct": "her zaman", "wrong": "herzaman"}, {"correct": "hiç kimse", "wrong": "hiçkimse"}, {"correct": "hiçbir", "wrong": "hiç bir"}, {"correct": "sürpriz", "wrong": "süpriz"}, {"correct": "şarj", "wrong": "şarz"}, {"correct": "sarımsak", "wrong": "sarmısak"}, {"correct": "bisküvi", "wrong": "biskivi"}, {"correct": "sebze", "wrong": "sepze"}, {"correct": "eğlence", "wrong": "eylence"}, {"correct": "eşek", "wrong": "eşşek"}, {"correct": "naylon", "wrong": "laylon"}, {"correct": "öğretmen", "wrong": "öretmen"}];
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
+const WORDS = [{"correct":"herkes","wrong":"herkez"},{"correct":"yalnız","wrong":"yanlız"},{"correct":"kibrit","wrong":"kiprit"},{"correct":"orijinal","wrong":"orjinal"},{"correct":"art arda","wrong":"ard arda"},{"correct":"güneydoğu","wrong":"Güney Doğu"},{"correct":"kirpik","wrong":"kiprik"},{"correct":"birdenbire","wrong":"birden bire"},{"correct":"pek çok","wrong":"pekçok"},{"correct":"hiçbir şey","wrong":"hiç bir şey"},{"correct":"emretmek","wrong":"emir etmek"},{"correct":"her ne kadar","wrong":"hernekadar"},{"correct":"terk etti","wrong":"terketti"},{"correct":"günaydın","wrong":"gün aydın"},{"correct":"dil bilimi","wrong":"dilbilimi"},{"correct":"yemekhane","wrong":"yemek hane"},{"correct":"doğumevi","wrong":"doğum evi"},{"correct":"çikolata","wrong":"çukulata"},{"correct":"entelektüel","wrong":"entellektüel"},{"correct":"kırmızıbiber","wrong":"kırmızı biber","context":"Kurutulup dövülerek baharat yapılan biber türü."},{"correct":"açıkgöz","wrong":"açık göz","context":"Uyanık, fırsatlardan yararlanmayı bilen kişi."},{"correct":"grup","wrong":"gurup","context":"Birlikte çalışan bir insan topluluğu."},{"correct":"vazgeçti","wrong":"vaz geçti"},{"correct":"ünvan","wrong":"unvan"},{"correct":"anaokulu","wrong":"ana okulu"},{"correct":"başsavcı","wrong":"baş savcı"},{"correct":"uluslararası","wrong":"uluslar arası"},{"correct":"gözyaşı","wrong":"göz yaşı"},{"correct":"parşömen","wrong":"parşümen"},{"correct":"makine","wrong":"makinne"},{"correct":"egzoz","wrong":"egsoz"},{"correct":"atölye","wrong":"atöliye"},{"correct":"hafriyat","wrong":"harfiyat"},{"correct":"şoför","wrong":"şöför"},{"correct":"ateş böceği","wrong":"ateşböceği"},{"correct":"yüzükoyun","wrong":"yüzü koyun"},{"correct":"köpek balığı","wrong":"köpekbalığı"},{"correct":"açık yürekli","wrong":"açıkyürekli"},{"correct":"cankurtaran","wrong":"can kurtaran"},{"correct":"hafta sonu","wrong":"haftasonu"},{"correct":"kuru yemiş","wrong":"kuruyemiş"},{"correct":"oysaki","wrong":"oysa ki"},{"correct":"her gün","wrong":"hergün"},{"correct":"dolma biber","wrong":"dolmabiber"},{"correct":"hâlbuki","wrong":"hâlbu ki"},{"correct":"peşi sıra","wrong":"peşisira"},{"correct":"karakter","wrong":"karekter"},{"correct":"konservatuvar","wrong":"konservatuar"},{"correct":"müteahhit","wrong":"mütahit"},{"correct":"ana düşünce","wrong":"anadüşünce"},{"correct":"hoş geldin","wrong":"hoşgeldin"},{"correct":"fark etmek","wrong":"farketmek"},{"correct":"iç işleri","wrong":"içişleri"},{"correct":"buzdolabı","wrong":"buz dolabı"},{"correct":"kurt köpeği","wrong":"kurtköpeği"},{"correct":"akşamüstü","wrong":"akşam üstü","context":"Akşamın yaklaştığı zaman dilimi."},{"correct":"affedersin","wrong":"afedersin"},{"correct":"affedersiniz","wrong":"afedersiniz"},{"correct":"birçok","wrong":"bir çok"},{"correct":"birkaç","wrong":"bir kaç"},{"correct":"herhangi","wrong":"her hangi"},{"correct":"her şey","wrong":"herşey"},{"correct":"birtakım","wrong":"bir takım","context":"Bazı, birkaç anlamında: … sorunlar çıktı."},{"correct":"göz göze","wrong":"gözgöze"},{"correct":"başvurmak","wrong":"baş vurmak"},{"correct":"gökkuşağı","wrong":"gök kuşağı"},{"correct":"yeraltı","wrong":"yer altı","context":"Gizli ve yasa dışı anlamındaki sıfat."},{"correct":"yeryüzü","wrong":"yer yüzü"},{"correct":"karasinek","wrong":"kara sinek"},{"correct":"gökdelen","wrong":"gök delen"},{"correct":"ayaküstü","wrong":"ayak üstü","context":"Oturmadan, kısa süreli: … sohbet ettik."},{"correct":"Türkçeye","wrong":"Türkçe'ye"},{"correct":"KKTC'ye","wrong":"KKTC'na"},{"correct":"inisiyatif","wrong":"insiyatif"},{"correct":"ara söz","wrong":"arasöz"},{"correct":"gardırop","wrong":"gardrop"},{"correct":"pardösü","wrong":"pardesü"},{"correct":"perhiz","wrong":"pehriz"},{"correct":"açık görüş","wrong":"açıkgörüş"},{"correct":"laboratuvar","wrong":"labaratuvar"},{"correct":"poğaça","wrong":"poaça"},{"correct":"travma","wrong":"tıravma"},{"correct":"Hristiyan","wrong":"Hıristiyan"},{"correct":"Azerbaycan","wrong":"Azarbaycan"},{"correct":"şefkat","wrong":"şevkat"},{"correct":"öz güven","wrong":"özgüven"},{"correct":"sıra dışı","wrong":"sıradışı"},{"correct":"yanı sıra","wrong":"yanısıra"},{"correct":"yurt dışı","wrong":"yurtdışı"},{"correct":"yurt içi","wrong":"yurtiçi"},{"correct":"peş peşe","wrong":"peşpeşe"},{"correct":"üst üste","wrong":"üstüste"},{"correct":"yan yana","wrong":"yanyana"},{"correct":"baş başa","wrong":"başbaşa"},{"correct":"el ele","wrong":"elele"},{"correct":"omuz omuza","wrong":"omuzomuza"},{"correct":"iç içe","wrong":"içiçe"},{"correct":"altüst","wrong":"alt üst"},{"correct":"başucu","wrong":"baş ucu","context":"Hemen başvurulan, sık kullanılan kitap için: … kitabı."},{"correct":"başöğretmen","wrong":"baş öğretmen"},{"correct":"başkent","wrong":"baş kent"},{"correct":"başhekim","wrong":"baş hekim"},{"correct":"başkanlık","wrong":"baş kanlık"},{"correct":"çevrim içi","wrong":"çevrimiçi"},{"correct":"çevrim dışı","wrong":"çevrimdışı"},{"correct":"ön yargı","wrong":"önyargı"},{"correct":"önsezi","wrong":"ön sezi"},{"correct":"ara sıra","wrong":"arasıra"},{"correct":"her zaman","wrong":"herzaman"},{"correct":"hiç kimse","wrong":"hiçkimse"},{"correct":"hiçbir","wrong":"hiç bir"},{"correct":"sürpriz","wrong":"süpriz"},{"correct":"şarj","wrong":"şarz"},{"correct":"sarımsak","wrong":"sarınsak"},{"correct":"bisküvi","wrong":"biskivi"},{"correct":"sebze","wrong":"sepze"},{"correct":"eğlence","wrong":"eylence"},{"correct":"eşek","wrong":"eşşek"},{"correct":"naylon","wrong":"laylon"},{"correct":"öğretmen","wrong":"öretmen"}];
+function wordId(w){let h=2166136261;for(const c of w.correct)h=Math.imul(h^c.codePointAt(0),16777619);return 'yazim-'+(h>>>0).toString(16);}
+const book=createResultBook('tur-dogrusunu-yaz',WORDS.map(wordId));
+function restoreProgress(){score=book.summary().correct*10;streak=0;document.getElementById('score').textContent=score;document.getElementById('streak').textContent=0;const i=deck.findIndex(w=>!book.has(wordId(w)));if(i<0)return finishRound();index=i;ask();}
+function finishRound(){if(!book.ready)return;const stats=book.end()||book.summary();document.getElementById('number').textContent='KARNEM';document.getElementById('remaining').textContent=stats.blank;document.getElementById('options').replaceChildren();document.getElementById('feedback').textContent=stats.correct+' doğru · '+(stats.answered-stats.correct)+' yanlış · '+stats.blank+' boş';document.getElementById('next').disabled=true;}
+book.configure(restoreProgress,finishRound);
 let deck=[], index=0, score=0, streak=0, answered=false;
 
 function shuffle(arr){
@@ -96,16 +192,19 @@ function shuffle(arr){
 }
 
 function newRound(){
+  book.restart();
   deck = shuffle(WORDS.map(x=>({...x})));
   index=0; score=0; streak=0; answered=false;
   document.getElementById('score').textContent=score;
   document.getElementById('streak').textContent=streak;
-  ask();
+  restoreProgress();
 }
 
 function ask(){
   answered=false;
   const item=deck[index];
+  if(!item)return finishRound();
+  document.querySelector('.question').textContent=item.context?'Bu anlama göre doğru yazılanı seç: '+item.context:'Aşağıdaki iki seçenekten doğru yazılanı seç.';
   document.getElementById('number').textContent=(index+1)+". SÖZCÜK";
   document.getElementById('remaining').textContent=deck.length-index;
   document.getElementById('feedback').textContent="";
@@ -125,7 +224,8 @@ function ask(){
 }
 
 function choose(button,text,item){
-  if(answered) return;
+  if(answered||!book.ready||book.finished||book.has(wordId(item))) return;
+  book.save(wordId(item),text===item.correct,text===item.correct,text);
   answered=true;
   const buttons=[...document.querySelectorAll('.option')];
   buttons.forEach(b=>b.disabled=true);
@@ -133,7 +233,7 @@ function choose(button,text,item){
   if(text===item.correct){
     button.classList.add('correct');
     streak++;
-    score += 10 + (streak>1 ? 5 : 0);
+    score += 10;
     document.getElementById('feedback').innerHTML="✓ DOĞRU! Harika! "+item.correct;
     document.getElementById('feedback').className="feedback good";
   }else{
@@ -148,19 +248,7 @@ function choose(button,text,item){
   document.getElementById('next').disabled=false;
 }
 
-document.getElementById('next').onclick=()=>{
-  if(!answered) return;
-  index++;
-  if(index>=deck.length){
-    document.getElementById('number').textContent="TUR TAMAMLANDI 🎉";
-    document.getElementById('remaining').textContent="0";
-    document.getElementById('options').innerHTML="";
-    document.getElementById('feedback').innerHTML="Tebrikler! "+deck.length+" sözcüğün tamamını bitirdin. Puanın: <b>"+score+"</b>";
-    document.getElementById('feedback').className="feedback good";
-    document.getElementById('next').disabled=true;
-  }else ask();
-};
-
+document.getElementById('next').onclick=()=>{if(!answered||!book.ready||book.finished)return;const i=deck.findIndex(w=>!book.has(wordId(w)));if(i<0)return finishRound();index=i;ask();};
 document.getElementById('reset').onclick=newRound;
 newRound();
 </script>
