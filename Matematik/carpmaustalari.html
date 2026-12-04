@@ -64,6 +64,16 @@ button:focus-visible{outline:4px solid #3a86ff;outline-offset:3px}
 button.ds{border:3px dashed #9fb3d1;background:#ffffffb0;margin:3px 0;min-height:48px}
 button.ds:hover:not(:disabled){border-color:var(--ana);background:#fff4e6}
 .hatayok{position:relative;display:block;margin:12px auto 0;min-height:56px;padding:8px 46px;border-radius:18px;border:3px solid var(--ok);background:#effaf3;font-weight:800;font-size:1.2rem;box-shadow:0 5px 0 #9fd8b6}
+/* Karalama tahtası (işlem yapma alanı) */
+.karalama{margin-top:16px;border-top:3px dashed #d5deec;padding-top:12px}
+.kr-ust{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.kr-ust b{flex:1 1 100%;font-size:1.05rem}
+.kr-ust button{min-height:46px;min-width:46px;border-radius:12px;border:3px solid #d5deec;background:#fff;font-weight:800;font-size:1rem;padding:4px 12px}
+.kr-ust button[aria-pressed="true"]{border-color:var(--ana);background:#fff4e6;box-shadow:0 3px 0 #a34c00}
+.kr-renk{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle;border:2px solid #fff;box-shadow:0 0 0 1px #9fb3d1}
+#krTuval{display:block;width:100%;height:380px;border-radius:16px;border:2px solid #d5deec;touch-action:none;cursor:crosshair;
+  background-color:#fbfdff;background-image:linear-gradient(#e2eaf6 1px,transparent 1px),linear-gradient(90deg,#e2eaf6 1px,transparent 1px);background-size:28px 28px}
+.karalama.genis #krTuval{height:640px}
 /* Sayı girişi (tuş takımı) */
 .giris{max-width:360px;margin:0 auto}
 .ekran{min-height:64px;border-radius:16px;background:#26324d;color:#7cf5ff;font:800 2rem/64px ui-monospace,Consolas,monospace;text-align:center;letter-spacing:2px;box-shadow:inset 0 4px 0 rgba(0,0,0,.3)}
@@ -758,7 +768,7 @@ function soru() {
       durum.sec.map((s, i) => '<button data-i="' + i + '" aria-label="Seçenek ' + (i + 1) + ': ' + esc(sayiYaz(s[0])) + '"><span class="no">' + (i + 1) + '</span>' + esc(sayiYaz(s[0])) + '</button>').join('') + '</div>';
   }
   const atla = !x.tekrar && idx < ilkTur - 1;
-  govde += '<div class="alt"><button class="ipucu-btn" id="ip">💡 İpucu (' + m.ipucu.length + ')</button>' + (atla ? '<button class="atla-btn" id="atla">⏭ Sonra dön</button>' : '') + '</div>';
+  govde += '<div class="alt"><button class="ipucu-btn" id="ip">💡 İpucu (' + m.ipucu.length + ')</button>' + (atla ? '<button class="atla-btn" id="atla">⏭ Sonra dön</button>' : '') + '</div>' + karalamaCiz();
   app.innerHTML = ustCiz(A.simge + ' ' + (x.tekrar ? 'Tamir zamanı' : A.ad)) + '<div class="kart gir">' + govde + '</div>' +
     karakterSatir(rastgele(['Hadi bakalım usta, bunu çözebilirsin!', 'Soruyu dikkatle oku.', 'Görsele bakmak işine yarayabilir.', 'Acele etme, adım adım düşün.'])) + '<div class="devam-yer" id="devamYer"></div>';
   sesBagla();
@@ -767,6 +777,65 @@ function soru() {
   app.querySelectorAll('.tus').forEach(b => { b.onclick = () => tus(b.dataset.t); });
   document.getElementById('ip').onclick = ipucuVer;
   const at = document.getElementById('atla'); if (at) at.onclick = sonraDon;
+  karalamaBagla();
+}
+
+/* Karalama tahtası: öğrenci işlemi parmakla/kalemle/fareyle burada yapar. Hiçbir yere kaydedilmez, gönderilmez. */
+let krGenis = false;
+function karalamaCiz() {
+  return '<div class="karalama' + (krGenis ? ' genis' : '') + '" id="karalama"><div class="kr-ust"><b>✏️ İşlem alanı — işlemini buraya yaz</b>' +
+    '<button data-kr="siyah" aria-pressed="true" aria-label="Siyah kalem"><span class="kr-renk" style="background:#1f2a44"></span></button>' +
+    '<button data-kr="mavi" aria-pressed="false" aria-label="Mavi kalem"><span class="kr-renk" style="background:#1565c0"></span></button>' +
+    '<button data-kr="kirmizi" aria-pressed="false" aria-label="Kırmızı kalem"><span class="kr-renk" style="background:#c0392b"></span></button>' +
+    '<button data-kr="silgi" aria-pressed="false">🧽 Silgi</button>' +
+    '<button data-kr="geri" aria-label="Son çizgiyi geri al">↶ Geri al</button>' +
+    '<button data-kr="temizle">🗑️ Temizle</button>' +
+    '<button data-kr="boyut">' + (krGenis ? '↕ Küçült' : '↕ Büyüt') + '</button></div>' +
+    '<canvas id="krTuval" aria-label="Karalama alanı: parmağınla ya da kalemle işlem yapabilirsin"></canvas></div>';
+}
+function karalamaBagla() {
+  const kutu = document.getElementById('karalama'), cv = document.getElementById('krTuval');
+  if (!kutu || !cv) return;
+  const ctx = cv.getContext('2d'), RENK = { siyah: '#1f2a44', mavi: '#1565c0', kirmizi: '#c0392b' };
+  let arac = 'siyah', cizgiler = [], aktif = null;
+  function boyutla() {
+    const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); yenidenCiz();
+  }
+  function cizgiCiz(c) {
+    ctx.globalCompositeOperation = c.silgi ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = c.renk; ctx.lineWidth = c.silgi ? 26 : 3.5; ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(c.n[0][0], c.n[0][1]);
+    if (c.n.length === 1) ctx.lineTo(c.n[0][0] + .1, c.n[0][1]);
+    for (let i = 1; i < c.n.length; i++) ctx.lineTo(c.n[i][0], c.n[i][1]);
+    ctx.stroke(); ctx.globalCompositeOperation = 'source-over';
+  }
+  function yenidenCiz() { ctx.clearRect(0, 0, cv.width, cv.height); cizgiler.forEach(cizgiCiz); }
+  function nokta(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    aktif = { renk: RENK[arac] || '#000', silgi: arac === 'silgi', n: [nokta(e)] }; cizgiler.push(aktif); cizgiCiz(aktif);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!aktif) return; e.preventDefault();
+    const p = nokta(e), s = aktif.n[aktif.n.length - 1]; aktif.n.push(p);
+    ctx.globalCompositeOperation = aktif.silgi ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = aktif.renk; ctx.lineWidth = aktif.silgi ? 26 : 3.5; ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); ctx.globalCompositeOperation = 'source-over';
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => { aktif = null; }));
+  kutu.querySelectorAll('[data-kr]').forEach(b => {
+    b.onclick = () => {
+      const k = b.dataset.kr;
+      if (k === 'temizle') { cizgiler = []; yenidenCiz(); return; }
+      if (k === 'geri') { cizgiler.pop(); yenidenCiz(); return; }
+      if (k === 'boyut') { krGenis = !krGenis; kutu.classList.toggle('genis', krGenis); b.textContent = krGenis ? '↕ Küçült' : '↕ Büyüt'; boyutla(); return; }
+      arac = k; kutu.querySelectorAll('[data-kr="siyah"],[data-kr="mavi"],[data-kr="kirmizi"],[data-kr="silgi"]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    };
+  });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (document.body.contains(cv)) boyutla(); }).observe(cv);
+  boyutla();
 }
 
 function sonraDon() {   // soruyu ilk turun sonuna taşı (henüz cevaplanmadıysa)
