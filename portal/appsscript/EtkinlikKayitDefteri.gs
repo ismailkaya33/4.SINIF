@@ -64,7 +64,11 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'tur-dogrusunu-yaz': Object.freeze({konu:'Türkçe',kazanim:'Yazım kuralları (kazanım kodu doğrulanmalı)',maxTotal:120,tur:'etkinlik',soruSayisi:120}),
   'tur-dil-koruyucusu': Object.freeze({konu:'Türkçe',kazanim:'Yabancı sözcüklerin Türkçe karşılıkları (kazanım kodu doğrulanmalı)',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
   'tur-noktalama-isaretleri': Object.freeze({konu:'Türkçe',kazanim:'T.4.4.10',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
-  'tur-harf-hece': Object.freeze({konu:'Türkçe',kazanim:'Harf, hece ve sözlük sırası (kazanım kodu doğrulanmalı)',maxTotal:64,tur:'etkinlik',soruSayisi:64})
+  'tur-harf-hece': Object.freeze({konu:'Türkçe',kazanim:'Harf, hece ve sözlük sırası (kazanım kodu doğrulanmalı)',maxTotal:64,tur:'etkinlik',soruSayisi:64}),
+  'tur-metnin-konusu': Object.freeze({konu:'Türkçe',kazanim:'Metnin konusu (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'tur-metnin-bolumleri': Object.freeze({konu:'Türkçe',kazanim:'Metnin bölümleri (kazanım kodu doğrulanmalı)',maxTotal:14,tur:'etkinlik',soruSayisi:14}),
+  'tur-metin-mimarlari': Object.freeze({konu:'Türkçe',kazanim:'Metnin bölümleri (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'tur-hikaye-dedektifi': Object.freeze({konu:'Türkçe',kazanim:'Olayın gelişimini tahmin etme (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

@@ -157,7 +157,11 @@ const paths = {
     'tur-dogrusunu-yaz':'Turkce/dogrusunuyaz.html',
     'tur-dil-koruyucusu':'Turkce/dilkoruyucusu.html',
     'tur-noktalama-isaretleri':'Turkce/noktalamaisaretleri.html',
-    'tur-harf-hece':'Turkce/harfhece.html'
+    'tur-harf-hece':'Turkce/harfhece.html',
+    'tur-metnin-konusu':'Turkce/metninkonusu.html',
+    'tur-metnin-bolumleri':'Turkce/metninbolumleri.html',
+    'tur-metin-mimarlari':'Turkce/metinmimarlari.html',
+    'tur-hikaye-dedektifi':'Turkce/hikayededektifi.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

@@ -62,7 +62,11 @@
     {"id":"tur-dogrusunu-yaz","yol":"Turkce/dogrusunuyaz.html","ad":"Türkçe • Yazım Ustası","konu":"Türkçe","kazanim":"Yazım kuralları (kazanım kodu doğrulanmalı)","maxTotal":120,"dersListesinde":true,"tur":"etkinlik","soruSayisi":120},
     {"id":"tur-dil-koruyucusu","yol":"Turkce/dilkoruyucusu.html","ad":"Türkçe • Dil Muhafızları","konu":"Türkçe","kazanim":"Yabancı sözcüklerin Türkçe karşılıkları (kazanım kodu doğrulanmalı)","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
     {"id":"tur-noktalama-isaretleri","yol":"Turkce/noktalamaisaretleri.html","ad":"Türkçe • Yazım Laboratuvarı","konu":"Türkçe","kazanim":"T.4.4.10","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
-    {"id":"tur-harf-hece","yol":"Turkce/harfhece.html","ad":"Türkçe • Harf, Hece ve Sözlük Sırası","konu":"Türkçe","kazanim":"Harf, hece ve sözlük sırası (kazanım kodu doğrulanmalı)","maxTotal":64,"dersListesinde":true,"tur":"etkinlik","soruSayisi":64}
+    {"id":"tur-harf-hece","yol":"Turkce/harfhece.html","ad":"Türkçe • Harf, Hece ve Sözlük Sırası","konu":"Türkçe","kazanim":"Harf, hece ve sözlük sırası (kazanım kodu doğrulanmalı)","maxTotal":64,"dersListesinde":true,"tur":"etkinlik","soruSayisi":64},
+    {"id":"tur-metnin-konusu","yol":"Turkce/metninkonusu.html","ad":"Türkçe • Oku, Yakala, Konuyu Bul","konu":"Türkçe","kazanim":"Metnin konusu (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"tur-metnin-bolumleri","yol":"Turkce/metninbolumleri.html","ad":"Türkçe • Metnin Bölümleri","konu":"Türkçe","kazanim":"Metnin bölümleri (kazanım kodu doğrulanmalı)","maxTotal":14,"dersListesinde":true,"tur":"etkinlik","soruSayisi":14},
+    {"id":"tur-metin-mimarlari","yol":"Turkce/metinmimarlari.html","ad":"Türkçe • Metin Mimarları","konu":"Türkçe","kazanim":"Metnin bölümleri (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"tur-hikaye-dedektifi","yol":"Turkce/hikayededektifi.html","ad":"Türkçe • Hikâye Dedektifi","konu":"Türkçe","kazanim":"Olayın gelişimini tahmin etme (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -126,6 +130,10 @@
     {"yol":"Turkce/dogrusunuyaz.html","ad":"Türkçe • Yazım Ustası"},
     {"yol":"Turkce/dilkoruyucusu.html","ad":"Türkçe • Dil Muhafızları"},
     {"yol":"Turkce/noktalamaisaretleri.html","ad":"Türkçe • Yazım Laboratuvarı"},
-    {"yol":"Turkce/harfhece.html","ad":"Türkçe • Harf, Hece ve Sözlük Sırası"}
+    {"yol":"Turkce/harfhece.html","ad":"Türkçe • Harf, Hece ve Sözlük Sırası"},
+    {"yol":"Turkce/metninkonusu.html","ad":"Türkçe • Oku, Yakala, Konuyu Bul"},
+    {"yol":"Turkce/metninbolumleri.html","ad":"Türkçe • Metnin Bölümleri"},
+    {"yol":"Turkce/metinmimarlari.html","ad":"Türkçe • Metin Mimarları"},
+    {"yol":"Turkce/hikayededektifi.html","ad":"Türkçe • Hikâye Dedektifi"}
   ]
 }
