@@ -7,15 +7,16 @@
     {
       "ders": "Türkçe",
       "kitap": "Türkçe Avcı",
-      "sayfa": "87–94",
-      "konu": "Kurallı ve Devrik Cümle / Yeni Nesil Sorular",
-      "yesilTest": "91–92"
+      "sayfa": "87–100",
+      "konu": "Kurallı ve Devrik Cümle / Yeni Nesil Sorular / Sebep - Sonuç Cümlesi",
+      "yesilTest": "91–92, 99–100"
     },
     {
       "ders": "Matematik",
       "kitap": "Matematik Avcı",
-      "sayfa": "93–94",
-      "konu": "10, 100, 1000 ile Zihinden Çarpma"
+      "sayfa": "95–100",
+      "konu": "5, 25, 50 ile Kısa Yoldan Çarpma / Çarpma İşleminde Tahmini Sonuç",
+      "yesilTest": "97–98"
     },
     {
       "ders": "Fen Bilimleri",
@@ -27,9 +28,9 @@
     {
       "ders": "Sosyal Bilgiler",
       "kitap": "Sosyal Avcı",
-      "sayfa": "33–34",
-      "konu": "Doğal ve Beşerî Unsurlar",
-      "yesilTest": "34"
+      "sayfa": "31–34",
+      "konu": "Kroki / Doğal ve Beşerî Unsurlar",
+      "yesilTest": "32, 34"
     }
   ],
   "gunler": [
@@ -40,14 +41,8 @@
         {
           "ders": "Türkçe",
           "kitap": "Türkçe Ödev Yaprakları",
-          "sayfa": "41",
-          "konu": "Örneklendirme ve Sebep - Sonuç Cümleleri"
-        },
-        {
-          "ders": "Matematik",
-          "kitap": "Matematik Ödev Yaprakları",
-          "sayfa": "43",
-          "konu": "Çarpma İşleminde Çarpma Sırası - 5, 25, 50 ile Kısa Yoldan Çarpma"
+          "sayfa": "39–40",
+          "konu": "Cümle Bilgisi"
         }
       ]
     },
@@ -56,21 +51,15 @@
       "tarih": "2026-12-08",
       "odevler": [
         {
-          "ders": "Türkçe",
-          "kitap": "Türkçe Ödev Yaprakları",
-          "sayfa": "42",
-          "konu": "Örneklendirme ve Sebep - Sonuç Cümleleri"
-        },
-        {
           "ders": "Matematik",
           "kitap": "Matematik Ödev Yaprakları",
-          "sayfa": "44",
-          "konu": "Çarpma İşleminde Çarpma Sırası - 5, 25, 50 ile Kısa Yoldan Çarpma"
+          "sayfa": "45",
+          "konu": "Kısa Yoldan Çarpma - Çarpma İşleminin Sonucunu Tahmin Etme"
         },
         {
           "ders": "Fen Bilimleri",
           "kitap": "Fen Ödev Yaprakları",
-          "sayfa": "19",
+          "sayfa": "19–20",
           "konu": "Kuvvetin Cisimler Üzerindeki Etkileri"
         }
       ]
@@ -82,8 +71,8 @@
         {
           "ders": "Sosyal Bilgiler",
           "kitap": "Sosyal Ödev Yaprakları",
-          "sayfa": "25",
-          "konu": "Doğal ve Beşerî Unsurlar"
+          "sayfa": "21–22",
+          "konu": "Yön Bulma Yöntemleri"
         }
       ]
     },
@@ -92,10 +81,10 @@
       "tarih": "2026-12-10",
       "odevler": [
         {
-          "ders": "Fen Bilimleri",
-          "kitap": "Fen Ödev Yaprakları",
-          "sayfa": "20–22",
-          "konu": "Kuvvetin Cisimler Üzerindeki Etkileri"
+          "ders": "Matematik",
+          "kitap": "Matematik Ödev Yaprakları",
+          "sayfa": "46",
+          "konu": "Kısa Yoldan Çarpma - Çarpma İşleminin Sonucunu Tahmin Etme"
         }
       ]
     },
@@ -106,20 +95,20 @@
         {
           "ders": "Sosyal Bilgiler",
           "kitap": "Sosyal Ödev Yaprakları",
-          "sayfa": "26",
-          "konu": "Doğal ve Beşerî Unsurlar"
+          "sayfa": "23–24",
+          "konu": "Kroki"
         }
       ]
     }
   ],
   "haftaSonu": {
     "kitap": "Hafta Sonu Ödev Avcısı",
-    "sayfa": "8. Hafta",
+    "sayfa": "9. Hafta",
     "konular": {
-      "Türkçe": "Cümle Bilgisi",
-      "Matematik": "Üç basamaklı sayılardan zihinden 10 ve 100 çıkarma; çıkarma problemleri",
-      "Fen Bilimleri": "Taze, doğal besinler; israfın önlenmesi",
-      "Sosyal Bilgiler": "Geleneksel ve günümüz çocuk oyunları"
+      "Türkçe": "Cümle Oluşturma",
+      "Matematik": "10, 100, 1000 ile çarpma",
+      "Fen Bilimleri": "Dengeli beslenme",
+      "Sosyal Bilgiler": "Çocuk oyunlarının değişimi ve sürekliliği"
     }
   }
 }
