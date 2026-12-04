@@ -7,6 +7,8 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- **4 Aralık R3c yayında:** main `6e47438` / portal `af31b30`; iki aktarım, Pages ve main kontrolleri başarılı. İki canlı kaynak eşleşmesi, kodsuz cevap ve erken bitirme geçti. Fen 9 tamam; toplam 33/42, kalan 9. T21 gerçek öğrenci denemesi açık.
+
 - **4 Aralık R3c yayın paketi:** Besin Akademisi (16) ve Ünite Değerlendirme 1 (24). 14 senaryo, iki kayıt/geri yükleme, 84 açılış ve bütün portal testleri geçti. Fen 9 tamam; toplam 33/42, kalan R4’te 9. Yayın kanıtı devir notunun başında.
 
 - [ ] T21. İki etkinlikte ikişer cevap → kapat/aç → eski kayıtlar kilitli → üçüncü cevap → erken bitir. Toplamlar 16/24; Google tablosuna sonuç yazılmalı. Ünite Değerlendirme’de ilk yanlış değişmemeli, iki yansıtma sorusu puan almamalı. Besin Akademisi’nde laboratuvar izlemek puan vermemeli; boş denetleme boşları kaydetmemeli. Yeniden Başla portal kayıtlarını silmemeli. Gerçek öğrenci denemesi öğretmende.

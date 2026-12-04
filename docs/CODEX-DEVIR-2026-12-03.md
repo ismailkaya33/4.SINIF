@@ -4,6 +4,8 @@
 
 ### Son ilerleme
 
+**4 Aralık — R3c yayında:** main `6e47438d34e4421349d1289f338d26102eb8f517`, portal `af31b30f1cba9851d6712b00134b7944dcc19b15`. Öğrenci aktarımı `47402969896`, öğretmen aktarımı `47402969746`, Pages `47403214212`, içerik bekçisi `47403216415`, katalog `47403216422` başarılı. İki canlı HTML yerel yayın kaynağıyla aynı; 390 px telefonda kodsuz bir cevap ve erken bitirme geçti, JavaScript hatası yok. Fen’in 9 dönüşümü yayında; toplam 33/42, kalan R4’te 9. T21 gerçek öğrenci/Google tablosu denemesi açık. Aşağıdaki paket ifadeleri hazırlık tarihçesidir.
+
 **4 Aralık — R3c yayın paketi:** Besin Akademisi (`fen-besin-akademisi`, 16) ve Ünite Değerlendirme 1 (`fen-unite-degerlendirme-1`, 24, tür degerlendirme). Portal `af31b30f1cba9851d6712b00134b7944dcc19b15`. 14 senaryo, bütün 40 madde, iki gerçek portal HTML’iyle 2 → 3 kayıt/geri yükleme ve kodsuz açılış, 84 açılış, bütün portal testleri ve entegrasyon geçti. Ortak yardımcılar aynı, açılış bekleme uyarısı yok. Bilimsel düzeltmeler ve kayıt ayrıntıları `docs/R3c-ICERIK-KONTROLU-2026-12-04.md` içinde. Laboratuvar puansızdır; değerlendirmede ilk cevap kesin, iki yansıtma sorusu puansızdır. Fen’in 9 dönüşümü tamam; toplam 33/42, kalan R4’te 9. T21 gerçek öğrenci/Google tablosu denemesi açık. Sırada Sosyal 6, İnsan Hakları 2 ve Trafik 1: ailetarihi, ilgiihtiyacyetenek, kendinionunyerinekoy, kurtulus, millikultur, millimucadele; cocukveyetiskinfarklar, hakozgurluksorumluluk; temelkavramlar. Diğer oturumların takipsiz dosyalarına dokunulmadı.
 
 

@@ -84,7 +84,7 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 
 ## 6. İlerleme
 
-- 2026-12-04 R3c: Besin Akademisi (16) ve Ünite Değerlendirme 1 (24). 14 tarayıcı senaryosu, iki gerçek portal HTML’iyle 2 → 3 kayıt/geri yükleme, 84 açılış ve bütün portal testleri geçti. Fen’in 9 dönüşümü tamam; toplam 33/42, kalan R4’te 9. T21 gerçek öğrenci denemesi açık. Yayın kanıtları devir notunun başında.
+- 2026-12-04 R3c yayında (`6e47438` / `af31b30`); iki aktarım, Pages ve main kontrolleri başarılı. İki canlı kaynak eşleşmesi ve kodsuz cevap/erken bitirme geçti. Besin Akademisi (16) ve Ünite Değerlendirme 1 (24). 14 tarayıcı senaryosu, iki gerçek portal HTML’iyle 2 → 3 kayıt/geri yükleme, 84 açılış ve bütün portal testleri geçti. Fen’in 9 dönüşümü tamam; toplam 33/42, kalan R4’te 9. T21 gerçek öğrenci denemesi açık. Yayın kanıtları devir notunun başında.
 
 - 2026-12-04 R3b yayında (`2883aef` / `e85815e`); portal aktarımları, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi ve kodsuz cevap/erken bitirme geçti. Toplam 31/42, kalan 11. T20 gerçek portal denemesi açık; Fen'de yalnız Besin Akademisi ve Ünite Değerlendirme 1 kaldı.
 
