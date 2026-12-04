@@ -154,7 +154,10 @@ const paths = {
     'tur-es-zit-anlam':'Turkce/eszitanlam.html',
     'tur-gercek-mecaz-terim-1':'Turkce/gercekmecazterim.html',
     'tur-gercek-mecaz-terim-2':'Turkce/gercekmecazterim2.html',
-    'tur-dogrusunu-yaz':'Turkce/dogrusunuyaz.html'
+    'tur-dogrusunu-yaz':'Turkce/dogrusunuyaz.html',
+    'tur-dil-koruyucusu':'Turkce/dilkoruyucusu.html',
+    'tur-noktalama-isaretleri':'Turkce/noktalamaisaretleri.html',
+    'tur-harf-hece':'Turkce/harfhece.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

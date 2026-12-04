@@ -59,7 +59,10 @@
     {"id":"tur-es-zit-anlam","yol":"Turkce/eszitanlam.html","ad":"Türkçe • Eş ve Zıt Anlamlı Sözcükler","konu":"Türkçe","kazanim":"Eş ve zıt anlamlı sözcükler (kazanım kodu doğrulanmalı)","maxTotal":22,"dersListesinde":true,"tur":"etkinlik","soruSayisi":22},
     {"id":"tur-gercek-mecaz-terim-1","yol":"Turkce/gercekmecazterim.html","ad":"Türkçe • Gerçek, Mecaz ve Terim Anlam","konu":"Türkçe","kazanim":"Gerçek, mecaz ve terim anlam (kazanım kodu doğrulanmalı)","maxTotal":18,"dersListesinde":true,"tur":"etkinlik","soruSayisi":18},
     {"id":"tur-gercek-mecaz-terim-2","yol":"Turkce/gercekmecazterim2.html","ad":"Türkçe • Sözcük Dedektifleri","konu":"Türkçe","kazanim":"T.4.3.10","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
-    {"id":"tur-dogrusunu-yaz","yol":"Turkce/dogrusunuyaz.html","ad":"Türkçe • Yazım Ustası","konu":"Türkçe","kazanim":"Yazım kuralları (kazanım kodu doğrulanmalı)","maxTotal":120,"dersListesinde":true,"tur":"etkinlik","soruSayisi":120}
+    {"id":"tur-dogrusunu-yaz","yol":"Turkce/dogrusunuyaz.html","ad":"Türkçe • Yazım Ustası","konu":"Türkçe","kazanim":"Yazım kuralları (kazanım kodu doğrulanmalı)","maxTotal":120,"dersListesinde":true,"tur":"etkinlik","soruSayisi":120},
+    {"id":"tur-dil-koruyucusu","yol":"Turkce/dilkoruyucusu.html","ad":"Türkçe • Dil Muhafızları","konu":"Türkçe","kazanim":"Yabancı sözcüklerin Türkçe karşılıkları (kazanım kodu doğrulanmalı)","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
+    {"id":"tur-noktalama-isaretleri","yol":"Turkce/noktalamaisaretleri.html","ad":"Türkçe • Yazım Laboratuvarı","konu":"Türkçe","kazanim":"T.4.4.10","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"tur-harf-hece","yol":"Turkce/harfhece.html","ad":"Türkçe • Harf, Hece ve Sözlük Sırası","konu":"Türkçe","kazanim":"Harf, hece ve sözlük sırası (kazanım kodu doğrulanmalı)","maxTotal":64,"dersListesinde":true,"tur":"etkinlik","soruSayisi":64}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -120,6 +123,9 @@
     {"yol":"Turkce/eszitanlam.html","ad":"Türkçe • Eş ve Zıt Anlamlı Sözcükler"},
     {"yol":"Turkce/gercekmecazterim.html","ad":"Türkçe • Gerçek, Mecaz ve Terim Anlam"},
     {"yol":"Turkce/gercekmecazterim2.html","ad":"Türkçe • Sözcük Dedektifleri"},
-    {"yol":"Turkce/dogrusunuyaz.html","ad":"Türkçe • Yazım Ustası"}
+    {"yol":"Turkce/dogrusunuyaz.html","ad":"Türkçe • Yazım Ustası"},
+    {"yol":"Turkce/dilkoruyucusu.html","ad":"Türkçe • Dil Muhafızları"},
+    {"yol":"Turkce/noktalamaisaretleri.html","ad":"Türkçe • Yazım Laboratuvarı"},
+    {"yol":"Turkce/harfhece.html","ad":"Türkçe • Harf, Hece ve Sözlük Sırası"}
   ]
 }

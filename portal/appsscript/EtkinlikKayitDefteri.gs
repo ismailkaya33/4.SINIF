@@ -61,7 +61,10 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'tur-es-zit-anlam': Object.freeze({konu:'Türkçe',kazanim:'Eş ve zıt anlamlı sözcükler (kazanım kodu doğrulanmalı)',maxTotal:22,tur:'etkinlik',soruSayisi:22}),
   'tur-gercek-mecaz-terim-1': Object.freeze({konu:'Türkçe',kazanim:'Gerçek, mecaz ve terim anlam (kazanım kodu doğrulanmalı)',maxTotal:18,tur:'etkinlik',soruSayisi:18}),
   'tur-gercek-mecaz-terim-2': Object.freeze({konu:'Türkçe',kazanim:'T.4.3.10',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
-  'tur-dogrusunu-yaz': Object.freeze({konu:'Türkçe',kazanim:'Yazım kuralları (kazanım kodu doğrulanmalı)',maxTotal:120,tur:'etkinlik',soruSayisi:120})
+  'tur-dogrusunu-yaz': Object.freeze({konu:'Türkçe',kazanim:'Yazım kuralları (kazanım kodu doğrulanmalı)',maxTotal:120,tur:'etkinlik',soruSayisi:120}),
+  'tur-dil-koruyucusu': Object.freeze({konu:'Türkçe',kazanim:'Yabancı sözcüklerin Türkçe karşılıkları (kazanım kodu doğrulanmalı)',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
+  'tur-noktalama-isaretleri': Object.freeze({konu:'Türkçe',kazanim:'T.4.4.10',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'tur-harf-hece': Object.freeze({konu:'Türkçe',kazanim:'Harf, hece ve sözlük sırası (kazanım kodu doğrulanmalı)',maxTotal:64,tur:'etkinlik',soruSayisi:64})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

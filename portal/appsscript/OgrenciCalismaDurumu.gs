@@ -148,7 +148,10 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Turkce/eszitanlam.html',
  'Turkce/gercekmecazterim.html',
  'Turkce/gercekmecazterim2.html',
- 'Turkce/dogrusunuyaz.html'
+ 'Turkce/dogrusunuyaz.html',
+ 'Turkce/dilkoruyucusu.html',
+ 'Turkce/noktalamaisaretleri.html',
+ 'Turkce/harfhece.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';
