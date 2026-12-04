@@ -4,6 +4,8 @@
 
 ### Son ilerleme
 
+**4 Aralık — R3a yayında:** main `6ad1798e3e978423488aa3c231c9fd93767c86d2`, portal `f71a61003b0ddd40bf4602ce9b87de78274c6923`. Öğrenci aktarımı `47285604277`, öğretmen aktarımı `47285604034`, Pages `47285863129`, içerik bekçisi `47285864417`, katalog `47285864505` başarılı. Dört canlı HTML yerel yayın kaynağıyla aynı; telefonda kodsuz bir doğru cevap ve erken bitirme geçti, JavaScript hatası yok. T19 gerçek öğrenci/Google tablosu denemesi açık. 28/42 dönüşüm yayında; kalan 14 (Fen 5 + R4 9). Sırada Dünya'nın Hareketleri 1–3, sonra Besin Akademisi ve Ünite Değerlendirme 1 var; bu beş dosyaya bu grupta dokunulmadı. Aşağıdaki yayın paketi ifadeleri hazırlık tarihçesidir.
+
 **4 Aralık — R3a yayın paketi:** Madenler 1 (`fen-madenler-1`, 18), Maden Kaşifleri (`fen-madenler-2`, 20), Fosiller 1 (`fen-fosiller-1`, 13), Fosiller 2 (`fen-fosiller-2`, 11). Portal `f71a61003b0ddd40bf4602ce9b87de78274c6923`. 30 senaryo, bütün 62 görev, dört gerçek portal HTML'iyle kayıt/geri yükleme ve kodsuz açılış, 79 portal açılışı, bütün portal testleri ve entegrasyon geçti. Ortak yardımcılar kaynakla aynı; bekleme uyarısı yok.
 
 - Madenler 2'nin altı bölümlü görünümü/görselleri korundu; denetleyici sabit 20 görev ve açık Sonraki düğmeleriyle kayıt tutar. Puan yalnız kesin doğru görevlerden gelir; laboratuvar/sıralama tekrar puan vermez. Keyfî kullanım sayısı sırası yerine madenin ürüne ulaşma süreci sıralanır.
