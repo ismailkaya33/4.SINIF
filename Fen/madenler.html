@@ -197,6 +197,97 @@
 
 <script>
     /* DATA - 4. Sınıf MEB Kazanımları (Kaynak 3 referans alınarak hazırlanmıştır) */
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
     const tasks = [
         {
             id: "t1", type: "mcq",
@@ -224,28 +315,28 @@
             id: "t4", type: "match",
             q: "Madenleri en bilindik kullanım alanlarıyla eşleştir.",
             pairs: [
-                {id:"p1", l:"Bor", r:"Roket yakıtı ve temizlik"},
+                {id:"p1", l:"Bor", r:"Cam, seramik ve temizlik"},
                 {id:"p2", l:"Mermer", r:"Mutfak tezgahı ve inşaat"},
                 {id:"p3", l:"Altın", r:"Mücevher ve uzay sanayisi"}
             ],
-            exp: "Bor roket yakıtı ve temizlikte; Mermer inşaat ve tezgahlarda; Altın mücevher, elektrik ve uzay sanayisinde kullanılır."
+            exp: "Bor cam, seramik ve temizlikte; Mermer inşaat ve tezgahlarda; Altın mücevher, elektrik ve uzay sanayisinde kullanılır."
         },
         {
             id: "t5", type: "odd",
             q: "Madenler ve özellikleri ile ilgili <u>hatalı</u> olan bilgiyi bul.",
             opts: [
                 {id:"e1", t:"Türkiye, bor madeni açısından dünyada ilk sıralardadır."},
-                {id:"e2", t:"Linyit, ısıyı çok iyi verdiği için evlerde ısınma amaçlı kullanılır."},
+                {id:"e2", t:"Linyit, bir mermer çeşididir ve yakıt olarak kullanılamaz."},
                 {id:"e3", t:"Bakır, elektriği iyi ilettiği için kablo yapımında kullanılır."},
                 {id:"e4", t:"Madenler, maden ocağı adı verilen tesislerde çıkarılır."}
             ],
             ans: "e2",
-            exp: "Linyit bir kömür çeşididir ancak 'az ısı' verir. Bu yüzden evlerde ısınma amaçlı yaygın kullanılamaz, termik santrallerde elektrik üretiminde kullanılır."
+            exp: "Linyit bir kömür çeşididir; yakıt olarak ısı ve termik santrallerde elektrik üretiminde kullanılabilir."
         },
         {
             id: "t6", type: "fill",
-            q: "Rüzgar, yağmur, akarsu ve sıcaklık farkı gibi dış etkenler uzun yıllar içinde kayaçları parçalar. <br><br>Kayaçların parçalanmasıyla oluşan, taşlardan daha küçük taneciklere ne denir?",
-            ans: ["kum", "kum tanecikleri", "çakıl"],
+            q: "Rüzgar, yağmur, akarsu ve sıcaklık farkı gibi dış etkenler uzun yıllar içinde kayaçları parçalar. <br><br>Kayaçların parçalanmasıyla oluşan, taşların daha da ufalanmasıyla oluşan çok küçük taneciklere ne denir?",
+            ans: ["kum", "kum tanecikleri"],
             exp: "Kayaçlar parçalanarak kayaları, kayalar çakıl ve taşları, taşlar ise ufalanarak kumu oluşturur."
         },
         {
@@ -257,26 +348,26 @@
         },
         {
             id: "t8", type: "mcq",
-            q: "Çok eski zamanlarda yaşamış canlıların sertleşmiş, taşlaşarak bugüne ulaşmış kalıntı ve izlerine ne ad verilir?",
+            q: "Çok eski zamanlarda yaşamış canlıların korunarak günümüze ulaşan kalıntı ve izlerine ne ad verilir?",
             opts: [{id:"m1", t:"Mineral"}, {id:"m2", t:"Fosil"}, {id:"m3", t:"Magma"}, {id:"m4", t:"Kayaç"}],
             ans: "m2",
-            exp: "Milyonlarca yıl öncesine ait canlıların taşlaşmış kalıntılarına 'fosil' denir."
+            exp: "Geçmişteki canlıların korunmuş kalıntı ve izlerine fosil denir; fosillerin hepsi taşlaşmış olmak zorunda değildir."
         },
         {
             id: "t9", type: "tf",
             q: "Ölen her canlı kesinlikle fosilleşir ve günümüze kadar ulaşır.",
             opts: [{id:"true", t:"Doğru"}, {id:"false", t:"Yanlış"}],
             ans: "false",
-            exp: "Ölen her canlı fosilleşmez. Fosilleşme için canlı kalıntısının havayla temasının aniden kesilmesi ve uzun yıllar korunması gerekir."
+            exp: "Ölen her canlı fosilleşmez. Kalıntının hızla örtülmesi, çürümeden ve dağılmadan uzun süre korunma şansını artırır."
         },
         {
             id: "t10", type: "order",
-            q: "Bir dinozorun fosilleşme aşamalarını baştan sona doğru sırala.",
+            q: "Minerallerle korunan bir dinozor kalıntısının fosilleşme aşamalarını baştan sona doğru sırala.",
             items: [
                 {id:"o1", t:"Canlı ölür ve kalıntıları toprağa veya dibe çöker."},
                 {id:"o2", t:"Üstü kum, çamur ve kaya parçalarıyla örtülür (havayla teması kesilir)."},
                 {id:"o3", t:"Uzun yıllar içinde su ve mineraller dokuların içine dolar."},
-                {id:"o4", t:"Kalıntı sertleşip kayaç haline gelir ve fosil oluşur."}
+                {id:"o4", t:"Kalıntı veya izi minerallerle korunur ve fosil oluşur."}
             ],
             exp: "Sıralama: Ölüm -> Üzerinin örtülmesi -> Minerallerin dolması -> Taşlaşma."
         },
@@ -300,7 +391,7 @@
                 {id:"p2", l:"Reçine içinde kalmış bir böcek nedir?", r:"Fosil örneğidir"},
                 {id:"p3", l:"Kömür, petrol, doğal gaz nedir?", r:"Fosil yakıtlardır"}
             ],
-            exp: "Fosiller çoğunlukla kayaçlarda, bazen reçine veya buzullarda bulunur. Canlı kalıntılarının fosilleşmesiyle kömür, petrol gibi fosil yakıtlar oluşur."
+            exp: "Fosiller çoğunlukla kayaçlarda, bazen reçine veya buzullarda bulunur. Canlı kalıntılarının uzun süre boyunca değişime uğramasıyla kömür, petrol gibi fosil yakıtlar oluşur."
         },
         {
             id: "t13", type: "odd",
@@ -309,7 +400,7 @@
                 {id:"f1", t:"Geçmişteki iklim özellikleri"},
                 {id:"f2", t:"Gelecekte yaşanacak depremler"},
                 {id:"f3", t:"Nesli tükenmiş canlıların yapısı"},
-                {id:"f4", t:"Yerkürenin geçmiş yaşı"}
+                {id:"f4", t:"Kayaç katmanlarının göreli yaşı"}
             ],
             ans: "f2",
             exp: "Fosiller geçmiş yaşam, iklim ve yeryüzü şekilleri hakkında bilgi verir ancak gelecekteki hava olaylarını veya depremleri tahmin edemezler."
@@ -331,9 +422,9 @@
         },
         {
             id: "t16", type: "fill",
-            q: "Yer kabuğunun altındaki çok sıcak, erimiş kayalardan oluşan ve yanardağlardan yeryüzüne lav olarak çıkan katmana ne ad verilir?",
-            ans: ["magma", "manto", "ateş küre"],
-            exp: "Yer kabuğunun altındaki çok sıcak ve erimiş tabakaya magma (manto/ateş küre) denir. Yeryüzüne çıkınca lav adını alır."
+            q: "Yer altında bulunan ve yeryüzüne çıktığında lav adı verilen erimiş kayaç maddesine ne denir?",
+            ans: ["magma"],
+            exp: "Yer altındaki erimiş kayaç maddesi magmadır; yeryüzüne çıktığında lav adını alır. Manto ile magma aynı kavram değildir."
         },
         {
             id: "t17", type: "match",
@@ -369,6 +460,10 @@
         interactionData: {} // Holds shuffled data for current task
     };
 
+    const book=createResultBook('fen-madenler-1',tasks.map(t=>'maden1-'+t.id));
+    function canAnswer(){return book.ready&&!book.finished&&!book.has('maden1-'+tasks[state.current]?.id);}
+    function restoreProgress(){state.history.forEach((r,i)=>{const a=book.get('maden1-'+tasks[i].id);if(a)Object.assign(r,{status:a.correct?'correct':a.answer==='Geçildi'?'skipped':'wrong',firstTry:a.firstTry,answer:a.answer});});state.score=[...book.rows.values()].reduce((n,a)=>n+(a.correct?(a.firstTry?10:5):0),0);state.skipped=[...book.rows.values()].filter(a=>a.answer==='Geçildi').length;const i=tasks.findIndex(t=>!book.has('maden1-'+t.id));if(i<0)return generateReport();state.current=i;renderTask();}
+    book.configure(restoreProgress,generateReport);
     /* Initialization */
     function init() {
         state.current = 0;
@@ -381,7 +476,7 @@
         document.getElementById('world-container').style.display = 'flex';
         document.getElementById('task-container').style.display = 'flex';
         
-        renderTask();
+        restoreProgress();
     }
 
     function shuffle(array) {
@@ -408,7 +503,9 @@
         // Interaction Setup
         state.interactionData = { selected: null, matches: [], order: [] };
 
-        const isLocked = ['correct', 'skipped'].includes(res.status);
+        const saved=book.get('maden1-'+task.id);
+        if(saved){const p=document.createElement('p');p.textContent=(saved.correct?'✓ Doğru':'✗ Yanlış')+' · '+saved.answer+' · Kayıtlı cevap değiştirilemez.';qArea.append(p);document.getElementById('btn-action').disabled=true;document.getElementById('btn-skip').disabled=true;document.getElementById('btn-next').disabled=false;document.getElementById('btn-prev').disabled=state.current===0;updateVisuals();return;}
+        const isLocked = ['correct', 'skipped','wrong'].includes(res.status);
 
         if (['mcq', 'tf', 'odd', 'visual_mcq'].includes(task.type)) {
             let opts = [...task.opts];
@@ -483,7 +580,7 @@
             let selL = null, selR = null;
 
             const handleMatch = (el, item) => {
-                if(isLocked || el.classList.contains('matched')) return;
+                if(!canAnswer()||isLocked || el.classList.contains('matched')) return;
                 
                 if(item.side === 'L') {
                     if(selL) selL.el.classList.remove('selected');
@@ -501,13 +598,7 @@
                         state.interactionData.matches.push(selL.item.id);
                         selL = null; selR = null;
                     } else {
-                        // Wrong match handling directly here
-                        setTimeout(() => {
-                            selL.el.classList.remove('selected');
-                            selR.el.classList.remove('selected');
-                            selL = null; selR = null;
-                            showModal("Bağlantı Hatası", "Bu iki bilgi eşleşmiyor. Tekrar dene!", false, true);
-                        }, 300);
+                        const left=selL.el,right=selR.el;selL=null;selR=null;left.classList.remove('selected');right.classList.remove('selected');res.firstTry=false;res.attempts++;state.wrong++;showModal('Bağlantı Hatası','Bu iki bilgi eşleşmiyor. Tekrar dene!',false,true);
                     }
                 }
             };
@@ -582,30 +673,31 @@
 
     /* Core Logic */
     function checkAnswer() {
+        if(!canAnswer())return;
         const task = tasks[state.current];
         const res = state.history[state.current];
         const data = state.interactionData;
         let isCorrect = false;
 
-        res.attempts++;
-
         if (['mcq', 'tf', 'odd', 'visual_mcq', 'classify'].includes(task.type)) {
-            if (!data.selected) { alert("Lütfen bir seçim yap."); return; }
+            if (!data.selected) { showModal('Eksik cevap','Lütfen bir seçim yap.',false,true); return; }
             isCorrect = (data.selected === task.ans);
         } 
         else if (task.type === 'fill') {
             const val = (data.selected || "").toLowerCase().trim();
-            if (!val) { alert("Lütfen bir cevap yaz."); return; }
-            isCorrect = task.ans.some(a => val.includes(a.toLowerCase()));
+            if (!val) { showModal('Eksik cevap','Lütfen bir cevap yaz.',false,true); return; }
+            isCorrect = task.ans.some(a => val.normalize('NFC').toLocaleLowerCase('tr-TR')===a.normalize('NFC').toLocaleLowerCase('tr-TR'));
         }
         else if (task.type === 'match') {
-            if (data.matches.length !== task.pairs.length) { alert("Tüm eşleşmeleri tamamlamalısın."); return; }
+            if (data.matches.length !== task.pairs.length) { showModal('Eksik cevap','Tüm eşleşmeleri tamamlamalısın.',false,true); return; }
             isCorrect = true; // Checked during interaction
         }
         else if (task.type === 'order') {
-            isCorrect = data.order.every((item, idx) => item.id === task.items[idx].id);
+            isCorrect = data.order.length===task.items.length&&data.order.every((item, idx) => item.id === task.items[idx].id);
         }
 
+        res.attempts++;const answer=task.type==='fill'?data.selected:task.opts?task.opts.find(o=>o.id===data.selected)?.t:task.type==='classify'?task.targets.find(o=>o.id===data.selected)?.t:task.type==='order'?data.order.map(o=>o.id).join(' / '):'Eşleştirme tamamlandı';
+        book.save('maden1-'+task.id,isCorrect,isCorrect&&res.firstTry,answer);res.answer=answer;
         if (isCorrect) {
             // Animate drill
             document.getElementById('drill-ship').classList.add('spinning');
@@ -627,7 +719,7 @@
             
             showModal("Matkap Aktif! 🟢", "Doğru veri girişi yapıldı. Derinlik artırılıyor!<br><br>" + (task.exp ? `<b>Bilgi Kaydı:</b> ${task.exp}` : ""), true, false);
         } else {
-            res.firstTry = false;
+            res.firstTry = false;res.status='wrong';
             state.wrong++;
             showModal("Sistem Uyarısı 🔴", `Hatalı işlem tespit edildi.<br><br><b>Sistem Önerisi:</b> ${task.exp}`, false, false);
             // Reset local selection visuals except for ordering
@@ -636,6 +728,7 @@
     }
 
     function skipTask() {
+        if(!canAnswer())return;book.save('maden1-'+tasks[state.current].id,false,false,'Geçildi');
         const res = state.history[state.current];
         res.status = 'skipped';
         state.skipped++;
@@ -643,6 +736,7 @@
     }
 
     function navigate(dir) {
+        if(!book.ready||(dir>0&&!book.has('maden1-'+tasks[state.current].id)))return;if(state.current+dir<0)return;
         state.current += dir;
         if (state.current >= tasks.length) {
             state.current = tasks.length - 1;
@@ -663,10 +757,10 @@
             btn.innerText = "Kapat";
             btn.onclick = closeModal;
         } else {
-            btn.innerText = isSuccess ? "Aşağı İn" : "Tekrar Dene";
+            btn.innerText = isSuccess ? "Aşağı İn" : "Sonraki Görev";
             btn.onclick = () => {
                 closeModal();
-                if(isSuccess) navigate(1);
+                if(book.has('maden1-'+tasks[state.current].id)) navigate(1);
             };
         }
         document.getElementById('modal').style.display = 'flex';
@@ -699,6 +793,7 @@
 
     /* Reporting */
     function generateReport() {
+        if(!book.ready)return;book.end();closeModal();
         document.getElementById('world-container').style.display = 'none';
         document.getElementById('task-container').style.display = 'none';
         document.getElementById('report-area').style.display = 'block';
@@ -736,10 +831,11 @@
     }
 
     function replayGame() {
-        init();
+        book.restart();init();
     }
 
     window.addEventListener('resize', updateVisuals);
+    document.addEventListener('click',e=>{if(e.target.closest('#question-area')&&!canAnswer()){e.preventDefault();e.stopImmediatePropagation();}},true);
     window.onload = init;
 
 </script>

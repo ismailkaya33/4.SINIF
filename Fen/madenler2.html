@@ -36,46 +36,135 @@ h2{margin:0 0 8px}h3{margin:0 0 9px}p{line-height:1.5}.book{display:grid;grid-te
 
 <section class="stage" id="s4"><div class="card"><h2>4. Doğru mu, Yanlış mı? 🧭</h2><p>Cümleyi okuyup karar ver.</p><div id="tf"></div></div><div class="actions"><button class="btn" id="go5" disabled>5. Bölüme geç →</button></div></section>
 
-<section class="stage" id="s5"><div class="card"><h2>5. Maden Laboratuvarı 🧪</h2><p>Enerji üretimiyle ilişkili madenleri seç.</p><div class="mines" id="picks"></div><div class="fb" id="fp"></div><div class="actions"><button class="btn green" id="check">Seçimlerimi kontrol et</button></div></div>
-<div class="card"><h3>🔢 Sıralama görevi</h3><p>Kartları kullanım alanı sayısına göre <b>azdan çoğa</b> sırala.</p><div class="seqwrap" id="seq"></div><div class="fb" id="fs"></div></div>
+<section class="stage" id="s5"><div class="card"><h2>5. Maden Laboratuvarı 🧪</h2><p>Yakıt olarak kullanılan iki kömür türünü seç.</p><div class="mines" id="picks"></div><div class="fb" id="fp"></div><div class="actions"><button class="btn green" id="check">Seçimlerimi kontrol et</button></div></div>
+<div class="card"><h3>🔢 Sıralama görevi</h3><p>Madenin ürüne dönüşme sürecini <b>baştan sona</b> sırala.</p><div class="seqwrap" id="seq"></div><div class="fb" id="fs"></div></div>
 <div class="actions"><button class="btn" id="go6" disabled>6. Bölüme geç →</button></div></section>
 
 <section class="stage" id="s6"><div class="card"><h2>6. Büyük Maden Görevi 🏆</h2><div class="visual">🧑‍🔬 ⛏️ 🗺️</div><div id="final"></div></div>
-<div class="card scorebox"><h2>Görev Sonucu</h2><div class="score" id="finalScore">0</div><p id="msg"></p><div id="errors"></div><div class="actions" style="justify-content:center"><button class="btn" onclick="location.reload()">🔄 Yeniden oyna</button></div></div></section>
+<div class="card scorebox"><h2>Görev Sonucu</h2><div class="score" id="finalScore">0</div><p id="msg"></p><div id="errors"></div><div class="actions" style="justify-content:center"><button class="btn" onclick="restart()">🔄 Yeniden oyna</button></div></div></section>
 <div style="text-align:center;color:#68778f;font-size:12px;padding:18px">Maden Kaşifleri • 4. Sınıf Fen Bilimleri</div></div>
 
 <script>
-const S={score:0,streak:0,wrong:[],stage:1};
-function upd(){document.getElementById('score').textContent=S.score;document.getElementById('streak').textContent=S.streak;document.getElementById('stage').textContent=S.stage;document.getElementById('bar').style.width=((S.stage-1)/6*100)+'%'}
-function add(p,ok,name){if(ok){S.score+=p;S.streak++}else{S.streak=0;S.wrong.push(name)}upd()}
-function show(n){document.querySelectorAll('.stage').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');S.stage=n;upd();scrollTo({top:0,behavior:'smooth'})}
-function qmc(id,fid,choices,ans,name,done){let e=document.getElementById(id),f=document.getElementById(fid);choices.forEach(c=>{let b=document.createElement('button');b.className='opt';b.textContent=c;b.onclick=()=>{[...e.children].forEach(x=>x.disabled=true);let ok=c===ans;b.classList.add(ok?'correct':'wrong');f.className='fb show '+(ok?'ok':'no');f.textContent=ok?'✅ Doğru!':'❌ Doğru cevap: '+ans;add(10,ok,name);done()};e.appendChild(b)})}
-let a1=false,a2=false;function unlock(){let b=document.getElementById('go2');b.disabled=!(a1&&a2);if(a1&&a2)b.textContent='2. Bölüme geç →'}
-qmc('q1','f1',['Altın','Mermer','Bor','Gümüş'],'Mermer','Görsel Avı 1',()=>{a1=true;unlock()})
-qmc('q2','f2',['Mermer','Gümüş','Linyit','Bor'],'Linyit','Görsel Avı 2',()=>{a2=true;unlock()})
-document.getElementById('go2').onclick=()=>show(2);
 
-const pairs=[['Altın','Mücevher ve elektrik'],['Bor','Roket ve jet yakıtları'],['Bakır','Kablo ve motor'],['Mermer','Yapı malzemesi'],['Taş kömürü','Isınma ve elektrik']];
-let sel=null,matched=0,ml=document.getElementById('ml'),mr=document.getElementById('mr'),fm=document.getElementById('fm');
-pairs.forEach((p,i)=>{let b=document.createElement('button');b.className='opt';b.textContent=p[0];b.dataset.i=i;b.onclick=()=>{sel=b;[...ml.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};ml.appendChild(b)});
-[...pairs].sort(()=>Math.random()-.5).forEach(p=>{let b=document.createElement('button');b.className='opt';b.textContent=p[1];b.dataset.i=pairs.indexOf(p);b.onclick=()=>{if(!sel)return;let ok=+sel.dataset.i===+b.dataset.i;fm.className='fb show '+(ok?'ok':'no');fm.textContent=ok?'✅ Eşleşti!':'❌ Başka bir madenle eşleşiyor.';add(8,ok,'Eşleştirme');if(ok){sel.classList.add('done');b.classList.add('done');sel.disabled=true;b.disabled=true;matched++;if(matched===pairs.length)document.getElementById('go3').disabled=false}sel.classList.remove('sel');sel=null};mr.appendChild(b)});
-document.getElementById('go3').onclick=()=>show(3);
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
 
-const clues=[['Parlak sarı renkteyim. Mücevher yapımında kullanılırım; elektrik devrelerinde de yerim var.','Altın'],['Yumuşak bir madenim. Elektriği iyi ilettiğim için kablo yapımında kullanılırım.','Bakır'],['Yapıların dış ve iç bölümlerinde kullanılabilen doğal bir taşım.','Mermer'],['Yakıt ve enerji alanında kullanılan siyah renkli bir madenim.','Taş kömürü'],['Çok farklı alanlarda kullanılırım; roket ve jet yakıtları bunlardan biridir.','Bor']];
-let di=0;function renderD(){let e=document.getElementById('detect');e.innerHTML='';if(di===clues.length){e.innerHTML='<div class="fb show ok">🎉 Tüm dedektif dosyaları çözüldü!</div>';document.getElementById('go4').disabled=false;return}let [clue,ans]=clues[di],box=document.createElement('div');box.className='card';box.innerHTML='<span class="badge">Dosya '+(di+1)+'/'+clues.length+'</span><p>🕵️ <b>İpucu:</b> '+clue+'</p>';let opts=document.createElement('div');opts.className='options';['Altın','Bor','Bakır','Mermer','Taş kömürü','Gümüş'].sort(()=>Math.random()-.5).forEach(c=>{let b=document.createElement('button');b.className='opt';b.textContent=c;b.onclick=()=>{[...opts.children].forEach(x=>x.disabled=true);let ok=c===ans;b.classList.add(ok?'correct':'wrong');let f=document.createElement('div');f.className='fb show '+(ok?'ok':'no');f.textContent=ok?'✅ Dosya çözüldü!':'❌ Doğru cevap: '+ans;box.appendChild(f);add(9,ok,'Dedektif '+(di+1));setTimeout(()=>{di++;renderD()},500)};opts.appendChild(b)});box.appendChild(opts);e.appendChild(box)}renderD();document.getElementById('go4').onclick=()=>show(4);
+const DATA={"pairs":[["Altın","Mücevher ve elektrik"],["Bor","Cam ve seramik"],["Bakır","Kablo ve motor"],["Mermer","Yapı malzemesi"],["Taş kömürü","Isınma ve elektrik"]],"clues":[["Parlak sarı renkteyim. Mücevher yapımında kullanılırım; elektrik devrelerinde de yerim var.","Altın"],["Yumuşak bir madenim. Elektriği iyi ilettiğim için kablo yapımında kullanılırım.","Bakır"],["Yapıların dış ve iç bölümlerinde kullanılabilen doğal bir taşım.","Mermer"],["Yakıt ve enerji alanında kullanılan siyah renkli bir madenim.","Taş kömürü"],["Isıya dayanıklı cam, seramik ve temizlik ürünlerinde kullanılırım.","Bor"]],"statements":[["Altın yalnızca mücevher yapımında kullanılır.","Yanlış"],["Bakır elektrik kablolarında kullanılabilir.","Doğru"],["Mermer bir kömür çeşididir.","Yanlış"],["Bor ürünleri cam ve seramik üretiminde kullanılabilir.","Doğru"],["Taş kömürü ısınma ve elektrik üretiminde kullanılabilir.","Doğru"],["Gümüşün kullanım alanları yok denecek kadar azdır.","Yanlış"]],"finals":[["Afyon ile özellikle ilişkilendirilen maden hangisidir?",["Mermer","Bor","Linyit"],"Mermer"],["Kablo yapımında kullanılan maden hangisidir?",["Bakır","Mermer","Taş kömürü"],"Bakır"],["Hangisi borun kullanım alanıdır?",["Cam ve seramik","Sadece ev eşyaları","Yol asfaltı"],"Cam ve seramik"],["Hangisi altının kullanım alanlarından biri değildir?",["Mücevher","Elektrik devreleri","Yapı malzemesi"],"Yapı malzemesi"]]};
+const BANK=[{id:'m2-v1',stage:1,type:'choice',host:'q1',feedback:'f1',q:'Mermer kullanılan görseli düşün.',options:['Altın','Mermer','Bor','Gümüş'],answer:'Mermer'},{id:'m2-v2',stage:1,type:'choice',host:'q2',feedback:'f2',q:'Isınma ve elektrik üretimiyle ilişkili kömürü seç.',options:['Mermer','Gümüş','Linyit','Bor'],answer:'Linyit'},
+{id:'m2-match',stage:2,type:'match'},...DATA.clues.map((c,i)=>({id:'m2-clue-'+(i+1),stage:3,type:'choice',q:c[0],options:['Altın','Bor','Bakır','Mermer','Taş kömürü','Gümüş'],answer:c[1]})),...DATA.statements.map((c,i)=>({id:'m2-tf-'+(i+1),stage:4,type:'choice',q:c[0],options:['Doğru','Yanlış'],answer:c[1]})),{id:'m2-lab',stage:5,type:'lab'},{id:'m2-order',stage:5,type:'order'},...DATA.finals.map((c,i)=>({id:'m2-final-'+(i+1),stage:6,type:'choice',q:c[0],options:c[1],answer:c[2]}))];
+const book=createResultBook('fen-madenler-2',BANK.map(t=>t.id));
+const S={score:0,streak:0,wrong:[],stage:1};let active={},selected=null,matched=new Set(),labSelected=new Set(),chosen=[];const attempted=new Set();
+const $=id=>document.getElementById(id);
+function allowed(id){return book.ready&&!book.finished&&!book.has(id);}
+function upd(){S.score=book.summary().correct*10;$('score').textContent=S.score;$('streak').textContent=S.streak;$('stage').textContent=S.stage;$('bar').style.width=(book.summary().answered/BANK.length*100)+'%';}
+function show(n){document.querySelectorAll('.stage').forEach(x=>x.classList.remove('active'));$('s'+n).classList.add('active');S.stage=n;upd();scrollTo(0,0);}
+function savedText(id){const a=book.get(id);return a?(a.correct?'✓ Doğru':'✗ Yanlış')+' · '+a.answer+' · Kayıtlı cevap değiştirilemez.':'';}
+function save(t,ok,answer){if(!allowed(t.id))return;book.save(t.id,ok,ok&&!attempted.has(t.id),answer);S.streak=ok?S.streak+1:0;renderAll();}
+function renderChoice(t,host){host.replaceChildren();const p=document.createElement('p');p.textContent=t.q;host.append(p);const row=book.get(t.id);if(row){const f=document.createElement('p');f.textContent=savedText(t.id)+(row.correct?'':' · Doğrusu: '+t.answer);host.append(f);if(t.stage>=3){const b=document.createElement('button');b.className='btn';b.dataset.next='true';b.textContent='Sonraki Görev';b.onclick=()=>{delete active[t.stage];renderAll();if(!BANK.some(x=>x.stage===t.stage&&!book.has(x.id))){if(t.stage===6)finish();}};host.append(b);}return;}
+const box=document.createElement('div');box.className='options';for(const c of [...t.options].sort(()=>Math.random()-.5)){const b=document.createElement('button');b.className='opt';b.textContent=c;b.onclick=()=>save(t,c===t.answer,c);box.append(b);}host.append(box);}
+function stageQuestion(n,host){const list=BANK.filter(t=>t.stage===n);const t=list.find(t=>t.id===active[n])||list.find(t=>!book.has(t.id));if(!t){host.textContent='Bu bölümdeki görevler kaydedildi.';return;}active[n]=t.id;renderChoice(t,host);}
+function renderMatch(){const t=BANK.find(t=>t.type==='match');$('ml').replaceChildren();$('mr').replaceChildren();$('fm').className='fb show';$('fm').textContent=book.has(t.id)?savedText(t.id):'Önce soldaki madeni, sonra sağdaki kullanım alanını seç.';if(book.has(t.id))return;
+DATA.pairs.forEach((p,i)=>{const b=document.createElement('button');b.className='opt';b.dataset.i=i;b.textContent=p[0];b.disabled=matched.has(i);b.onclick=()=>{if(!allowed(t.id))return;selected=i;document.querySelectorAll('#ml .opt').forEach(x=>x.classList.toggle('sel',+x.dataset.i===i));};$('ml').append(b);});
+DATA.pairs.map((p,i)=>({p,i})).sort(()=>Math.random()-.5).forEach(({p,i})=>{const b=document.createElement('button');b.className='opt';b.dataset.i=i;b.textContent=p[1];b.disabled=matched.has(i);b.onclick=()=>{if(!allowed(t.id)||selected===null)return;if(selected===i){matched.add(i);selected=null;if(matched.size===DATA.pairs.length)save(t,true,'Eşleştirme tamamlandı');else renderMatch();}else{attempted.add(t.id);selected=null;$('fm').textContent='Bu eşleştirme uygun değil. Tekrar dene.';}};$('mr').append(b);});}
+const mineData=[['💍','Altın'],['🧪','Bor'],['🪨','Mermer'],['⚡','Linyit'],['🔥','Taş kömürü'],['🔌','Bakır'],['💎','Gümüş']];
+const ORDER=['Maden yatağının araştırılması','Madenin çıkarılması','İşlenip kullanıma hazırlanması','Ürünün kullanılması'];
+function renderLab(){const t=BANK.find(t=>t.type==='lab');$('picks').replaceChildren();$('fp').className='fb show';$('fp').textContent=savedText(t.id);$('check').disabled=!allowed(t.id);for(const [icon,name]of mineData){const b=document.createElement('button');b.className='mine'+(labSelected.has(name)?' correct':'');b.textContent=icon+' '+name;b.dataset.n=name;b.disabled=book.has(t.id);b.onclick=()=>{if(!allowed(t.id))return;if(labSelected.has(name))labSelected.delete(name);else labSelected.add(name);renderLab()};$('picks').append(b);}$('check').onclick=()=>{if(!allowed(t.id))return;const ok=labSelected.size===2&&['Linyit','Taş kömürü'].every(n=>labSelected.has(n));save(t,ok,[...labSelected].join(' / ')||'Seçim yapılmadı');if(!ok)$('fp').textContent+=' · Doğrusu: Linyit ve taş kömürü.';};}
+function renderOrder(){const t=BANK.find(t=>t.type==='order');$('seq').replaceChildren();$('fs').className='fb show';$('fs').textContent=savedText(t.id);if(book.has(t.id))return;ORDER.map((text,i)=>({text,i})).sort(()=>Math.random()-.5).forEach(({text,i})=>{const b=document.createElement('button');b.className='seq'+(chosen.includes(i)?' selected':'');b.textContent=text;b.dataset.i=i;b.disabled=chosen.includes(i);b.onclick=()=>{if(!allowed(t.id)||chosen.includes(i))return;chosen.push(i);if(chosen.length===4){if(chosen.every((v,i)=>v===i))save(t,true,chosen.map(i=>ORDER[i]).join(' / '));else{attempted.add(t.id);chosen=[];renderOrder();$('fs').textContent='Sıralama uygun değil. Tekrar dene.';}}else renderOrder();};$('seq').append(b);});}
+function renderAll(){for(const t of BANK.filter(t=>t.stage===1))renderChoice(t,$(t.host));renderMatch();stageQuestion(3,$('detect'));stageQuestion(4,$('tf'));renderLab();renderOrder();stageQuestion(6,$('final'));for(let n=2;n<=6;n++)$('go'+n).disabled=BANK.some(t=>t.stage===n-1&&!book.has(t.id));document.querySelectorAll('.stage [data-skip]').forEach(b=>{const n=Number(b.closest('.stage').id.slice(1));b.disabled=book.finished||!BANK.some(t=>t.stage===n&&!book.has(t.id));});upd();}
+function restoreProgress(){active={};selected=null;matched=new Set();labSelected=new Set();chosen=[];renderAll();const t=BANK.find(t=>!book.has(t.id));if(t)show(t.stage);else finish();}
+function finish(){if(!book.ready)return;const a=book.end()||book.summary();show(6);$('final').textContent='Çalışman kaydedildi.';$('finalScore').textContent=a.correct*10;$('msg').textContent=a.correct+' doğru · '+(a.answered-a.correct)+' yanlış · '+a.blank+' boş';$('errors').textContent='Toplam '+a.total+' bağımsız görev. Kayıtlı cevaplar alttaki karnede.';document.querySelectorAll('[data-skip]').forEach(b=>b.disabled=true);}
+function restart(){book.restart();attempted.clear();S.streak=0;restoreProgress();}
+book.configure(restoreProgress,finish);
+for(let n=2;n<=6;n++)$('go'+n).onclick=()=>{delete active[n];renderAll();show(n);};
+for(const stage of document.querySelectorAll('.stage')){const b=document.createElement('button');b.className='btn';b.dataset.skip='true';b.textContent='Soruyu Geç';b.onclick=()=>{const t=BANK.find(t=>t.stage===S.stage&&!book.has(t.id));if(t){book.save(t.id,false,false,'Geçildi');delete active[S.stage];renderAll();}};stage.append(b);}
+renderAll();
 
-const statements=[['Altın yalnızca mücevher yapımında kullanılır.','Yanlış'],['Bakır elektrik kablolarında kullanılabilir.','Doğru'],['Mermer bir kömür çeşididir.','Yanlış'],['Borun kullanım alanlarından biri roket ve jet yakıtlarıdır.','Doğru'],['Taş kömürü ısınma ve elektrik üretiminde kullanılabilir.','Doğru'],['Gümüşün kullanım alanları yok denecek kadar azdır.','Yanlış']];
-let ti=0;function renderTF(){let e=document.getElementById('tf');e.innerHTML='';if(ti===statements.length){e.innerHTML='<div class="fb show ok">🎉 Doğru yolu buldun!</div>';document.getElementById('go5').disabled=false;return}let [q,a]=statements[ti],box=document.createElement('div');box.className='card';box.innerHTML='<span class="badge">'+(ti+1)+' / '+statements.length+'</span><h3>'+q+'</h3>';let op=document.createElement('div');op.className='options';['Doğru','Yanlış'].forEach(c=>{let b=document.createElement('button');b.className='opt';b.textContent=c;b.onclick=()=>{[...op.children].forEach(x=>x.disabled=true);let ok=c===a;b.classList.add(ok?'correct':'wrong');let f=document.createElement('div');f.className='fb show '+(ok?'ok':'no');f.textContent=ok?'✅ Doğru karar!':'❌ Tekrar düşün.';box.appendChild(f);add(7,ok,'Doğru-Yanlış '+(ti+1));setTimeout(()=>{ti++;renderTF()},450)};op.appendChild(b)});box.appendChild(op);e.appendChild(box)}renderTF();document.getElementById('go5').onclick=()=>show(5);
-
-const mineData=[['💍','Altın'],['🧪','Bor'],['🪨','Mermer'],['⚡','Linyit'],['🔥','Taş kömürü'],['🔌','Bakır'],['💎','Gümüş']],pc=new Set(['Linyit','Taş kömürü']);let pe=document.getElementById('picks');
-mineData.forEach(x=>{let b=document.createElement('button');b.className='mine';b.innerHTML='<b>'+x[0]+'</b>'+x[1];b.dataset.n=x[1];b.onclick=()=>b.classList.toggle('correct');pe.appendChild(b)});
-let labDone=false;document.getElementById('check').onclick=()=>{let s=[...pe.children].filter(x=>x.classList.contains('correct')).map(x=>x.dataset.n),ok=s.length===2&&s.every(x=>pc.has(x)),f=document.getElementById('fp');f.className='fb show '+(ok?'ok':'no');f.textContent=ok?'⚡ İkisini de buldun!':'🔎 İpucu: Linyit ve taş kömürünü düşün.';add(10,ok,'Laboratuvar');if(ok){labDone=true;unlock5()}};
-const order=[['Mermer',1],['Altın',2],['Bakır',3],['Bor',4]],seq=document.getElementById('seq');let chosen=[];
-[...order].sort(()=>Math.random()-.5).forEach(x=>{let b=document.createElement('button');b.className='seq';b.textContent=x[0];b.dataset.v=x[1];b.onclick=()=>{if(b.classList.contains('done'))return;b.classList.add('selected');chosen.push(b);if(chosen.length===4){let ok=chosen.every((z,i)=>+z.dataset.v===i+1),f=document.getElementById('fs');f.className='fb show '+(ok?'ok':'no');f.textContent=ok?'🔢 Sıralama doğru!':'🔄 Sıralama olmadı; tekrar dene.';add(10,ok,'Sıralama');if(ok){chosen.forEach(z=>z.classList.add('done'));seq.querySelectorAll('button').forEach(z=>z.disabled=true);unlock5()}else{chosen.forEach(z=>z.classList.remove('selected'));chosen=[]}}};seq.appendChild(b)});
-function unlock5(){if(labDone&&seq.querySelectorAll('.done').length===4)document.getElementById('go6').disabled=false}
-document.getElementById('go6').onclick=()=>{show(6);renderFinal()};
-
-const finals=[['Afyon ile özellikle ilişkilendirilen maden hangisidir?',['Mermer','Bor','Linyit'],'Mermer'],['Kablo yapımında kullanılan maden hangisidir?',['Bakır','Mermer','Taş kömürü'],'Bakır'],['Hangisi borun kullanım alanıdır?',['Roket ve jet yakıtları','Sadece ev eşyaları','Yol asfaltı'],'Roket ve jet yakıtları'],['Hangisi altının kullanım alanlarından biri değildir?',['Mücevher','Elektrik devreleri','Yapı malzemesi'],'Yapı malzemesi']];
-let fi=0;function renderFinal(){let e=document.getElementById('final');e.innerHTML='';if(fi===finals.length){finish();return}let [q,cs,a]=finals[fi],box=document.createElement('div');box.className='card';box.innerHTML='<span class="badge">Final '+(fi+1)+'/'+finals.length+'</span><h3>'+q+'</h3>';let op=document.createElement('div');op.className='options';cs.forEach(c=>{let b=document.createElement('button');b.className='opt';b.textContent=c;b.onclick=()=>{[...op.children].forEach(x=>x.disabled=true);let ok=c===a;b.classList.add(ok?'correct':'wrong');let f=document.createElement('div');f.className='fb show '+(ok?'ok':'no');f.textContent=ok?'🏆 Doğru!':'❌ Doğru cevap: '+a;box.appendChild(f);add(12,ok,'Final '+(fi+1));setTimeout(()=>{fi++;renderFinal()},500)};op.appendChild(b)});box.appendChild(op);e.appendChild(box)}
-function finish(){document.getElementById('finalScore').textContent=S.score;document.getElementById('bar').style.width='100%';document.getElementById('msg').textContent=S.score>=160?'🌟 Maden uzmanı rozeti!':S.score>=120?'👏 Çok iyi bir keşif!':'💪 Tekrar oynayıp bilgilerini pekiştir.';document.getElementById('errors').innerHTML=S.wrong.length?'<p><b>Tekrar bak:</b> '+[...new Set(S.wrong)].join(', ')+'</p>':'<p>🎉 Hata kaydı yok!</p>'}upd();
 </script></body></html>

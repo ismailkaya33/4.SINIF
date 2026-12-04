@@ -369,6 +369,97 @@
 </div>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
   const appData = {
     studentName: "",
     score: 0,
@@ -383,13 +474,13 @@
             question: "Bir ağaç yaprağı rüzgarla yere düştü ve üzeri hızla kalın bir çamur tabakasıyla kaplandı. Havayla teması tamamen kesildi. Bu yaprak ileride fosilleşebilir mi?",
             options: ["Evet, fosilleşebilir", "Hayır, fosilleşemez"],
             correct: 0,
-            hint: "Fosilleşmenin en önemli şartı canlı kalıntısının havayla temasının kesilmesidir. Çamur tabakası bunu sağlar."
+            hint: "Kalıntının hızla örtülmesi, çürüme ve dağılmayı azaltarak korunma şansını artırır."
           },
           {
-            question: "Kumsalda ölen bir deniz yıldızı günlerce güneşin, rüzgarın ve havanın altında kaldı. Fosilleşebilir mi?",
+            question: "Kumsalda ölen bir deniz yıldızının kalıntıları açıkta kaldı; çürüyüp parçalandı ve tamamen yok oldu. Bu kalıntılardan korunmuş bir fosil oluşur mu?",
             options: ["Evet, fosilleşebilir", "Hayır, fosilleşemez"],
             correct: 1,
-            hint: "Havayla temas eden canlı kalıntıları kısa sürede çürüyerek yok olur, taşlaşamaz."
+            hint: "Açıkta kalan kalıntılar çürüyebilir veya dağılabilir; bu durum korunma şansını azaltır."
           },
           {
             question: "Bir karınca, çam ağacından akan yapışkan reçinenin içine düştü ve reçine donarak onu tamamen içine hapsetti. Fosilleşebilir mi?",
@@ -402,11 +493,11 @@
       {
         title: "2. Aşama: Oluşum Simülatörü",
         type: "sequence",
-        question: "Fosil oluşum aşamaları birbirine karışmış! Sağdaki okları kullanarak aşamaları doğru sıraya diz ve simülasyonu başlat.",
+        question: "Minerallerle korunmuş bir fosilin oluşum aşamaları birbirine karışmış! Sağdaki okları kullanarak aşamaları doğru sıraya diz ve simülasyonu başlat.",
         items: [
           "Zamanla dokuların içine su ve mineraller dolar.",
           "Canlı ölür ve kalıntıları toprağa, kuma veya çamura gömülür.",
-          "Kalıntı sertleşerek kayaç halini alır ve fosil oluşur.",
+          "Minerallerle korunan kalıntı veya izi fosil olarak günümüze ulaşabilir.",
           "Üst üste gelen taş ve toprak tabakaları kalıntının üzerini tamamen örter ve havayla teması kesilir."
         ],
         correctOrder: [1, 3, 0, 2],
@@ -459,16 +550,16 @@
             hint: "Sadece kayaçlarda değil; buzulların içinde veya bitki reçinelerinde hapsolmuş fosiller de vardır."
           },
           {
-            question: "Müze rehberi diyor ki: 'Kömür, petrol ve doğal gaz gibi yakıtlar, milyonlarca yıl önce yaşamış canlı kalıntılarının fosilleşmesiyle oluşmuştur.' Bu bilgi doğru mu?",
+            question: "Müze rehberi diyor ki: 'Kömür, petrol ve doğal gaz gibi yakıtlar, milyonlarca yıl önce yaşamış canlı kalıntılarının uzun süre boyunca değişime uğramasıyla oluşmuştur.' Bu bilgi doğru mu?",
             options: ["Doğru", "Yanlış"],
             correct: 0,
             hint: "Bu yakıtlara tam da bu yüzden 'Fosil Yakıtlar' diyoruz."
           },
           {
-            question: "Müze rehberi diyor ki: 'Fosiller sayesinde dünyamızın (yerkürenin) yaşını hesaplayabiliriz.' Bu bilgi doğru mu?",
+            question: "Müze rehberi diyor ki: 'Fosiller, bulundukları kayaç katmanlarının göreli yaşlarını karşılaştırmamıza yardımcı olur.' Bu bilgi doğru mu?",
             options: ["Doğru", "Yanlış"],
             correct: 0,
-            hint: "Kayaç katmanlarındaki fosillerin yaşını ölçmek, o kayacın ve Dünya'nın geçmişi hakkında ipucu verir."
+            hint: "Fosiller ve kayaç katmanları, geçmiş yaşamı ve katmanların birbirine göre yaşını araştırmada kullanılır."
           },
           {
             question: "Müze rehberi diyor ki: 'Sadece kemikli hayvanların fosili olur, bitkilerin fosili asla oluşmaz.' Bu bilgi doğru mu?",
@@ -486,6 +577,14 @@
   let sequenceState = [];
   let isTaskLocked = false;
 
+  const refs=appData.zones.flatMap((z,zi)=>z.type==='sequence'?[{zi,ti:0,id:'fosil1-'+zi+'-0'}]:z.tasks.map((t,ti)=>({zi,ti,id:'fosil1-'+zi+'-'+ti})));
+  const book=createResultBook('fen-fosiller-1',refs.map(r=>r.id));let started=false;
+  function key(){return 'fosil1-'+currentZone+'-'+currentSubTask;}
+  function canAnswer(){return book.ready&&!book.finished&&!book.has(key());}
+  function continueTasks(){const r=refs.find(r=>!book.has(r.id));if(!r)return showFinalReport();currentZone=r.zi;currentSubTask=r.ti;sequenceState=[];renderCurrentTask();}
+  function restoreProgress(){appData.score=book.summary().correct;if(started)continueTasks();}
+  function afterAnswer(){isTaskLocked=true;document.querySelectorAll('#taskContainer button').forEach(b=>b.disabled=true);const b=document.createElement('button');b.id='fossil-next';b.className='action-btn';b.textContent='Sonraki Görev';b.onclick=continueTasks;document.getElementById('taskContainer').append(b);}
+  book.configure(restoreProgress,showFinalReport);
   document.addEventListener("DOMContentLoaded", () => {
     initApp();
   });
@@ -515,7 +614,7 @@
   function startActivity() {
     const nameInput = document.getElementById("studentName").value.trim();
     appData.studentName = nameInput === "" ? "Genç Paleontolog" : nameInput;
-    renderCurrentTask();
+    started=true;continueTasks();
   }
 
   function updateProgress() {
@@ -554,6 +653,7 @@
     } else {
        renderChoice(container, zone.tasks[currentSubTask], currentZone);
     }
+    const skip=document.createElement('button');skip.id='fosil-skip';skip.className='action-btn';skip.textContent='Soruyu Geç';skip.onclick=()=>{if(!canAnswer())return;book.save(key(),false,false,'Geçildi');continueTasks()};container.append(skip);
   }
 
   function renderSequence(container, zone) {
@@ -586,6 +686,7 @@
   }
 
   function moveSeq(index, dir) {
+    if(!canAnswer())return;
     if(isTaskLocked) return;
     const target = index + dir;
     if(target >= 0 && target < sequenceState.length) {
@@ -596,31 +697,7 @@
     }
   }
 
-  function checkSequence() {
-    if(isTaskLocked) return;
-    const zone = appData.zones[currentZone];
-    let isCorrect = true;
-    for(let i=0; i<zone.correctOrder.length; i++) {
-      if(sequenceState[i].id !== zone.correctOrder[i]) {
-         isCorrect = false; 
-         break;
-      }
-    }
-    
-    if(isCorrect) {
-       isTaskLocked = true;
-       showFeedback("Harika! Fosilleşme aşamalarını doğru sıraya dizdin.", true);
-       setTimeout(() => {
-          currentZone++;
-          currentSubTask = 0;
-          renderCurrentTask();
-       }, 2000);
-    } else {
-       appData.mistakes++;
-       appData.hintsUsed++;
-       showFeedback("Sıralamada hata var. İpucu: " + zone.hint, false);
-    }
-  }
+  function checkSequence(){if(!canAnswer())return;const z=appData.zones[currentZone];const ok=sequenceState.length===z.correctOrder.length&&sequenceState.every((x,i)=>x.id===z.correctOrder[i]);book.save(key(),ok,ok,sequenceState.map(x=>x.id).join(' / '));if(!ok){appData.mistakes++;appData.hintsUsed++;}showFeedback(ok?'Sıralama doğru.':'Sıralamada hata var. '+z.hint,ok);afterAnswer();}
 
   function renderChoice(container, task, zoneIndex) {
     let html = `<p class="question-text">${task.question}</p>`;
@@ -647,42 +724,7 @@
     container.innerHTML = html;
   }
 
-  function checkChoice(selectedIndex, btnElement) {
-    if(isTaskLocked) return;
-    
-    const zone = appData.zones[currentZone];
-    const task = zone.tasks[currentSubTask];
-    
-    if(selectedIndex === task.correct) {
-       isTaskLocked = true;
-       appData.score++;
-       btnElement.classList.add("correct-ans");
-       showFeedback("Doğru tespit!", true);
-       
-       setTimeout(() => {
-          if(currentSubTask < zone.tasks.length - 1) {
-             currentSubTask++;
-             renderCurrentTask();
-          } else {
-             currentZone++;
-             currentSubTask = 0;
-             if(currentZone < appData.zones.length) {
-                renderCurrentTask();
-             } else {
-                showFinalReport();
-             }
-          }
-       }, 1500);
-    } else {
-       appData.mistakes++;
-       appData.hintsUsed++;
-       btnElement.classList.add("wrong-ans");
-       showFeedback("Tekrar düşün. İpucu: " + task.hint, false);
-       setTimeout(() => {
-         btnElement.classList.remove("wrong-ans");
-       }, 2000);
-    }
-  }
+  function checkChoice(selectedIndex,btn){if(!canAnswer())return;const task=appData.zones[currentZone].tasks[currentSubTask],ok=selectedIndex===task.correct;book.save(key(),ok,ok,task.options[selectedIndex]);if(!ok){appData.mistakes++;appData.hintsUsed++;}btn.classList.add(ok?'correct-ans':'wrong-ans');showFeedback(ok?'Doğru tespit!':'Yanlış cevap. '+task.hint,ok);afterAnswer();}
 
   function showFeedback(msg, isSuccess) {
     const fb = document.getElementById("feedback");
@@ -690,41 +732,10 @@
     fb.className = "feedback show " + (isSuccess ? "success" : "error");
   }
 
-  function showFinalReport() {
-    document.getElementById("progressBar").style.width = "100%";
-    const container = document.getElementById("taskContainer");
-    document.getElementById("zoneTitle").innerText = "Görev Tamamlandı!";
-    document.getElementById("feedback").className = "feedback";
-    document.getElementById("feedback").innerHTML = "";
-    
-    let totalTasks = 13; 
-    let feedbackText = "";
-    
-    if(appData.mistakes === 0) {
-      feedbackText = "Kusursuz bir çalışma! Gerçek bir paleontolog gibi tüm kanıtları doğru değerlendirdin.";
-    } else if (appData.mistakes <= 3) {
-      feedbackText = "Çok başarılı! Ufak tefek hatalar yapsan da fosillerin dünyasını çok iyi anlamışsın.";
-    } else {
-      feedbackText = "Görevleri tamamladın! Ancak bazı konularda ipuçlarına ihtiyaç duydun. Fosilleşme şartlarını ve fosillerin bize ne anlattığını günlük hayatında gözlemlemeye devam et.";
-    }
-    
-    let html = `
-      <div class="report-card">
-        <h2 style="margin-top:0;">Tebrikler ${appData.studentName}!</h2>
-        <p class="summary-text">${feedbackText}</p>
-        <ul class="stats-list">
-          <li><strong>Akademik Görevler:</strong> ${totalTasks}</li>
-          <li><strong>Doğru Kararlar:</strong> ${totalTasks}</li>
-          <li><strong>Yapılan Hata:</strong> ${appData.mistakes}</li>
-          <li><strong>Kullanılan İpucu:</strong> ${appData.hintsUsed}</li>
-        </ul>
-        <button class="action-btn" onclick="resetApp()">Tekrar Oyna</button>
-      </div>
-    `;
-    container.innerHTML = html;
-  }
+  function showFinalReport(){if(!book.ready)return;const a=book.end()||book.summary();document.getElementById('progressBar').style.width=(a.answered/a.total*100)+'%';document.getElementById('zoneTitle').textContent='Çalışma Raporu';document.getElementById('feedback').className='feedback';const box=document.getElementById('taskContainer');box.innerHTML='<div class="report-card"><h2>Fosil Karnem</h2><p id="fossil-stats"></p><button class="action-btn" onclick="resetApp()">Tekrar Oyna</button></div>';document.getElementById('fossil-stats').textContent=a.correct+' doğru · '+(a.answered-a.correct)+' yanlış · '+a.blank+' boş · Toplam '+a.total;}
 
   function resetApp() {
+    book.restart();started=false;
     appData.score = 0;
     appData.mistakes = 0;
     appData.hintsUsed = 0;

@@ -7,6 +7,10 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- **4 Aralık R3a yayın paketi:** Madenler 1–2 ve Fosiller 1–2 (18/20/13/11); portal `f71a610`. 30 senaryo, dört kayıt/geri yükleme, 79 açılış ve bütün portal testleri geçti. 28/42 dönüşüm, kalan 14 (Fen 5 + R4 9). Bilimsel içerik düzeltmeleri resmî kaynaklarla belgelendi. Son yayın kanıtı devir notunun başındadır.
+
+- [ ] T19. Madenler 1–2 ve Fosiller 1–2: ikişer cevap → kapat/aç → kayıtlar korunmalı, eski cevaplar değişmemeli → yeni bir cevap → erken bitir. Toplamlar 18/20/13/11; eski cevaplar karnede sayılmalı ve Google tablosuna yazılmalı. Madenler 2'de yanlış eşleştirmeden sonra doğru ikinci şans sayılmalı; laboratuvar/sıralama tekrar puan vermemeli. Fosiller'de çözüm gösterilen yanlış cevap değişmemeli. Yeniden oyna portal kayıtlarını silmemeli. Gerçek öğrenci denemesi öğretmende.
+
 - **4 Aralık R2d yayında:** main `7b6d08a` / portal `4bcc065`; iki aktarım, Pages ve main kontrolleri başarılı. Dört canlı kaynak eşleşmesi, kodsuz cevaplama ve erken bitirme geçti. Türkçe'nin 13 dönüşümü yayında. Toplam 24/42, kalan 18; T18 gerçek öğrenci denemesi açık.
 
 - **4 Aralık R2d yayın paketi:** Metnin Konusu, Metnin Bölümleri, Metin Mimarları, Hikâye Dedektifi (16/14/16/16); portal `4bcc065`. 26 senaryo, dört gerçek portal HTML'iyle kayıt/geri yükleme, 75 açılış ve bütün portal testleri geçti. Türkçe'nin 13 dönüşümü kapanır; toplam 24/42 dönüşüm, kalan 18 (Fen 9 + R4 9). Son yayın kanıtları devir notunun başında.
