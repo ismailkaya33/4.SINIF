@@ -2,14 +2,16 @@
 const fs=require('fs'),cp=require('child_process'),path=require('path');
 const ref='origin/hazirlik/kazanim-takibi-20261101';
 const groupIndex=process.argv.indexOf('--grup'),group=groupIndex>=0?process.argv[groupIndex+1]:'R1a';
-if(!['R1a','R1b','R1c','R1d','R2a','R2b','R2c','R2d','R3a','R3b','R3c'].includes(group))throw Error('Bilinmeyen grup: '+group);
+if(!['R1a','R1b','R1c','R1d','R2a','R2b','R2c','R2d','R3a','R3b','R3c','R4a'].includes(group))throw Error('Bilinmeyen grup: '+group);
 const root=path.resolve(__dirname,'..'),out=path.join(root,'Baski/Kontrol',group,'portal-hazir');
 const git=(...args)=>cp.execFileSync('git',args,{cwd:root,maxBuffer:32*1024*1024});
 const files=git('ls-tree','-r','--name-only',ref).toString('utf8').trim().split('\n').filter(p=>p.startsWith('portal/')||['tools/katalog-esitle.mjs','.github/scripts/verify-appsscript-integration.mjs','Fen/besinlerdegerlendirme.html','test/oruntuler.html'].includes(p));
 for(const p of files){const dest=path.join(out,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,git('show',ref+':'+p));}
 const file=path.join(out,'portal/etkinlik-kayitlari.json'),original=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'),catalog=JSON.parse(original);
 const oldAutomatic=new Set(catalog.otomatikSonuc.map(e=>e.id)),oldSelected=new Set(catalog.seciliEtkinlikler.map(e=>e.yol));
-const additions=group==='R3c'?[
+const additions=group==='R4a'?[
+  ['sos-aile-tarihi','Sosyal/ailetarihi.html','Sosyal • Aile Tarihi','Aile tarihi (kazanım kodu doğrulanmalı)',16]
+]:group==='R3c'?[
   ['fen-besin-akademisi','Fen/besinakademisi.html','Fen • Besin Akademisi','Besin içerikleri (kazanım kodu doğrulanmalı)',16],
   ['fen-unite-degerlendirme-1','Fen/unitedegerlendirme1.html','Fen • 1. Ünite Değerlendirme','F.4.1',24,'degerlendirme']
 ]:group==='R3b'?[

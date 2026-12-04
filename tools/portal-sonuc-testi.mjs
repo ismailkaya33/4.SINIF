@@ -53,7 +53,13 @@ await pg.fill('#kod', 'ABC123'); await pg.click('#giris'); await pg.waitForTimeo
 const takip = await pg.evaluate(() => Object.assign({}, resultTrackByPath));
 
 async function sonucDene(yol) {
-  const fr = pg.frames().find(f => yol && decodeURIComponent(f.url()).includes('/4.SINIF/' + yol));
+  const matches = f => yol && decodeURIComponent(f.url()).includes('/4.SINIF/' + yol);
+  let fr = pg.frames().find(matches);
+  // A slower browser can navigate after the old fixed 400 ms delay.
+  if (!fr) {
+    try { fr = await pg.waitForEvent('framenavigated', {predicate: matches, timeout: 10000}); }
+    catch { return 'PORTAL İÇİNDE AÇILMADI'; }
+  }
   if (!fr) return 'PORTAL İÇİNDE AÇILMADI';
   await fr.evaluate(m => window.parent.postMessage(m, '*'), SONUC(takip[yol]));
   await pg.waitForTimeout(300);
