@@ -4,6 +4,8 @@
 
 ### Son ilerleme
 
+**4 Aralık — R4a yayında:** Aile Tarihi (`sos-aile-tarihi`, 16). Main `0aa944bec7b3aae2ca2b30407624ad2afd1c96e9`, portal `33020db0e58488e980ca77519ca78a8dfcc96419`. Öğrenci aktarımı `47407555632`, öğretmen aktarımı `47407555346`, Pages `47407752145`, içerik bekçisi `47407755421`, katalog `47407755330` başarılı. Canlı kaynak yerelle aynı; 390 px telefonda kodsuz bir doğru cevap ve erken bitirme geçti, JavaScript hatası ve yatay taşma yok. Uygulama/manifest/sw HTTP 200. Yerelde 11 senaryo, 85 portal açılışı ve gerçek portal HTML'iyle sahte sunucuda 2 → 3 cevap geri yükleme geçti. **34/42 dönüşüm yayında, kalan 8:** Sosyal ilgiihtiyacyetenek, kendinionunyerinekoy, kurtulus, millikultur, millimucadele; İnsan Hakları cocukveyetiskinfarklar, hakozgurluksorumluluk; Trafik temelkavramlar. **T22 gerçek öğrenci/Google tablosu denemesi açık.** Aşağıdaki hazırlık/yayın bekleme notları tarihçedir.
+
 **4 Aralık — R4a yayın sürüyor (kullanıcı onayı alındı):** Kullanıcı yayın sorusuna “devam et” dedi. Portal `33020db0e58488e980ca77519ca78a8dfcc96419` gönderildi. Aile Tarihi (`sos-aile-tarihi`, 16) için 11 senaryo, 85 portal açılışı, 2 → 3 cevap geri yükleme, kodsuz kullanım, entegrasyon ve yerel takip kontrolü geçti. Sırada portal aktarımlarının tamamlanması, main ve canlı kontrol var. Önceki otomatik onay engeli aşağıda tarihçe olarak korunur. Paket yayınlandığında 34/42, kalan 8 olacak. **T22:** TEST40 ile Aile Tarihi'nde iki cevap → kapat/aç → üçüncü cevap → erken bitir; Google tablosunda cevapların ve 3/16 yarım sonucun kaydını öğretmen kontrol edecek. Bu canlı Google tablosu denemesi henüz yapılmadı.
 
 

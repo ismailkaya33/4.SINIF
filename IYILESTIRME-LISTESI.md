@@ -7,6 +7,8 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- **4 Aralık R4a yayında:** Aile Tarihi; main `0aa944b`, portal `33020db`. İki portal aktarımı, Pages, içerik bekçisi ve katalog başarılı. 11 senaryo, 85 portal açılışı, 2 → 3 cevap geri yükleme ve canlı kodsuz cevap/erken bitirme geçti. Toplam 34/42; kalan 8. T22 gerçek öğrenci/Google tablosu kontrolü açık.
+
 - **4 Aralık R3c yayında:** main `6e47438` / portal `af31b30`; iki aktarım, Pages ve main kontrolleri başarılı. İki canlı kaynak eşleşmesi, kodsuz cevap ve erken bitirme geçti. Fen 9 tamam; toplam 33/42, kalan 9. T21 gerçek öğrenci denemesi açık.
 
 - **4 Aralık R3c yayın paketi:** Besin Akademisi (16) ve Ünite Değerlendirme 1 (24). 14 senaryo, iki kayıt/geri yükleme, 84 açılış ve bütün portal testleri geçti. Fen 9 tamam; toplam 33/42, kalan R4’te 9. Yayın kanıtı devir notunun başında.
