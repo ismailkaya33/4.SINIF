@@ -170,7 +170,8 @@ const paths = {
     'fen-dunya-hareketleri-2':'Fen/dunyaninhareketleri2.html',
     'fen-dunya-hareketleri-3':'Fen/dunyaninhareketleri3.html',
     'fen-besin-akademisi':'Fen/besinakademisi.html',
-    'fen-unite-degerlendirme-1':'Fen/unitedegerlendirme1.html'
+    'fen-unite-degerlendirme-1':'Fen/unitedegerlendirme1.html',
+    'sos-aile-tarihi':'Sosyal/ailetarihi.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

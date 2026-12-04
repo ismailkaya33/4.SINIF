@@ -164,7 +164,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Fen/dunyaninhareketleri2.html',
  'Fen/dunyaninhareketleri3.html',
  'Fen/besinakademisi.html',
- 'Fen/unitedegerlendirme1.html'
+ 'Fen/unitedegerlendirme1.html',
+ 'Sosyal/ailetarihi.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';
