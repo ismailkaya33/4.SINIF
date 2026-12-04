@@ -52,8 +52,8 @@ try{for(const [file,id,total] of targets.filter(t=>!process.env.R1B_ONLY||t[0]==
   async function open(delay=0){await page.evaluate(({file,delay})=>{window.delay=delay;document.querySelector('iframe').src='https://ismailkaya33.github.io/4.SINIF/Matematik/'+file+'.html?test='+Date.now()},{file,delay});
     let fr;for(let n=0;n<50;n++){fr=page.frames().find(f=>f.url().includes('/4.SINIF/'));if(fr)break;await page.waitForTimeout(50);}
     await fr.waitForSelector('#answer-book');assert.equal(await fr.locator('#defter-bekleniyor').count(),0);assert(!(await fr.locator('body').innerText()).includes('Kayıtlı cevapların bekleniyor'));
-    if(delay){assert(await fr.locator('#answer-book button').isDisabled());assert(await fr.locator(file==='toplama2'?'#task-content':'#taskPanel').isVisible());}
-    await fr.waitForFunction(()=>!document.querySelector('#answer-book button').disabled);return fr;
+    if(delay){assert(await fr.locator('#answer-book [data-finish]').isDisabled());assert(await fr.locator(file==='toplama2'?'#task-content':'#taskPanel').isVisible());}
+    await fr.waitForFunction(()=>!document.querySelector('#answer-book [data-finish]').disabled);return fr;
   }
   let fr=await open(scenario==='resume'?700:0);
   if(scenario==='full'){
@@ -63,20 +63,20 @@ try{for(const [file,id,total] of targets.filter(t=>!process.env.R1B_ONLY||t[0]==
     await answer(fr,file);await next(fr,file);await answer(fr,file);
     assert.equal(await page.evaluate(()=>Object.keys(rows).length),2);
     await page.evaluate(()=>document.querySelector('iframe').src='about:blank');fr=await open();
-    assert.equal(await fr.locator('#answer-book [data-rows] p').count(),2);await answer(fr,file);await fr.locator('#answer-book button').click();
+    assert.equal(await fr.locator('#answer-book [data-rows] p').count(),2);await answer(fr,file);await fr.locator('#answer-book [data-finish]').click();
     assert.equal(await page.evaluate(()=>Object.keys(rows).length),3);
     const fin=await page.evaluate(()=>messages.filter(d=>d.type==='4d:activity-finished'));assert.equal(fin[0].correct,3);
   }else if(scenario==='wrong'){
     await answer(fr,file,true);
     if(file!=='toplama2'){assert.equal(await page.evaluate(()=>Object.keys(rows).length),0);await answer(fr,file);}
     const rows=await page.evaluate(()=>Object.values(rows));assert.equal(rows.length,1);assert.equal(rows[0].correct,file!=='toplama2');assert.equal(rows[0].firstTry,false);
-    await fr.locator('#answer-book button').click();
+    await fr.locator('#answer-book [data-finish]').click();
   }else if(scenario==='skip'){
     await fr.locator(file==='toplama2'?'#btn-skip':'#skipBtn').click();
     const rows=await page.evaluate(()=>Object.values(rows));assert.equal(rows.length,1);assert.equal(rows[0].correct,false);
-    await fr.locator('#answer-book button').click();
-  }else await fr.locator('#answer-book button').click();
-  await fr.evaluate(()=>document.querySelector('#answer-book button').dispatchEvent(new MouseEvent('click')));
+    await fr.locator('#answer-book [data-finish]').click();
+  }else await fr.locator('#answer-book [data-finish]').click();
+  await fr.evaluate(()=>document.querySelector('#answer-book [data-finish]').dispatchEvent(new MouseEvent('click')));
   const finishes=await page.evaluate(()=>messages.filter(d=>d.type==='4d:activity-finished'));assert.equal(finishes.length,1);assert.equal(finishes[0].correct+finishes[0].wrong,total);
   if(scenario==='empty'){assert.equal(finishes[0].correct,0);assert.equal(await page.evaluate(()=>Object.keys(rows).length),0);const review=await fr.locator(file==='toplama2'?'.report':'#reviewList').innerText();assert(review.includes('henüz cevaplanmadı'));}
   assert.deepEqual(errors,[]);assert(await fr.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobil yatay taşma');

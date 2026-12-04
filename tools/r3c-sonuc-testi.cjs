@@ -29,7 +29,7 @@ if(require.main===module)(async()=>{
   page.on('pageerror',e=>{errors.push(e.message);console.error(file,e.message)});await context.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('Depolama yok')}})});
   await page.route('https://r3c.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:harness}));
   await page.route('https://ismailkaya33.github.io/4.SINIF/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync('Fen/'+file+'.html')}));await page.goto('https://r3c.test/');
-  async function open(){await page.evaluate(file=>{document.querySelector('iframe').src='https://ismailkaya33.github.io/4.SINIF/Fen/'+file+'.html?x='+Date.now()},file);let fr;for(let i=0;i<50;i++){fr=page.frames().find(f=>f.url().includes('/4.SINIF/'));if(fr)break;await page.waitForTimeout(50);}await fr.waitForSelector('#answer-book');await fr.waitForFunction(()=>!document.querySelector('#answer-book button').disabled);await start(fr,file);return fr;}
+  async function open(){await page.evaluate(file=>{document.querySelector('iframe').src='https://ismailkaya33.github.io/4.SINIF/Fen/'+file+'.html?x='+Date.now()},file);let fr;for(let i=0;i<50;i++){fr=page.frames().find(f=>f.url().includes('/4.SINIF/'));if(fr)break;await page.waitForTimeout(50);}await fr.waitForSelector('#answer-book');await fr.waitForFunction(()=>!document.querySelector('#answer-book [data-finish]').disabled);await start(fr,file);return fr;}
   let fr=await open();
   if(scenario==='full'){
    for(let n=0;n<total;n++){if(process.env.R3C_TRACE)console.log(file,'Soru',n+1);await answer(fr,file);if(n<total-1)await next(fr,file);}
@@ -41,7 +41,7 @@ if(require.main===module)(async()=>{
    await answer(fr,file,true);if(file==='besinakademisi')await answer(fr,file);
    const rows=await page.evaluate(()=>Object.values(rows));assert.equal(rows.length,1);assert.equal(rows[0].correct,file==='besinakademisi');assert.equal(rows[0].firstTry,false);
    }else if(scenario==='replay'){
-   await answer(fr,file);await fr.locator('#answer-book button').click();
+   await answer(fr,file);await fr.locator('#answer-book [data-finish]').click();
    await fr.locator(file==='besinakademisi'?'#besin-restart':'#replayBtn').click();await start(fr,file);
    assert.equal(await page.evaluate(()=>Object.keys(rows).length),1);await answer(fr,file);
    assert.equal(await page.evaluate(()=>Object.keys(rows).length),2);
@@ -57,7 +57,7 @@ if(require.main===module)(async()=>{
    }
   }else if(scenario==='skip'){
 await skip(fr,file);assert.equal(await page.evaluate(()=>Object.values(rows)[0].correct),false);}
-  if(!await fr.locator('#answer-book button').isDisabled())await fr.locator('#answer-book button').click();await fr.evaluate(()=>document.querySelector('#answer-book button').dispatchEvent(new MouseEvent('click')));
+  if(!await fr.locator('#answer-book [data-finish]').isDisabled())await fr.locator('#answer-book [data-finish]').click();await fr.evaluate(()=>document.querySelector('#answer-book [data-finish]').dispatchEvent(new MouseEvent('click')));
   const finishes=await page.evaluate(()=>messages.filter(d=>d.type==='4d:activity-finished'));assert.equal(finishes.length,scenario==='replay'?2:1);assert.equal(finishes[0].correct+finishes[0].wrong,total);
   assert.deepEqual(errors,[]);assert.equal(await fr.locator('#defter-bekleniyor').count(),0);assert(await fr.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobil taşma');
   if(scenario==='resume')await page.screenshot({path:path.join(out,file+'-mobil.png'),animations:'disabled'});report.push({file,scenario,answers:await page.evaluate(()=>Object.keys(rows).length),finish:finishes[0]});console.log('TAMAM',file,scenario);await context.close();

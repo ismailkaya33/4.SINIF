@@ -47,7 +47,7 @@ if(require.main===module)(async()=>{
   await page.route('https://ismailkaya33.github.io/4.SINIF/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync('Matematik/'+file+'.html')}));await page.goto('https://r1c.test/');
   async function open(delay=0){await page.evaluate(({file,delay})=>{window.delay=delay;document.querySelector('iframe').src='https://ismailkaya33.github.io/4.SINIF/Matematik/'+file+'.html?x='+Date.now()},{file,delay});
    let fr;for(let i=0;i<50;i++){fr=page.frames().find(f=>f.url().includes('/4.SINIF/'));if(fr)break;await page.waitForTimeout(50);}
-   await fr.waitForSelector('#answer-book');assert.equal(await fr.locator('#defter-bekleniyor').count(),0);await fr.waitForFunction(()=>!document.querySelector('#answer-book button').disabled);await start(fr,file);return fr;}
+   await fr.waitForSelector('#answer-book');assert.equal(await fr.locator('#defter-bekleniyor').count(),0);await fr.waitForFunction(()=>!document.querySelector('#answer-book [data-finish]').disabled);await start(fr,file);return fr;}
   let fr=await open(scenario==='resume'?500:0);
   if(file==='sayiproblemleri'&&scenario==='full'){
    assert(await fr.evaluate(()=>tasks[2].answer==='300000'&&isCorrect(tasks[2],'300000')));
@@ -56,17 +56,17 @@ if(require.main===module)(async()=>{
   if(scenario==='full'){
    for(let n=0;n<total;n++){if(process.env.R1C_TRACE)console.log('Soru',file,n+1);await answer(fr,file);if(n<total-1)await next(fr,file);}
    const rows=await page.evaluate(()=>Object.values(rows));assert.equal(rows.length,total);assert(rows.every(a=>a.correct&&a.firstTry));
-   await fr.locator('#answer-book button').click();
+   await fr.locator('#answer-book [data-finish]').click();
   }else if(scenario==='resume'){
    await answer(fr,file);await next(fr,file);await answer(fr,file);assert.equal(await page.evaluate(()=>Object.keys(rows).length),2);
    await page.evaluate(()=>document.querySelector('iframe').src='about:blank');fr=await open();assert.equal(await fr.locator('#answer-book [data-rows] p').count(),2);
-   await answer(fr,file);await fr.locator('#answer-book button').click();assert.equal(await page.evaluate(()=>Object.keys(rows).length),3);
+   await answer(fr,file);await fr.locator('#answer-book [data-finish]').click();assert.equal(await page.evaluate(()=>Object.keys(rows).length),3);
   }else if(scenario==='wrong'){
    await answer(fr,file,true);if(file!=='oruntuler')await answer(fr,file);
-   const rows=await page.evaluate(()=>Object.values(rows));assert.equal(rows.length,1);assert.equal(rows[0].correct,file!=='oruntuler');assert.equal(rows[0].firstTry,false);await fr.locator('#answer-book button').click();
-  }else if(scenario==='skip'){await skip(fr,file);await fr.locator('#answer-book button').click();assert.equal(await page.evaluate(()=>Object.values(rows)[0].correct),false);}
-  else await fr.locator('#answer-book button').click();
-  await fr.evaluate(()=>document.querySelector('#answer-book button').dispatchEvent(new MouseEvent('click')));
+   const rows=await page.evaluate(()=>Object.values(rows));assert.equal(rows.length,1);assert.equal(rows[0].correct,file!=='oruntuler');assert.equal(rows[0].firstTry,false);await fr.locator('#answer-book [data-finish]').click();
+  }else if(scenario==='skip'){await skip(fr,file);await fr.locator('#answer-book [data-finish]').click();assert.equal(await page.evaluate(()=>Object.values(rows)[0].correct),false);}
+  else await fr.locator('#answer-book [data-finish]').click();
+  await fr.evaluate(()=>document.querySelector('#answer-book [data-finish]').dispatchEvent(new MouseEvent('click')));
   const finishes=await page.evaluate(()=>messages.filter(d=>d.type==='4d:activity-finished'));assert.equal(finishes.length,1);assert.equal(finishes[0].correct+finishes[0].wrong,total);
   assert.deepEqual(errors,[]);assert(await fr.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobil taşma');
   if(scenario==='resume')await page.screenshot({path:path.join(out,file+'-mobil.png')});report.push({file,scenario,answers:await page.evaluate(()=>Object.keys(rows).length),finish:finishes[0]});console.log('TAMAM',file,scenario);await context.close();

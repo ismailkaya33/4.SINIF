@@ -48,10 +48,10 @@ if(require.main===module)(async()=>{
   page.on('pageerror',e=>{errors.push(e.message);console.error(file,e.message)});await context.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('Depolama yok')}})});
   await page.route('https://r2c.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:harness}));
   await page.route('https://ismailkaya33.github.io/4.SINIF/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync('Turkce/'+file+'.html')}));await page.goto('https://r2c.test/');
-  async function open(){await page.evaluate(file=>{document.querySelector('iframe').src='https://ismailkaya33.github.io/4.SINIF/Turkce/'+file+'.html?x='+Date.now()},file);let fr;for(let i=0;i<50;i++){fr=page.frames().find(f=>f.url().includes('/4.SINIF/'));if(fr)break;await page.waitForTimeout(50);}await fr.waitForSelector('#answer-book');await fr.waitForFunction(()=>!document.querySelector('#answer-book button').disabled);await start(fr,file);return fr;}
+  async function open(){await page.evaluate(file=>{document.querySelector('iframe').src='https://ismailkaya33.github.io/4.SINIF/Turkce/'+file+'.html?x='+Date.now()},file);let fr;for(let i=0;i<50;i++){fr=page.frames().find(f=>f.url().includes('/4.SINIF/'));if(fr)break;await page.waitForTimeout(50);}await fr.waitForSelector('#answer-book');await fr.waitForFunction(()=>!document.querySelector('#answer-book [data-finish]').disabled);await start(fr,file);return fr;}
   let fr=await open();
   if(scenario==='replay'){
-   await answer(fr,file);await next(fr,file);await answer(fr,file);await fr.locator('#answer-book button').click();await fr.locator(file==='dilkoruyucusu'?'[onclick="App.replay()"]':'#replay').click();assert.equal(await fr.locator('#answer-book [data-rows] p').count(),2);await answer(fr,file);assert.equal(await page.evaluate(()=>Object.keys(rows).length),3);
+   await answer(fr,file);await next(fr,file);await answer(fr,file);await fr.locator('#answer-book [data-finish]').click();await fr.locator(file==='dilkoruyucusu'?'[onclick="App.replay()"]':'#replay').click();assert.equal(await fr.locator('#answer-book [data-rows] p').count(),2);await answer(fr,file);assert.equal(await page.evaluate(()=>Object.keys(rows).length),3);
   }else if(scenario==='match-retry'){
    await fr.evaluate(()=>{State.currentIndex=8;App.updateUI()});const t=await fr.evaluate(()=>State.tasks[8]);await fr.locator('#match-left [data-val="'+t.pairs[0].foreign+'"]').click();await fr.locator('#match-right [data-val="'+t.pairs[1].turkish+'"]').click();await fr.waitForTimeout(850);assert.equal(await fr.evaluate(()=>State.history[8].firstTry),false);assert.equal(await fr.evaluate(()=>State.wrongCount),1);await answer(fr,file);const row=await page.evaluate(()=>Object.values(rows)[0]);assert.equal(row.correct,true);assert.equal(row.firstTry,false);
   }else if(scenario==='pointer'){
@@ -70,7 +70,7 @@ if(require.main===module)(async()=>{
    await answer(fr,file,true);if(file!=='harfhece')await answer(fr,file);
    const rows=await page.evaluate(()=>Object.values(rows));assert.equal(rows.length,1);assert.equal(rows[0].correct,file!=='harfhece');assert.equal(rows[0].firstTry,false);
   }else if(scenario==='skip'){await skip(fr,file);assert.equal(await page.evaluate(()=>Object.values(rows)[0].correct),false);}
-  await fr.locator('#answer-book button').click();await fr.evaluate(()=>document.querySelector('#answer-book button').dispatchEvent(new MouseEvent('click')));
+  await fr.locator('#answer-book [data-finish]').click();await fr.evaluate(()=>document.querySelector('#answer-book [data-finish]').dispatchEvent(new MouseEvent('click')));
   const finishes=await page.evaluate(()=>messages.filter(d=>d.type==='4d:activity-finished'));assert.equal(finishes.length,scenario==='replay'?2:1);assert.equal(finishes[0].correct+finishes[0].wrong,total);
   assert.deepEqual(errors,[]);assert.equal(await fr.locator('#defter-bekleniyor').count(),0);assert(await fr.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobil taşma');
   if(scenario==='resume')await page.screenshot({path:path.join(out,file+'-mobil.png')});report.push({file,scenario,answers:await page.evaluate(()=>Object.keys(rows).length),finish:finishes[0]});console.log('TAMAM',file,scenario);await context.close();

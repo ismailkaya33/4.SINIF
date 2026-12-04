@@ -49,13 +49,13 @@ async function next(frame,t){
         assert.equal(await frame.locator('#defter-bekleniyor').count(),0,'açılışta tam ekran bekleme katmanı olmamalı');
         assert(!(await frame.locator('body').innerText()).includes('Kayıtlı cevapların bekleniyor'),'bekleme uyarısı gösterilmemeli');
         if(delay){
-          assert(await frame.locator('#answer-book button').isDisabled(),'kayıtlar gelmeden bitiş özeti gönderilmemeli');
+          assert(await frame.locator('#answer-book [data-finish]').isDisabled(),'kayıtlar gelmeden bitiş özeti gönderilmemeli');
           const content=frame.locator(t.id==='mat-yuvarlama'?'#number':t.id==='mat-yuvarlama2'?'#task-area':'#task-content');
           assert(await content.isVisible(),'etkinlik içeriği kayıtlar gelmeden görünmeli');
           if(t.id!=='mat-yuvarlama2')await solve(frame,t);
           assert.equal(await page.evaluate(()=>Object.keys(rows).length),0,'kayıtlar gelmeden yeni cevap eski kaydı değiştirememeli');
         }
-        await frame.waitForFunction(()=>!document.querySelector('#answer-book button').disabled);await start(frame,t);return frame;}
+        await frame.waitForFunction(()=>!document.querySelector('#answer-book [data-finish]').disabled);await start(frame,t);return frame;}
       let frame=await open(scenario==='resume'?1500:0);
       if(scenario==='full'){
         for(let n=0;n<t.total;n++){await solve(frame,t);await next(frame,t);}
@@ -63,7 +63,7 @@ async function next(frame,t){
       }else if(scenario==='wrong'){
         await solve(frame,t,true);await next(frame,t);
         if(t.id==='mat-toplama'){await frame.locator('#btn-skip').click();}
-        await frame.locator('#answer-book button').click();
+        await frame.locator('#answer-book [data-finish]').click();
         const rows=await page.evaluate(()=>Object.values(rows));assert.equal(rows.length,t.id==='mat-toplama'?2:1);assert.equal(rows[0].correct,t.id==='mat-yuvarlama2');assert.equal(rows[0].firstTry,false);
       }else if(scenario==='resume'){
         await solve(frame,t);await next(frame,t);await solve(frame,t);
@@ -74,19 +74,19 @@ async function next(frame,t){
         for(const id of firstIds)assert((await frame.locator('[data-rows]').textContent()).includes(id));
         await page.screenshot({path:path.join(out,t.id+'-resume.png')});
         assert(await frame.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobil taşma');
-        await frame.locator('#answer-book button').click();
+        await frame.locator('#answer-book [data-finish]').click();
         const fin=await page.evaluate(()=>messages.filter(d=>d.type==='4d:activity-finished'));
         assert.equal(fin.length,1);assert.equal(fin[0].correct,2);assert.equal(fin[0].wrong,t.total-2);
         await page.evaluate(()=>document.querySelector('iframe').src='about:blank');frame=await open();
-        await solve(frame,t);await frame.locator('#answer-book button').click();
+        await solve(frame,t);await frame.locator('#answer-book [data-finish]').click();
         assert.equal(await page.evaluate(()=>Object.keys(rows).length),3);
       }else{
         await page.evaluate(()=>noAck=true);await solve(frame,t);await page.waitForTimeout(5300);
         const messages=await page.evaluate(()=>messages.filter(d=>d.type==='4d:answer'));assert(messages.length>=2,'onaysız cevap yeniden gönderilmeli');
         assert.equal(new Set(messages.map(x=>x.questionId)).size,1);await page.evaluate(()=>noAck=false);await page.waitForTimeout(5100);
-        assert.equal(await page.evaluate(()=>Object.keys(rows).length),1);await frame.locator('#answer-book button').click();
+        assert.equal(await page.evaluate(()=>Object.keys(rows).length),1);await frame.locator('#answer-book [data-finish]').click();
       }
-      await frame.evaluate(()=>document.querySelector('#answer-book button').dispatchEvent(new MouseEvent('click',{bubbles:true})));
+      await frame.evaluate(()=>document.querySelector('#answer-book [data-finish]').dispatchEvent(new MouseEvent('click',{bubbles:true})));
       const finishes=await page.evaluate(()=>messages.filter(d=>d.type==='4d:activity-finished'));
       assert.equal(finishes.length,scenario==='resume'?2:1);
       for(const m of finishes){assert.equal(m.correct+m.wrong,t.total);assert(m.firstTry<=m.correct);assert(m.attemptId.length>=12);}

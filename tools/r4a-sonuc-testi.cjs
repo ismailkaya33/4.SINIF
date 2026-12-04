@@ -27,7 +27,7 @@ if(require.main===module)(async()=>{
   else if(scenario==='resume'||scenario==='replay'){
    await answer(fr);await fr.locator('#btn-next').click();await answer(fr);
    if(scenario==='resume'){await page.evaluate(()=>document.querySelector('iframe').src='about:blank');fr=await open();}
-   else{await fr.locator('#answer-book button').click();await fr.locator('#task-area button').click();}
+   else{await fr.locator('#answer-book [data-finish]').click();await fr.locator('#task-area button').click();}
    assert.equal(await fr.locator('#answer-book [data-rows] p').count(),2);await answer(fr);assert.equal(await page.evaluate(()=>Object.keys(rows).length),3);
   }else if(scenario==='wrong'){await answer(fr,true);await fr.evaluate(()=>checkMCQ('o1'));assert.equal(await page.evaluate(()=>Object.values(rows)[0].correct),false);assert.equal(await page.evaluate(()=>Object.keys(rows).length),1);}
   else if(scenario==='skip'){await fr.locator('#btn-skip').click();assert.equal(await page.evaluate(()=>Object.values(rows)[0].correct),false);}
@@ -43,8 +43,8 @@ if(require.main===module)(async()=>{
   }else if(scenario==='wrong-order'){
    await fr.evaluate(()=>{state.currentIndex=3;state.tasks[3].currentOrder=[...state.tasks[3].items].reverse();renderTask(3)});await fr.locator('[onclick="checkOrder()"]').click();assert.equal(await page.evaluate(()=>Object.values(rows)[0].correct),false);
   }
-  if(!await fr.locator('#answer-book button').isDisabled())await fr.locator('#answer-book button').click();
-  await fr.evaluate(()=>document.querySelector('#answer-book button').dispatchEvent(new MouseEvent('click')));
+  if(!await fr.locator('#answer-book [data-finish]').isDisabled())await fr.locator('#answer-book [data-finish]').click();
+  await fr.evaluate(()=>document.querySelector('#answer-book [data-finish]').dispatchEvent(new MouseEvent('click')));
   const finishes=await page.evaluate(()=>messages.filter(m=>m.type==='4d:activity-finished'));assert.equal(finishes.length,scenario==='replay'?2:1);assert.equal(finishes[0].correct+finishes[0].wrong,16);
   assert.deepEqual(errors,[]);assert(await fr.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'telefon taşması');
   fs.mkdirSync('Baski/Kontrol/R4a',{recursive:true});if(scenario==='resume')await page.screenshot({path:'Baski/Kontrol/R4a/ailetarihi-mobil.png'});

@@ -78,6 +78,12 @@ parent.postMessage({type:'4d:answer', schemaVersion:1, activityId:'tur-ikilemele
 Rapor motoru v3 bunları kendisi yapar; etkinlik `RaporMotoru.onKayitli(fn)` / `RaporMotoru.kayitli(madde)` ile
 kayıtlı maddeleri kilitler ve atlar. Örnek tam uygulama: `Fen/besinlerdegerlendirme.html` (en alttaki betik).
 
+**Alıştırma turu (2026-12-04):** etkinlik adresi `#alistirma` ile açılırsa cevap defteri ve rapor motoru portala
+hiçbir mesaj göndermez (ne `4d:ready` ne cevap ne sonuç); kayıtlı cevap gelmediği için kilit de yoktur. Düğme:
+cevap defterinde alt şerit (bitince ya da hepsi cevaplıyken), rapor motorunda karne ekranı. Aynı ortak kod cevaptan
+sonra "Devam/Sonraki" düğmesini görünür alana kaydırır. Matematikte `tools/islem-alani.js` (karalama, kaydedilmez).
+Ortak parçalar değişince: `node tools/ortak-parcalari-yay.mjs` (elle değiştirilmiş kopyaya dokunmaz, uyarır).
+
 ## 3. Etkinlik listesi tek yerde: `portal/etkinlik-kayitlari.json`
 
 (`hazirlik/kazanim-takibi-20261101` dalında)
