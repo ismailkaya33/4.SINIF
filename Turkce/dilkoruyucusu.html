@@ -470,6 +470,97 @@
  * DATA: 20 Tasks covering 40+ foreign words and their Turkish equivalents.
  * Interaction Types: mcq, tf, find_error, classify, match, boss.
  */
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
 const rawTasks = [
     // BÖLGE 1 (0-3)
     {
@@ -521,7 +612,7 @@ const rawTasks = [
     {
         id: "t5", type: "find_error", zone: 1,
         story: "Medya merkezine sızdık. Yayın metninde yabancı bir kelime virüsü gizli. Üzerine tıklayarak yok et!",
-        question: "Aşağıdaki cümlede dilimize yabancı dillerden giren kelimeyi bulup tıkla.",
+        question: "Cümlede “sunucu” yerine kullanılan sözcüğü bulup tıkla.",
         sentence: "Bugünkü programın spikeri çok heyecanlıydı.",
         correctWord: "spikeri",
         explanation: "'Spiker' yabancı kökenlidir, yerine Türkçe 'sunucu' kelimesi kullanılmalıdır."
@@ -529,7 +620,7 @@ const rawTasks = [
     {
         id: "t6", type: "find_error", zone: 1,
         story: "Bir diğer yayın metni daha! Virüsü temizlemeden yayına giremeyiz.",
-        question: "Cümledeki yabancı kökenli kelimeyi bul ve tıkla.",
+        question: "Cümlede “tasarım” yerine kullanılan sözcüğü bul ve tıkla.",
         sentence: "Odamın dizaynı herkes tarafından çok beğenildi.",
         correctWord: "dizaynı",
         explanation: "'Dizayn' İngilizce kökenlidir, Türkçe karşılığı 'tasarım'dır. 'Odamın tasarımı...' denmelidir."
@@ -571,7 +662,7 @@ const rawTasks = [
     {
         id: "t10", type: "find_error", zone: 2,
         story: "Sporcular çok gergin. Sağlık raporundaki hatayı bulmalısın.",
-        question: "Aşağıdaki cümlede yabancı kökenli kelimeyi bul ve tıkla.",
+        question: "Cümlede “gerilim” yerine kullanılan sözcüğü bul ve tıkla.",
         sentence: "Bugünkü maç öncesi stres seviyeleri çok yüksekti.",
         correctWord: "stres",
         explanation: "'Stres' kelimesinin Türkçe karşılığı 'gerilim' veya 'baskı'dır."
@@ -666,7 +757,7 @@ const rawTasks = [
         question: "Paragraftaki yabancı kelimeleri, menüden Türkçe karşılıklarını seçerek düzelt.",
         segments: [
             { type: "text", val: "Bu " },
-            { type: "select", foreign: "jenerasyon", options: ["nesil", "kuşak", "çağ", "grup"], correct: "kuşak" },
+            { type: "select", foreign: "jenerasyon", options: ["kişi", "kuşak", "çağ", "grup"], correct: "kuşak" },
             { type: "text", val: " teknolojik cihazları çok " },
             { type: "select", foreign: "aktif", options: ["hızlı", "etkili", "etkin", "canlı"], correct: "etkin" },
             { type: "text", val: " kullanıyor." }
@@ -676,7 +767,7 @@ const rawTasks = [
     {
         id: "t19", type: "boss", zone: 4,
         story: "SİSTEM ÇÖKMEK ÜZERE! Son güvenlik duvarı...",
-        question: "Cümleyi saf Türkçe haline getir.",
+        question: "Cümleyi Türkçe karşılıklarıyla düzenle.",
         segments: [
             { type: "select", foreign: "Trend", options: ["Moda", "Gözde", "Güzel"], correct: "Gözde" },
             { type: "text", val: " olan bu " },
@@ -694,9 +785,9 @@ const rawTasks = [
         story: "SON ŞİFRE! Bunu çözersen dilimiz tamamen kurtulacak!",
         question: "Cümledeki yabancı kelimelerin Türkçe karşılıklarını seçin.",
         segments: [
-            { type: "text", val: "Sorunu çözmek için liderimizin (önderimizin) " },
+            { type: "text", val: "Sorunu çözmek için liderimizin (önderimizin) “" },
             { type: "select", foreign: "okey", options: ["evet", "tamam", "olur"], correct: "tamam" },
-            { type: "text", val: " vermesini bekledik ve " },
+            { type: "text", val: "” demesini bekledik ve " },
             { type: "select", foreign: "minimum", options: ["en az", "en çok", "biraz"], correct: "en az" },
             { type: "text", val: " hata ile görevimizi bitirdik." }
         ],
@@ -739,6 +830,10 @@ function cleanWord(word) {
     return word.replace(/[.,!?]/g, "");
 }
 
+const book=createResultBook('tur-dil-koruyucusu',rawTasks.map(t=>'dil-'+t.id));
+function canAnswer(){return book.ready&&!book.finished&&!book.has('dil-'+State.tasks[State.currentIndex]?.id);}
+function restoreProgress(){if(!State.history.length)return;State.history.forEach((h,i)=>{const a=book.get('dil-'+State.tasks[i].id);if(a){h.status=a.correct?'success':'skipped';h.firstTry=a.firstTry;h.locked=true;h.savedAnswer=a.answer;}});State.score=[...book.rows.values()].reduce((n,a)=>n+(a.correct?(a.firstTry?10:5):0),0);State.skippedCount=[...book.rows.values()].filter(a=>!a.correct).length;const i=State.tasks.findIndex(t=>!book.has('dil-'+t.id));if(i<0)return App.showReport();State.currentIndex=i;App.updateUI();}
+book.configure(restoreProgress,()=>App.showReport());
 /** APP LOGIC */
 const App = {
     init: function() {
@@ -777,7 +872,7 @@ const App = {
         document.getElementById("game-controls").classList.remove("hidden");
         document.getElementById("game-header").style.display = "block";
 
-        this.updateUI();
+        this.matchState={left:null,right:null};restoreProgress();
     },
 
     updateUI: function() {
@@ -823,6 +918,8 @@ const App = {
 
         btnCheck.classList.add('hidden'); // hidden by default unless needed
 
+        const saved=book.get('dil-'+task.id);
+        if(saved){container.innerHTML=html;const p=document.createElement('p');p.textContent=(saved.correct?'✓ Doğru':'✗ Yanlış')+' · '+saved.answer+' · Kayıtlı cevap değiştirilemez.';container.append(p);return;}
         if (task.type === 'mcq') {
             html += `<div class="options-grid">`;
             task.options.forEach(opt => {
@@ -940,6 +1037,7 @@ const App = {
     },
 
     selectMCQ: function(id) {
+        if(!canAnswer())return;
         let history = State.history[State.currentIndex];
         if(history.locked) return;
         history.answer = id;
@@ -947,6 +1045,7 @@ const App = {
     },
 
     selectWord: function(idx) {
+        if(!canAnswer())return;
         let history = State.history[State.currentIndex];
         if(history.locked) return;
         history.answer = idx;
@@ -954,6 +1053,7 @@ const App = {
     },
 
     toggleClassify: function(id) {
+        if(!canAnswer())return;
         let history = State.history[State.currentIndex];
         if(history.locked) return;
         let idx = history.answer.indexOf(id);
@@ -964,6 +1064,7 @@ const App = {
 
     matchState: { left: null, right: null },
     selectMatch: function(side, val) {
+        if(!canAnswer())return;
         let task = State.tasks[State.currentIndex];
         let history = State.history[State.currentIndex];
         if(history.locked) return;
@@ -982,6 +1083,7 @@ const App = {
 
         // Check if both selected
         if(this.matchState.left && this.matchState.right) {
+            if(history.answer.some(a=>a.f===this.matchState.left||a.t===this.matchState.right)){this.matchState={left:null,right:null};return;}
             let isCorrect = task.pairs.some(p => p.foreign === this.matchState.left && p.turkish === this.matchState.right);
             if(isCorrect) {
                 history.answer.push({f: this.matchState.left, t: this.matchState.right});
@@ -1006,17 +1108,18 @@ const App = {
     },
 
     selectBoss: function(index, val) {
+        if(!canAnswer())return;
         let history = State.history[State.currentIndex];
         if(history.locked) return;
         history.answer[index] = val;
     },
 
     checkAnswer: function() {
+        if(!canAnswer())return;
         const task = State.tasks[State.currentIndex];
         const history = State.history[State.currentIndex];
         if(history.locked) return;
 
-        history.attempts++;
         let isCorrect = false;
         let feedbackMsg = "";
 
@@ -1036,7 +1139,7 @@ const App = {
             if(history.answer === null) return;
             let clickedWord = cleanWord(task.words[history.answer]);
             isCorrect = clickedWord.toLowerCase() === task.correctWord.toLowerCase();
-            feedbackMsg = isCorrect ? task.explanation : `'${clickedWord}' Türkçe kökenlidir veya cümlenin normal bir ögesidir. Yabancı kelimeyi aramaya devam et!`;
+            feedbackMsg = isCorrect ? task.explanation : `'${clickedWord}' bu soruda aranan karşılık değildir. Yönergedeki anlamı düşün.`;
         }
         else if (task.type === 'classify') {
             let correctIds = task.items.filter(i => i.isTurkish).map(i => i.id);
@@ -1065,14 +1168,19 @@ const App = {
         if (isCorrect) {
             this.handleCorrect(feedbackMsg);
         } else {
-            history.firstTry = false;
-            State.wrongCount++;
-            this.handleWrong(feedbackMsg);
-            this.renderTask(); // to show wrong highlights if implemented
+            this.renderTask();
+            this.handleWrong('Seçimin uygun değil. Sorudaki ipucunu yeniden düşün.'); // to show wrong highlights if implemented
         }
     },
 
     handleCorrect: function(msg) {
+        if(!canAnswer())return;
+        const t=State.tasks[State.currentIndex],h=State.history[State.currentIndex];let text='Görev tamamlandı';
+        if(t.type==='mcq')text=t.options.find(o=>o.id===h.answer)?.text||'';
+        else if(t.type==='tf')text=h.answer==='t'?'Doğru':'Yanlış';
+        else if(t.type==='find_error')text=t.words[h.answer];
+        else if(t.type==='boss')text=t.segments.filter(seg=>seg.type==='select').map(seg=>seg.correct).join(' / ');
+        book.save('dil-'+t.id,true,h.firstTry,text);
         const history = State.history[State.currentIndex];
         history.locked = true;
         
@@ -1090,11 +1198,13 @@ const App = {
     },
 
     handleWrong: function(msg) {
+        if(!canAnswer())return;State.history[State.currentIndex].firstTry=false;State.history[State.currentIndex].attempts++;State.wrongCount++;
         this.showFeedback(false, "SİSTEM UYARISI: " + msg);
     },
 
     showFeedback: function(isSuccess, text, isInfo=false, noAnim=false) {
         const fb = document.getElementById("feedback-box");
+        if(!fb)return;
         fb.style.display = "block";
         fb.className = isSuccess ? "success" : (isInfo ? "" : "error");
         if(isInfo) {
@@ -1108,8 +1218,10 @@ const App = {
     },
 
     skipTask: function() {
+        if(!canAnswer())return;
+        book.save('dil-'+State.tasks[State.currentIndex].id,false,false,'Geçildi');State.history[State.currentIndex].locked=true;
         const history = State.history[State.currentIndex];
-        if(!history.locked) {
+        {
             if(history.status !== 'skipped') {
                 history.status = 'skipped';
                 history.firstTry = false;
@@ -1120,6 +1232,7 @@ const App = {
     },
 
     nextTask: function() {
+        if(!book.ready||!book.has('dil-'+State.tasks[State.currentIndex].id))return;this.matchState={left:null,right:null};
         if(State.currentIndex < State.tasks.length - 1) {
             State.currentIndex++;
             this.updateUI();
@@ -1129,6 +1242,7 @@ const App = {
     },
 
     prevTask: function() {
+        this.matchState={left:null,right:null};
         if(State.currentIndex > 0) {
             State.currentIndex--;
             this.updateUI();
@@ -1136,6 +1250,7 @@ const App = {
     },
 
     showReport: function() {
+        if(!book.ready)return;book.end();document.getElementById('report-screen').style.display='block';
         document.getElementById("content-area").classList.add("hidden");
         document.getElementById("game-controls").classList.add("hidden");
         document.getElementById("game-header").style.display = "none";
@@ -1172,7 +1287,7 @@ const App = {
         });
 
         if(!hasIssues) {
-            list.innerHTML = "<div style='color:var(--accent-green); text-align:center;'>Harika ajan! Hiçbir dosyada hata yapmadın.</div>";
+            list.innerHTML = "<div style='color:var(--accent-green); text-align:center;'>Kaydedilen cevaplarını alttaki karneden görebilirsin.</div>";
         }
     },
 
@@ -1186,7 +1301,7 @@ const App = {
     },
 
     replay: function() {
-        this.init();
+        book.restart();this.init();
     }
 };
 

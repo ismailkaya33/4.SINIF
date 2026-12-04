@@ -188,6 +188,99 @@
 </div>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
+    let book, initializing=true, currentSiraGroup=null, currentHarfWord=null;
+    const attempted=new Set();
     let score = 0;
     let aktifSekme = 'hece';
     
@@ -208,7 +301,7 @@
     function playCorrect() { playTone(600, 'sine', 0.1); setTimeout(() => playTone(800, 'sine', 0.15), 100); }
     function playWrong() { playTone(200, 'sawtooth', 0.3); }
 
-    function addScore(n) { score += n; if(score < 0) score = 0; document.getElementById('score').textContent = score; }
+    function addScore() { score=(book?.summary().correct||0)*10;document.getElementById('score').textContent=score; }
     function showTab(id, btn) {
         document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
         document.getElementById(id).classList.add('active');
@@ -222,6 +315,7 @@
     let baslangicX = 0, baslangicY = 0;
 
     function dragBasla(e) {
+        if(!canTask(aktifSekme==='siralama'?'sira':'harf'))return;
         if(audioCtx.state === 'suspended') audioCtx.resume(); 
         aktifKart = e.target;
         let rect = aktifKart.getBoundingClientRect();
@@ -292,9 +386,9 @@
         { word: "HANIMELİ", correct: "HA-NI-ME-Lİ" }, { word: "İLKÖĞRETİM", correct: "İL-KÖĞ-RE-TİM" },
         { word: "ASLANAĞZI", correct: "AS-LA-NAĞ-ZI" }, { word: "BAŞÖĞRETMEN", correct: "BA-ŞÖĞ-RET-MEN" },
         { word: "KIZKALESİ", correct: "KIZ-KA-LE-Sİ" }, { word: "BİLGİSAYAR", correct: "BİL-Gİ-SA-YAR" },
-        { word: "MIKNATIS", correct: "MIK-NA-TIS" }, { word: "YERKABUĞU", correct: "YER-KA-BU-ĞU" },
+        { word: "MIKNATIS", correct: "MIK-NA-TIS" }, { word: "KAPLUMBAĞA", correct: "KAP-LUM-BA-ĞA" },
         { word: "MEZİTLİ", correct: "ME-ZİT-Lİ" }, { word: "TANTUNİ", correct: "TAN-TU-Nİ" },
-        { word: "SÜRPRİZ", correct: "SÜR-PRİZ" }, { word: "SPOR", correct: "SPOR" },
+        { word: "SÜRPRİZ", correct: "SÜRP-RİZ" }, { word: "SPOR", correct: "SPOR" },
         { word: "KONTROL", correct: "KONT-ROL" }, { word: "TREN", correct: "TREN" },
         { word: "KIRKİKİNDİ", correct: "KIR-Kİ-KİN-Dİ" }, { word: "SEMİZOTU", correct: "SE-Mİ-ZO-TU" },
         { word: "AYAKKABI", correct: "A-YAK-KA-BI" }, { word: "DENİZALTI", correct: "DE-Nİ-ZAL-TI" },
@@ -306,7 +400,7 @@
         { word: "MERSİN", correct: "MER-SİN" }, { word: "TARSUS", correct: "TAR-SUS" },
         { word: "TOROSLAR", correct: "TO-ROS-LAR" }, { word: "ÇUKUROVA", correct: "ÇU-KU-RO-VA" },
         { word: "AKDENİZ", correct: "AK-DE-NİZ" }, { word: "NARENCİYE", correct: "NA-REN-Cİ-YE" },
-        { word: "LİMON", correct: "Lİ-MON" }, { word: "ELEKTRİK", correct: "E-LEK-TRİK" },
+        { word: "LİMON", correct: "Lİ-MON" }, { word: "ELEKTRİK", correct: "E-LEKT-RİK" },
         { word: "TRAKTÖR", correct: "TRAK-TÖR" }, { word: "SANTRAL", correct: "SANT-RAL" },
         { word: "LABORATUVAR", correct: "LA-BO-RA-TU-VAR" }, { word: "KÜTÜPHANE", correct: "KÜ-TÜP-HA-NE" },
         { word: "İZCİLİK", correct: "İZ-Cİ-LİK" }, { word: "YAYINEVİ", correct: "YA-YI-NE-Vİ" },
@@ -316,13 +410,12 @@
     let aktifHeceListesi = [];
     let currentHece = null;
 
-    function siradakiHeceKelimesi() {
-        if (aktifHeceListesi.length === 0) aktifHeceListesi = [...heceHavuzu].sort(() => Math.random() - 0.5);
-        return aktifHeceListesi.pop();
-    }
+    function siradakiHeceKelimesi(){return pick(heceHavuzu,w=>qid('hece',w.word));}
 
     function yeniHece() {
+        if(!initializing&&!book.ready)return;skipCurrent('hece');
         currentHece = siradakiHeceKelimesi();
+        if(!currentHece)return sectionDone('hece');
         const board = document.getElementById('heceBoard');
         board.innerHTML = '';
         document.getElementById('hece-msg').innerHTML = '';
@@ -338,6 +431,7 @@
                 let dash = document.createElement('div');
                 dash.className = 'dash-zone';
                 dash.onclick = function() { 
+                    if(!canTask('hece'))return;
                     if(audioCtx.state === 'suspended') audioCtx.resume();
                     this.classList.toggle('active'); 
                 };
@@ -347,6 +441,7 @@
     }
 
     function kontrolEtHece() {
+        if(!canTask('hece'))return;
         const board = document.getElementById('heceBoard');
         let userResult = "";
         board.childNodes.forEach(node => {
@@ -358,10 +453,10 @@
         if(userResult === currentHece.correct) {
             msg.innerHTML = `✅ Harika! Doğru heceledin. <button class="action green" style="padding:8px 15px; font-size:15px;" onclick="yeniHece()">Sonraki ➡️</button>`; 
             msg.style.color = "var(--green)";
-            addScore(10); playCorrect();
+            book.save(taskId('hece'),true,true,userResult);addScore(10); playCorrect();
         } else {
             msg.innerHTML = `❌ Hatalı. Doğrusu: <b>${currentHece.correct}</b>`; msg.style.color = "var(--red)";
-            addScore(-3); playWrong();
+            book.save(taskId('hece'),false,false,userResult);msg.innerHTML+=' <button class="action green" onclick="yeniHece()">Sonraki ➡️</button>';addScore(-3); playWrong();
         }
     }
 
@@ -379,13 +474,11 @@
     let aktifSiraListesi = [];
     let siraMevcutCevap = [];
 
-    function siradakiSiraGrubu() {
-        if (aktifSiraListesi.length === 0) aktifSiraListesi = [...siralamaGruplari].sort(() => Math.random() - 0.5);
-        return aktifSiraListesi.pop();
-    }
+    function siradakiSiraGrubu(){return pick(siralamaGruplari,g=>qid('sira',[...g].sort().join('|')));}
 
     function yeniSira() {
-        siraMevcutCevap = siradakiSiraGrubu().sort(new Intl.Collator("tr-TR").compare);
+        if(!initializing&&!book.ready)return;skipCurrent('sira');currentSiraGroup=siradakiSiraGrubu();if(!currentSiraGroup)return sectionDone('sira');
+        siraMevcutCevap = [...currentSiraGroup].sort(new Intl.Collator("tr-TR").compare);
         let karisik = [...siraMevcutCevap].sort(() => Math.random() - 0.5);
         
         let leftBank = document.getElementById('sira-bank-left');
@@ -420,6 +513,7 @@
     }
 
     function siraGeriAl(el) {
+        if(!canTask('sira'))return;
         if(audioCtx.state === 'suspended') audioCtx.resume();
         let kelime = el.innerText;
         let kart = document.createElement('div');
@@ -440,6 +534,7 @@
     }
 
     function handleSiraDrop(el) {
+        if(!canTask('sira'))return false;
         let slot = el.closest('.sira-slot');
         if (!slot) return false;
 
@@ -452,6 +547,7 @@
     }
 
     function kontrolEtSira() {
+        if(!canTask('sira'))return;
         let slots = document.querySelectorAll('.sira-slot');
         let hataYok = true;
         let msg = document.getElementById('sira-msg');
@@ -468,15 +564,15 @@
         if(hataYok) {
             msg.innerHTML = `✅ Kusursuz! <button class="action green" style="padding:8px 15px; font-size:15px;" onclick="yeniSira()">Sonraki ➡️</button>`; 
             msg.style.color = "var(--green)";
-            addScore(15); playCorrect();
+            book.save(taskId('sira'),true,!attempted.has(taskId('sira')),siraMevcutCevap.join(' / '));addScore(15); playCorrect();
         } else {
             msg.innerHTML = "❌ Sıralamada hata var."; msg.style.color = "var(--red)";
-            addScore(-3); playWrong();
+            attempted.add(taskId('sira'));addScore(-3); playWrong();
         }
     }
 
     // --- SEKME 3: HARF AYRIMI ---
-    const harfKelimeleri = ["İLKÖĞRETİM", "KIZKALESİ", "ÖĞRETMEN", "YERKABUĞU", "MÜFREDAT", "AKDENİZ", "ÇUKUROVA", "BİLGİSAYAR", "PUSULA", "MIKNATIS", "ELEKTRİK"];
+    const harfKelimeleri = ["İLKÖĞRETİM", "KIZKALESİ", "ÖĞRETMEN", "KAPLUMBAĞA", "MÜFREDAT", "AKDENİZ", "ÇUKUROVA", "BİLGİSAYAR", "PUSULA", "MIKNATIS", "ELEKTRİK"];
     let aktifHarfKelimeleri = [];
     const kalinUnluler = ["A", "I", "O", "U"];
     const inceUnluler = ["E", "İ", "Ö", "Ü"];
@@ -487,13 +583,11 @@
         return "unsuz";
     }
 
-    function siradakiHarfKelimesi() {
-        if(aktifHarfKelimeleri.length === 0) aktifHarfKelimeleri = [...harfKelimeleri].sort(() => Math.random() - 0.5);
-        return aktifHarfKelimeleri.pop();
-    }
+    function siradakiHarfKelimesi(){return pick(harfKelimeleri,w=>qid('harf',w));}
 
     function yeniHarfSorusu() {
-        let word = siradakiHarfKelimesi();
+        if(!initializing&&!book.ready)return;skipCurrent('harf');currentHarfWord=siradakiHarfKelimesi();if(!currentHarfWord)return sectionDone('harf');
+        let word = currentHarfWord;
         let bank = document.getElementById('harf-bank');
         bank.innerHTML = '';
         document.getElementById('bin-kalin').innerHTML = '';
@@ -520,6 +614,7 @@
     }
 
     function handleHarfDrop(el) {
+        if(!canTask('harf'))return false;
         let bin = el.closest('.bin');
         if (!bin) return false;
 
@@ -534,17 +629,27 @@
             
             if(document.getElementById('harf-bank').children.length === 0) {
                 msg.innerHTML = `🎉 HARİKA! <button class="action green" style="padding:8px 15px; font-size:15px;" onclick="yeniHarfSorusu()">Sonraki ➡️</button>`;
-                addScore(10);
+                book.save(taskId('harf'),true,!attempted.has(taskId('harf')),currentHarfWord);addScore(10);
             }
             return true;
         } else {
             msg.innerHTML = "❌ Yanlış sepet!"; msg.style.color = "var(--red)";
-            addScore(-1); playWrong();
+            attempted.add(taskId('harf'));addScore(-1); playWrong();
             return false;
         }
     }
 
-    yeniHece(); yeniSira(); yeniHarfSorusu();
+    function qid(type,value){let h=2166136261;for(const c of value)h=Math.imul(h^c.codePointAt(0),16777619);return type+'-'+(h>>>0).toString(16);}
+    function pick(bank,id){const list=bank.filter(x=>!book.has(id(x)));return list.length?list[Math.floor(Math.random()*list.length)]:null;}
+    function taskId(type){const value=type==='hece'?currentHece?.word:type==='sira'?(currentSiraGroup?[...currentSiraGroup].sort().join('|'):null):currentHarfWord;return value?qid(type,value):null;}
+    function canTask(type){const id=taskId(type);return book.ready&&!book.finished&&id&&!book.has(id);}
+    function skipCurrent(type){if(!initializing&&canTask(type))book.save(taskId(type),false,false,'Geçildi');}
+    function sectionDone(type){const ids={hece:['heceBoard','hece-msg'],sira:['sira-slots','sira-msg'],harf:['harf-bank','harf-msg']}[type];document.getElementById(ids[0]).replaceChildren();document.getElementById(ids[1]).textContent='Bu bölümdeki bütün görevler kaydedildi.';if(book.summary().blank===0)finishGame();}
+    function restoreProgress(){initializing=true;currentHece=null;currentSiraGroup=null;currentHarfWord=null;aktifKart=null;yeniHece();yeniSira();yeniHarfSorusu();initializing=false;addScore();}
+    function finishGame(){if(!book.ready)return;const stats=book.end()||book.summary();document.querySelectorAll('.panel,.tabs').forEach(el=>el.style.display='none');let report=document.getElementById('harf-report');if(!report){report=document.createElement('article');report.id='harf-report';report.className='panel active';document.querySelector('.app').append(report);}report.style.display='block';report.textContent='Karnem: '+stats.correct+' doğru · '+(stats.answered-stats.correct)+' yanlış · '+stats.blank+' boş';}
+    const ids=[...heceHavuzu.map(w=>qid('hece',w.word)),...siralamaGruplari.map(g=>qid('sira',[...g].sort().join('|'))),...harfKelimeleri.map(w=>qid('harf',w))];
+    book=createResultBook('tur-harf-hece',ids);book.configure(restoreProgress,finishGame);
+    yeniHece(); yeniSira(); yeniHarfSorusu();initializing=false;
 </script>
 </body>
 </html>

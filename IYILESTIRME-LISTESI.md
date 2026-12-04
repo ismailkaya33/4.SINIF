@@ -7,6 +7,10 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- **4 Aralık R2c yayın paketi:** Dil Muhafızları, Yazım Laboratuvarı, Harf–Hece (20/16/64). Portal `1ad6ee0`; 19 senaryo, üç gerçek portal HTML'iyle kayıt/geri yükleme, 71 açılış ve bütün portal testleri geçti. Toplam 20 dönüşüm, kalan 22; Türkçe'de 4 kaldı. Güncel yayın kanıtları devir notunun başında.
+
+- [ ] T17. Dil Muhafızları, Yazım Laboratuvarı ve Harf–Hece: ikişer cevap → kapat/aç → cevaplar kilitli ve korunmuş olmalı → yeni bir cevap → erken bitir. Toplamlar 20/16/64; karnede önceki cevaplar sayılmalı ve sonuç Google tablosuna yazılmalı. Harf–Hece'de yanlış hece çözümü gösterilince o cevap değişmemeli; sıralama/harf ayrımında yanlış sonrası doğru ikinci şans sayılmalı. Dil Muhafızları'nda yanlış eşleştirme ardından doğru ilk denemede doğru sayılmamalı. Gerçek öğrenci denemesi öğretmende.
+
 - **4 Aralık R2b yayında:** main `af2ca5c` / portal `9938fa7`; iki aktarım, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi, kodsuz cevaplama ve erken bitirme geçti. T16 gerçek öğrenci denemesi açık. 17 dönüşüm yayında, 25 aday kaldı.
 
 - **4 Aralık güncel:** R2b Gerçek/Mecaz/Terim 1–2 ve Yazım Ustası (18/20/120) yayın paketi. Portal `9938fa7`; 18 senaryo, üç kayıt/geri yükleme ve 68 açılış geçti; bütün portal testleri başarılı. 17/42 dönüşüm, kalan 25 aday. Türkçe'de 7 kaldı. Son durum devir notunun başındadır.

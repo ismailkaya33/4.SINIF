@@ -16,8 +16,99 @@
 </div>
 <script>
 'use strict';
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
 const tasks=[
-{id:'t01',stage:0,type:'choice',title:'Tabela Dedektifi',instruction:'Cümlenin başındaki kelimeyi doğru biçimde seç.',text:'___roşür, okulun girişindeki panoda öğrencileri bekliyordu.',options:['Broşür','broşür','BROŞÜR','bROŞÜR'],answer:0,why:'Cümleler büyük harfle başlar.',hint:'Boşluk cümlenin en başında.'},
+{id:'t01',stage:0,type:'choice',title:'Tabela Dedektifi',instruction:'Cümlenin başındaki kelimeyi doğru biçimde seç.',text:'___, okulun girişindeki panoda öğrencileri bekliyordu.',options:['Broşür','broşür','BROŞÜR','bROŞÜR'],answer:0,why:'Cümleler büyük harfle başlar.',hint:'Boşluk cümlenin en başında.'},
 {id:'t02',stage:0,type:'choice',title:'Nokta İzi',instruction:'Cümlenin sonuna uygun işareti seç.',text:'Kütüphaneden üç kitap aldım___',options:['.','?','!','…'],answer:0,why:'Bilgi veren tamamlanmış cümlenin sonunda nokta kullanılır.',hint:'Cümle soru sormuyor ve güçlü bir duygu bildirmiyor.'},
 {id:'t03',stage:0,type:'choice',title:'Soru Kapısı',instruction:'Cümleyi uygun noktalama işaretiyle tamamla.',text:'Bugün bizimle parka gelecek misin___',options:['.','?','!','…'],answer:1,why:'Soru cümlesinin sonunda soru işareti kullanılır.',hint:'Cümle bir şey soruyor.'},
 {id:'t04',stage:0,type:'choice',title:'Duygu Alarmı',instruction:'Güçlü duyguyu uygun işaretle tamamla.',text:'Eyvah, defterimi evde unutmuşum___',options:['.','?','!','…'],answer:2,why:'Sevinç, korku, şaşkınlık gibi güçlü duygular ünlem işaretiyle gösterilebilir.',hint:'“Eyvah” güçlü bir duygu bildiriyor.'},
@@ -27,11 +118,11 @@ const tasks=[
 {id:'t08',stage:1,type:'match',title:'Tırnak Dedektifi',instruction:'İşareti kullanım açıklamasıyla eşleştir.',pairs:[['“ ”','Başkasının sözünü olduğu gibi aktarmada kullanılabilir.'],['( )','Cümle içinde ek bilgi vermek için kullanılabilir.'],['/','Alternatif veya iki seçenek arasındaki ilişkiyi gösterebilir.'],['’','Özel adlara gelen bazı ekleri ayırır.']],why:'Her işaretin cümlede farklı bir görevi vardır.',hint:'“Söz”, “ek bilgi”, “alternatif”, “özel ad + ek” ipuçlarını ayır.'},
 {id:'t09',stage:2,type:'choice',title:'Kesme İşareti Sokağı',instruction:'Özel ada gelen eki doğru yazılmış biçimde seç.',text:'Yarın ___ gideceğiz.',options:["Ankara'ya",'Ankaraya','Ankara ya','ankara’ya'],answer:0,why:'Özel ada gelen çekim eki kesme işaretiyle ayrılır.',hint:'“Ankara” özel addır; eki ayır.'},
 {id:'t10',stage:2,type:'choice',title:'Parantez Odası',instruction:'Cümle içindeki ek bilgiyi doğru biçimde göster.',text:'Atatürk ___1881-1938___ Türk milletinin lideridir.',options:['(  )','[  ]','—  —','“  ”'],answer:0,why:'Cümle içinde açıklama veya ek bilgi vermek için yay ayraç kullanılabilir.',hint:'Buradaki tarih, cümleye ek bilgi veriyor.'},
-{id:'t11',stage:2,type:'choice',title:'Eğik Çizgi Tabelası',instruction:'İki seçenek arasındaki ilişkiyi uygun işaretle göster.',text:'Lütfen veli___öğrenci görüşme formunu doldurunuz.',options:['/','-','…',':'],answer:0,why:'Eğik çizgi bazı kullanımlarda iki kavram arasındaki seçenek/ilişkiyi gösterebilir.',hint:'İki taraf “veli” ve “öğrenci”; aralarında ilişki kuruluyor.'},
+{id:'t11',stage:2,type:'choice',title:'Eğik Çizgi Tabelası',instruction:'Bir bölü iki kesrini yazmak için uygun işareti seç.',text:'1___2 (bir bölü iki)',options:['/','-','…',':'],answer:0,why:'Eğik çizgi, kesirlerde pay ile paydayı ayırabilir.',hint:'Pay ile paydayı ayıran işareti düşün.'},
 {id:'t12',stage:2,type:'choice',title:'Kısa Çizgi Köprüsü',instruction:'İlişki bildiren iki sözcüğü doğru biçimde birleştir.',text:'Bu kitap Türkçe___İngilizce sözlüktür.',options:['-','—','/','…'],answer:0,why:'Kısa çizgi, bazı birleşik kullanımlarda iki sözcük arasındaki ilişkiyi gösterebilir.',hint:'Burada iki dil adı arasında ilişki kuruluyor.'},
 {id:'t13',stage:3,type:'sort',title:'Konuşma Çizgisi Sırası',instruction:'Konuşmayı anlamlı ve doğru noktalama düzenine getir. Başlangıç sırası özellikle karışıktır.',items:['— Yarın geziye geliyor musun?','Ayşe sordu:','— Evet, geleceğim.','Mert cevap verdi:'],answer:[1,0,3,2],why:'Konuşmayı tanıtan ifade ile konuşma çizgisiyle verilen söz doğru sırada kurulmalıdır.',hint:'Önce konuşanı tanıtan ifade, sonra konuşma çizgisiyle onun sözü gelir.'},
 {id:'t14',stage:3,type:'classify',title:'Editör Kontrolü',instruction:'Kartları “Doğru” veya “Düzelt” kutusuna yerleştir.',cards:[["İstanbul'a yarın gideceğiz.",'Doğru'],['bugün Ayşe kitap okudu.','Düzelt'],['Mars, bir gezegendir.','Doğru'],["ankara'ya uçakla gittik.",'Düzelt']],why:'Cümle başlangıçları ve özel adlar uygun yerde büyük harfle başlamalıdır.',hint:'Önce cümlenin ilk harfine, sonra özel adlara bak.'},
-{id:'t15',stage:3,type:'build',title:'Cümle Mimarı',instruction:'Cümleyi verilen parçaları doğru biçimde yapılandırarak tamamla. Tek bir cümleyi ezberden yazmak yerine her bölümün doğru biçimini seç.',parts:[{label:'Kişi adı',options:['Ali','ali'],answer:0},{label:'Aktarma ifadesinin sonu',options:['dedi:','dedi,','dedi'],answer:0},{label:'Aktarılan sözün başlangıcı',options:['Yarın','yarın'],answer:0},{label:'Özel ad + ek',options:["Ankara'ya",'Ankaraya','ankara’ya'],answer:0}],preview:['Ali','dedi:','Yarın',"Ankara'ya"],why:'Cümle başı ve kişi adı büyük yazılır; aktarılan sözden önce iki nokta kullanılabilir; yeni cümle büyük harfle başlar ve özel ada gelen ek kesmeyle ayrılır.',hint:'Cümleyi dört parçaya ayır: kişi adı → aktarma → yeni cümle → özel ad + ek.'},
+{id:'t15',stage:3,type:'build',title:'Cümle Mimarı',instruction:'Cümleyi verilen parçaları doğru biçimde yapılandırarak tamamla. Tek bir cümleyi ezberden yazmak yerine her bölümün doğru biçimini seç.',parts:[{label:'Kişi adı',options:['Ali','ali'],answer:0},{label:'Aktarma ifadesinin sonu',options:['dedi:','dedi,','dedi'],answer:0},{label:'Aktarılan sözün başlangıcı',options:['“Yarın','“yarın'],answer:0},{label:'Özel ad + ek',options:["Ankara'ya",'Ankaraya','ankara’ya'],answer:0},{label:'Aktarılan sözün sonu',options:['gideceğim.”','gideceğim','gideceğim?”'],answer:0}],preview:['Ali','dedi:','Yarın',"Ankara'ya"],why:'Cümle başı ve kişi adı büyük yazılır; aktarılan sözden önce iki nokta kullanılabilir; yeni cümle büyük harfle başlar ve özel ada gelen ek kesmeyle ayrılır.',hint:'Kişi adı, aktarma, tırnak, özel adın eki ve cümlenin sonunu kontrol et.'},
 {id:'t16',stage:3,type:'boss',title:'Son Baskı — Haber Masası',instruction:'Editör olarak dört cümleyi düzelt. Her satır için doğru biçimi seçtiğinde baskı tamamlanır.',rows:[
 {bad:'bugün okulda şu kitapları okuduk: Çalıkuşu ve Sefiller.',options:['Bugün okulda şu kitapları okuduk: Çalıkuşu ve Sefiller.','Bugün okulda şu kitapları okuduk, Çalıkuşu ve Sefiller.','bugün okulda şu kitapları okuduk: çalıkuşu ve Sefiller.'],answer:0},
 {bad:'Öğretmen sordu: “hazır mısınız?”',options:['Öğretmen sordu: “Hazır mısınız?”','öğretmen sordu, “Hazır mısınız?”','Öğretmen sordu “hazır mısınız?”'],answer:0},
@@ -41,6 +132,10 @@ const tasks=[
 
 const state={index:0,score:0,energy:100,wrong:0,hints:0,started:Date.now(),results:{},drafts:{}};
 for(const t of tasks)state.results[t.id]={status:'pending',answer:null,attempts:0,firstTry:null,hintUsed:false,lastResult:null};
+const book=createResultBook('tur-noktalama-isaretleri',tasks.map(t=>'nokta-'+t.id));
+function canAnswer(){return book.ready&&!book.finished&&!book.has('nokta-'+current()?.id);}
+function restoreProgress(){for(const t of tasks){const a=book.get('nokta-'+t.id);if(a){Object.assign(result(t),{status:a.correct?'success':'skipped',firstTry:a.firstTry,savedAnswer:a.answer});}}state.score=[...book.rows.values()].reduce((n,a)=>n+(a.correct?(a.firstTry?10:7):0),0);const i=tasks.findIndex(t=>!book.has('nokta-'+t.id));if(i<0)return renderReport();state.index=i;render();}
+book.configure(restoreProgress,renderReport);
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function current(){return tasks[state.index]}
@@ -57,13 +152,13 @@ function updateHeader(){
  document.querySelectorAll('.stage').forEach((el,i)=>{el.classList.toggle('active',i===current()?.stage);el.classList.toggle('done',tasks.filter(t=>t.stage===i).every(t=>result(t).status!=='pending'));});
 }
 function shell(t){const r=result(t);return `<section class="card" id="card"><div class="badge">AŞAMA ${t.stage+1} • ${esc(stageName(t.stage))}</div><h1>${esc(t.title)}</h1><p class="instruction">${esc(t.instruction)}</p>${t.text?`<div class="story">${esc(t.text)}</div>`:''}<div id="work"></div><div id="feedback"></div><div class="controls"><button class="btn secondary" id="hint">💡 İpucu</button><span class="spacer"></span><button class="btn secondary ${state.index===0?'disabled':''}" id="prev" ${state.index===0?'disabled':''}>⬅️ Önceki Soru</button><button class="btn secondary ${r.status==='pending'?'disabled':''}" id="next" ${r.status==='pending'?'disabled':''}>➡️ Sonraki Soru</button><button class="btn warn" id="skip" ${r.status!=='pending'?'disabled':''}>⏭️ Soruyu Geç</button></div></section>`}
-function render(){if(state.index>=tasks.length){renderReport();return}const t=current();app.innerHTML=shell(t);updateHeader();document.getElementById('hint').onclick=hint;document.getElementById('prev').onclick=()=>go(state.index-1);document.getElementById('next').onclick=()=>go(state.index+1);document.getElementById('skip').onclick=skip;const w=document.getElementById('work');if(t.type==='choice')choice(w,t);if(t.type==='match')match(w,t);if(t.type==='sort')sort(w,t);if(t.type==='classify')classify(w,t);if(t.type==='build')build(w,t);if(t.type==='boss')boss(w,t);restoreFeedback(t)}
+function render(){if(state.index>=tasks.length){renderReport();return}const t=current();app.innerHTML=shell(t);updateHeader();document.getElementById('hint').onclick=hint;document.getElementById('prev').onclick=()=>go(state.index-1);document.getElementById('next').onclick=()=>go(state.index+1);document.getElementById('skip').onclick=skip;const w=document.getElementById('work');const a=book.get('nokta-'+t.id);if(a){const p=document.createElement('p');p.textContent=(a.correct?'✓ Doğru':'✗ Yanlış')+' · '+a.answer+' · Kayıtlı cevap değiştirilemez.';w.append(p);return;}if(t.type==='choice')choice(w,t);if(t.type==='match')match(w,t);if(t.type==='sort')sort(w,t);if(t.type==='classify')classify(w,t);if(t.type==='build')build(w,t);if(t.type==='boss')boss(w,t);restoreFeedback(t)}
 function restoreFeedback(t){const r=result(t);if(r.lastResult==='wrong')feedback('bad','❌ Önceki denemede hata yaptın. Aynı görevi yeniden çözebilirsin.');if(r.status==='success')feedback('good','✅ Bu görev daha önce tamamlandı. İstersen cevabını inceleyebilirsin.');if(r.status==='skipped')feedback('hint','⏭️ Bu görev daha önce geçildi. İstersen şimdi çözebilirsin.');}
 function feedback(kind,html){document.getElementById('feedback').innerHTML=`<div class="feedback ${kind}">${html}</div>`}
 function hint(){const t=current(),r=result(t);if(r.status!=='pending')return;if(r.hintUsed)return feedback('hint',`💡 <b>İpucu:</b> ${esc(t.hint)}`);r.hintUsed=true;state.hints++;feedback('hint',`💡 <b>İpucu:</b> ${esc(t.hint)}`)}
-function wrong(msg){const t=current(),r=result(t);if(r.status!=='pending')return;r.attempts++;r.lastResult='wrong';state.wrong++;feedback('bad',`❌ <b>Henüz değil.</b> ${esc(msg)}<br><span>Aynı görevi yeniden dene. Doğru cevap henüz gösterilmiyor.</span>`);const c=document.getElementById('card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');updateHeader()}
-function finish(answer){const t=current(),r=result(t);if(r.status==='success')return;r.status='success';r.answer=answer;r.lastResult='success';r.firstTry=r.attempts===0&&!r.hintUsed;if(r.firstTry)state.score+=10;else state.score+=7;state.energy=Math.min(100,state.energy+5);feedback('good',`✅ <b>Doğru!</b> ${esc(t.why)}<br>${r.firstTry?'🔥 İlk denemede başardın.':'💪 Görevi düzelterek tamamladın.'}`);document.getElementById('next').disabled=false;document.getElementById('next').classList.remove('disabled');document.getElementById('skip').disabled=true;document.getElementById('skip').classList.add('disabled');updateHeader()}
-function skip(){const t=current(),r=result(t);if(r.status!=='pending')return;r.status='skipped';r.answer=null;r.lastResult='skipped';state.energy=Math.max(0,state.energy-2);feedback('hint','⏭️ Bu görev geçildi. Doğru cevap çalışma sonunda inceleme bölümünde gösterilecek.');document.getElementById('next').disabled=false;document.getElementById('next').classList.remove('disabled');document.getElementById('skip').disabled=true;document.getElementById('skip').classList.add('disabled');updateHeader()}
+function wrong(msg){if(!canAnswer())return;const t=current(),r=result(t);if(r.status!=='pending')return;r.attempts++;r.lastResult='wrong';state.wrong++;feedback('bad',`❌ <b>Henüz değil.</b> ${esc(msg)}<br><span>Aynı görevi yeniden dene. Doğru cevap henüz gösterilmiyor.</span>`);const c=document.getElementById('card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');updateHeader()}
+function finish(answer){if(!canAnswer())return;const task=current(),res=result(task);const text=task.type==='choice'?task.options[answer]:task.type==='build'?task.parts.map((p,i)=>p.options[answer[i]]).join(' '):task.type==='sort'?answer.join(' / '):'Görev tamamlandı';book.save('nokta-'+task.id,true,res.attempts===0&&!res.hintUsed,text);const t=current(),r=result(t);if(r.status==='success')return;r.status='success';r.answer=answer;r.lastResult='success';r.firstTry=r.attempts===0&&!r.hintUsed;if(r.firstTry)state.score+=10;else state.score+=7;state.energy=Math.min(100,state.energy+5);feedback('good',`✅ <b>Doğru!</b> ${esc(t.why)}<br>${r.firstTry?'🔥 İlk denemede başardın.':'💪 Görevi düzelterek tamamladın.'}`);document.getElementById('next').disabled=false;document.getElementById('next').classList.remove('disabled');document.getElementById('skip').disabled=true;document.getElementById('skip').classList.add('disabled');updateHeader()}
+function skip(){if(!canAnswer())return;book.save('nokta-'+current().id,false,false,'Geçildi');const t=current(),r=result(t);if(r.status!=='pending')return;r.status='skipped';r.answer=null;r.lastResult='skipped';state.energy=Math.max(0,state.energy-2);feedback('hint','⏭️ Bu görev geçildi. Doğru cevap çalışma sonunda inceleme bölümünde gösterilecek.');document.getElementById('next').disabled=false;document.getElementById('next').classList.remove('disabled');document.getElementById('skip').disabled=true;document.getElementById('skip').classList.add('disabled');updateHeader()}
 function go(i){if(i<0||i>tasks.length)return;if(i>state.index&&current()&&result(current()).status==='pending')return;state.index=i;render()}
 function choice(w,t){const r=result(t),draft=state.drafts[t.id]??r.answer??null;w.innerHTML=`<div class="opts">${t.options.map((o,i)=>`<button class="choice ${draft===i?'selected':''}" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="controls"><button class="btn primary" id="check">✓ Cevabımı Kontrol Et</button></div>`;let sel=draft;w.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{if(r.status==='success')return;sel=+b.dataset.i;state.drafts[t.id]=sel;w.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});document.getElementById('check').onclick=()=>{if(sel===null||sel===undefined)return feedback('hint','Önce bir seçenek seç.');r.answer=sel;if(sel===t.answer)finish(sel);else wrong('Seçtiğin cevap bu cümlenin anlamı veya kuralıyla uyuşmuyor. İpucundaki anahtar sözcüğü tekrar düşün.')}}
 function shuffled(arr){return [...arr].sort(()=>Math.random()-.5)}
@@ -80,9 +175,10 @@ function classify(w,t){
  renderCards();
  document.getElementById('check').onclick=()=>{if(Object.keys(map).length<t.cards.length)return wrong('Önce bütün kartları bir kutuya yerleştir.');if(t.cards.every((c,i)=>map[i]===c[1]))finish(map);else wrong('En az bir kart yanlış kutuda. Yanlış kartı diğer kutuya taşıyıp tekrar kontrol et.')}
 }
-function build(w,t){const r=result(t),d=state.drafts[t.id]?.parts||t.parts.map(()=>null);w.innerHTML=`<div class="sentenceparts">${t.parts.map((p,i)=>`<div class="part"><label>${esc(p.label)}</label><select data-i="${i}"><option value="">Seç...</option>${p.options.map((o,j)=>`<option value="${j}" ${d[i]===j?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`).join('')}</div><div class="story" id="preview">${d.every(x=>x!==null)?esc(d.map((x,i)=>t.parts[i].options[x]).join(' ')): 'Cümlenin doğru biçimi burada oluşacak.'}</div><div class="controls"><button class="btn primary" id="check">Cümleyi Kontrol Et</button></div>`;w.querySelectorAll('select').forEach(s=>s.onchange=()=>{d[+s.dataset.i]=s.value===''?null:+s.value;state.drafts[t.id]={parts:d};document.getElementById('preview').textContent=d.every(x=>x!==null)?d.map((x,i)=>t.parts[i].options[x]).join(' '):'Cümlenin doğru biçimi burada oluşacak.'});document.getElementById('check').onclick=()=>{if(!d.every(x=>x!==null))return feedback('hint','Önce dört parçanın tamamını seç.');if(d.every((x,i)=>x===t.parts[i].answer))finish(d);else wrong('Cümlenin parçalarından en az biri yanlış. Kişi adı, aktarma işareti, yeni cümle başlangıcı ve özel ad + eki sırayla kontrol et.')}}
+function build(w,t){const r=result(t),d=state.drafts[t.id]?.parts||t.parts.map(()=>null);w.innerHTML=`<div class="sentenceparts">${t.parts.map((p,i)=>`<div class="part"><label>${esc(p.label)}</label><select data-i="${i}"><option value="">Seç...</option>${p.options.map((o,j)=>`<option value="${j}" ${d[i]===j?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`).join('')}</div><div class="story" id="preview">${d.every(x=>x!==null)?esc(d.map((x,i)=>t.parts[i].options[x]).join(' ')): 'Cümlenin doğru biçimi burada oluşacak.'}</div><div class="controls"><button class="btn primary" id="check">Cümleyi Kontrol Et</button></div>`;w.querySelectorAll('select').forEach(s=>s.onchange=()=>{d[+s.dataset.i]=s.value===''?null:+s.value;state.drafts[t.id]={parts:d};document.getElementById('preview').textContent=d.every(x=>x!==null)?d.map((x,i)=>t.parts[i].options[x]).join(' '):'Cümlenin doğru biçimi burada oluşacak.'});document.getElementById('check').onclick=()=>{if(!d.every(x=>x!==null))return feedback('hint','Önce bütün parçaları seç.');if(d.every((x,i)=>x===t.parts[i].answer))finish(d);else wrong('Cümlenin parçalarından en az biri yanlış. Kişi adı, aktarma işareti, yeni cümle başlangıcı ve özel ad + eki sırayla kontrol et.')}}
 function boss(w,t){const r=result(t),d=state.drafts[t.id]?.rows||{};w.innerHTML=`<div class="notice">Her satır için doğru düzeltilmiş biçimi seç. Dört satır da doğru olunca son baskı tamamlanır.</div><div id="rows"></div><div class="controls"><button class="btn primary" id="check">Baskıyı Kontrol Et</button></div>`;const rows=document.getElementById('rows');t.rows.forEach((row,i)=>{const order=shuffled(row.options.map((_,j)=>j));const box=document.createElement('div');box.style.margin='14px 0';box.innerHTML=`<div class="small"><b>Hatalı metin:</b> ${esc(row.bad)}</div><div class="opts" style="margin-top:7px">${order.map(j=>`<button class="choice ${d[i]===j?'selected':''}" data-j="${j}">${esc(row.options[j])}</button>`).join('')}</div>`;rows.appendChild(box);box.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{d[i]=+b.dataset.j;state.drafts[t.id]={rows:d};box.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')})});document.getElementById('check').onclick=()=>{if(Object.keys(d).length<t.rows.length)return wrong('Dört satırın da bir seçeneğini işaretle.');if(t.rows.every((row,i)=>d[i]===row.answer))finish(d);else wrong('Her satırda cümle başlangıcı, özel adlar ve uygun noktalama işaretlerini tek tek kontrol et.')}}
-function renderReport(){updateHeader();const success=tasks.filter(t=>result(t).status==='success').length,skipped=tasks.filter(t=>result(t).status==='skipped').length,first=tasks.filter(t=>result(t).firstTry).length;document.querySelectorAll('.stage').forEach(x=>x.classList.add('done'));let bad=tasks.filter(t=>result(t).status!=='success');app.innerHTML=`<section class="card"><div class="badge">🏆 ÇALIŞMA RAPORU</div><h1>Yazım Laboratuvarı tamamlandı</h1><p class="instruction">Rapor gerçek çalışma durumundan oluşturuldu.</p><div class="report"><div class="reportBox">Toplam<b>${tasks.length}</b></div><div class="reportBox">Doğru<b>${success}</b></div><div class="reportBox">İlk deneme<b>${first}</b></div><div class="reportBox">Geçilen<b>${skipped}</b></div><div class="reportBox">Yanlış deneme<b>${state.wrong}</b></div><div class="reportBox">İpucu<b>${state.hints}</b></div><div class="reportBox">Puan<b>${state.score}</b></div><div class="reportBox">Süre<b>${Math.max(1,Math.round((Date.now()-state.started)/60000))} dk</b></div></div><h2>📚 Yanlış / Geçilen Görevlerin Cevapları</h2><div class="review">${bad.length?bad.map(t=>reviewItem(t)).join(''):'<div class="notice">🎉 Yanlış veya geçilen görev yok. Tüm görevler doğru tamamlandı.</div>'}</div><div class="controls"><button class="btn primary" id="replay">🔄 Baştan Oyna</button></div></section>`;document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{state.index=+b.dataset.review;render()});document.getElementById('replay').onclick=()=>location.reload()}
-function reviewItem(t){const r=result(t);let correct='';if(t.type==='choice')correct=t.options[t.answer];if(t.type==='match')correct=t.pairs.map(p=>`${p[0]} → ${p[1]}`).join(' • ');if(t.type==='sort')correct=t.answer.map(i=>t.items[i]).join(' → ');if(t.type==='classify')correct=t.cards.map(c=>`${c[0]} → ${c[1]}`).join(' • ');if(t.type==='build')correct=t.parts.map((p,i)=>p.options[p.answer]).join(' ');if(t.type==='boss')correct=t.rows.map((row,i)=>row.options[row.answer]).join(' | ');let student='Geçildi';if(r.answer!==null&&r.answer!==undefined){if(t.type==='choice')student=t.options[r.answer];else if(t.type==='build')student=t.parts.map((p,i)=>p.options[r.answer[i]]).join(' ');else if(t.type==='sort')student=r.answer.join(' → ');else student='Öğrencinin son cevabı kaydedildi.'}return `<div class="reviewItem"><h3>${esc(t.title)}</h3><div class="story" style="font-size:16px;margin:8px 0"><b>Görev:</b> ${esc(t.text||t.instruction)}</div><div><b>Durum:</b> ${r.status==='skipped'?'Geçildi':'Yanlış yapıldı'}</div><div><b>Öğrencinin son cevabı:</b> ${esc(student)}</div><div class="answer"><b>Doğru cevap:</b> ${esc(correct)}</div><div style="margin-top:5px"><b>Açıklama:</b> ${esc(t.why)}</div><div class="controls"><button class="btn secondary" data-review="${tasks.indexOf(t)}">↩ Bu Göreve Dön</button></div></div>`}
+function renderReport(){if(!book.ready)return;book.end();updateHeader();const success=tasks.filter(t=>result(t).status==='success').length,skipped=tasks.filter(t=>result(t).status==='skipped').length,first=tasks.filter(t=>result(t).firstTry).length;document.querySelectorAll('.stage').forEach(x=>x.classList.add('done'));let bad=tasks.filter(t=>result(t).status!=='success');app.innerHTML=`<section class="card"><div class="badge">🏆 ÇALIŞMA RAPORU</div><h1>Yazım Laboratuvarı tamamlandı</h1><p class="instruction">Rapor gerçek çalışma durumundan oluşturuldu.</p><div class="report"><div class="reportBox">Toplam<b>${tasks.length}</b></div><div class="reportBox">Doğru<b>${success}</b></div><div class="reportBox">İlk deneme<b>${first}</b></div><div class="reportBox">Geçilen<b>${skipped}</b></div><div class="reportBox">Yanlış deneme<b>${state.wrong}</b></div><div class="reportBox">İpucu<b>${state.hints}</b></div><div class="reportBox">Puan<b>${state.score}</b></div><div class="reportBox">Süre<b>${Math.max(1,Math.round((Date.now()-state.started)/60000))} dk</b></div></div><h2>📚 Yanlış / Geçilen Görevlerin Cevapları</h2><div class="review">${bad.length?bad.map(t=>reviewItem(t)).join(''):'<div class="notice">🎉 Yanlış veya geçilen görev yok. Tüm görevler doğru tamamlandı.</div>'}</div><div class="controls"><button class="btn primary" id="replay">🔄 Baştan Oyna</button></div></section>`;document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{state.index=+b.dataset.review;render()});document.getElementById('replay').onclick=()=>{book.restart();state.index=0;state.score=0;state.energy=100;state.wrong=0;state.hints=0;state.started=Date.now();state.drafts={};for(const t of tasks)state.results[t.id]={status:'pending',answer:null,attempts:0,firstTry:null,hintUsed:false,lastResult:null};restoreProgress()}}
+function reviewItem(t){if(!book.has('nokta-'+t.id))return '<div class="reviewItem">'+esc(t.title)+' · Cevaplanmadı; çözüm gösterilmez.</div>';const r=result(t);let correct='';if(t.type==='choice')correct=t.options[t.answer];if(t.type==='match')correct=t.pairs.map(p=>`${p[0]} → ${p[1]}`).join(' • ');if(t.type==='sort')correct=t.answer.map(i=>t.items[i]).join(' → ');if(t.type==='classify')correct=t.cards.map(c=>`${c[0]} → ${c[1]}`).join(' • ');if(t.type==='build')correct=t.parts.map((p,i)=>p.options[p.answer]).join(' ');if(t.type==='boss')correct=t.rows.map((row,i)=>row.options[row.answer]).join(' | ');let student='Geçildi';if(r.answer!==null&&r.answer!==undefined){if(t.type==='choice')student=t.options[r.answer];else if(t.type==='build')student=t.parts.map((p,i)=>p.options[r.answer[i]]).join(' ');else if(t.type==='sort')student=r.answer.join(' → ');else student='Öğrencinin son cevabı kaydedildi.'}return `<div class="reviewItem"><h3>${esc(t.title)}</h3><div class="story" style="font-size:16px;margin:8px 0"><b>Görev:</b> ${esc(t.text||t.instruction)}</div><div><b>Durum:</b> ${r.status==='skipped'?'Geçildi':'Yanlış yapıldı'}</div><div><b>Öğrencinin son cevabı:</b> ${esc(student)}</div><div class="answer"><b>Doğru cevap:</b> ${esc(correct)}</div><div style="margin-top:5px"><b>Açıklama:</b> ${esc(t.why)}</div><div class="controls"><button class="btn secondary" data-review="${tasks.indexOf(t)}">↩ Bu Göreve Dön</button></div></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('#work')&&!canAnswer()){e.preventDefault();e.stopImmediatePropagation();}},true);
 updateHeader();render();
 </script></body></html>
