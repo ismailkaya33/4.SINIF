@@ -4,6 +4,8 @@
 
 ### Son ilerleme
 
+**4 Aralık — R2b yayında:** main `af2ca5cc831be5e72b156f45ea4efdc4df6643ef`, portal `9938fa702bc8b4d2ed9b9c4851e6f1341647d9f2`. Öğrenci aktarımı `47262368036`, öğretmen aktarımı `47262368148`, Pages `47262551868`, içerik bekçisi `47262552476`, katalog `47262552437` başarılı. Üç canlı HTML yerel yayın kaynağıyla aynı; 390 px telefonda kodsuz bir cevap ve erken bitirme geçti, JavaScript hatası yok. Gerçek portal/Google tablosu denemesi T16 açık. Güncel: 17/42 dönüşüm yayında; 25 aday kaldı. Sıradaki grup için dilkoruyucusu, noktalamaisaretleri, harfhece incelenebilir; bu dosyalara henüz dokunulmadı. Aşağıdaki paket/hazırlık ifadeleri tarihçedir.
+
 **4 Aralık — R2b yayın paketi:** Gerçek/Mecaz/Terim 1 (`tur-gercek-mecaz-terim-1`, 18), Sözcük Dedektifleri (`tur-gercek-mecaz-terim-2`, 20), Yazım Ustası (`tur-dogrusunu-yaz`, 120). Portal kayıt commit'i `9938fa702bc8b4d2ed9b9c4851e6f1341647d9f2`. 18 tarayıcı senaryosu (158 madde tam çözüm, yeniden açılış, yanlış/ikinci şans, geçme, boş bitirme, üç yeniden oyna ve sınıflandırma düzeltme), üç gerçek portal HTML'iyle kayıt/geri yükleme ve 68 portal açılışı geçti. Bütün portal testleri ve entegrasyon geçti. İçerik denetiminde hata yok. Üç gömülü cevap defteri ortak kaynakla aynı; tam ekran bekleme uyarısı yok.
 
 - İlk anlam etkinliğinde çözüm gösterilen yanlış kesin kaydolur; diğerinde çözüm gösterilmeden ikinci şans korunur. Kayıtlı sorular kilitlidir. İlk sayfadaki kaçış karakteri nedeniyle bozuk sınıf/seçenek değerleri, ikinci sayfadaki sınıflandırma temizleme düğmesi düzeltildi. Tek etkinlikteki eşleştirme/sınıflandırma/final alt maddeleri bir soru sayılır.

@@ -7,6 +7,8 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- **4 Aralık R2b yayında:** main `af2ca5c` / portal `9938fa7`; iki aktarım, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi, kodsuz cevaplama ve erken bitirme geçti. T16 gerçek öğrenci denemesi açık. 17 dönüşüm yayında, 25 aday kaldı.
+
 - **4 Aralık güncel:** R2b Gerçek/Mecaz/Terim 1–2 ve Yazım Ustası (18/20/120) yayın paketi. Portal `9938fa7`; 18 senaryo, üç kayıt/geri yükleme ve 68 açılış geçti; bütün portal testleri başarılı. 17/42 dönüşüm, kalan 25 aday. Türkçe'de 7 kaldı. Son durum devir notunun başındadır.
 
 - [ ] T16. Gerçek/Mecaz/Terim 1–2 ve Yazım Ustası: ikişer cevap → kapat/aç → eski cevaplar korunmalı ve kilitli olmalı → bir yeni cevap → erken bitir. Toplamlar 18/20/120; eski cevaplar karnede sayılmalı ve sonuç Google tablosuna düşmeli. İlk anlam etkinliğinde çözümü gösterilen yanlış değişmemeli; ikinci etkinlikte ikinci şans ilk denemede doğru sayılmamalı. Yeniden oyna portal kayıtlarını silmemeli. Gerçek portal denemesi öğretmende.

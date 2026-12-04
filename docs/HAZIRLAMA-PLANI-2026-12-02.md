@@ -84,6 +84,8 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 
 ## 6. İlerleme
 
+- 2026-12-04 R2b yayında (`af2ca5c` / `9938fa7`); portal aktarımları, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi ve kodsuz cevap/erken bitirme geçti. 17/42 dönüşüm yayında, 25 aday kaldı; T16 gerçek portal denemesi açık. Sırada Türkçe'deki kalan 7 etkinlik var.
+
 - 2026-12-04 R2b: Gerçek/Mecaz/Terim 1–2 ve Yazım Ustası (18/20/120) yayın paketi; portal `9938fa7`. 18 senaryo, üç gerçek portal HTML'iyle kayıt/geri yükleme, 68 açılış, bütün portal testleri ve entegrasyon geçti. TDK yazım denetimiyle A21 kapandı. T16 gerçek portal denemesi açık. Toplam 17 dönüşüm, 25 aday kaldı; Türkçe'de kalan 7. Ayrıntı ve canlı yayın kanıtı devir notunun başında tutulur.
 
 - 2026-12-03 güncel: R1'in 11 Matematik etkinliği yayında (`d381f48` dahil); otomatik ve canlı kodsuz kontroller geçti. R2a Türkçe ilk üçü (Eş Sesli 1/2, Eş/Zıt Anlam: 16/18/22) yayın paketi, portal `9f566f7` iki aktarımı başarılı. 15 senaryo, 65 açılış ve üç kayıt/geri yükleme testi geçti; T15 açık. Toplam 14 dönüşüm, 28 aday kaldı. Türkçe'de kalan 10. Öğretmenin genel yayın yetkisi geçerli; yeniden grup onayı istenmez. Eski ilerleme kayıtları tarihçedir.
