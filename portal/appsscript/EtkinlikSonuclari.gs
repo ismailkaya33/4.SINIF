@@ -171,7 +171,9 @@ const paths = {
     'fen-dunya-hareketleri-3':'Fen/dunyaninhareketleri3.html',
     'fen-besin-akademisi':'Fen/besinakademisi.html',
     'fen-unite-degerlendirme-1':'Fen/unitedegerlendirme1.html',
-    'sos-aile-tarihi':'Sosyal/ailetarihi.html'
+    'sos-aile-tarihi':'Sosyal/ailetarihi.html',
+    'sos-ilgi-ihtiyac-yetenek':'Sosyal/ilgiihtiyacyetenek.html',
+    'sos-kendini-onun-yerine-koy':'Sosyal/kendinionunyerinekoy.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
