@@ -312,7 +312,7 @@
             Gizemli Kütüphane
         </div>
         <div class="stats">
-            <div>Görev: <span id="task-counter">0/18</span></div>
+            <div>Görev: <span id="task-counter">0/14</span></div>
             <div>Hata: <span id="mistake-counter" style="color: #ffcccc">0</span></div>
         </div>
     </header>
@@ -388,7 +388,7 @@
         <div class="report-grid">
             <div class="report-card">
                 <div>Tamamlanan Görev</div>
-                <div class="report-val" id="r-tasks">18</div>
+                <div class="report-val" id="r-tasks">14</div>
             </div>
             <div class="report-card">
                 <div>Yapılan Hata</div>
@@ -404,10 +404,102 @@
 <div id="toast">Harika!</div>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
+let book;const attempted=new Set();
 class MetinOyunu {
     constructor() {
         this.tasksCompleted = 0;
-        this.totalTasks = 18;
+        this.totalTasks = 14;
         this.mistakes = 0;
 
         // --- STAGE 1 DATA ---
@@ -454,6 +546,7 @@ class MetinOyunu {
     }
 
     updateStats() {
+        if(book)this.tasksCompleted=book.summary().answered;
         document.getElementById('task-counter').innerText = `${this.tasksCompleted}/${this.totalTasks}`;
         document.getElementById('mistake-counter').innerText = this.mistakes;
     }
@@ -483,8 +576,11 @@ class MetinOyunu {
         return array;
     }
 
+    canAnswer(id){return book.ready&&!book.finished&&!book.has(id);}
+    skip(){if(!book.ready||book.finished)return;const screen=document.querySelector('.screen.active').id;const id=screen==='screen-stage1'?'bolum-tur-'+this.s1Index:screen==='screen-stage2'?'bolum-terim-'+this.s2Index:screen==='screen-stage3'?'bolum-hikaye-sira':'bolum-bilgi-sira';if(book.has(id))return;book.save(id,false,false,'Geçildi');this.updateStats();this.startStage1();}
     // --- STAGE 1 ---
     startStage1() {
+        this.started=true;this.s1Index=this.s1Data.findIndex((t,i)=>!book.has('bolum-tur-'+i));if(this.s1Index<0)this.s1Index=this.s1Data.length;
         this.switchScreen('screen-stage1');
         this.renderStage1();
     }
@@ -498,8 +594,9 @@ class MetinOyunu {
     }
 
     checkStage1(answer) {
+        const id='bolum-tur-'+this.s1Index;if(!this.canAnswer(id)||this.s1Index>=this.s1Data.length)return;
         if(answer === this.s1Data[this.s1Index].type) {
-            this.showToast("Doğru tespit!");
+            book.save(id,true,!attempted.has(id),answer);this.showToast("Doğru tespit!");
             this.tasksCompleted++;
             this.s1Index++;
             this.updateStats();
@@ -507,12 +604,13 @@ class MetinOyunu {
         } else {
             this.mistakes++;
             this.updateStats();
-            this.showToast("Yanlış! Tekrar düşün.", true);
+            attempted.add(id);this.showToast("Yanlış! Tekrar düşün.", true);
         }
     }
 
     // --- STAGE 2 ---
     startStage2() {
+        this.s2Index=this.s2Data.findIndex((t,i)=>!book.has('bolum-terim-'+i));if(this.s2Index<0)this.s2Index=this.s2Data.length;
         this.switchScreen('screen-stage2');
         this.renderStage2();
     }
@@ -526,8 +624,9 @@ class MetinOyunu {
     }
 
     checkStage2(answer) {
+        const id='bolum-terim-'+this.s2Index;if(!this.canAnswer(id)||this.s2Index>=this.s2Data.length)return;
         if(answer === this.s2Data[this.s2Index].ans) {
-            this.showToast("Öge başarıyla eşleşti!");
+            book.save(id,true,!attempted.has(id),answer);this.showToast("Öge başarıyla eşleşti!");
             this.tasksCompleted++;
             this.s2Index++;
             this.updateStats();
@@ -535,12 +634,13 @@ class MetinOyunu {
         } else {
             this.mistakes++;
             this.updateStats();
-            this.showToast("Hatalı öge seçimi!", true);
+            attempted.add(id);this.showToast("Hatalı öge seçimi!", true);
         }
     }
 
     // --- STAGE 3 ---
     startStage3() {
+        if(book.has('bolum-hikaye-sira'))return this.startStage4();
         this.switchScreen('screen-stage3');
         this.s3Order = [];
         let container = document.getElementById('s3-container');
@@ -589,18 +689,19 @@ class MetinOyunu {
     }
 
     checkStage3() {
+        const id='bolum-hikaye-sira';if(!this.canAnswer(id)||this.s3Order.length!==3)return;
         let correctOrder = ["s3-1", "s3-2", "s3-3"]; // Serim, Düğüm, Çözüm
         let isCorrect = this.s3Order.every((val, index) => val === correctOrder[index]);
 
         if(isCorrect) {
             this.showToast("Hikâye harika bir sıraya girdi!");
-            this.tasksCompleted += 3;
+            book.save(id,true,!attempted.has(id),this.s3Order.join(' / '));
             this.updateStats();
-            setTimeout(() => this.startStage4(), 1000);
+            this.startStage4();
         } else {
             this.mistakes++;
             this.updateStats();
-            this.s3Order = [];
+            attempted.add(id);this.s3Order = [];
             this.updateS3UI();
             this.showToast("Sıralama hatalı. Baştan dene! (İpucu: Serim->Düğüm->Çözüm)", true);
         }
@@ -608,6 +709,7 @@ class MetinOyunu {
 
     // --- STAGE 4 ---
     startStage4() {
+        if(book.has('bolum-bilgi-sira'))return this.showReport();
         this.switchScreen('screen-stage4');
         this.s4Order = [];
         let container = document.getElementById('s4-container');
@@ -654,18 +756,19 @@ class MetinOyunu {
     }
 
     checkStage4() {
+        const id='bolum-bilgi-sira';if(!this.canAnswer(id)||this.s4Order.length!==3)return;
         let correctOrder = ["s4-1", "s4-2", "s4-3"]; // Giriş, Gelişme, Sonuç
         let isCorrect = this.s4Order.every((val, index) => val === correctOrder[index]);
 
         if(isCorrect) {
             this.showToast("Bilgilendirici metin başarıyla sıralandı!");
-            this.tasksCompleted += 3;
+            book.save(id,true,!attempted.has(id),this.s4Order.join(' / '));
             this.updateStats();
-            setTimeout(() => this.showReport(), 1000);
+            this.showReport();
         } else {
             this.mistakes++;
             this.updateStats();
-            this.s4Order = [];
+            attempted.add(id);this.s4Order = [];
             this.updateS4UI();
             this.showToast("Sıralama hatalı. Baştan dene! (İpucu: Giriş->Gelişme->Sonuç)", true);
         }
@@ -673,12 +776,16 @@ class MetinOyunu {
 
     // --- REPORT ---
     showReport() {
+        if(!book.ready)return;const stats=book.end()||book.summary();this.updateStats();
+        document.querySelector('#screen-report h2').textContent=stats.blank?'Çalışma Raporu':'Kütüphane Görevleri Kaydedildi';
+        document.querySelector('#screen-report p').textContent=stats.correct+' doğru · '+(stats.answered-stats.correct)+' yanlış · '+stats.blank+' boş. Kayıtlı cevaplarını alttaki karneden inceleyebilirsin.';
         this.switchScreen('screen-report');
         document.getElementById('r-tasks').innerText = this.tasksCompleted;
         document.getElementById('r-mistakes').innerText = this.mistakes;
     }
 
     reset() {
+        book.restart();attempted.clear();this.started=false;
         this.tasksCompleted = 0;
         this.mistakes = 0;
         this.s1Index = 0;
@@ -689,6 +796,9 @@ class MetinOyunu {
 }
 
 const game = new MetinOyunu();
+book=createResultBook('tur-metnin-bolumleri',[...game.s1Data.map((t,i)=>'bolum-tur-'+i),...game.s2Data.map((t,i)=>'bolum-terim-'+i),'bolum-hikaye-sira','bolum-bilgi-sira']);
+book.configure(()=>{game.updateStats();if(game.started)game.startStage1();},()=>game.showReport());
+for(const screen of document.querySelectorAll('[id^="screen-stage"]')){const b=document.createElement('button');b.className='btn';b.dataset.skip='true';b.textContent='Soruyu Geç';b.onclick=()=>game.skip();screen.append(b);}
 </script>
 
 </body>

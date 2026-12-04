@@ -89,6 +89,97 @@ h2{font-size:clamp(20px,3vw,28px);margin:14px 0 8px;line-height:1.3}
 </div>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
 const TASKS = [
 { id:"t01",stage:1,type:"mc",prompt:"Oku ve metnin konusunu seç.",instruction:"Önce metni oku. Sonra metnin genel olarak ne hakkında olduğunu bul.",data:{text:"Okulumuzun bahçesine bu yıl birçok ağaç fidanı dikildi. Öğrenciler sınıflarıyla birlikte fidanları suluyor ve çevresini temiz tutuyor. Böylece bahçemiz daha yeşil ve güzel bir hâle geliyor.",options:["Okul bahçesinde ağaçların bakımı","Öğrencilerin sınıf yarışması","Fidanların nasıl üretildiği","Okulda yapılan spor etkinlikleri"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"Metnin farklı cümleleri okul bahçesindeki fidanların dikilmesi ve bakımı çevresinde birleşiyor. Bu yüzden konu budur.",hint:"Tüm cümleleri içine alan ortak başlığı düşün."},
 { id:"t02",stage:1,type:"mc",prompt:"Konuyu, ana fikirden ayır.",instruction:"Metni oku. Aşağıdakilerden hangisi metnin konusudur?",data:{text:"Deniz kenarında yaşayan Ece, hafta sonları dedesiyle sahilde yürüyüş yapıyor. Bir gün kıyıda çok sayıda plastik şişe gördüler. Ece ve dedesi çöpleri topladı.",options:["Çevreyi temiz tutmanın herkesin görevi olması","Ece ve dedesinin sahilde yaptığı temizlik","Plastik şişelerin üretimi","Hafta sonlarının nasıl geçirildiği"]},correctAnswer:"opt2",acceptedAnswers:["opt2"],explanation:"“Çevreyi temiz tutmak herkesin görevidir.” bir düşünce/ana fikir olur. Metnin konusu ise Ece ve dedesinin sahilde yaptığı temizliktir.",hint:"Metin en çok hangi olaydan/konudan söz ediyor?"},
@@ -100,11 +191,11 @@ const TASKS = [
 ["Ayşe, dedesinden eski çocuk oyunlarını öğrendi.","Geçmişte oynanan çocuk oyunları",["Geçmişte oynanan çocuk oyunları","Aile büyüklerinden anılar dinleme","Geleneksel oyuncakları tanıma","Bahçede çocuk oyunları"]],
 ["Sınıfımızda öğrenciler okudukları kitaplardan seçtikleri bölümleri arkadaşlarına anlattı.","Kitaplardan bölümler paylaşma",["Kitaplardan bölümler paylaşma","Kütüphanede kitap düzenleme","Sessiz okuma etkinliği","Kitap seçme kuralları"]]
 ]},correctAnswer:{m0:"Kütüphanede kitap düzenleme",m1:"Yağmur sonrası gözlem",m2:"Geçmişte oynanan çocuk oyunları",m3:"Kitaplardan bölümler paylaşma"},acceptedAnswers:[],explanation:"Doğru eşleştirme, metindeki tek bir ayrıntıyı değil metnin tamamındaki ortak içeriği karşılar.",hint:"Metindeki bütün olayları içine alan ifadeyi seç."},
-{ id:"t06",stage:2,type:"mc",prompt:"Aşağıdaki konulardan hangisi fazla dar?",instruction:"Metni oku ve metni kapsayan konuyu seç. Çok dar seçeneğe dikkat et.",data:{text:"Cumartesi günü sınıfımız okulun yakınındaki parka gitti. Öğretmenimiz parkta gördüğümüz ağaçları, çiçekleri ve böcekleri incelememizi istedi. Gözlemlerimizi defterimize not ettik.",options:["Parkta doğa gözlemi","Parktaki böcekleri incelemek","Öğrencilerin cumartesi günü gezmesi","Deftere yazı yazmak"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"Metinde böcekler yalnızca bir ayrıntıdır. Bütün metni kapsayan konu parkta yapılan doğa gözlemidir.",hint:"Metinde ağaç, çiçek ve böcek birlikte geçiyor."},
+{ id:"t06",stage:2,type:"mc",prompt:"Metnin tamamını kapsayan konuyu seç.",instruction:"Metni oku ve metni kapsayan konuyu seç. Çok dar seçeneğe dikkat et.",data:{text:"Cumartesi günü sınıfımız okulun yakınındaki parka gitti. Öğretmenimiz parkta gördüğümüz ağaçları, çiçekleri ve böcekleri incelememizi istedi. Gözlemlerimizi defterimize not ettik.",options:["Parkta doğa gözlemi","Parktaki böcekleri incelemek","Öğrencilerin cumartesi günü gezmesi","Deftere yazı yazmak"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"Metinde böcekler yalnızca bir ayrıntıdır. Bütün metni kapsayan konu parkta yapılan doğa gözlemidir.",hint:"Metinde ağaç, çiçek ve böcek birlikte geçiyor."},
 { id:"t07",stage:2,type:"order",prompt:"Okuma sırasında konuyu bulma adımlarını sırala.",instruction:"Kartları doğru sıraya getir.",data:{items:[["a","Metni dikkatle oku"],["b","Tekrarlanan/ortak içeriği fark et"],["c","Bütün metni kapsayan kısa ifadeyi seç"],["d","Seçtiğin ifadenin ana fikir olup olmadığını kontrol et"]]},correctAnswer:["a","b","c","d"],acceptedAnswers:[],explanation:"Önce okur, sonra ortak içeriği bulur, bunu kısa bir konu ifadesine dönüştürür ve ana fikirle karışmadığını kontrol ederiz.",hint:"Okumadan konu bulunmaz; önce metni anlamalısın."},
 { id:"t08",stage:2,type:"mc",prompt:"Metni oku. Konu olan seçeneği seç.",instruction:"Bu kez konu bir olay değil, bir etkinlik alanı olabilir.",data:{text:"Sınıfımızda her cuma on dakika boyunca sessiz okuma yapıyoruz. Her öğrenci istediği kitabı seçiyor. Süre bitince bazı öğrenciler okudukları bölüm hakkında arkadaşlarına kısa bilgiler veriyor.",options:["Sınıfta sessiz okuma etkinliği","Kitap seçmenin kuralları","Cuma günleri yapılan dersler","Arkadaşlara bilgi verme"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"Metnin bütününde sınıftaki sessiz okuma etkinliği anlatılıyor.",hint:"En çok hangi etkinlikten söz ediliyor?"},
 { id:"t09",stage:3,type:"mc",prompt:"Bir metin okuyorsun. Konuyu yakala.",instruction:"Metnin verdiği öğütle konuyu karıştırma.",data:{text:"Mahallemizdeki belediye geri dönüşüm kutularını yeniledi. Kâğıt, cam, plastik ve metal için ayrı kutular yerleştirildi. Çocuklar da okulda hangi atığın hangi kutuya atılacağını öğreniyor.",options:["Geri dönüşüm ve atıkların ayrılması","Geri dönüşüm yapmanın herkesin görevi olması","Belediyelerin görevleri","Okulda kutu kullanımı"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"“Herkes geri dönüşüm yapmalıdır.” bir mesaj olabilir. Metnin konusu ise geri dönüşüm ve atıkların ayrılmasıdır.",hint:"Konuyu bir başlık gibi düşün; öğüt cümlesi kurma."},
-{ id:"t10",stage:3,type:"mc",prompt:"Konuyu en iyi ifade eden başlığı seç.",instruction:"Başlık değil, konuya en yakın seçenek aranıyor.",data:{text:"Mert sabah erkenden bisikletiyle yola çıktı. Yol boyunca trafik ışıklarına uydu, yaya geçitlerinde durdu ve kaskını çıkarmadı. Okula güvenli bir şekilde ulaştı.",options:["Bisikletle güvenli yolculuk","Mert'in sabahı","Trafik ışıklarının renkleri","Kaskların üretimi"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"Metnin tamamı bisiklet kullanırken güvenli davranışlar üzerinde duruyor.",hint:"Mert'in yaptığı davranışların ortak yönünü bul."},
+{ id:"t10",stage:3,type:"mc",prompt:"Konuyu en iyi ifade eden başlığı seç.",instruction:"Metnin tamamını kapsayan konu ifadesini seç.",data:{text:"Mert sabah erkenden bisikletiyle yola çıktı. Yol boyunca trafik ışıklarına uydu, yaya geçitlerinde durdu ve kaskını çıkarmadı. Okula güvenli bir şekilde ulaştı.",options:["Bisikletle güvenli yolculuk","Mert'in sabahı","Trafik ışıklarının renkleri","Kaskların üretimi"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"Metnin tamamı bisiklet kullanırken güvenli davranışlar üzerinde duruyor.",hint:"Mert'in yaptığı davranışların ortak yönünü bul."},
 { id:"t11",stage:3,type:"classify",prompt:"Konu ile ana fikri birbirinden ayır.",instruction:"Önce metni oku. Sonra kartı seçip KONU veya ANA FİKİR düğmesine dokun. Birbirine benzeyen ifadeleri dikkatle karşılaştır.",data:{text:"Okul kütüphanesinde öğrenciler kitapları seçtikten sonra masalarında sessizce okuyor. Okuma bitince kitapları ait oldukları raflara yerleştiriyor ve ödünç aldıkları kitapları zamanında geri getiriyor. Böylece kütüphane düzenli kalıyor ve başka öğrenciler aradıkları kitaplara kolayca ulaşabiliyor.",cards:[["a","Okul kütüphanesinin düzenli kullanılması"],["b","Kütüphaneyi düzenli kullanmak herkesin kitaplara kolayca ulaşmasını sağlar."],["c","Kütüphanede kitap kullanımı ve düzeni"],["d","Kitapları yerine koymak ve zamanında geri getirmek kütüphanenin düzenli kalmasına yardımcı olur."]],targets:["KONU","ANA FİKİR"]},correctAnswer:{a:"KONU",b:"ANA FİKİR",c:"KONU",d:"ANA FİKİR"},acceptedAnswers:[],explanation:"Konu, okunan içeriğin genel olarak ne hakkında olduğunu söyler. Ana fikir ise bu konu hakkında verilmek istenen temel düşünceyi, yani metnin vermek istediği mesajı anlatır. Bu görevde 'kütüphanenin kullanılması/düzeni' konuya; düzenli kullanmanın herkese sağladığı yarar ise ana fikre karşılık gelir.",hint:"Önce 'Bu metin genel olarak ne hakkında?' diye sor. Cevap konuya yakındır. Sonra 'Bu konuda bize ne anlatılmak, hangi düşünceyi vermek isteniyor?' diye düşün. Cevap ana fikre yakındır."},
 { id:"t12",stage:3,type:"match",prompt:"Metinleri uygun konularla eşleştir.",instruction:"Benzer seçenekleri dikkatle karşılaştır. Her metin için en uygun konuyu seç.",data:{rows:[
 ["Bahar gelince okul bahçesindeki çiçeklerin bakımını yaptık.","Okul bahçesinde çiçek bakımı",["Okul bahçesinde çiçek bakımı","Bahar mevsimindeki değişimler","Okul bahçesinde oyun","Çiçekleri tanıma"]],
@@ -113,14 +204,18 @@ const TASKS = [
 ["Öğrenciler okulun bahçesindeki farklı kuşları gözlemleyip özelliklerini not etti.","Okul bahçesinde kuş gözlemi",["Okul bahçesinde kuş gözlemi","Kuşların yuva yapması","Doğa yürüyüşü","Hayvanların beslenmesi"]]
 ]},correctAnswer:{m0:"Okul bahçesinde çiçek bakımı",m1:"Oyuncak sergisi",m2:"Gökkuşağı gözlemi",m3:"Okul bahçesinde kuş gözlemi"},acceptedAnswers:[],explanation:"Eşleştirmede doğru seçenek, metnin tamamını kapsayan konu ifadesidir; yalnızca bir ayrıntıyı anlatan seçenekler doğru değildir.",hint:"‘Bu metin genel olarak ne hakkında?’ sorusunu sor."},
 { id:"t13",stage:4,type:"mc",prompt:"Dedektif görevi: Konuyu bul.",instruction:"Metni oku. Üç seçenek doğru görünebilir; yalnızca biri metnin tamamını kapsar.",data:{text:"Okulumuzda bu ay 'Doğa Dostu Okul' çalışmaları başladı. Öğrenciler sınıflarda gereksiz ışıkları kapatıyor, suyu dikkatli kullanıyor ve kâğıtları geri dönüşüme gönderiyor. Her sınıf yaptığı tasarrufları bir panoda takip ediyor.",options:["Doğa dostu okul çalışmaları","Işıkları kapatmak","Kâğıtları geri dönüşüme göndermek","Sınıf panoları"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"Işık, su, kâğıt ve pano ayrıntıları aynı ortak konu altında birleşiyor: Doğa dostu okul çalışmaları.",hint:"Birden fazla ayrıntıyı tek başlık altında topla."},
-{ id:"t14",stage:4,type:"mc",prompt:"Konu mu, ana fikir mi? Doğru olanı seç.",instruction:"Metni oku ve yalnızca konu olan ifadeyi işaretle.",data:{text:"Bir grup çocuk mahalledeki boş arsayı temizleyip buraya küçük bir oyun alanı yapılmasını istedi. Büyüklerin desteğiyle alan temizlendi ve çocukların oynayabileceği bir bölüm oluşturuldu.",options:["Mahallede oyun alanı oluşturma","Çocukların yaşadıkları yeri güzelleştirmek için birlikte çalışması","Boş arsaların temizlenmesi","Mahalledeki büyükler"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"İkinci seçenek bir düşünce/mesajdır. Konu ise mahallede oyun alanı oluşturulmasıdır.",hint:"“Ne hakkında?” sorusuna cevap ver."},
+{ id:"t14",stage:4,type:"mc",prompt:"Konu mu, ana fikir mi? Doğru olanı seç.",instruction:"Metni oku ve yalnızca konu olan ifadeyi işaretle.",data:{text:"Bir grup çocuk mahalledeki boş arsayı temizleyip buraya küçük bir oyun alanı yapılmasını istedi. Büyüklerin desteğiyle alan temizlendi ve çocukların oynayabileceği bir bölüm oluşturuldu.",options:["Mahallede oyun alanı oluşturma","Birlikte çalışmak yaşadığımız çevreyi güzelleştirir.","Boş arsaların temizlenmesi","Mahalledeki büyükler"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"İkinci seçenek bir düşünce/mesajdır. Konu ise mahallede oyun alanı oluşturulmasıdır.",hint:"“Ne hakkında?” sorusuna cevap ver."},
 { id:"t15",stage:4,type:"mc",prompt:"Final transfer: Kısa bir olayın konusunu belirle.",instruction:"Aşağıdaki anlatımı oku. Konuyu en doğru biçimde seç.",data:{text:"Bir öğrenci, okul çıkışında yağmur başladığını fark eder. Şemsiyesi olmayan arkadaşına kendi şemsiyesinin bir bölümünü açar. İkisi birlikte durağa kadar yürür. Arkadaşı teşekkür eder.",options:["Yağmurda arkadaşına yardım etme","Şemsiye kullanmanın önemi","Okul çıkışı eve gitmek","Yağmurun oluşması"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"Anlatımın merkezinde öğrencinin yağmurda arkadaşına yardım etmesi var.",hint:"Olayın merkezindeki davranışı düşün."},
 { id:"t16",stage:4,type:"mc",prompt:"BOSS: Konu dedektifi sensin!",instruction:"Metni dikkatle okuyabilirsin. Konuyu bir başlık gibi, ana fikri ise öğüt/düşünce gibi düşün.",data:{text:"Sınıfımızdaki öğrenciler bir hafta boyunca evlerinde hangi eşyaların yeniden kullanılabileceğini araştırdı. Kavanozlardan kalemlik, karton kutulardan düzenleyici ve eski tişörtlerden bez çanta yaptılar. Sonunda yaptıkları ürünleri sınıfta sergilediler.",options:["Atık malzemelerden yeniden kullanılabilir ürünler yapma","Eski eşyaları çöpe atmamak gerekir","Karton kutulardan düzenleyici yapma","Sınıfta ürün sergileme"]},correctAnswer:"opt1",acceptedAnswers:["opt1"],explanation:"Kavanoz, karton ve tişört örneklerinin hepsi atık malzemeleri yeniden kullanma çalışmasına bağlıdır. Bu nedenle konu budur.",hint:"Üç farklı örneği kapsayan en genel uygun ifadeyi bul."}
 ];
 
 const state={currentIndex:0,score:0,energy:100,wrongCount:0,skippedCount:0,hintCount:0,tasks:[],history:[],startedAt:Date.now()};
+const book=createResultBook('tur-metnin-konusu',TASKS.map(t=>'konu-'+t.id));
+function canAnswer(){return book.ready&&!book.finished&&!book.has('konu-'+current()?.id);}
+function restoreProgress(){for(const t of state.tasks){const a=book.get('konu-'+t.id);if(a)Object.assign(t.result,{status:a.correct?'success':'skipped',firstTry:a.firstTry,locked:true,savedAnswer:a.answer,rewardGranted:true});}state.score=book.summary().correct*10;state.skippedCount=[...book.rows.values()].filter(a=>!a.correct).length;const i=state.tasks.findIndex(t=>!book.has('konu-'+t.id));if(i<0)return renderReport(document.getElementById('main'));state.currentIndex=i;render();}
+book.configure(restoreProgress,()=>renderReport(document.getElementById('main')));
 function freshTask(t){return {...t,result:{status:"pending",answer:null,attempts:0,firstTry:false,hintUsed:false,lastResult:null,firstWrong:null,rewardGranted:false,locked:false}}}
-function init(){state.tasks=TASKS.map(freshTask);state.history=[];state.currentIndex=0;state.score=0;state.energy=100;state.wrongCount=0;state.skippedCount=0;state.hintCount=0;state.startedAt=Date.now();render()}
+function init(){book.restart();state.tasks=TASKS.map(freshTask);state.history=[];state.currentIndex=0;state.score=0;state.energy=100;state.wrongCount=0;state.skippedCount=0;state.hintCount=0;state.startedAt=Date.now();restoreProgress()}
 function norm(s){return String(s??"").normalize("NFC").trim().replace(/\s+/g," ").toLocaleLowerCase("tr-TR").replace(/[’‘`´]/g,"'")}
 function doneCount(){return state.tasks.filter(t=>t.result.status!=="pending").length}
 function canNext(){let r=state.tasks[state.currentIndex]?.result;return r&&r.status!=="pending"}
@@ -153,6 +248,7 @@ function textBox(text){
  return `<div class="story">${escapeHTML(text)}</div>`;
 }
 function renderTask(area,t){
+ const a=book.get('konu-'+t.id);if(a){const p=document.createElement('p');p.textContent=(a.correct?'✓ Doğru':'✗ Yanlış')+' · '+a.answer+' · Kayıtlı cevap değiştirilemez.';area.replaceChildren(p);return;}
  if(t.type==="mc") renderMC(area,t);
  if(t.type==="classify") renderClassify(area,t);
  if(t.type==="match") renderMatch(area,t);
@@ -172,7 +268,7 @@ function checkMC(t,id,btn){
  if(id===t.correctAnswer){success(t);btn.classList.add("correct")}else{wrong(t,id);btn.classList.add("wrong")}
 }
 function renderClassify(area,t){
- area.innerHTML=textBox("Kartları konu ve ana fikir olarak ayır.")+`<div class="grid2"><div><h3>Kartlar</h3><div id="cards" class="chips"></div></div><div><h3>Hedefler</h3><button class="btn ghost targetBtn" data-target="KONU" style="width:100%;margin-bottom:8px">🎯 KONU</button><button class="btn ghost targetBtn" data-target="ANA FİKİR" style="width:100%">💡 ANA FİKİR</button><div id="placed" style="margin-top:12px"></div></div></div><button class="btn primary" id="checkClass" style="margin-top:14px">✓ Kontrol Et</button>`;
+ area.innerHTML=textBox(t.data.text||"Kartları konu ve ana fikir olarak ayır.")+`<div class="grid2"><div><h3>Kartlar</h3><div id="cards" class="chips"></div></div><div><h3>Hedefler</h3><button class="btn ghost targetBtn" data-target="KONU" style="width:100%;margin-bottom:8px">🎯 KONU</button><button class="btn ghost targetBtn" data-target="ANA FİKİR" style="width:100%">💡 ANA FİKİR</button><div id="placed" style="margin-top:12px"></div></div></div><button class="btn primary" id="checkClass" style="margin-top:14px">✓ Kontrol Et</button>`;
  const cards=area.querySelector("#cards"), placedBox=area.querySelector("#placed");
  const placed=t.result.answer||{};
  t.data.cards.forEach(([id,text])=>{
@@ -231,6 +327,7 @@ function renderOrder(area,t){
 }
 function addHint(area,t){const b=document.createElement("button");b.className="btn ghost";b.style.marginTop="12px";b.textContent=t.result.hintUsed?"💡 İpucu kullanıldı":"💡 İpucu";b.onclick=()=>{if(!t.result.hintUsed){t.result.hintUsed=true;state.hintCount++;showFeedback("hint","İpucu: "+t.hint);render()}};area.appendChild(b)}
 function success(t){
+ if(!canAnswer())return;const text=t.type==='mc'?t.data.options[Number(t.result.answer.replace('opt',''))-1]:'Görev tamamlandı';book.save('konu-'+t.id,true,t.result.attempts===1,text);
  if(t.result.locked)return;
  if(t.result.attempts===1)t.result.firstTry=true;
  t.result.status="success";t.result.lastResult="success";
@@ -242,6 +339,7 @@ function success(t){
  document.getElementById("next").disabled=false;
 }
 function wrong(t,answer){
+ if(!canAnswer())return;
  t.result.lastResult="wrong";state.wrongCount++;
  if(t.result.firstWrong===null)t.result.firstWrong=answer;
  showFeedback("bad","✗ Henüz değil. "+t.explanation+" <br><br>Şimdi aynı görevi yeniden dene.");
@@ -250,9 +348,10 @@ function showFeedback(kind,text){
  const f=document.getElementById("feedback");if(f){f.className="feedback "+kind;f.innerHTML=text}
  document.getElementById("next").disabled=!canNext();
 }
-function skipTask(){const t=current();if(t.result.status==="pending"){t.result.status="skipped";t.result.lastResult="skipped";state.skippedCount++;state.history.push({id:t.id,action:"skipped"});navigate(1)}}
-function navigate(dir){let n=state.currentIndex+dir;if(n<0||n>=state.tasks.length)return;if(dir>0&&!canNext())return;state.currentIndex=n;render()}
+function skipTask(){if(!canAnswer())return;book.save('konu-'+current().id,false,false,'Geçildi');const t=current();if(t.result.status==="pending"){t.result.status="skipped";t.result.lastResult="skipped";state.skippedCount++;state.history.push({id:t.id,action:"skipped"});navigate(1)}}
+function navigate(dir){let n=state.currentIndex+dir;if(n<0)return;if(n>=state.tasks.length){if(dir>0&&canNext())renderReport(document.getElementById("main"));return;}if(dir>0&&!canNext())return;state.currentIndex=n;render()}
 function renderReport(m){
+ if(!book.ready)return;book.end();
  const elapsed=Math.max(1,Math.round((Date.now()-state.startedAt)/1000));const min=Math.floor(elapsed/60),sec=elapsed%60;
  const completed=state.tasks.filter(t=>t.result.status==="success").length;
  const first=state.tasks.filter(t=>t.result.firstTry).length;
@@ -274,6 +373,7 @@ function renderReview(){
  if(!box.children.length)box.innerHTML="<p>İncelenecek yanlış veya geçilen görev yok. Harika!</p>";
 }
 function goTask(id){const i=state.tasks.findIndex(t=>t.id===id);if(i>=0){state.currentIndex=i;render()}}
+document.addEventListener('click',e=>{if(e.target.closest('#taskArea')&&!canAnswer()){e.preventDefault();e.stopImmediatePropagation();}},true);
 init();
 </script>
 </body>

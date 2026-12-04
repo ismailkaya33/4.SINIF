@@ -14,7 +14,7 @@ Oyunlar hariç (karar). İnsan Hakları ve Trafik'e defter notu yapılmaz (karar
 |---|---|---|
 | Konu etkinlik kâğıdı (2 sayfa + cevap) | Başlangıçtaki 37 + ilerleme kaydında tamamlanan 15 konu | Listedeki 15 konu kapandı; İH/Trafik kâğıdı yapılmaz (2 Aralık kararı) |
 | Kâğıdın tahta sürümü | Her konu kâğıdının tahtası var | Elle yapılmış 4–5 kâğıt/ödev (Bölüm 3) |
-| Sonuç kodu olan etkinlik | 59 (4 Aralık R2c paketiyle, hepsi kayıt listesinde) | Araçta 23 kodsuz dosya; simülasyon hariç **22 dönüşüm adayı** |
+| Sonuç kodu olan etkinlik | 63 (4 Aralık R2d paketiyle, hepsi kayıt listesinde) | Araçta 19 kodsuz dosya; simülasyon hariç **18 dönüşüm adayı** |
 
 ## 2. Kâğıdı olmayan konular (dönem başından bu yana)
 
@@ -65,7 +65,7 @@ rapor motoru v3 (`4d:answer` soru soru kayıt + `4d:activity-finished`), sabit s
 | Dalga | Etkinlikler | Sayı |
 |---|---|---|
 | R1 Matematik | sayilar, sayilarikarsilastirsirala, yuvarlama, yuvarlama2, oruntuler, toplama, toplama2, zihindentoplama, zihindencikarma, kayipsayilar, sayiproblemleri | 11 yayında; T11–T14 açık, dönüşüm kalmadı |
-| R2 Türkçe | essesli, essesli2, eszitanlam, gercekmecazterim, gercekmecazterim2, dogrusunuyaz, dilkoruyucusu, noktalamaisaretleri, harfhece, metninkonusu, metninbolumleri, metinmimarlari, hikayededektifi | 13: R2a–b 6 yayında, R2c 3 yayın paketi; kalan 4 |
+| R2 Türkçe | essesli, essesli2, eszitanlam, gercekmecazterim, gercekmecazterim2, dogrusunuyaz, dilkoruyucusu, noktalamaisaretleri, harfhece, metninkonusu, metninbolumleri, metinmimarlari, hikayededektifi | 13: R2a–c 9 yayında, R2d son 4 yayın paketi; dönüşüm kalmadı |
 | R3 Fen | madenler, madenler2, fosiller, fosiller2, dunyaninhareketleri, dunyaninhareketleri2, dunyaninhareketleri3, besinakademisi, unitedegerlendirme1 | 9 |
 | R4 Sosyal + İH + Trafik | ailetarihi, ilgiihtiyacyetenek, kendinionunyerinekoy, kurtulus, millikultur, millimucadele, cocukveyetiskinfarklar, hakozgurluksorumluluk, temelkavramlar | 9 |
 | — | `Fen/gecegunduz3d.html` (3B simülasyon, sorusu yok) | sonuç kodu almaz (karar 2026-12-02) |
@@ -83,6 +83,8 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 - Her parti bitince bu belgedeki tablo güncellenir.
 
 ## 6. İlerleme
+
+- 2026-12-04 R2d: son dört Türkçe metin etkinliği hazır (16/14/16/16); portal `4bcc065`. 26 senaryo, dört kayıt/geri yükleme, 75 açılış ve bütün portal testleri geçti. T18 açık. Matematik 11 + Türkçe 13 = 24 dönüşüm; kalan 18 (Fen 9 + R4 9). Sırada Fen var. Canlı yayın kanıtı devir notunun başında tutulur.
 
 - 2026-12-04 R2c yayında (`489c559` / `1ad6ee0`); portal aktarımları, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi ve kodsuz cevap/erken bitirme geçti. 20/42 dönüşüm yayında, 22 aday kaldı. T17 gerçek portal denemesi açık; sırada Türkçe'deki dört metin etkinliği var.
 

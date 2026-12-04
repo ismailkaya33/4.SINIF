@@ -7,6 +7,10 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- **4 Aralık R2d yayın paketi:** Metnin Konusu, Metnin Bölümleri, Metin Mimarları, Hikâye Dedektifi (16/14/16/16); portal `4bcc065`. 26 senaryo, dört gerçek portal HTML'iyle kayıt/geri yükleme, 75 açılış ve bütün portal testleri geçti. Türkçe'nin 13 dönüşümü kapanır; toplam 24/42 dönüşüm, kalan 18 (Fen 9 + R4 9). Son yayın kanıtları devir notunun başında.
+
+- [ ] T18. Dört metin etkinliğinde ikişer cevap → kapat/aç → eski cevaplar kilitli ve korunmuş olmalı → yeni cevap → erken bitir. Toplamlar 16/14/16/16; karne eski cevapları saymalı ve Google tablosuna yazılmalı. Hikâye Dedektifi'nin son sınıflandırmasında Tahmin/Bilgi Yetersiz kutuları çalışmalı; yanlış kart taşınabilmeli. Metin Mimarları sıralaması dokunarak yapılabilmeli. Metnin Bölümleri'nde Geç ve yeniden oyna portal kayıtlarını silmemeli. Gerçek öğrenci denemesi öğretmende.
+
 - **4 Aralık R2c yayında:** main `489c559` / portal `1ad6ee0`; iki portal aktarımı, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi, kodsuz cevaplama ve erken bitirme geçti. 20 dönüşüm yayında, 22 aday kaldı; T17 gerçek öğrenci denemesi açık.
 
 - **4 Aralık R2c yayın paketi:** Dil Muhafızları, Yazım Laboratuvarı, Harf–Hece (20/16/64). Portal `1ad6ee0`; 19 senaryo, üç gerçek portal HTML'iyle kayıt/geri yükleme, 71 açılış ve bütün portal testleri geçti. Toplam 20 dönüşüm, kalan 22; Türkçe'de 4 kaldı. Güncel yayın kanıtları devir notunun başında.

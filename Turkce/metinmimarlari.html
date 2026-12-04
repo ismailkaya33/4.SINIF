@@ -71,11 +71,102 @@ button{font:inherit}.app{max-width:1120px;margin:auto;padding:16px}.top{display:
 <script>
 (()=>{
 "use strict";
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
 
 const tasks=[
-{stage:1,type:"choice",title:"Metin Tarayıcı • 1",q:"“Bahçedeki küçük serada domates yetiştirmek için önce toprağı hazırladık. Daha sonra fideleri diktik ve düzenli olarak suladık.” Bu parça hikâyede hangi bölümün işini yapıyor?",opts:["Serim","Düğüm","Çözüm","Bilgilendirici metinde sonuç"],ans:0,why:"Başlangıçta olayın ve durumun tanıtılması serimin temel işidir.",hint:"Olayın daha yeni başladığını ve kahramanların/durumun tanıtıldığını düşün."},
+{stage:1,type:"choice",title:"Metin Tarayıcı • 1",q:"“Ayşe ile sınıf arkadaşları bir ilkbahar sabahı okulun küçük serasında buluştu. Bu yıl burada domates yetiştireceklerdi.” Bu parça hikâyede hangi bölümün işini yapıyor?",opts:["Serim","Düğüm","Çözüm","Bilgilendirici metinde sonuç"],ans:0,why:"Başlangıçta olayın ve durumun tanıtılması serimin temel işidir.",hint:"Olayın daha yeni başladığını ve kahramanların/durumun tanıtıldığını düşün."},
 {stage:1,type:"choice",title:"Metin Tarayıcı • 2",q:"“Arılar, çiçeklerden nektar toplarken bitkilerin tozlaşmasına da yardımcı olur. Bu nedenle arılar hem bal üretiminde hem de doğadaki bitki yaşamında önemlidir.” Bu parça hangi bölüme daha uygundur?",opts:["Bilgilendirici metinde giriş","Bilgilendirici metinde gelişme","Bilgilendirici metinde sonuç","Hikâyede serim"],ans:1,why:"Gelişme bölümünde konu ayrıntılar ve açıklamalarla genişletilir.",hint:"Burada konu yalnızca tanıtılmıyor; arıların yaptığı işler ve önemi açıklanıyor."},
-{stage:1,type:"choice",title:"Metin Tarayıcı • 3",q:"“Mert kapının önünde bekledi. Birkaç dakika sonra arkadaşının geldiğini görünce gülümsedi. Birlikte parka doğru yürüdüler.” Bu parça hikâyede hangi bölüme en uygun örnektir?",opts:["Serim","Düğüm","Çözüm","Bilgilendirici metinde gelişme"],ans:1,why:"Düğüm bölümünde olaylar gelişir ve kahramanlar arasındaki durumlar ilerler.",hint:"Başlangıç tanıtımı bitmiş; olayın nasıl ilerlediğine bak."},
+{stage:1,type:"choice",title:"Metin Tarayıcı • 3",q:"“Mert buluşma yerine geldi, ancak arkadaşını göremedi. Etrafı ararken telefonunun evde kaldığını fark etti.” Bu parça hikâyede hangi bölüme en uygun örnektir?",opts:["Serim","Düğüm","Çözüm","Bilgilendirici metinde gelişme"],ans:1,why:"Düğüm bölümünde olaylar gelişir ve kahramanlar arasındaki durumlar ilerler.",hint:"Başlangıç tanıtımı bitmiş; olayın nasıl ilerlediğine bak."},
 {stage:1,type:"choice",title:"Metin Tarayıcı • 4",q:"“Kısacası, suyu dikkatli kullanmak hem doğayı korur hem de gelecekte su sıkıntısı yaşama riskimizi azaltır.” Bu cümle hangi bölümün tipik işini yapar?",opts:["Bilgilendirici metinde giriş","Bilgilendirici metinde gelişme","Bilgilendirici metinde sonuç","Hikâyede serim"],ans:2,why:"Sonuç bölümü anlatılanları toparlar ve düşünceyi bağlar.",hint:"“Kısacası” sözü, anlatılanları toparlayan bir bölümün ipucudur."},
 
 {stage:2,type:"sort",title:"Metin Kurma • 1",kind:"info",items:[["A","Düzenli uyku, gün içinde daha dinç olmamıza yardımcı olur."],["B","Yeterli uyku; dikkat, öğrenme ve dinlenme açısından önemlidir."],["C","Bu yüzden her gün uygun saatte yatmaya ve yeterince uyumaya özen göstermeliyiz."]],order:["B","A","C"],why:"Bilgilendirici akışta genel bilgi verilir, ayrıntı eklenir ve sonuçla bağlanır.",hint:"Önce konu hakkında genel bir cümle, sonra ayrıntı, en sonda toparlama düşün."},
@@ -83,28 +174,32 @@ const tasks=[
 {stage:2,type:"sort",title:"Metin Kurma • 3",kind:"info",items:[["A","Kütüphaneler, kitap ve bilgi kaynaklarına ulaşmamızı sağlayan önemli yerlerdir."],["B","Kütüphanede kitapların yanı sıra dergiler, sözlükler ve başka kaynaklar da bulunabilir."],["C","Bu nedenle kütüphanelerden yararlanmak öğrenme yolculuğumuzu destekler."]],order:["A","B","C"],why:"Giriş konuyu tanıtır; gelişme ayrıntı verir; sonuç düşünceyi bağlar.",hint:"“Bu nedenle” ile başlayan cümle genellikle daha önce verilen bilgileri bağlar."},
 {stage:2,type:"sort",title:"Metin Kurma • 4",kind:"story",items:[["A","Zeynep, okul çıkışında kaybolan kediyi fark etti."],["B","Kediyi ararken yağmur bastırdı ve yolun karşısına geçemedi."],["C","Bir süre sonra sahibi geldi; Zeynep kediyi ona teslim etti."]],order:["A","B","C"],why:"Serimde durum tanıtılır, düğümde sorun gelişir, çözümde olay sonuçlanır.",hint:"Önce kedi fark edilmeli; ardından arama sırasında sorun çıkmalı; son olarak olay bağlanmalı."},
 
-{stage:3,type:"missing",title:"Eksik Parça • 1",text:"“Bisiklete binmek için önce kaskımızı takmalıyız. Ardından frenleri ve lastikleri kontrol etmeliyiz. Böylece sürüşe başlamadan önce güvenliğimiz için gerekli hazırlıkları yapmış oluruz.” Eksik bölümün görevini seç.",opts:["Konuya ilk kez genel bilgi vermek","Konuyu ayrıntılarla genişletmek","Anlatılanları toparlayıp sonuca bağlamak","Yeni bir kahraman tanıtmak"],ans:2,why:"Bu bölüm önceki bilgileri toparlayıp düşünceyi bağlıyor.",hint:"“Böylece” ifadesi, önceki bilgilerin sonucunu bağlamaya yardım ediyor."},
+{stage:3,type:"missing",title:"Eksik Parça • 1",text:"“Bisiklete binmek için önce kaskımızı takmalıyız. Ardından frenleri ve lastikleri kontrol etmeliyiz. Böylece sürüşe başlamadan önce güvenliğimiz için gerekli hazırlıkları yapmış oluruz.” Son cümlenin metindeki görevini seç.",opts:["Konuya ilk kez genel bilgi vermek","Konuyu ayrıntılarla genişletmek","Anlatılanları toparlayıp sonuca bağlamak","Yeni bir kahraman tanıtmak"],ans:2,why:"Bu bölüm önceki bilgileri toparlayıp düşünceyi bağlıyor.",hint:"“Böylece” ifadesi, önceki bilgilerin sonucunu bağlamaya yardım ediyor."},
 {stage:3,type:"missing",title:"Eksik Parça • 2",text:"“Elif, okul bahçesinde yerde bir anahtar buldu. Anahtarın kime ait olduğunu öğrenmek için öğretmenine gitti. Öğretmeniyle birlikte çevreye baktılar.” Buradan sonra hangi tür bölüm gelmelidir?",opts:["Elif'in okula ilk kez gelmesi","Anahtarın sahibinin bulunması ve olayın sonuçlanması","Bahçenin nasıl göründüğünün uzun uzun anlatılması","Yeni bir sorun çıkması"],ans:1,why:"Hikâyede sorun geliştikten sonra olayın nasıl sonuçlandığını gösteren bölüm gelir.",hint:"Anahtarın kime ait olduğu sorusu henüz çözülmedi; olayın bağlandığı bölümü düşün."},
-{stage:3,type:"missing",title:"Eksik Parça • 3",text:"“Geri dönüşüm, kullanılabilecek bazı atıkların yeniden değerlendirilmesini sağlar. Kâğıt, cam, metal ve bazı plastikler uygun biçimde ayrıştırılabilir.” Bu parçadan önce gelecek bölümün temel görevi nedir?",opts:["Konuyu genel olarak tanıtmak","Hikâyedeki çatışmayı çözmek","Olayı kahramanın gözünden bitirmek","Yeni bir sorun ortaya çıkarmak"],ans:0,why:"Bilgilendirici metinlerde ayrıntılardan önce konuya genel bir giriş yapılır.",hint:"Kâğıt, cam ve metal gibi ayrıntılar verilmeden önce okuyucu konuya hazırlanır."},
+{stage:3,type:"missing",title:"Eksik Parça • 3",text:"“Kâğıt, cam, metal ve bazı plastikler uygun biçimde ayrıştırılabilir. Bu atıklar için farklı toplama kutuları kullanılır.” Bu parçadan önce gelecek bölümün temel görevi nedir?",opts:["Konuyu genel olarak tanıtmak","Hikâyedeki çatışmayı çözmek","Olayı kahramanın gözünden bitirmek","Yeni bir sorun ortaya çıkarmak"],ans:0,why:"Bilgilendirici metinlerde ayrıntılardan önce konuya genel bir giriş yapılır.",hint:"Kâğıt, cam ve metal gibi ayrıntılar verilmeden önce okuyucu konuya hazırlanır."},
 {stage:3,type:"missing",title:"Eksik Parça • 4",text:"“Arda, uçurtmasını uçurmak için parka gitti. Rüzgâr birden hızlanınca ip elinden kaydı. Uçurtma ağacın dallarına takıldı.” Buradan sonra hangi bölümün görevi gelir?",opts:["Arda'nın sabah kahvaltısının anlatılması","Arda'nın sorunu çözmek için bir yol bulması ve olayın sonuçlanması","Uçurtmanın ne olduğu hakkında genel bilgi","Parka gitme kararının en baştan anlatılması"],ans:1,why:"Düğümde sorun ortaya çıktığı için sonraki bölümde olayın çözülmesi beklenir.",hint:"Uçurtma ağaca takıldı: şimdi hikâyedeki sorun nasıl bağlanacak?"},
 
-{stage:4,type:"error",title:"Editör Masası • 1",paras:[["Serim","Deniz, dedesinin evine gitmek için sabah erkenden yola çıktı."],["Çözüm","Tam o sırada yağmur başladı ve Deniz şemsiyesini açmak zorunda kaldı."],["Düğüm","Akşam olduğunda dedesiyle vedalaşıp evine döndü."]],ans:1,why:"Yağmurun başlaması olayın geliştiği noktadır; etiketlerin işlevini metnin akışına göre kontrol et.",hint:"Çözüm, olayın artık bağlandığı ve sonuçlandığı bölümdür. Sorunun ortaya çıktığı cümleyi ara."},
-{stage:4,type:"error",title:"Editör Masası • 2",paras:[["Giriş","Meyveler, sağlıklı beslenmede önemli yeri olan besinlerdir."],["Sonuç","Elma, portakal ve muz gibi meyveler farklı vitamin ve mineraller içerir."],["Gelişme","Meyveleri düzenli ve dengeli tüketmek sağlıklı beslenmeye katkı sağlar."]],ans:1,why:"Vitamin ve mineral örnekleri konuyu ayrıntılandırır; etiketin bölüm işleviyle uyuşup uyuşmadığını kontrol et.",hint:"Giriş genel bilgi verir. Ayrıntı ve örnekler genellikle hangi bölümde yer alır?"},
+{stage:4,type:"error",title:"Editör Masası • 1",paras:[["Serim","Deniz, dedesinin evine gitmek için sabah erkenden yola çıktı."],["Çözüm","Tam o sırada yağmur başladı ve Deniz şemsiyesini açmak zorunda kaldı."],["Çözüm","Akşam olduğunda dedesiyle vedalaşıp evine döndü."]],ans:1,why:"Yağmurun başlaması olayın geliştiği noktadır; etiketlerin işlevini metnin akışına göre kontrol et.",hint:"Çözüm, olayın artık bağlandığı ve sonuçlandığı bölümdür. Sorunun ortaya çıktığı cümleyi ara."},
+{stage:4,type:"error",title:"Editör Masası • 2",paras:[["Giriş","Meyveler, sağlıklı beslenmede önemli yeri olan besinlerdir."],["Sonuç","Elma, portakal ve muz gibi meyveler farklı vitamin ve mineraller içerir."],["Sonuç","Meyveleri düzenli ve dengeli tüketmek sağlıklı beslenmeye katkı sağlar."]],ans:1,why:"Vitamin ve mineral örnekleri konuyu ayrıntılandırır; etiketin bölüm işleviyle uyuşup uyuşmadığını kontrol et.",hint:"Giriş genel bilgi verir. Ayrıntı ve örnekler genellikle hangi bölümde yer alır?"},
 {stage:4,type:"error",title:"Editör Masası • 3",paras:[["Serim","Sena, okul çıkışında bahçede arkadaşını bekliyordu."],["Düğüm","Arkadaşı gelmeyince Sena onu aramak için okulun farklı yerlerine baktı."],["Çözüm","Sena o sabah kahvaltıda peynir ve zeytin yemişti."]],ans:2,why:"Çözüm bölümünün olayın sonucunu bağlaması gerekir; ilgisiz bir ayrıntı bu işlevi karşılamaz.",hint:"Son bölümün önceki olayla bağlantısını kontrol et: olay gerçekten burada sonuçlanıyor mu?"},
 {stage:4,type:"error",title:"Editör Masası • 4",paras:[["Giriş","Yağmur, su döngüsünün önemli parçalarından biridir."],["Gelişme","Bulutlarda biriken su damlacıkları ağırlaştığında yağış olarak yeryüzüne düşebilir."],["Sonuç","Yağışların oluşumu, suyun doğadaki dolaşımının önemli bir aşamasıdır."]],ans:null,why:"Bu üç etiket metnin işlevleriyle uyumlu. Bazen iyi editör, hata olmadığını da fark eder.",hint:"Genel tanıtım → ayrıntılı açıklama → toparlama akışını tek tek kontrol et."}
 ];
 
 const state={task:0,score:0,wrong:0,firstCorrect:0,finalCorrect:0,history:[],attempts:0,answered:false};
+const book=createResultBook('tur-metin-mimarlari',tasks.map((t,i)=>'mimar-'+(i+1)));
+function canAnswer(){return book.ready&&!book.finished&&!book.has('mimar-'+(state.task+1));}
+function restoreProgress(){const sum=book.summary();state.finalCorrect=sum.correct;state.firstCorrect=sum.firstTry;state.score=[...book.rows.values()].reduce((n,a)=>n+(a.correct?(a.firstTry?10:6):0),0);const i=tasks.findIndex((t,i)=>!book.has('mimar-'+(i+1)));if(i<0)return finish();state.task=i;state.answered=false;state.attempts=0;if(document.getElementById('game').classList.contains('active'))render();else updateHeader();}
+book.configure(restoreProgress,finish);
 const $=id=>document.getElementById(id);
 const stageNames=["Metin Tarayıcı","Metin Kurma","Eksik Parça Laboratuvarı","Editör Masası"];
 const stageDescs=["Bir parçanın hangi metin bölümüne ait olduğunu tanı.","Parçaları anlamlı bir metin akışına göre sırala.","Eksik bölümün metindeki görevini düşünerek karar ver.","Bölüm etiketlerinin metnin işleviyle uyuşup uyuşmadığını denetle."];
 
 function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active")}
-function updateHeader(){let done=Math.min(state.task,16);$("score").textContent=state.score;$("taskCount").textContent=done;$("bar").style.width=(done/16*100)+"%";$("stagePill").textContent=done>=16?"Rapor":stageNames[Math.min(3,Math.floor(done/4))];if($("stageProgress"))$("stageProgress").textContent=((state.task%4)+1)+"/4"}
+function updateHeader(){let done=book.summary().answered;$("score").textContent=state.score;$("taskCount").textContent=done;$("bar").style.width=(done/16*100)+"%";$("stagePill").textContent=book.finished?"Rapor":stageNames[Math.min(3,Math.floor(done/4))];if($("stageProgress"))$("stageProgress").textContent=((state.task%4)+1)+"/4"}
 function shell(t,inner){$("taskHost").innerHTML=`<div class="task"><div class="taskNo">GÖREV ${state.task+1} / 16</div><h3>${t.title}</h3>${inner}<div id="fb" class="feedback"></div><div class="nextRow"><button id="nextBtn" class="next">Sonraki görev →</button></div></div>`;$("nextBtn").onclick=()=>{state.task++;state.answered=false;state.attempts=0;render()}}
 function feedback(ok,t,firstAttempt){const fb=$("fb");fb.className="feedback show "+(ok?"ok":"no");if(ok){fb.innerHTML=`<b>✓ Doğru!</b> ${t.why}`;$("nextBtn").classList.add("show")}else{state.wrong++;state.attempts++;const hint=state.attempts===1?t.hint:"İkinci ipucu: Cevabın metnin hangi bölümünü gerçekten yaptığını düşün. Etikete değil, bölümün görevine bak.";fb.innerHTML=`<b>✗ Henüz değil.</b> Seçimin metnin bölüm işleviyle uyuşmuyor.<div class="hint">İpucu: ${hint}</div><div class="retryNote">Aynı görevi yeniden çöz. Cevap açılmadı.</div>`}}
-function finish(){let pct=Math.round(state.finalCorrect/16*100);$("pct").textContent=pct+"%";$("ring").style.setProperty("--pct",pct+"%");$("rTotal").textContent=16;$("rFirst").textContent=state.firstCorrect;$("rFinal").textContent=state.finalCorrect;$("rWrong").textContent=state.wrong;$("rScore").textContent=state.score;let b=[];if(state.firstCorrect>=14)b.push("⚡ İlk Denemede Güçlü");if(state.finalCorrect>=14)b.push("🏆 Metin Ustası");if(state.finalCorrect>=10)b.push("🧩 Yapı Kaşifi");$("badges").innerHTML=b.map(x=>`<span class="badge">${x}</span>`).join("");$("reportText").textContent=pct>=85?"Metin bölümlerinin görevlerini çoğunlukla doğru belirledin.":pct>=65?"Temel yapıyı yakaladın; bölümün ne yaptığını düşünerek birkaç örnek daha pekiştirebilirsin.":"Her bölüm için şu soruyu sor: Tanıtıyor mu, ayrıntılandırıyor mu, olay sorununu geliştiriyor mu, yoksa sonucu mu bağlıyor?";updateHeader();show("result")}
-function complete(ok,t){if(state.answered)return;state.answered=true;if(ok){if(state.attempts===0)state.firstCorrect++;state.finalCorrect++;state.score+=state.attempts===0?10:6;state.history.push({task:state.task+1,first:state.attempts===0,final:true});feedback(true,t,state.attempts===0)}else{state.answered=false;feedback(false,t,false)}updateHeader()}
+function finish(){if(!book.ready)return;book.end();let pct=Math.round(state.finalCorrect/16*100);$("pct").textContent=pct+"%";$("ring").style.setProperty("--pct",pct+"%");$("rTotal").textContent=16;$("rFirst").textContent=state.firstCorrect;$("rFinal").textContent=state.finalCorrect;$("rWrong").textContent=state.wrong;$("rScore").textContent=state.score;let b=[];if(state.firstCorrect>=14)b.push("⚡ İlk Denemede Güçlü");if(state.finalCorrect>=14)b.push("🏆 Metin Ustası");if(state.finalCorrect>=10)b.push("🧩 Yapı Kaşifi");$("badges").innerHTML=b.map(x=>`<span class="badge">${x}</span>`).join("");$("reportText").textContent=pct>=85?"Metin bölümlerinin görevlerini çoğunlukla doğru belirledin.":pct>=65?"Temel yapıyı yakaladın; bölümün ne yaptığını düşünerek birkaç örnek daha pekiştirebilirsin.":"Her bölüm için şu soruyu sor: Tanıtıyor mu, ayrıntılandırıyor mu, olay sorununu geliştiriyor mu, yoksa sonucu mu bağlıyor?";updateHeader();show("result")}
+function complete(ok,t){if(!canAnswer())return;if(state.answered)return;state.answered=true;if(ok){book.save('mimar-'+(state.task+1),true,state.attempts===0,t.type==='sort'?t.order.join(' / '):t.type==='error'?(t.ans===null?'Hata yok':t.paras[t.ans][0]):t.opts[t.ans]);if(state.attempts===0)state.firstCorrect++;state.finalCorrect++;state.score+=state.attempts===0?10:6;state.history.push({task:state.task+1,first:state.attempts===0,final:true});feedback(true,t,state.attempts===0)}else{state.answered=false;feedback(false,t,false)}updateHeader()}
 
 function renderChoice(t){shell(t,`<div class="question">${t.q}</div><div class="choiceGrid">${t.opts.map((x,i)=>`<button class="choice" data-i="${i}">${x}</button>`).join("")}</div>`);document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(state.answered)return;const i=+b.dataset.i;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("wrong"));b.classList.toggle("wrong",i!==t.ans);complete(i===t.ans,t)})}
 
@@ -112,6 +207,7 @@ function renderSort(t){
 shell(t,`<div class="small" style="margin-bottom:9px">${t.kind==="story"?"Hikâye: serim → düğüm → çözüm":"Bilgilendirici: giriş → gelişme → sonuç"}</div><div class="dragArea"><div><div class="small">Kartlar</div><div id="cards"></div></div><div><div class="small">Sıralama alanı</div><div id="drop" class="dropzone">Kartları buraya sürükle.</div><div class="sortActions"><button class="secondary" id="checkSort">Sırayı kontrol et</button><button class="secondary" id="resetSort">Sıfırla</button></div></div></div>`);
 const cards=$("cards"),drop=$("drop");[...t.items].sort(()=>Math.random()-.5).forEach(([id,txt])=>{let d=document.createElement("div");d.className="dragcard";d.draggable=true;d.dataset.id=id;d.innerHTML=`<strong>Parça ${id}</strong><span>${txt}</span>`;d.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",id));cards.appendChild(d)});
 [...document.querySelectorAll(".dragcard")].forEach(d=>d.addEventListener("click",()=>{if(state.answered)return;document.querySelectorAll(".dragcard").forEach(x=>x.classList.remove("selected"));d.classList.add("selected")}));
+drop.addEventListener('click',e=>{if(!canAnswer())return;const card=document.querySelector('.dragcard.selected');if(card){card.classList.remove('selected');drop.append(card);e.stopPropagation();}},true);
 drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over")});drop.addEventListener("dragleave",()=>drop.classList.remove("over"));drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");let id=e.dataTransfer.getData("text/plain"),el=document.querySelector(`.dragcard[data-id="${id}"]`);if(el)drop.appendChild(el)});
 $("resetSort").onclick=()=>{[...drop.querySelectorAll(".dragcard")].forEach(x=>cards.appendChild(x));$("fb").className="feedback"};
 $("checkSort").onclick=()=>{if(state.answered)return;let got=[...drop.querySelectorAll(".dragcard")].map(x=>x.dataset.id);if(got.length!==t.order.length){state.wrong++;state.attempts++;$("fb").className="feedback show no";$("fb").innerHTML=`<b>✗ Sıralama tamamlanmadı.</b> Önce bütün parçaları sıraya yerleştir.<div class="hint">İpucu: ${t.hint}</div>`;return}complete(got.join("")===t.order.join(""),t)}
@@ -126,11 +222,14 @@ $("noError").onclick=()=>{if(state.answered)return;complete(t.ans===null,t)}
 }
 
 function render(){
+if(book.has('mimar-'+(state.task+1))){const i=tasks.findIndex((t,i)=>!book.has('mimar-'+(i+1)));if(i<0)return finish();state.task=i;state.answered=false;state.attempts=0;}
 if(state.task>=16){finish();return}
 let t=tasks[state.task],s=Math.floor(state.task/4);$("stageTitle").textContent=stageNames[s];$("stageDesc").textContent=stageDescs[s];updateHeader();
 if(t.type==="choice")renderChoice(t);else if(t.type==="sort")renderSort(t);else if(t.type==="missing")renderMissing(t);else renderError(t)
 }
-function reset(){state.task=0;state.score=0;state.wrong=0;state.firstCorrect=0;state.finalCorrect=0;state.history=[];state.attempts=0;state.answered=false;show("start");updateHeader()}
+function reset(){book.restart();state.task=0;state.score=0;state.wrong=0;state.firstCorrect=0;state.finalCorrect=0;state.history=[];state.attempts=0;state.answered=false;show("start");restoreProgress()}
+const skip=document.createElement('button');skip.id='skipTask';skip.className='secondary';skip.textContent='Soruyu Geç';skip.onclick=()=>{if(!canAnswer())return;book.save('mimar-'+(state.task+1),false,false,'Geçildi');state.task++;state.answered=false;state.attempts=0;render()};$('game').append(skip);
+document.addEventListener('click',e=>{if(e.target.closest('#taskHost')&&!canAnswer()&&!e.target.closest('#nextBtn')){e.preventDefault();e.stopImmediatePropagation();}},true);
 $("startBtn").onclick=()=>{show("game");render()};$("replayBtn").onclick=reset;updateHeader();
 })();
 </script>
