@@ -14,7 +14,7 @@ Oyunlar hariç (karar). İnsan Hakları ve Trafik'e defter notu yapılmaz (karar
 |---|---|---|
 | Konu etkinlik kâğıdı (2 sayfa + cevap) | Başlangıçtaki 37 + ilerleme kaydında tamamlanan 15 konu | Listedeki 15 konu kapandı; İH/Trafik kâğıdı yapılmaz (2 Aralık kararı) |
 | Kâğıdın tahta sürümü | Her konu kâğıdının tahtası var | Elle yapılmış 4–5 kâğıt/ödev (Bölüm 3) |
-| Sonuç kodu olan etkinlik | 67 (4 Aralık R3a paketiyle, hepsi kayıt listesinde) | Araçta 15 kodsuz dosya; simülasyon hariç **14 dönüşüm adayı** |
+| Sonuç kodu olan etkinlik | 70 (4 Aralık R3b paketiyle, hepsi kayıt listesinde) | Araçta 12 kodsuz dosya; simülasyon hariç **11 dönüşüm adayı** |
 
 ## 2. Kâğıdı olmayan konular (dönem başından bu yana)
 
@@ -66,7 +66,7 @@ rapor motoru v3 (`4d:answer` soru soru kayıt + `4d:activity-finished`), sabit s
 |---|---|---|
 | R1 Matematik | sayilar, sayilarikarsilastirsirala, yuvarlama, yuvarlama2, oruntuler, toplama, toplama2, zihindentoplama, zihindencikarma, kayipsayilar, sayiproblemleri | 11 yayında; T11–T14 açık, dönüşüm kalmadı |
 | R2 Türkçe | essesli, essesli2, eszitanlam, gercekmecazterim, gercekmecazterim2, dogrusunuyaz, dilkoruyucusu, noktalamaisaretleri, harfhece, metninkonusu, metninbolumleri, metinmimarlari, hikayededektifi | 13 yayında; T15–T18 açık, dönüşüm kalmadı |
-| R3 Fen | madenler, madenler2, fosiller, fosiller2, dunyaninhareketleri, dunyaninhareketleri2, dunyaninhareketleri3, besinakademisi, unitedegerlendirme1 | 9: R3a ilk 4 yayında; T19 açık, kalan 5 |
+| R3 Fen | madenler, madenler2, fosiller, fosiller2, dunyaninhareketleri, dunyaninhareketleri2, dunyaninhareketleri3, besinakademisi, unitedegerlendirme1 | 9: R3a 4 yayında, R3b 3 yayın paketi; kalan 2 |
 | R4 Sosyal + İH + Trafik | ailetarihi, ilgiihtiyacyetenek, kendinionunyerinekoy, kurtulus, millikultur, millimucadele, cocukveyetiskinfarklar, hakozgurluksorumluluk, temelkavramlar | 9 |
 | — | `Fen/gecegunduz3d.html` (3B simülasyon, sorusu yok) | sonuç kodu almaz (karar 2026-12-02) |
 
@@ -83,6 +83,8 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 - Her parti bitince bu belgedeki tablo güncellenir.
 
 ## 6. İlerleme
+
+- 2026-12-04 R3b: Dünya'nın Hareketleri 1–3 hazır (16/16/20); portal `e85815e`. 25 senaryo, üç kayıt/geri yükleme, 82 açılış ve bütün portal testleri geçti. T20 açık. Toplam 31 dönüşüm, kalan 11 (Fen 2 + R4 9). Bilimsel düzeltmeler `docs/R3b-ICERIK-KONTROLU-2026-12-04.md` içinde kaynaklıdır; canlı kanıt devir notunun başında tutulur.
 
 - 2026-12-04 R3a yayında (`6ad1798` / `f71a610`); portal aktarımları, Pages ve main kontrolleri başarılı. Dört canlı kaynak eşleşmesi ve kodsuz cevap/erken bitirme geçti. Toplam 28/42, kalan 14. T19 gerçek portal denemesi açık; sırada Dünya'nın Hareketleri 1–3 var.
 

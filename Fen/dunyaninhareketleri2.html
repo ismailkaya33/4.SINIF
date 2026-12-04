@@ -71,45 +71,447 @@ input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid var
 .reviewitem{border-top:1px solid var(--line);padding:10px 0;font-size:.9rem}
 .reviewitem b{display:block}
 pre{white-space:pre-wrap;background:var(--chip);border-radius:10px;padding:12px;font-size:.82rem;font-family:inherit}
+.stat{min-width:0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}.reviewitem{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
 const DATA=[
- {id:'q1',type:'mc',prompt:"Dünya'nın kendi ekseni etrafındaki hareketine ne ad verilir?",opts:[{id:'a',t:'Dönme'},{id:'b',t:'Dolanma'},{id:'c',t:'Yörünge'},{id:'d',t:'Çekim'}],correct:'a',explain:"Dünya'nın kendi ekseni etrafındaki hareketine dönme hareketi denir."},
- {id:'q2',type:'mc',prompt:"Dünya'nın Güneş etrafındaki hareketine ne ad verilir?",opts:[{id:'a',t:'Dönme'},{id:'b',t:'Dolanma'},{id:'c',t:'Sallanma'},{id:'d',t:'Kayma'}],correct:'b',explain:"Dünya'nın Güneş etrafındaki hareketine dolanma hareketi denir."},
- {id:'q3',type:'tf',prompt:"Dünya, kendi ekseni etrafındaki bir tam dönüşünü yaklaşık 24 saatte (1 günde) tamamlar.",correct:true,explain:"Dünya'nın kendi ekseni etrafındaki dönüşü 24 saat, yani 1 gün sürer."},
- {id:'q4',type:'tf',prompt:"Dünya, Güneş etrafındaki bir tam dolanımını 24 saatte tamamlar.",correct:false,explain:"Dünya'nın Güneş etrafındaki dolanımı 24 saatte değil, 365 gün 6 saatte (1 yılda) tamamlanır."},
- {id:'q5',type:'classify',prompt:"Aşağıdaki olayları, hangi harekete bağlı olarak gerçekleştiğine göre sınıflandır.",cats:['Dönme Sonucu','Dolanma Sonucu'],items:[
-   {id:'c1',t:'Gece ve gündüzün oluşması',cat:'Dönme Sonucu'},
-   {id:'c2',t:'Güneşin doğudan doğup batıda batıyormuş gibi görünmesi',cat:'Dönme Sonucu'},
-   {id:'c3',t:'Gölge boylarının gün içinde değişmesi',cat:'Dönme Sonucu'},
-   {id:'c4',t:'Mevsimlerin oluşması',cat:'Dolanma Sonucu'},
-   {id:'c5',t:'Yıl içinde sıcaklık farklarının yaşanması',cat:'Dolanma Sonucu'},
-   {id:'c6',t:'Bir tam turun 365 gün 6 saatte tamamlanması',cat:'Dolanma Sonucu'}]},
- {id:'q6',type:'mc',prompt:"Dünya, kendi ekseni etrafında hangi yönde döner?",opts:[{id:'a',t:'Doğudan batıya'},{id:'b',t:'Batıdan doğuya'},{id:'c',t:'Kuzeyden güneye'},{id:'d',t:'Güneyden kuzeye'}],correct:'b',explain:"Dünya kendi ekseni etrafında batıdan doğuya doğru döner."},
- {id:'q7',type:'mc',prompt:"Aşağıdaki bilgilerden hangisi yanlıştır?",opts:[{id:'a',t:'Dünya kendi ekseni etrafında döner.'},{id:'b',t:"Dünya'nın Güneş etrafındaki dolanımı 1 yılda tamamlanır."},{id:'c',t:"Dünya'nın kendi ekseni etrafındaki dönüşü 1 yılda tamamlanır."},{id:'d',t:'Dünya, dönme ve dolanma hareketlerini aynı anda yapar.'}],correct:'c',explain:"Dünya'nın kendi ekseni etrafındaki dönüşü 1 yılda değil, 24 saatte (1 günde) tamamlanır."},
- {id:'q8',type:'match',prompt:'Kavramları doğru süreyle eşleştir.',pairs:[
-   {id:'m1',l:"Dünya'nın kendi ekseni etrafındaki hareketi",r:'Dönme'},
-   {id:'m2',l:"Dünya'nın Güneş etrafındaki hareketi",r:'Dolanma'},
-   {id:'m3',l:'Dönme hareketinin süresi',r:'24 saat'},
-   {id:'m4',l:'Dolanma hareketinin süresi',r:'365 gün 6 saat'}]},
- {id:'q9',type:'mc',prompt:"Ali sabah uyandığında Güneş'i doğuda, öğlen okuldayken tepede, akşamüzeri eve dönerken ise batıda görüyor. Bu durumun nedeni nedir?",opts:[{id:'a',t:"Dünya'nın Güneş etrafında dolanması"},{id:'b',t:"Dünya'nın kendi ekseni etrafında dönmesi"},{id:'c',t:'Mevsimlerin değişmesi'},{id:'d',t:"Ay'ın hareketi"}],correct:'b',explain:"Güneşin gökyüzünde farklı konumlarda görünmesi Dünya'nın kendi ekseni etrafında dönmesinden kaynaklanır."},
- {id:'q10',type:'tf',prompt:"Dünya kendi ekseni etrafında dönmeseydi, Dünya'nın hep aynı yüzü Güneş'i görürdü.",correct:true,explain:"Dönme hareketi olmasaydı, Güneş'e dönük taraf hep aydınlık, öbür taraf ise hep karanlık kalırdı."},
- {id:'q11',type:'mc',prompt:"Sakarya'da Güneş doğmaya başlarken Van'da Güneş çoktan doğmuş oluyor. Bu durum bize Dünya ile ilgili neyi gösterir?",opts:[{id:'a',t:"Dünya'nın Güneş etrafında dolandığını"},{id:'b',t:"Dünya'nın batıdan doğuya doğru döndüğünü"},{id:'c',t:'Mevsimlerin oluştuğunu'},{id:'d',t:"Bir yılın 365 gün sürdüğünü"}],correct:'b',explain:"Doğuda bulunan yerler, Dünya batıdan doğuya döndüğü için Güneş'i batıdaki yerlerden daha önce görür."},
- {id:'q12',type:'mc',prompt:"Aşağıdakilerden hangisi Dünya'nın kendi ekseni etrafında dönmesinin bir sonucu DEĞİLDİR?",opts:[{id:'a',t:'Bir günün 24 saat sürmesi'},{id:'b',t:'Gölge boylarının gün içinde değişmesi'},{id:'c',t:'Mevsimlerin oluşması'},{id:'d',t:'Güneşin doğup batıyormuş gibi görünmesi'}],correct:'c',explain:'Mevsimlerin oluşması dönme değil, dolanma hareketinin bir sonucudur.'},
- {id:'q13',type:'tf',prompt:"Dünya, kendi ekseni etrafında dönme hareketini yaparken aynı zamanda Güneş etrafında dolanma hareketini de yapar.",correct:true,explain:"Dünya, dönme ve dolanma hareketlerini aynı anda birlikte gerçekleştirir."},
- {id:'q14',type:'mc',prompt:"Dünya, Güneş etrafındaki bir tam dolanımını ne kadar sürede tamamlar?",opts:[{id:'a',t:'24 saat'},{id:'b',t:'30 gün'},{id:'c',t:'365 gün 6 saat'},{id:'d',t:'12 ay 15 gün'}],correct:'c',explain:"Dünya, Güneş etrafındaki dolanımını 365 gün 6 saatte, yani yaklaşık 1 yılda tamamlar."},
- {id:'q15',type:'match',prompt:'Zaman birimlerini doğru süreyle eşleştir.',pairs:[
-   {id:'m5',l:'1 gün',r:'24 saat'},
-   {id:'m6',l:'1 yıl',r:'365 gün 6 saat'},
-   {id:'m7',l:'Artık yılda Şubat ayı',r:'29 gün'}]},
- {id:'q16',type:'mc',prompt:"Dünya'nın hareketleriyle ilgili aşağıdakilerden hangisi doğrudur?",opts:[
-   {id:'a',t:"Dünya kendi ekseni etrafında 365 gün 6 saatte döner ve bu mevsimleri oluşturur."},
-   {id:'b',t:"Dünya kendi ekseni etrafında 24 saatte döner ve bu gece-gündüzü oluşturur; Güneş etrafında 365 gün 6 saatte dolanır ve bu mevsimleri oluşturur."},
-   {id:'c',t:'Dünya Güneş etrafında 24 saatte dolanır ve bu gece gündüzü oluşturur.'},
-   {id:'d',t:"Dünya'nın dönme ve dolanma hareketlerinin süreleri aynıdır."}],correct:'b',explain:"Dönme (24 saat → gece-gündüz) ve dolanma (365 gün 6 saat → mevsimler) hareketlerinin süresi ve sonuçları birbirinden farklıdır."}
+ {
+  "id": "q1",
+  "type": "mc",
+  "prompt": "Dünya'nın kendi ekseni etrafındaki hareketine ne ad verilir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Dönme"
+   },
+   {
+    "id": "b",
+    "t": "Dolanma"
+   },
+   {
+    "id": "c",
+    "t": "Yörünge"
+   },
+   {
+    "id": "d",
+    "t": "Çekim"
+   }
+  ],
+  "correct": "a",
+  "explain": "Dünya'nın kendi ekseni etrafındaki hareketine dönme hareketi denir."
+ },
+ {
+  "id": "q2",
+  "type": "mc",
+  "prompt": "Dünya'nın Güneş etrafındaki hareketine ne ad verilir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Dönme"
+   },
+   {
+    "id": "b",
+    "t": "Dolanma"
+   },
+   {
+    "id": "c",
+    "t": "Sallanma"
+   },
+   {
+    "id": "d",
+    "t": "Kayma"
+   }
+  ],
+  "correct": "b",
+  "explain": "Dünya'nın Güneş etrafındaki hareketine dolanma hareketi denir."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "Dünya, kendi ekseni etrafındaki bir tam dönüşünü yaklaşık 24 saatte (1 günde) tamamlar.",
+  "correct": true,
+  "explain": "Dünya'nın kendi ekseni etrafındaki dönüşü 24 saat, yani 1 gün sürer."
+ },
+ {
+  "id": "q4",
+  "type": "tf",
+  "prompt": "Dünya, Güneş etrafındaki bir tam dolanımını 24 saatte tamamlar.",
+  "correct": false,
+  "explain": "Dünya'nın Güneş etrafındaki dolanımı 24 saatte değil, yaklaşık 365 gün 6 saatte (1 yılda) tamamlanır."
+ },
+ {
+  "id": "q5",
+  "type": "classify",
+  "prompt": "Aşağıdaki olayları, hangi harekete bağlı olarak gerçekleştiğine göre sınıflandır. Mevsimlerle ilgili olaylarda eksen eğikliği ile dolanmanın birlikte etkisini dikkate al.",
+  "cats": [
+   "Dönme Sonucu",
+   "Eksen Eğikliği ve Dolanma"
+  ],
+  "items": [
+   {
+    "id": "c1",
+    "t": "Gece ve gündüzün oluşması",
+    "cat": "Dönme Sonucu"
+   },
+   {
+    "id": "c2",
+    "t": "Güneşin doğudan doğup batıda batıyormuş gibi görünmesi",
+    "cat": "Dönme Sonucu"
+   },
+   {
+    "id": "c3",
+    "t": "Gölge boylarının gün içinde değişmesi",
+    "cat": "Dönme Sonucu"
+   },
+   {
+    "id": "c4",
+    "t": "Mevsimlerin oluşması",
+    "cat": "Eksen Eğikliği ve Dolanma"
+   },
+   {
+    "id": "c5",
+    "t": "Yıl içinde sıcaklık farklarının yaşanması",
+    "cat": "Eksen Eğikliği ve Dolanma"
+   },
+   {
+    "id": "c6",
+    "t": "Bir tam turun yaklaşık 365 gün 6 saatte tamamlanması",
+    "cat": "Eksen Eğikliği ve Dolanma"
+   }
+  ]
+ },
+ {
+  "id": "q6",
+  "type": "mc",
+  "prompt": "Dünya, kendi ekseni etrafında hangi yönde döner?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Doğudan batıya"
+   },
+   {
+    "id": "b",
+    "t": "Batıdan doğuya"
+   },
+   {
+    "id": "c",
+    "t": "Kuzeyden güneye"
+   },
+   {
+    "id": "d",
+    "t": "Güneyden kuzeye"
+   }
+  ],
+  "correct": "b",
+  "explain": "Dünya kendi ekseni etrafında batıdan doğuya doğru döner."
+ },
+ {
+  "id": "q7",
+  "type": "mc",
+  "prompt": "Aşağıdaki bilgilerden hangisi yanlıştır?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Dünya kendi ekseni etrafında döner."
+   },
+   {
+    "id": "b",
+    "t": "Dünya'nın Güneş etrafındaki dolanımı 1 yılda tamamlanır."
+   },
+   {
+    "id": "c",
+    "t": "Dünya'nın kendi ekseni etrafındaki dönüşü 1 yılda tamamlanır."
+   },
+   {
+    "id": "d",
+    "t": "Dünya, dönme ve dolanma hareketlerini aynı anda yapar."
+   }
+  ],
+  "correct": "c",
+  "explain": "Dünya'nın kendi ekseni etrafındaki dönüşü 1 yılda değil, 24 saatte (1 günde) tamamlanır."
+ },
+ {
+  "id": "q8",
+  "type": "match",
+  "prompt": "Hareketleri adları ve yaklaşık süreleriyle eşleştir.",
+  "pairs": [
+   {
+    "id": "m1",
+    "l": "Dünya'nın kendi ekseni etrafındaki hareketi",
+    "r": "Dönme"
+   },
+   {
+    "id": "m2",
+    "l": "Dünya'nın Güneş etrafındaki hareketi",
+    "r": "Dolanma"
+   },
+   {
+    "id": "m3",
+    "l": "Dönme hareketinin süresi",
+    "r": "24 saat"
+   },
+   {
+    "id": "m4",
+    "l": "Dolanma hareketinin süresi",
+    "r": "yaklaşık 365 gün 6 saat"
+   }
+  ]
+ },
+ {
+  "id": "q9",
+  "type": "mc",
+  "prompt": "Ali sabah uyandığında Güneş'i doğuda, öğlen okuldayken gökyüzünde daha yüksekte, akşamüzeri eve dönerken ise batıda görüyor. Bu durumun nedeni nedir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Dünya'nın Güneş etrafında dolanması"
+   },
+   {
+    "id": "b",
+    "t": "Dünya'nın kendi ekseni etrafında dönmesi"
+   },
+   {
+    "id": "c",
+    "t": "Mevsimlerin değişmesi"
+   },
+   {
+    "id": "d",
+    "t": "Ay'ın hareketi"
+   }
+  ],
+  "correct": "b",
+  "explain": "Güneşin gökyüzünde farklı konumlarda görünmesi Dünya'nın kendi ekseni etrafında dönmesinden kaynaklanır."
+ },
+ {
+  "id": "q10",
+  "type": "tf",
+  "prompt": "Dünya’nın Güneş ışığı alan yüzünde gündüz, Güneş ışığı almayan yüzünde gece yaşanır.",
+  "correct": true,
+  "explain": "Dünya döndükçe bulunduğumuz yer sırayla aydınlık ve karanlık bölgelerden geçer; gece-gündüz döngüsü oluşur."
+ },
+ {
+  "id": "q11",
+  "type": "mc",
+  "prompt": "Sakarya'da Güneş doğmaya başlarken Van'da Güneş çoktan doğmuş oluyor. Bu durum bize Dünya ile ilgili neyi gösterir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Dünya'nın Güneş etrafında dolandığını"
+   },
+   {
+    "id": "b",
+    "t": "Dünya'nın batıdan doğuya doğru döndüğünü"
+   },
+   {
+    "id": "c",
+    "t": "Mevsimlerin oluştuğunu"
+   },
+   {
+    "id": "d",
+    "t": "Bir yılın 365 gün sürdüğünü"
+   }
+  ],
+  "correct": "b",
+  "explain": "Doğuda bulunan yerler, Dünya batıdan doğuya döndüğü için Güneş'i batıdaki yerlerden daha önce görür."
+ },
+ {
+  "id": "q12",
+  "type": "mc",
+  "prompt": "Aşağıdakilerden hangisi Dünya'nın kendi ekseni etrafında dönmesinin bir sonucu DEĞİLDİR?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Bir günün 24 saat sürmesi"
+   },
+   {
+    "id": "b",
+    "t": "Gölge boylarının gün içinde değişmesi"
+   },
+   {
+    "id": "c",
+    "t": "Mevsimlerin oluşması"
+   },
+   {
+    "id": "d",
+    "t": "Güneşin doğup batıyormuş gibi görünmesi"
+   }
+  ],
+  "correct": "c",
+  "explain": "Mevsimlerin oluşması dönme değil, eksen eğikliği ve dolanma hareketinin birlikte etkisinin bir sonucudur."
+ },
+ {
+  "id": "q13",
+  "type": "tf",
+  "prompt": "Dünya, kendi ekseni etrafında dönme hareketini yaparken aynı zamanda Güneş etrafında dolanma hareketini de yapar.",
+  "correct": true,
+  "explain": "Dünya, dönme ve dolanma hareketlerini aynı anda birlikte gerçekleştirir."
+ },
+ {
+  "id": "q14",
+  "type": "mc",
+  "prompt": "Dünya, Güneş etrafındaki bir tam dolanımını ne kadar sürede tamamlar?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "24 saat"
+   },
+   {
+    "id": "b",
+    "t": "30 gün"
+   },
+   {
+    "id": "c",
+    "t": "yaklaşık 365 gün 6 saat"
+   },
+   {
+    "id": "d",
+    "t": "12 ay 15 gün"
+   }
+  ],
+  "correct": "c",
+  "explain": "Dünya, Güneş etrafındaki dolanımını yaklaşık 365 gün 6 saatte, yani yaklaşık 1 yılda tamamlar."
+ },
+ {
+  "id": "q15",
+  "type": "match",
+  "prompt": "Zaman birimlerini doğru süreyle eşleştir.",
+  "pairs": [
+   {
+    "id": "m5",
+    "l": "1 gün",
+    "r": "24 saat"
+   },
+   {
+    "id": "m6",
+    "l": "1 yıl",
+    "r": "yaklaşık 365 gün 6 saat"
+   },
+   {
+    "id": "m7",
+    "l": "Artık yılda Şubat ayı",
+    "r": "29 gün"
+   }
+  ]
+ },
+ {
+  "id": "q16",
+  "type": "mc",
+  "prompt": "Dünya'nın hareketleriyle ilgili aşağıdakilerden hangisi doğrudur?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Dünya kendi ekseni etrafında yaklaşık 365 gün 6 saatte döner ve bu mevsimleri oluşturur."
+   },
+   {
+    "id": "b",
+    "t": "Dünya kendi ekseni etrafında yaklaşık 24 saatte döner ve bu gece-gündüz döngüsüyle ilgilidir; eksen eğikliğiyle birlikte Güneş etrafında dolanması mevsimlerle ilgilidir."
+   },
+   {
+    "id": "c",
+    "t": "Dünya Güneş etrafında 24 saatte dolanır ve bu gece gündüzü oluşturur."
+   },
+   {
+    "id": "d",
+    "t": "Dünya'nın dönme ve dolanma hareketlerinin süreleri aynıdır."
+   }
+  ],
+  "correct": "b",
+  "explain": "Dönme (24 saat → gece-gündüz) ve eksen eğikliğiyle birlikte dolanma (yaklaşık 365 gün 6 saat → mevsimler) hareketlerinin süresi ve sonuçları birbirinden farklıdır."
+ }
 ];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 let ST;
@@ -119,10 +521,18 @@ function freshState(){
     order: d.type==='mc'?shuffle(d.opts.map(o=>o.id)):null,
     left: d.type==='match'?shuffle(d.pairs.map(p=>({id:p.id,txt:p.l}))):null,
     right: d.type==='match'?shuffle(d.pairs.map(p=>({id:p.id,txt:p.r}))):null,
-    matched: d.type==='match'?new Set():null, sel:null,
+    matched: d.type==='match'?new Set():null, matchedRight:d.type==='match'?new Set():null, sel:null,
     pool: d.type==='classify'?shuffle(d.items.map(i=>i.id)):null,
     placed: d.type==='classify'?{}:null, selItem:null}))};
 }
+const graded=DATA.filter(d=>d.type!=='reflect');
+const book=createResultBook('fen-dunya-hareketleri-2',graded.map(d=>'dunya2-'+d.id));
+function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function canAnswer(){return book.ready&&!book.finished&&ST.idx<DATA.length&&!book.has('dunya2-'+D(ST.idx).id);}
+function saveCurrent(){const d=D(ST.idx),t=T(ST.idx);if(t.status!=='correct'||book.has('dunya2-'+d.id))return;const answer=d.type==='mc'?d.opts.find(o=>o.id===t.answer)?.t:d.type==='tf'?(t.answer==='true'?'Doğru':'Yanlış'):'Görev tamamlandı';book.save('dunya2-'+d.id,true,t.firstTry,answer);}
+function restoreProgress(){ST.tasks.forEach((t,i)=>{const a=book.get('dunya2-'+D(i).id);if(a)Object.assign(t,{status:a.correct?'correct':'skipped',answer:a.answer,firstTry:a.firstTry,skipped:!a.correct});});const i=DATA.findIndex(d=>d.type==='reflect'||!book.has('dunya2-'+d.id));if(i<0){if(ST.started)finishGame();else render();return;}ST.idx=i;render();}
+function finishGame(){if(!book.ready)return;book.end();ST.started=true;ST.start??=Date.now();ST.end=Date.now();ST.idx=DATA.length;render();}
+book.configure(restoreProgress,finishGame);
 ST=freshState();
 function T(i){return ST.tasks[i];}
 function D(i){return DATA[i];}
@@ -138,8 +548,8 @@ function intro(){
  <div class="sub">F.4.1.2.1 - F.4.1.2.2 — 4. Sınıf Fen Bilimleri Etkinliği</div>
  <div class="card">
   <div class="prompt">Bu etkinlikte Dünya'nın dönme ve dolanma hareketleri arasındaki farkı öğrenecek, bu hareketlerin sonucunda gerçekleşen olayları keşfedeceksin. Yaklaşık 8-10 dakika sürer.</div>
-  <label style="font-size:.9rem;color:var(--muted)">Adını yaz:</label>
-  <input type="text" id="nameInput" placeholder="Adın Soyadın" style="margin-top:6px">
+  <label style="font-size:.9rem;color:var(--muted)">Adını yaz (isteğe bağlı):</label>
+  <input type="text" id="nameInput" maxlength="60" placeholder="Boş bırakabilirsin" style="margin-top:6px">
   <div class="nav"><span></span><button class="navbtn primary" id="startBtn">Başla</button></div>
  </div>`;
 }
@@ -149,8 +559,10 @@ function progressBar(){
 }
 function taskView(){
  const d=D(ST.idx),t=T(ST.idx);
+ const saved=book.get('dunya2-'+d.id);
  let body='';
- if(d.type==='mc') body=mcView(d,t);
+ if(saved)body='<div class="prompt">'+safe(d.prompt)+'</div><p>'+safe((saved.correct?'✓ Doğru':'✗ Yanlış')+' · '+saved.answer+' · Kayıtlı cevap değiştirilemez.')+'</p>';
+ else if(d.type==='mc') body=mcView(d,t);
  else if(d.type==='tf') body=tfView(d,t);
  else if(d.type==='match') body=matchView(d,t);
  else if(d.type==='classify') body=classifyView(d,t);
@@ -197,7 +609,7 @@ function tfView(d,t){
 }
 function matchView(d,t){
  const L=t.left.map(x=>`<button class="chipbtn ${t.matched.has(x.id)?'locked':(t.sel===x.id?'sel':'')}" data-l="${x.id}" ${t.matched.has(x.id)?'disabled':''}>${x.txt}</button>`).join('');
- const R=t.right.map(x=>`<button class="chipbtn ${t.matched.has(x.id)?'locked':''}" data-r="${x.id}" ${t.matched.has(x.id)?'disabled':''}>${x.txt}</button>`).join('');
+ const R=t.right.map(x=>`<button class="chipbtn ${t.matchedRight.has(x.id)?'locked':''}" data-r="${x.id}" ${t.matchedRight.has(x.id)?'disabled':''}>${x.txt}</button>`).join('');
  let msg = t.status==='correct'?`<div class="msg good">Tüm eşleştirmeler doğru!</div>`
    : (t.lastWrong?`<div class="msg bad">Yanlış eşleştirme, tekrar dene.</div>`:'');
  return `<div class="prompt">${d.prompt}</div><div class="row"><div class="col">${L}</div><div class="col">${R}</div></div>${msg}`;
@@ -214,10 +626,11 @@ function classifyView(d,t){
  return `<div class="prompt">${d.prompt}</div><div>${poolHtml}</div><div class="cats">${placedHtml}</div>${msg}`;
 }
 function reflectView(d,t){
- return `<div class="prompt">${d.prompt}</div><textarea id="reflectBox" placeholder="Buraya yaz...">${t.text}</textarea>
+ return `<div class="prompt">${d.prompt}</div><textarea id="reflectBox" placeholder="Buraya yaz...">${safe(t.text)}</textarea>
  <div class="sub" style="margin-top:8px">Bu görev puanlanmaz; öğretmenin görebilmesi için raporun sonunda yer alır.</div>`;
 }
 function report(){
+ book.end();
  const graded=ST.tasks.filter((t,i)=>D(i).type!=='reflect');
  const total=graded.length;
  const correct=graded.filter(t=>t.status==='correct').length;
@@ -227,8 +640,8 @@ function report(){
  const dur=ST.end-ST.start; const mm=Math.floor(dur/60000),ss=Math.floor((dur%60000)/1000);
  const wrongList=ST.tasks.map((t,i)=>({t,d:D(i)})).filter(x=>x.d.type!=='reflect'&&x.t.status!=='correct');
  const reflects=ST.tasks.map((t,i)=>({t,d:D(i)})).filter(x=>x.d.type==='reflect');
- const reviewHtml=wrongList.length?wrongList.map(x=>`<div class="reviewitem"><b>${x.t.status==='skipped'?'Geçildi':'Yanlış kaldı'}:</b> ${x.d.prompt}${x.d.explain?` — <i>${x.d.explain}</i>`:''}</div>`).join(''):'<div class="sub">Yanlış kalan veya geçilen görev yok.</div>';
- const reflectHtml=reflects.map(x=>`<div class="reviewitem"><b>${x.d.prompt}</b><br>${x.t.text.trim()||'(boş bırakıldı)'}</div>`).join('');
+ const reviewHtml=wrongList.length?wrongList.map(x=>`<div class="reviewitem"><b>${x.t.status==='skipped'?'Geçildi':'Cevaplanmadı'}:</b> ${x.d.prompt}${book.has('dunya2-'+x.d.id)&&x.d.explain?` — <i>${x.d.explain}</i>`:''}</div>`).join(''):'<div class="sub">Yanlış kalan veya geçilen görev yok.</div>';
+ const reflectHtml=reflects.map(x=>`<div class="reviewitem"><b>${x.d.prompt}</b><br>${safe(x.t.text.trim()||'(boş bırakıldı)')}</div>`).join('');
  const reflectSection = reflects.length ? `<h3>Yansıtma Cevapların</h3>${reflectHtml}` : '';
  const reflectSummary = reflects.length ? `\n\nYansıtma cevapları:\n${reflects.map(x=>`- ${x.d.prompt}\n  ${x.t.text.trim()||'(boş)'}`).join('\n')}` : '';
  const summary=`F.4.1.2.1 - F.4.1.2.2 Etkinlik Raporu\nÖğrenci: ${ST.name||'(isimsiz)'}\nDoğru: ${correct}/${total} (İlk denemede: ${firstTry})\nYanlış deneme sayısı: ${wrongAttempts}\nGeçilen: ${skipped}\nSüre: ${mm} dk ${ss} sn${reflectSummary}`;
@@ -238,16 +651,16 @@ function report(){
    <div class="stat"><b>${correct}/${total}</b><span>Doğru</span></div>
    <div class="stat"><b>${firstTry}</b><span>İlk denemede doğru</span></div>
    <div class="stat"><b>${wrongAttempts}</b><span>Yanlış deneme</span></div>
-   <div class="stat"><b>${skipped}</b><span>Geçilen</span></div>
+   <div class="stat"><b>${skipped}</b><span>Geçilen</span></div><div class="stat"><b>${book.summary().blank}</b><span>Boş</span></div>
    <div class="stat"><b>${mm}:${String(ss).padStart(2,'0')}</b><span>Süre</span></div>
-   <div class="stat"><b>${ST.name||'-'}</b><span>Öğrenci</span></div>
+   <div class="stat"><b>${safe(ST.name||'-')}</b><span>Öğrenci</span></div>
   </div>
   ${reflectSection}
   <h3>Yanlış / Geçilen Görevleri İncele</h3>
   ${reviewHtml}
-  <h3>Öğretmenine Gönder</h3>
-  <div class="sub">Aşağıdaki metni kopyala ve WhatsApp'tan öğretmenine gönder.</div>
-  <pre id="summaryText">${summary}</pre>
+  <h3>Çalışma Özeti</h3>
+  <div class="sub">Sonuçların portaldan açıldığında otomatik iletilir. Bu özeti kendin de saklayabilirsin.</div>
+  <pre id="summaryText">${safe(summary)}</pre>
   <div class="nav"><button class="navbtn" id="copyBtn">Panoya Kopyala</button><button class="navbtn primary" id="replayBtn">Baştan Başla</button></div>
  </div>`;
 }
@@ -255,37 +668,42 @@ function bind(){
  const startBtn=document.getElementById('startBtn');
  if(startBtn) startBtn.onclick=()=>{
    const v=document.getElementById('nameInput').value.trim();
-   ST.name=v; ST.started=true; ST.start=Date.now(); render();
+   ST.name=v; ST.started=true; ST.start=Date.now(); restoreProgress();
  };
  const prevBtn=document.getElementById('prevBtn');
  if(prevBtn) prevBtn.onclick=()=>{ if(ST.idx>0){ST.idx--; render();} };
  const nextBtn=document.getElementById('nextBtn');
- if(nextBtn) nextBtn.onclick=()=>{ ST.idx++; if(ST.idx>=DATA.length) ST.end=Date.now(); render(); };
+ if(nextBtn) nextBtn.onclick=()=>{ if(!book.ready||(!book.has('dunya2-'+D(ST.idx).id)&&D(ST.idx).type!=='reflect'))return;ST.idx++; if(ST.idx>=DATA.length){finishGame();return;}render(); };
  const skipBtn=document.getElementById('skipBtn');
- if(skipBtn) skipBtn.onclick=()=>{ const t=T(ST.idx); t.status='skipped'; t.skipped=true; ST.idx++; if(ST.idx>=DATA.length) ST.end=Date.now(); render(); };
+ if(skipBtn) skipBtn.onclick=()=>{ if(!canAnswer())return;book.save('dunya2-'+D(ST.idx).id,false,false,'Geçildi');const t=T(ST.idx); t.status='skipped'; t.skipped=true; ST.idx++; if(ST.idx>=DATA.length){finishGame();return;}render(); };
  document.querySelectorAll('button[data-opt]').forEach(b=>b.onclick=()=>{
+  if(!canAnswer())return;
   const d=D(ST.idx),t=T(ST.idx); if(t.status==='correct') return;
   const val=b.getAttribute('data-opt'); t.answer=val; t.attempts++;
   const isCorrect = d.type==='tf' ? ((val==='true')===d.correct) : (val===d.correct);
   if(isCorrect){ t.status='correct'; if(t.firstTry===null) t.firstTry=true; }
   else{ t.status='retry'; t.wrong++; if(t.firstTry===null) t.firstTry=false; }
-  render();
+  saveCurrent();render();
  });
  document.querySelectorAll('button[data-l]').forEach(b=>b.onclick=()=>{
+  if(!canAnswer())return;
   const t=T(ST.idx); const id=b.getAttribute('data-l'); if(t.matched.has(id)) return; t.sel=id; render();
  });
  document.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>{
-  const t=T(ST.idx); const id=b.getAttribute('data-r'); if(t.matched.has(id)||!t.sel) return;
+  if(!canAnswer())return;
+  const t=T(ST.idx); const id=b.getAttribute('data-r'); if(t.matchedRight.has(id)||!t.sel) return;
   t.attempts++;
-  if(t.sel===id){ t.matched.add(id); t.sel=null; t.lastWrong=false;
+  if(D(ST.idx).pairs.find(p=>p.id===t.sel).r===D(ST.idx).pairs.find(p=>p.id===id).r){ t.matched.add(t.sel);t.matchedRight.add(id); t.sel=null; t.lastWrong=false;
     if(t.matched.size===D(ST.idx).pairs.length){ t.status='correct'; t.firstTry=t.wrong===0; }
   } else { t.wrong++; t.sel=null; t.lastWrong=true; }
-  render();
+  saveCurrent();render();
  });
  document.querySelectorAll('button[data-item]').forEach(b=>b.onclick=()=>{
+  if(!canAnswer())return;
   const t=T(ST.idx); t.selItem=b.getAttribute('data-item'); render();
  });
  document.querySelectorAll('.catbtn').forEach(b=>b.onclick=()=>{
+  if(!canAnswer())return;
   const d=D(ST.idx),t=T(ST.idx); if(!t.selItem) return;
   const cat=b.getAttribute('data-cat'); const item=d.items.find(i=>i.id===t.selItem);
   t.attempts++;
@@ -294,7 +712,7 @@ function bind(){
    t.pool=t.pool.filter(x=>x!==item.id); t.selItem=null; t.lastWrong=false;
    if(t.pool.length===0){ t.status='correct'; t.firstTry=t.wrong===0; }
   } else { t.wrong++; t.selItem=null; t.lastWrong=true; }
-  render();
+  saveCurrent();render();
  });
  const rb=document.getElementById('reflectBox');
  if(rb) rb.oninput=(e)=>{ T(ST.idx).text=e.target.value; document.getElementById('nextBtn').disabled = e.target.value.trim().length===0; };
@@ -304,7 +722,7 @@ function bind(){
    navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{copyBtn.textContent='Kopyalandı ✓';}).catch(()=>{});
  };
  const replayBtn=document.getElementById('replayBtn');
- if(replayBtn) replayBtn.onclick=()=>{ ST=freshState(); render(); };
+ if(replayBtn) replayBtn.onclick=()=>{ book.restart();ST=freshState();restoreProgress(); };
 }
 render();
 </script>

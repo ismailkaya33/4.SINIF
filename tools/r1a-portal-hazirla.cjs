@@ -2,14 +2,18 @@
 const fs=require('fs'),cp=require('child_process'),path=require('path');
 const ref='origin/hazirlik/kazanim-takibi-20261101';
 const groupIndex=process.argv.indexOf('--grup'),group=groupIndex>=0?process.argv[groupIndex+1]:'R1a';
-if(!['R1a','R1b','R1c','R1d','R2a','R2b','R2c','R2d','R3a'].includes(group))throw Error('Bilinmeyen grup: '+group);
+if(!['R1a','R1b','R1c','R1d','R2a','R2b','R2c','R2d','R3a','R3b'].includes(group))throw Error('Bilinmeyen grup: '+group);
 const root=path.resolve(__dirname,'..'),out=path.join(root,'Baski/Kontrol',group,'portal-hazir');
 const git=(...args)=>cp.execFileSync('git',args,{cwd:root,maxBuffer:32*1024*1024});
 const files=git('ls-tree','-r','--name-only',ref).toString('utf8').trim().split('\n').filter(p=>p.startsWith('portal/')||['tools/katalog-esitle.mjs','.github/scripts/verify-appsscript-integration.mjs','Fen/besinlerdegerlendirme.html','test/oruntuler.html'].includes(p));
 for(const p of files){const dest=path.join(out,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,git('show',ref+':'+p));}
 const file=path.join(out,'portal/etkinlik-kayitlari.json'),original=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'),catalog=JSON.parse(original);
 const oldAutomatic=new Set(catalog.otomatikSonuc.map(e=>e.id)),oldSelected=new Set(catalog.seciliEtkinlikler.map(e=>e.yol));
-const additions=group==='R3a'?[
+const additions=group==='R3b'?[
+  ['fen-dunya-hareketleri-1','Fen/dunyaninhareketleri.html','Fen • Dünya’nın Hareketleri 1','F.4.1.2.1 - F.4.1.2.2',16],
+  ['fen-dunya-hareketleri-2','Fen/dunyaninhareketleri2.html','Fen • Dünya’nın Hareketleri 2','F.4.1.2.1 - F.4.1.2.2',16],
+  ['fen-dunya-hareketleri-3','Fen/dunyaninhareketleri3.html','Fen • Dünya’nın Hareketleri 3','F.4.1.2.1 - F.4.1.2.2',20]
+]:group==='R3a'?[
   ['fen-madenler-1','Fen/madenler.html','Fen • Madenler ve Fosiller','Madenler ve fosiller (kazanım kodu doğrulanmalı)',18],
   ['fen-madenler-2','Fen/madenler2.html','Fen • Maden Kaşifleri','Madenler (kazanım kodu doğrulanmalı)',20],
   ['fen-fosiller-1','Fen/fosiller.html','Fen • Paleontolog Akademisi','Fosiller (kazanım kodu doğrulanmalı)',13],

@@ -7,6 +7,10 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- **4 Aralık R3b yayın paketi:** Dünya'nın Hareketleri 1–3 (16/16/20); portal `e85815e`. 25 senaryo, üç kayıt/geri yükleme, 82 açılış ve bütün portal testleri geçti. Toplam 31/42 dönüşüm, kalan 11 (Fen 2 + R4 9). Bilimsel düzeltmeler NASA kaynaklarıyla belgelendi. Son yayın kanıtı devir notunun başında.
+
+- [ ] T20. Dünya'nın Hareketleri 1–3: ikişer cevap → kapat/aç → eski cevaplar kilitli ve korunmuş olmalı → yeni cevap → erken bitir. Toplamlar 16/16/20; karne eski cevapları saymalı, Google tablosuna sonuç yazılmalı. Üçüncü sayfada aynı adlı sağ eşleştirme kartlarından hangisi seçilirse seçilsin doğru anlam kabul edilmeli; yanlış sonrası doğru ilk denemede doğru sayılmamalı. Yeniden Başla portal kayıtlarını silmemeli. Gerçek öğrenci denemesi öğretmende.
+
 - **4 Aralık R3a yayında:** main `6ad1798` / portal `f71a610`; iki aktarım, Pages ve main kontrolleri başarılı. Dört canlı kaynak eşleşmesi, kodsuz cevaplama ve erken bitirme geçti. 28 dönüşüm yayında, 14 aday kaldı; T19 gerçek öğrenci denemesi açık.
 
 - **4 Aralık R3a yayın paketi:** Madenler 1–2 ve Fosiller 1–2 (18/20/13/11); portal `f71a610`. 30 senaryo, dört kayıt/geri yükleme, 79 açılış ve bütün portal testleri geçti. 28/42 dönüşüm, kalan 14 (Fen 5 + R4 9). Bilimsel içerik düzeltmeleri resmî kaynaklarla belgelendi. Son yayın kanıtı devir notunun başındadır.

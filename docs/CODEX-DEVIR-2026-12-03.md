@@ -4,6 +4,13 @@
 
 ### Son ilerleme
 
+**4 Aralık — R3b yayın paketi:** Dünya'nın Hareketleri 1/2/3 (`fen-dunya-hareketleri-1/2/3`, 16/16/20). Portal `e85815e956d1db2eab892b09214d8053195b4d3a`. 25 senaryo, bütün 52 görev, üç gerçek portal HTML'iyle kayıt/geri yükleme ve kodsuz açılış, 82 açılış, bütün portal testleri ve entegrasyon geçti. Ortak yardımcılar aynı; bekleme uyarısı yok.
+
+- İlk iki dosya aynı bankayı içeriyordu; URL'ler ve ayrı etkinlik kimlikleri korundu. Soru kimlikleri sabit DATA kimliğinden gelir. Yanlışta çözüm gösterilmeden ikinci şans korunur; kesin doğru/geç kaydı kilitlenir. Yarım kartlar ve çözüme ulaşılmamış denemeler ayrı kayıt değildir.
+- Aynı adlı sağ eşleştirme kartları anlam bakımından kabul edilir; sol/sağ kilitleri ayrı. Erken rapor boşları açıklar, boş soruların çözümünü göstermez. Ad isteğe bağlı ve sonuç mesajına eklenmez; raporda HTML çalışmaz/telefon taşması olmaz. WhatsApp'a elle gönderme yönergesi yerine otomatik portal kaydı belirtilir.
+- Mevsimlerde eksen eğikliği, yaklaşık yıl süresi ve açık yön varsayımları NASA kaynaklarıyla tutarlı yapıldı; hatalı dönmeme varsayımı ve tarım/hava genellemeleri değiştirildi. Ayrıntı: `docs/R3b-ICERIK-KONTROLU-2026-12-04.md`. Bağımsız tüm banka pedagojik denetimi yapıldı denmez.
+- Paketle 31/42 dönüşüm; kalan 11 (Fen 2 + R4 9). Fen'de yalnız besinakademisi ve unitedegerlendirme1 kaldı. **T20 gerçek öğrenci/Google tablosu denemesi açık.** Diğer oturumların takipsiz dosyaları korunur; genel yayın yetkisi geçerli.
+
 **4 Aralık — R3a yayında:** main `6ad1798e3e978423488aa3c231c9fd93767c86d2`, portal `f71a61003b0ddd40bf4602ce9b87de78274c6923`. Öğrenci aktarımı `47285604277`, öğretmen aktarımı `47285604034`, Pages `47285863129`, içerik bekçisi `47285864417`, katalog `47285864505` başarılı. Dört canlı HTML yerel yayın kaynağıyla aynı; telefonda kodsuz bir doğru cevap ve erken bitirme geçti, JavaScript hatası yok. T19 gerçek öğrenci/Google tablosu denemesi açık. 28/42 dönüşüm yayında; kalan 14 (Fen 5 + R4 9). Sırada Dünya'nın Hareketleri 1–3, sonra Besin Akademisi ve Ünite Değerlendirme 1 var; bu beş dosyaya bu grupta dokunulmadı. Aşağıdaki yayın paketi ifadeleri hazırlık tarihçesidir.
 
 **4 Aralık — R3a yayın paketi:** Madenler 1 (`fen-madenler-1`, 18), Maden Kaşifleri (`fen-madenler-2`, 20), Fosiller 1 (`fen-fosiller-1`, 13), Fosiller 2 (`fen-fosiller-2`, 11). Portal `f71a61003b0ddd40bf4602ce9b87de78274c6923`. 30 senaryo, bütün 62 görev, dört gerçek portal HTML'iyle kayıt/geri yükleme ve kodsuz açılış, 79 portal açılışı, bütün portal testleri ve entegrasyon geçti. Ortak yardımcılar kaynakla aynı; bekleme uyarısı yok.

@@ -71,52 +71,550 @@ input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid var
 .reviewitem{border-top:1px solid var(--line);padding:10px 0;font-size:.9rem}
 .reviewitem b{display:block}
 pre{white-space:pre-wrap;background:var(--chip);border-radius:10px;padding:12px;font-size:.82rem;font-family:inherit}
+.stat{min-width:0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}.reviewitem{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
 const DATA=[
- {id:'q1',type:'mc',prompt:"Efe, Zeynep ve Mert, Dünya'nın hareketleri hakkında konuşuyor. Sadece biri doğru söylüyor.\nEfe: \"Dünya'nın dönmesi 1 yılda tamamlanır.\"\nZeynep: \"Dünya'nın dolanması 24 saatte tamamlanır.\"\nMert: \"Dünya'nın dönmesi gece ve gündüzü oluşturur.\"\nBuna göre kim doğru söylemiştir?",opts:[{id:'a',t:'Efe'},{id:'b',t:'Zeynep'},{id:'c',t:'Mert'},{id:'d',t:'Hepsi doğru söylemiştir.'}],correct:'c',explain:"Dönme 1 yılda değil 24 saatte, dolanma ise 24 saatte değil 365 gün 6 saatte tamamlanır; bu yüzden sadece Mert'in söylediği doğrudur."},
- {id:'q2',type:'mc',prompt:"Sabah erkenden yürüyüşe çıkan bir kişi, Güneş'i tam sol tarafında görüyor. Bu kişi hangi yöne doğru yürüyor olabilir?",opts:[{id:'a',t:'Kuzey'},{id:'b',t:'Güney'},{id:'c',t:'Doğu'},{id:'d',t:'Batı'}],correct:'b',explain:"Güneş sabah doğuda doğar. Güneye bakan bir kişinin solu doğu yönünü gösterir; bu yüzden kişi güneye doğru yürüyor olmalıdır."},
- {id:'q3',type:'tf',prompt:"Doğuya doğru uzun bir yolculuk yapan biri, vardığı yerin saatinin, geldiği yerden ileride olduğunu fark eder.",correct:true,explain:"Dünya batıdan doğuya döndüğü için doğudaki yerler Güneş'i daha önce görür; bu yüzden saatleri ileridedir."},
- {id:'q4',type:'classify',prompt:"Aşağıdaki günlük hayat gözlemlerini, hangi harekete kanıt olduğuna göre sınıflandır.",cats:['Dönmeye Kanıt','Dolanmaya Kanıt'],items:[
-   {id:'c1',t:'Güneş saatinin gölgesinin gün içinde yer değiştirmesi',cat:'Dönmeye Kanıt'},
-   {id:'c2',t:'Farklı ülkelerde aynı anda farklı saatlerin yaşanması',cat:'Dönmeye Kanıt'},
-   {id:'c3',t:'Kayak tatilinin kış aylarında yapılması',cat:'Dolanmaya Kanıt'},
-   {id:'c4',t:'Yazın deniz tatiline çıkılması',cat:'Dolanmaya Kanıt'},
-   {id:'c5',t:'Sabah kahvaltı, öğlen okul, akşam uyku düzeninin oluşması',cat:'Dönmeye Kanıt'},
-   {id:'c6',t:'Bahçedeki ağaçların sonbaharda yaprak dökmesi',cat:'Dolanmaya Kanıt'}]},
- {id:'q5',type:'mc',prompt:"Türkiye'de yaz tatili yaşanırken, Avustralya'da yaşayan bir çocuk okula gidiyor ve kalın mont giyiyor. Bu durumun nedeni ne olabilir?",opts:[{id:'a',t:"Avustralya'da Güneş hiç doğmaz"},{id:'b',t:"Dünya'nın dolanma hareketi nedeniyle farklı bölgelerde aynı anda farklı mevsimler yaşanabilir"},{id:'c',t:"Avustralya, Dünya'nın dışındadır"},{id:'d',t:"Avustralya'da zaman durur"}],correct:'b',explain:"Dünya'nın Güneş etrafındaki dolanma hareketi nedeniyle, Dünya'nın farklı bölgelerinde (kuzey ve güney yarım küre) aynı anda birbirine zıt mevsimler yaşanabilir."},
- {id:'q6',type:'mc',prompt:"Kar yağışlı, soğuk bir günde pazarda taze çilek bulmak neden zordur?",opts:[{id:'a',t:'Çilek sadece dağlarda yetişir'},{id:'b',t:'O gün mevsim kıştır ve çilek bir yaz meyvesidir'},{id:'c',t:'Çilek üretimi yasaktır'},{id:'d',t:'Çilek sadece geceleri toplanır'}],correct:'b',explain:"Kar yağışlı, soğuk günler kış mevsimine işaret eder. Çilek gibi meyveler ise dolanma hareketi sonucu oluşan yaz mevsiminde yetişir."},
- {id:'q7',type:'tf',prompt:"Güneş saatinin gölgesinin gün boyunca hareket etmesinin nedeni Dünya'nın dolanma hareketidir.",correct:false,explain:"Güneş saatinin gölgesinin gün içinde hareket etmesi, Dünya'nın kendi ekseni etrafındaki dönme hareketinden kaynaklanır."},
- {id:'q8',type:'match',prompt:'Günlük hayattaki durumları ilgili olduğu harekete göre eşleştir.',pairs:[
-   {id:'m1',l:'Sabah, öğle ve akşam gölge boyunun değişmesi',r:'Dönme'},
-   {id:'m2',l:'Yaz ve kış kıyafetlerinin farklı olması',r:'Dolanma'},
-   {id:'m3',l:'Farklı ülkelerde farklı saat dilimlerinin yaşanması',r:'Dönme'},
-   {id:'m4',l:'Tarım takviminin ekim ve hasat zamanlarını belirlemesi',r:'Dolanma'}]},
- {id:'q9',type:'mc',prompt:"Akşamüzeri tam Batı yönüne bakan bir kişinin gölgesi hangi yöne düşer?",opts:[{id:'a',t:'Kuzey'},{id:'b',t:'Güney'},{id:'c',t:'Doğu'},{id:'d',t:'Batı'}],correct:'c',explain:"Gölge her zaman Güneş'in tam tersi yönde oluşur. Güneş batıda olduğuna göre gölge doğuya düşer."},
- {id:'q10',type:'mc',prompt:"Okullarda yaz tatilinin en sıcak aylara denk gelmesi hangi hareketle daha çok ilişkilidir?",opts:[{id:'a',t:'Dönme'},{id:'b',t:'Dolanma'},{id:'c',t:"Ay'ın hareketi"},{id:'d',t:'Rüzgarlar'}],correct:'b',explain:"Yaz mevsiminin sıcak olması, Dünya'nın Güneş etrafındaki dolanma hareketi sonucunda oluşan mevsimlerle ilgilidir."},
- {id:'q11',type:'tf',prompt:"Dünya'nın hareketleri durursa hem gece-gündüz döngüsü hem de mevsimler oluşmazdı.",correct:true,explain:"Dönme durursa gece-gündüz oluşmaz; dolanma durursa mevsimler oluşmaz. İkisi de Dünya'nın hareketlerine bağlıdır."},
- {id:'q12',type:'mc',prompt:"Aylin, Kerem ve Sude, iki arkadaşlarının farklı ülkelerde yaşadığı için aynı anda farklı saatler yaşadığını konuşuyor.\nAylin: \"Bunun nedeni Dünya'nın dolanma hareketidir.\"\nKerem: \"Bunun nedeni Dünya'nın dönme hareketidir.\"\nSude: \"Bunun nedeni Ay'ın hareketidir.\"\nSadece biri doğru söylediğine göre kim doğru söylemiştir?",opts:[{id:'a',t:'Aylin'},{id:'b',t:'Kerem'},{id:'c',t:'Sude'},{id:'d',t:'Hiçbiri'}],correct:'b',explain:"Farklı ülkelerde aynı anda farklı saatlerin yaşanması, Dünya'nın kendi ekseni etrafında dönmesinden kaynaklanır."},
- {id:'q13',type:'classify',prompt:"Aşağıdaki kıyafetleri hangi mevsime uygun olduğuna göre sınıflandır. (İpucu: Mevsimlerin oluşması Dünya'nın dolanma hareketiyle ilgilidir.)",cats:['Kışa Uygun','Yaza Uygun'],items:[
-   {id:'c7',t:'Bere ve atkı',cat:'Kışa Uygun'},
-   {id:'c8',t:'Kalın mont',cat:'Kışa Uygun'},
-   {id:'c9',t:'Mayo',cat:'Yaza Uygun'},
-   {id:'c10',t:'Şort',cat:'Yaza Uygun'},
-   {id:'c11',t:'Kar botu',cat:'Kışa Uygun'},
-   {id:'c12',t:'Güneş gözlüğü',cat:'Yaza Uygun'}]},
- {id:'q14',type:'mc',prompt:"Aşağıdaki iki durumu inceleyelim:\nI. Doğuya doğru uçakla seyahat eden biri saatini ileri almak zorunda kalır.\nII. Temmuz ayında Avustralya'da yaşayan biri kalın kıyafetler giyer.\nBu durumlardan hangisi dönme, hangisi dolanma hareketinin bir sonucudur?",opts:[{id:'a',t:'I - Dönme, II - Dolanma'},{id:'b',t:'I - Dolanma, II - Dönme'},{id:'c',t:'İkisi de dönme hareketinden kaynaklanır'},{id:'d',t:'İkisi de dolanma hareketinden kaynaklanır'}],correct:'a',explain:"Saat farkı, farklı boylamlar Güneş'i farklı zamanlarda gördüğü için dönme hareketinin; kışlık kıyafet giyme ise ters yarım kürede yaşanan mevsimin, yani dolanma hareketinin sonucudur."},
- {id:'q15',type:'tf',prompt:"İnsanların uyku ve uyanma düzenini planlarken Güneş'in doğuş ve batış saatlerini dikkate alması, Dünya'nın dönme hareketiyle ilgilidir.",correct:true,explain:"Güneş'in doğuş ve batış saatleri, dönme hareketine bağlı gece-gündüz döngüsünden kaynaklanır."},
- {id:'q16',type:'mc',prompt:"Bir çiftçi, buğday ekimi için toprağın ısınmasını bekleyerek ilkbaharı tercih ediyor. Bu tercih hangi hareketle daha çok ilgilidir?",opts:[{id:'a',t:'Dönme'},{id:'b',t:'Dolanma'},{id:'c',t:"Ay'ın hareketi"},{id:'d',t:'Rüzgarlar'}],correct:'b',explain:"Mevsimlerin oluşması, dolayısıyla toprağın ısınma zamanı, Dünya'nın dolanma hareketiyle ilgilidir."},
- {id:'q17',type:'mc',prompt:"İzmir'de yaşayan Deniz, saat 20:00'de ABD'de yaşayan kuzeniyle görüntülü konuşuyor. Kuzeni ekranda güneşli bir sabah olduğunu, henüz kahvaltı yaptığını söylüyor. Bu durumun nedeni nedir?",opts:[{id:'a',t:'Kuzeninin saati bozuk'},{id:'b',t:"Dünya'nın dönmesi nedeniyle farklı bölgelerde aynı anda farklı saatlerin yaşanması"},{id:'c',t:"ABD'de Güneş hiç batmaz"},{id:'d',t:"Deniz'in saati yanlış"}],correct:'b',explain:"Dünya'nın kendi ekseni etrafında dönmesi nedeniyle farklı boylamlarda aynı anda farklı saatler yaşanır."},
- {id:'q18',type:'match',prompt:'Kavramları, en çok ilgili olduğu sonuçla eşleştir.',pairs:[
-   {id:'m5',l:'Gece-gündüz farkının nedeni',r:'Dönme'},
-   {id:'m6',l:'Yaz-kış farkının nedeni',r:'Dolanma'},
-   {id:'m7',l:'Farklı ülkelerde saat farkının nedeni',r:'Dönme'},
-   {id:'m8',l:'Tarımsal ekim-hasat zamanlarının nedeni',r:'Dolanma'}]},
- {id:'q19',type:'tf',prompt:"Dünya'nın dönme ve dolanma hareketleri; uyku düzenimizi, kıyafet seçimimizi ve tatil planlarımızı etkileyen günlük hayatın bir parçasıdır.",correct:true,explain:"Dönme gece-gündüz döngüsünü, dolanma ise mevsimleri oluşturarak günlük yaşamımızın birçok yönünü etkiler."},
- {id:'q20',type:'mc',prompt:"Bahar tatilinde ailesiyle Avustralya'ya giden Elif, hem uçakla seyahat ederken saatini değiştirmek zorunda kaldığını hem de oraya vardığında havanın Türkiye'dekinin tam tersi (soğuk) olduğunu fark ediyor. Bu iki durumu açıklayan hareketler hangi seçenekte doğru verilmiştir?",opts:[{id:'a',t:'Saat farkı: Dolanma, Hava farkı: Dönme'},{id:'b',t:'Saat farkı: Dönme, Hava farkı: Dolanma'},{id:'c',t:'İkisi de sadece dönme hareketinden kaynaklanır'},{id:'d',t:'İkisi de sadece dolanma hareketinden kaynaklanır'}],correct:'b',explain:"Saat farkı, Dünya'nın dönmesi sonucu farklı boylamların Güneş'i farklı zamanlarda görmesinden; hava/mevsim farkı ise dolanma sonucu ters yarım kürelerde yaşanan zıt mevsimlerden kaynaklanır."}
+ {
+  "id": "q1",
+  "type": "mc",
+  "prompt": "Efe, Zeynep ve Mert, Dünya'nın hareketleri hakkında konuşuyor. Sadece biri doğru söylüyor.\nEfe: \"Dünya'nın dönmesi 1 yılda tamamlanır.\"\nZeynep: \"Dünya'nın dolanması 24 saatte tamamlanır.\"\nMert: \"Dünya'nın dönmesi gece ve gündüzü oluşturur.\"\nBuna göre kim doğru söylemiştir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Efe"
+   },
+   {
+    "id": "b",
+    "t": "Zeynep"
+   },
+   {
+    "id": "c",
+    "t": "Mert"
+   },
+   {
+    "id": "d",
+    "t": "Hepsi doğru söylemiştir."
+   }
+  ],
+  "correct": "c",
+  "explain": "Dönme 1 yılda değil 24 saatte, dolanma ise 24 saatte değil yaklaşık 365 gün 6 saatte tamamlanır; bu yüzden sadece Mert'in söylediği doğrudur."
+ },
+ {
+  "id": "q2",
+  "type": "mc",
+  "prompt": "Güneş’in tam doğu yönünde olduğunu kabul edelim. Güneş’i sol tarafında gören bir kişi hangi yöne bakıyordur?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Kuzey"
+   },
+   {
+    "id": "b",
+    "t": "Güney"
+   },
+   {
+    "id": "c",
+    "t": "Doğu"
+   },
+   {
+    "id": "d",
+    "t": "Batı"
+   }
+  ],
+  "correct": "b",
+  "explain": "Doğuyu soluna alan kişinin baktığı yön güneydir."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "Aynı anda daha doğudaki bir boylamın yerel Güneş zamanı, batıdakinden ileridedir.",
+  "correct": true,
+  "explain": "Dünya batıdan doğuya döndüğünden farklı boylamlarda yerel Güneş zamanı farklıdır. Ülkelerin ortak resmî saatleri ayrıca belirlenir."
+ },
+ {
+  "id": "q4",
+  "type": "classify",
+  "prompt": "Aşağıdaki günlük hayat gözlemlerini, hangi harekete kanıt olduğuna göre sınıflandır. Mevsimlerle ilgili olaylarda eksen eğikliği ile dolanmanın birlikte etkisini dikkate al.",
+  "cats": [
+   "Dönmeye Kanıt",
+   "Eksen Eğikliği ve Dolanma"
+  ],
+  "items": [
+   {
+    "id": "c1",
+    "t": "Güneş saatinin gölgesinin gün içinde yer değiştirmesi",
+    "cat": "Dönmeye Kanıt"
+   },
+   {
+    "id": "c2",
+    "t": "Farklı ülkelerde aynı anda farklı saatlerin yaşanması",
+    "cat": "Dönmeye Kanıt"
+   },
+   {
+    "id": "c3",
+    "t": "Kayak tatilinin kış aylarında yapılması",
+    "cat": "Eksen Eğikliği ve Dolanma"
+   },
+   {
+    "id": "c4",
+    "t": "Yazın deniz tatiline çıkılması",
+    "cat": "Eksen Eğikliği ve Dolanma"
+   },
+   {
+    "id": "c5",
+    "t": "Sabah kahvaltı, öğlen okul, akşam uyku düzeninin oluşması",
+    "cat": "Dönmeye Kanıt"
+   },
+   {
+    "id": "c6",
+    "t": "Bahçedeki ağaçların sonbaharda yaprak dökmesi",
+    "cat": "Eksen Eğikliği ve Dolanma"
+   }
+  ]
+ },
+ {
+  "id": "q5",
+  "type": "mc",
+  "prompt": "Türkiye’de temmuz ayında yaz yaşanırken Avustralya’da kış yaşanmasının nedeni nedir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Avustralya'da Güneş hiç doğmaz"
+   },
+   {
+    "id": "b",
+    "t": "Dünya’nın eksen eğikliği ve Güneş etrafında dolanması nedeniyle iki yarım küre farklı miktarda ışık alır."
+   },
+   {
+    "id": "c",
+    "t": "Avustralya, Dünya'nın dışındadır"
+   },
+   {
+    "id": "d",
+    "t": "Avustralya'da zaman durur"
+   }
+  ],
+  "correct": "b",
+  "explain": "Dünya’nın dönme ekseni eğiktir. Dünya Güneş etrafında dolanırken kuzey ve güney yarım küreler yıl içinde ışığı farklı açılarla ve sürelerle alır. Bu nedenle mevsimler zıttır."
+ },
+ {
+  "id": "q6",
+  "type": "mc",
+  "prompt": "Bir ağaç kışın yapraksız, ilkbaharda çiçekli gözleniyor. Bu değişim en çok neyle ilgilidir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Gün içindeki saat değişimi"
+   },
+   {
+    "id": "b",
+    "t": "Yıl içindeki mevsim değişimi"
+   },
+   {
+    "id": "c",
+    "t": "Ay’ın her gece görünmesi"
+   },
+   {
+    "id": "d",
+    "t": "Ağacın yer değiştirmesi"
+   }
+  ],
+  "correct": "b",
+  "explain": "Mevsimlere bağlı çevre koşulları bitkileri etkiler. Mevsimler Dünya’nın eksen eğikliği ve Güneş etrafında dolanmasıyla ilişkilidir."
+ },
+ {
+  "id": "q7",
+  "type": "tf",
+  "prompt": "Güneş saatinin gölgesinin gün boyunca hareket etmesinin nedeni Dünya'nın dolanma hareketidir.",
+  "correct": false,
+  "explain": "Güneş saatinin gölgesinin gün içinde hareket etmesi, Dünya'nın kendi ekseni etrafındaki dönme hareketinden kaynaklanır."
+ },
+ {
+  "id": "q8",
+  "type": "match",
+  "prompt": "Günlük hayattaki durumları ilgili olduğu harekete göre eşleştir.",
+  "pairs": [
+   {
+    "id": "m1",
+    "l": "Sabah, öğle ve akşam gölge boyunun değişmesi",
+    "r": "Dönme"
+   },
+   {
+    "id": "m2",
+    "l": "Yaz ve kış kıyafetlerinin farklı olması",
+    "r": "Eksen eğikliği ve dolanma"
+   },
+   {
+    "id": "m3",
+    "l": "Farklı ülkelerde farklı saat dilimlerinin yaşanması",
+    "r": "Dönme"
+   },
+   {
+    "id": "m4",
+    "l": "Tarım takviminin ekim ve hasat zamanlarını belirlemesi",
+    "r": "Eksen eğikliği ve dolanma"
+   }
+  ]
+ },
+ {
+  "id": "q9",
+  "type": "mc",
+  "prompt": "Güneş’in tam batı yönünde olduğu bir anda kişinin gölgesi hangi yöne düşer?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Kuzey"
+   },
+   {
+    "id": "b",
+    "t": "Güney"
+   },
+   {
+    "id": "c",
+    "t": "Doğu"
+   },
+   {
+    "id": "d",
+    "t": "Batı"
+   }
+  ],
+  "correct": "c",
+  "explain": "Gölge her zaman Güneş'in tam tersi yönde oluşur. Güneş batıda olduğuna göre gölge doğuya düşer."
+ },
+ {
+  "id": "q10",
+  "type": "mc",
+  "prompt": "Okullarda yaz tatilinin en sıcak aylara denk gelmesi hangi hareketle daha çok ilişkilidir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Dönme"
+   },
+   {
+    "id": "b",
+    "t": "Dolanma"
+   },
+   {
+    "id": "c",
+    "t": "Ay'ın hareketi"
+   },
+   {
+    "id": "d",
+    "t": "Rüzgarlar"
+   }
+  ],
+  "correct": "b",
+  "explain": "Dünya’nın eksen eğikliği ve Güneş etrafında dolanması mevsimlerle; mevsimlere bağlı sıcaklıklar da tatil planlarıyla ilişkilidir."
+ },
+ {
+  "id": "q11",
+  "type": "tf",
+  "prompt": "Dünya’nın dönmesi gece-gündüz döngüsüyle; eksen eğikliğiyle birlikte Güneş etrafında dolanması mevsimlerle ilişkilidir.",
+  "correct": true,
+  "explain": "Dönme, günlük gece-gündüz döngüsünde; eksen eğikliği ve dolanma birlikte mevsimlerin oluşumunda etkilidir."
+ },
+ {
+  "id": "q12",
+  "type": "mc",
+  "prompt": "Aylin, Kerem ve Sude, iki arkadaşlarının farklı ülkelerde yaşadığı için aynı anda farklı saatler yaşadığını konuşuyor.\nAylin: \"Bunun nedeni Dünya'nın dolanma hareketidir.\"\nKerem: \"Bunun nedeni Dünya'nın dönme hareketidir.\"\nSude: \"Bunun nedeni Ay'ın hareketidir.\"\nSadece biri doğru söylediğine göre kim doğru söylemiştir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Aylin"
+   },
+   {
+    "id": "b",
+    "t": "Kerem"
+   },
+   {
+    "id": "c",
+    "t": "Sude"
+   },
+   {
+    "id": "d",
+    "t": "Hiçbiri"
+   }
+  ],
+  "correct": "b",
+  "explain": "Farklı ülkelerde aynı anda farklı saatlerin yaşanması, Dünya'nın kendi ekseni etrafında dönmesinden kaynaklanır."
+ },
+ {
+  "id": "q13",
+  "type": "classify",
+  "prompt": "Kıyafetleri daha çok kullanıldıkları mevsime göre sınıflandır. Mevsimler eksen eğikliği ve dolanmanın birlikte etkisiyle oluşur.",
+  "cats": [
+   "Kışa Uygun",
+   "Yaza Uygun"
+  ],
+  "items": [
+   {
+    "id": "c7",
+    "t": "Bere ve atkı",
+    "cat": "Kışa Uygun"
+   },
+   {
+    "id": "c8",
+    "t": "Kalın mont",
+    "cat": "Kışa Uygun"
+   },
+   {
+    "id": "c9",
+    "t": "Mayo",
+    "cat": "Yaza Uygun"
+   },
+   {
+    "id": "c10",
+    "t": "Şort",
+    "cat": "Yaza Uygun"
+   },
+   {
+    "id": "c11",
+    "t": "Kar botu",
+    "cat": "Kışa Uygun"
+   },
+   {
+    "id": "c12",
+    "t": "İnce yazlık tişört",
+    "cat": "Yaza Uygun"
+   }
+  ]
+ },
+ {
+  "id": "q14",
+  "type": "mc",
+  "prompt": "I. Aynı anda farklı boylamlarda Güneş’in gökyüzündeki konumu farklıdır. II. Türkiye’de temmuzda yaz, Avustralya’da kış yaşanır. Bu durumlar sırasıyla hangi etkilerle ilgilidir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "I - Dönme, II - Eksen eğikliği ve dolanma"
+   },
+   {
+    "id": "b",
+    "t": "I - Dolanma, II - Dönme"
+   },
+   {
+    "id": "c",
+    "t": "İkisi de dönme hareketinden kaynaklanır"
+   },
+   {
+    "id": "d",
+    "t": "İkisi de dolanma hareketinden kaynaklanır"
+   }
+  ],
+  "correct": "a",
+  "explain": "Dönme nedeniyle farklı boylamlarda Güneş farklı konumlarda görülür. Eksen eğikliği ve dolanmanın birlikte etkisi ise kuzey ve güney yarım kürelerde zıt mevsimleri oluşturur."
+ },
+ {
+  "id": "q15",
+  "type": "tf",
+  "prompt": "İnsanların uyku ve uyanma düzenini planlarken Güneş'in doğuş ve batış saatlerini dikkate alması, Dünya'nın dönme hareketiyle ilgilidir.",
+  "correct": true,
+  "explain": "Güneş'in doğuş ve batış saatleri, dönme hareketine bağlı gece-gündüz döngüsünden kaynaklanır."
+ },
+ {
+  "id": "q16",
+  "type": "mc",
+  "prompt": "Bir çiftçi, yetiştireceği ürünün ihtiyaç duyduğu mevsimi dikkate alarak ekim zamanını seçiyor. Bu karar hangi etkiyle daha çok ilgilidir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Dönme"
+   },
+   {
+    "id": "b",
+    "t": "Eksen eğikliğiyle birlikte dolanma"
+   },
+   {
+    "id": "c",
+    "t": "Ay'ın hareketi"
+   },
+   {
+    "id": "d",
+    "t": "Rüzgarlar"
+   }
+  ],
+  "correct": "b",
+  "explain": "Ürünlerin ihtiyaç duyduğu mevsim koşulları ekim zamanını etkiler. Mevsimler eksen eğikliği ve dolanmanın birlikte etkisiyle oluşur."
+ },
+ {
+  "id": "q17",
+  "type": "mc",
+  "prompt": "İzmir'de yaşayan Deniz, saat 20:00'de ABD'de yaşayan kuzeniyle görüntülü konuşuyor. Kuzeni ekranda güneşli bir sabah olduğunu, henüz kahvaltı yaptığını söylüyor. Bu durumun nedeni nedir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Kuzeninin saati bozuk"
+   },
+   {
+    "id": "b",
+    "t": "Dünya'nın dönmesi nedeniyle farklı bölgelerde aynı anda farklı saatlerin yaşanması"
+   },
+   {
+    "id": "c",
+    "t": "ABD'de Güneş hiç batmaz"
+   },
+   {
+    "id": "d",
+    "t": "Deniz'in saati yanlış"
+   }
+  ],
+  "correct": "b",
+  "explain": "Dünya'nın kendi ekseni etrafında dönmesi nedeniyle farklı boylamlarda aynı anda farklı saatler yaşanır."
+ },
+ {
+  "id": "q18",
+  "type": "match",
+  "prompt": "Kavramları, en çok ilgili olduğu sonuçla eşleştir.",
+  "pairs": [
+   {
+    "id": "m5",
+    "l": "Gece-gündüz farkının nedeni",
+    "r": "Dönme"
+   },
+   {
+    "id": "m6",
+    "l": "Yaz-kış farkının nedeni",
+    "r": "Eksen eğikliği ve dolanma"
+   },
+   {
+    "id": "m7",
+    "l": "Farklı ülkelerde saat farkının nedeni",
+    "r": "Dönme"
+   },
+   {
+    "id": "m8",
+    "l": "Tarımsal ekim-hasat zamanlarının nedeni",
+    "r": "Eksen eğikliği ve dolanma"
+   }
+  ]
+ },
+ {
+  "id": "q19",
+  "type": "tf",
+  "prompt": "Dünya'nın dönme ve dolanma hareketleri; uyku düzenimizi, kıyafet seçimimizi ve tatil planlarımızı etkileyen günlük hayatın bir parçasıdır.",
+  "correct": true,
+  "explain": "Dönme gece-gündüz döngüsünü, eksen eğikliğiyle birlikte dolanma ise mevsimleri oluşturarak günlük yaşamımızın birçok yönünü etkiler."
+ },
+ {
+  "id": "q20",
+  "type": "mc",
+  "prompt": "Türkiye’de temmuzda yaz yaşanırken Avustralya’ya giden Elif, yolculukta saatini değiştirdiğini ve orada kış mevsimi olduğunu fark ediyor. Bu durumlarla ilgili etkiler sırasıyla hangileridir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Saat farkı: Dolanma, Hava farkı: Dönme"
+   },
+   {
+    "id": "b",
+    "t": "Saat farkı: Dönme, Mevsim farkı: Eksen eğikliği ve dolanma"
+   },
+   {
+    "id": "c",
+    "t": "İkisi de sadece dönme hareketinden kaynaklanır"
+   },
+   {
+    "id": "d",
+    "t": "İkisi de sadece dolanma hareketinden kaynaklanır"
+   }
+  ],
+  "correct": "b",
+  "explain": "Saat dilimleri, Dünya’nın dönmesi ve farklı boylamlarda Güneş’in farklı zamanlarda görülmesiyle ilişkilidir. Mevsimler ise eksen eğikliği ve dolanmanın birlikte etkisine bağlıdır."
+ }
 ];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 let ST;
@@ -126,10 +624,18 @@ function freshState(){
     order: d.type==='mc'?shuffle(d.opts.map(o=>o.id)):null,
     left: d.type==='match'?shuffle(d.pairs.map(p=>({id:p.id,txt:p.l}))):null,
     right: d.type==='match'?shuffle(d.pairs.map(p=>({id:p.id,txt:p.r}))):null,
-    matched: d.type==='match'?new Set():null, sel:null,
+    matched: d.type==='match'?new Set():null, matchedRight:d.type==='match'?new Set():null, sel:null,
     pool: d.type==='classify'?shuffle(d.items.map(i=>i.id)):null,
     placed: d.type==='classify'?{}:null, selItem:null}))};
 }
+const graded=DATA.filter(d=>d.type!=='reflect');
+const book=createResultBook('fen-dunya-hareketleri-3',graded.map(d=>'dunya3-'+d.id));
+function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function canAnswer(){return book.ready&&!book.finished&&ST.idx<DATA.length&&!book.has('dunya3-'+D(ST.idx).id);}
+function saveCurrent(){const d=D(ST.idx),t=T(ST.idx);if(t.status!=='correct'||book.has('dunya3-'+d.id))return;const answer=d.type==='mc'?d.opts.find(o=>o.id===t.answer)?.t:d.type==='tf'?(t.answer==='true'?'Doğru':'Yanlış'):'Görev tamamlandı';book.save('dunya3-'+d.id,true,t.firstTry,answer);}
+function restoreProgress(){ST.tasks.forEach((t,i)=>{const a=book.get('dunya3-'+D(i).id);if(a)Object.assign(t,{status:a.correct?'correct':'skipped',answer:a.answer,firstTry:a.firstTry,skipped:!a.correct});});const i=DATA.findIndex(d=>d.type==='reflect'||!book.has('dunya3-'+d.id));if(i<0){if(ST.started)finishGame();else render();return;}ST.idx=i;render();}
+function finishGame(){if(!book.ready)return;book.end();ST.started=true;ST.start??=Date.now();ST.end=Date.now();ST.idx=DATA.length;render();}
+book.configure(restoreProgress,finishGame);
 ST=freshState();
 function T(i){return ST.tasks[i];}
 function D(i){return DATA[i];}
@@ -145,8 +651,8 @@ function intro(){
  <div class="sub">F.4.1.2.1 - F.4.1.2.2 — 2. Versiyon (Muhakeme Odaklı)</div>
  <div class="card">
   <div class="prompt">Bu etkinlikte, Dünya'nın dönme ve dolanma hareketlerini ezberden değil; günlük hayattan örnekler üzerinde düşünerek, ipuçlarını birleştirerek ve muhakeme yaparak öğreneceksin. Yaklaşık 12-15 dakika sürer.</div>
-  <label style="font-size:.9rem;color:var(--muted)">Adını yaz:</label>
-  <input type="text" id="nameInput" placeholder="Adın Soyadın" style="margin-top:6px">
+  <label style="font-size:.9rem;color:var(--muted)">Adını yaz (isteğe bağlı):</label>
+  <input type="text" id="nameInput" maxlength="60" placeholder="Boş bırakabilirsin" style="margin-top:6px">
   <div class="nav"><span></span><button class="navbtn primary" id="startBtn">Başla</button></div>
  </div>`;
 }
@@ -156,8 +662,10 @@ function progressBar(){
 }
 function taskView(){
  const d=D(ST.idx),t=T(ST.idx);
+ const saved=book.get('dunya3-'+d.id);
  let body='';
- if(d.type==='mc') body=mcView(d,t);
+ if(saved)body='<div class="prompt">'+safe(d.prompt)+'</div><p>'+safe((saved.correct?'✓ Doğru':'✗ Yanlış')+' · '+saved.answer+' · Kayıtlı cevap değiştirilemez.')+'</p>';
+ else if(d.type==='mc') body=mcView(d,t);
  else if(d.type==='tf') body=tfView(d,t);
  else if(d.type==='match') body=matchView(d,t);
  else if(d.type==='classify') body=classifyView(d,t);
@@ -204,7 +712,7 @@ function tfView(d,t){
 }
 function matchView(d,t){
  const L=t.left.map(x=>`<button class="chipbtn ${t.matched.has(x.id)?'locked':(t.sel===x.id?'sel':'')}" data-l="${x.id}" ${t.matched.has(x.id)?'disabled':''}>${x.txt}</button>`).join('');
- const R=t.right.map(x=>`<button class="chipbtn ${t.matched.has(x.id)?'locked':''}" data-r="${x.id}" ${t.matched.has(x.id)?'disabled':''}>${x.txt}</button>`).join('');
+ const R=t.right.map(x=>`<button class="chipbtn ${t.matchedRight.has(x.id)?'locked':''}" data-r="${x.id}" ${t.matchedRight.has(x.id)?'disabled':''}>${x.txt}</button>`).join('');
  let msg = t.status==='correct'?`<div class="msg good">Tüm eşleştirmeler doğru!</div>`
    : (t.lastWrong?`<div class="msg bad">Yanlış eşleştirme, tekrar dene.</div>`:'');
  return `<div class="prompt">${d.prompt}</div><div class="row"><div class="col">${L}</div><div class="col">${R}</div></div>${msg}`;
@@ -221,10 +729,11 @@ function classifyView(d,t){
  return `<div class="prompt">${d.prompt}</div><div>${poolHtml}</div><div class="cats">${placedHtml}</div>${msg}`;
 }
 function reflectView(d,t){
- return `<div class="prompt">${d.prompt}</div><textarea id="reflectBox" placeholder="Buraya yaz...">${t.text}</textarea>
+ return `<div class="prompt">${d.prompt}</div><textarea id="reflectBox" placeholder="Buraya yaz...">${safe(t.text)}</textarea>
  <div class="sub" style="margin-top:8px">Bu görev puanlanmaz; öğretmenin görebilmesi için raporun sonunda yer alır.</div>`;
 }
 function report(){
+ book.end();
  const graded=ST.tasks.filter((t,i)=>D(i).type!=='reflect');
  const total=graded.length;
  const correct=graded.filter(t=>t.status==='correct').length;
@@ -234,8 +743,8 @@ function report(){
  const dur=ST.end-ST.start; const mm=Math.floor(dur/60000),ss=Math.floor((dur%60000)/1000);
  const wrongList=ST.tasks.map((t,i)=>({t,d:D(i)})).filter(x=>x.d.type!=='reflect'&&x.t.status!=='correct');
  const reflects=ST.tasks.map((t,i)=>({t,d:D(i)})).filter(x=>x.d.type==='reflect');
- const reviewHtml=wrongList.length?wrongList.map(x=>`<div class="reviewitem"><b>${x.t.status==='skipped'?'Geçildi':'Yanlış kaldı'}:</b> ${x.d.prompt}${x.d.explain?` — <i>${x.d.explain}</i>`:''}</div>`).join(''):'<div class="sub">Yanlış kalan veya geçilen görev yok.</div>';
- const reflectHtml=reflects.map(x=>`<div class="reviewitem"><b>${x.d.prompt}</b><br>${x.t.text.trim()||'(boş bırakıldı)'}</div>`).join('');
+ const reviewHtml=wrongList.length?wrongList.map(x=>`<div class="reviewitem"><b>${x.t.status==='skipped'?'Geçildi':'Cevaplanmadı'}:</b> ${x.d.prompt}${book.has('dunya3-'+x.d.id)&&x.d.explain?` — <i>${x.d.explain}</i>`:''}</div>`).join(''):'<div class="sub">Yanlış kalan veya geçilen görev yok.</div>';
+ const reflectHtml=reflects.map(x=>`<div class="reviewitem"><b>${x.d.prompt}</b><br>${safe(x.t.text.trim()||'(boş bırakıldı)')}</div>`).join('');
  const reflectSection = reflects.length ? `<h3>Yansıtma Cevapların</h3>${reflectHtml}` : '';
  const reflectSummary = reflects.length ? `\n\nYansıtma cevapları:\n${reflects.map(x=>`- ${x.d.prompt}\n  ${x.t.text.trim()||'(boş)'}`).join('\n')}` : '';
  const summary=`F.4.1.2.1 - F.4.1.2.2 (2. Versiyon - Muhakeme Odaklı) Etkinlik Raporu\nÖğrenci: ${ST.name||'(isimsiz)'}\nDoğru: ${correct}/${total} (İlk denemede: ${firstTry})\nYanlış deneme sayısı: ${wrongAttempts}\nGeçilen: ${skipped}\nSüre: ${mm} dk ${ss} sn${reflectSummary}`;
@@ -245,16 +754,16 @@ function report(){
    <div class="stat"><b>${correct}/${total}</b><span>Doğru</span></div>
    <div class="stat"><b>${firstTry}</b><span>İlk denemede doğru</span></div>
    <div class="stat"><b>${wrongAttempts}</b><span>Yanlış deneme</span></div>
-   <div class="stat"><b>${skipped}</b><span>Geçilen</span></div>
+   <div class="stat"><b>${skipped}</b><span>Geçilen</span></div><div class="stat"><b>${book.summary().blank}</b><span>Boş</span></div>
    <div class="stat"><b>${mm}:${String(ss).padStart(2,'0')}</b><span>Süre</span></div>
-   <div class="stat"><b>${ST.name||'-'}</b><span>Öğrenci</span></div>
+   <div class="stat"><b>${safe(ST.name||'-')}</b><span>Öğrenci</span></div>
   </div>
   ${reflectSection}
   <h3>Yanlış / Geçilen Görevleri İncele</h3>
   ${reviewHtml}
-  <h3>Öğretmenine Gönder</h3>
-  <div class="sub">Aşağıdaki metni kopyala ve WhatsApp'tan öğretmenine gönder.</div>
-  <pre id="summaryText">${summary}</pre>
+  <h3>Çalışma Özeti</h3>
+  <div class="sub">Sonuçların portaldan açıldığında otomatik iletilir. Bu özeti kendin de saklayabilirsin.</div>
+  <pre id="summaryText">${safe(summary)}</pre>
   <div class="nav"><button class="navbtn" id="copyBtn">Panoya Kopyala</button><button class="navbtn primary" id="replayBtn">Baştan Başla</button></div>
  </div>`;
 }
@@ -262,37 +771,42 @@ function bind(){
  const startBtn=document.getElementById('startBtn');
  if(startBtn) startBtn.onclick=()=>{
    const v=document.getElementById('nameInput').value.trim();
-   ST.name=v; ST.started=true; ST.start=Date.now(); render();
+   ST.name=v; ST.started=true; ST.start=Date.now(); restoreProgress();
  };
  const prevBtn=document.getElementById('prevBtn');
  if(prevBtn) prevBtn.onclick=()=>{ if(ST.idx>0){ST.idx--; render();} };
  const nextBtn=document.getElementById('nextBtn');
- if(nextBtn) nextBtn.onclick=()=>{ ST.idx++; if(ST.idx>=DATA.length) ST.end=Date.now(); render(); };
+ if(nextBtn) nextBtn.onclick=()=>{ if(!book.ready||(!book.has('dunya3-'+D(ST.idx).id)&&D(ST.idx).type!=='reflect'))return;ST.idx++; if(ST.idx>=DATA.length){finishGame();return;}render(); };
  const skipBtn=document.getElementById('skipBtn');
- if(skipBtn) skipBtn.onclick=()=>{ const t=T(ST.idx); t.status='skipped'; t.skipped=true; ST.idx++; if(ST.idx>=DATA.length) ST.end=Date.now(); render(); };
+ if(skipBtn) skipBtn.onclick=()=>{ if(!canAnswer())return;book.save('dunya3-'+D(ST.idx).id,false,false,'Geçildi');const t=T(ST.idx); t.status='skipped'; t.skipped=true; ST.idx++; if(ST.idx>=DATA.length){finishGame();return;}render(); };
  document.querySelectorAll('button[data-opt]').forEach(b=>b.onclick=()=>{
+  if(!canAnswer())return;
   const d=D(ST.idx),t=T(ST.idx); if(t.status==='correct') return;
   const val=b.getAttribute('data-opt'); t.answer=val; t.attempts++;
   const isCorrect = d.type==='tf' ? ((val==='true')===d.correct) : (val===d.correct);
   if(isCorrect){ t.status='correct'; if(t.firstTry===null) t.firstTry=true; }
   else{ t.status='retry'; t.wrong++; if(t.firstTry===null) t.firstTry=false; }
-  render();
+  saveCurrent();render();
  });
  document.querySelectorAll('button[data-l]').forEach(b=>b.onclick=()=>{
+  if(!canAnswer())return;
   const t=T(ST.idx); const id=b.getAttribute('data-l'); if(t.matched.has(id)) return; t.sel=id; render();
  });
  document.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>{
-  const t=T(ST.idx); const id=b.getAttribute('data-r'); if(t.matched.has(id)||!t.sel) return;
+  if(!canAnswer())return;
+  const t=T(ST.idx); const id=b.getAttribute('data-r'); if(t.matchedRight.has(id)||!t.sel) return;
   t.attempts++;
-  if(t.sel===id){ t.matched.add(id); t.sel=null; t.lastWrong=false;
+  if(D(ST.idx).pairs.find(p=>p.id===t.sel).r===D(ST.idx).pairs.find(p=>p.id===id).r){ t.matched.add(t.sel);t.matchedRight.add(id); t.sel=null; t.lastWrong=false;
     if(t.matched.size===D(ST.idx).pairs.length){ t.status='correct'; t.firstTry=t.wrong===0; }
   } else { t.wrong++; t.sel=null; t.lastWrong=true; }
-  render();
+  saveCurrent();render();
  });
  document.querySelectorAll('button[data-item]').forEach(b=>b.onclick=()=>{
+  if(!canAnswer())return;
   const t=T(ST.idx); t.selItem=b.getAttribute('data-item'); render();
  });
  document.querySelectorAll('.catbtn').forEach(b=>b.onclick=()=>{
+  if(!canAnswer())return;
   const d=D(ST.idx),t=T(ST.idx); if(!t.selItem) return;
   const cat=b.getAttribute('data-cat'); const item=d.items.find(i=>i.id===t.selItem);
   t.attempts++;
@@ -301,7 +815,7 @@ function bind(){
    t.pool=t.pool.filter(x=>x!==item.id); t.selItem=null; t.lastWrong=false;
    if(t.pool.length===0){ t.status='correct'; t.firstTry=t.wrong===0; }
   } else { t.wrong++; t.selItem=null; t.lastWrong=true; }
-  render();
+  saveCurrent();render();
  });
  const rb=document.getElementById('reflectBox');
  if(rb) rb.oninput=(e)=>{ T(ST.idx).text=e.target.value; document.getElementById('nextBtn').disabled = e.target.value.trim().length===0; };
@@ -311,7 +825,7 @@ function bind(){
    navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{copyBtn.textContent='Kopyalandı ✓';}).catch(()=>{});
  };
  const replayBtn=document.getElementById('replayBtn');
- if(replayBtn) replayBtn.onclick=()=>{ ST=freshState(); render(); };
+ if(replayBtn) replayBtn.onclick=()=>{ book.restart();ST=freshState();restoreProgress(); };
 }
 render();
 </script>
