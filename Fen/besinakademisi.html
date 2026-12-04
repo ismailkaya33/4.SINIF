@@ -171,6 +171,7 @@
         .exp-menu { display: flex; overflow-x: auto; padding: 10px; }
         .exp-btn { white-space: nowrap; width: auto; margin-bottom: 0; margin-right: 10px; }
     }
+@media(max-width:700px){header{position:static}.fill-blank{overflow-wrap:anywhere}button,input{scroll-margin-bottom:150px}}
 </style>
 </head>
 <body>
@@ -259,7 +260,7 @@
                     <b>Mineraller:</b> Kemik ve diş sağlığı, su dengesi. Süt (Kalsiyum), Tuz (Sodyum), Et (Demir).
                 </div>
                 <div class="info-box" style="background:#e0f7fa; border-color:#00bcd4;">
-                    <b>Su:</b> Vücudun %70'i sudur. Kanı akıtır, hayati önem taşır.
+                    <b>Su:</b> Su vücudun büyük bölümünü oluşturur; bu oran kişiden kişiye değişir.
                 </div>
             </div>
             <p style="margin-top:15px; font-size:0.9rem; color:#666;"><i>*Unutma: Vitamin, su ve mineral BÜTÜN besinlerde bulunur. Sadece oranları değişir.</i></p>
@@ -270,7 +271,7 @@
 
     <!-- 2. YENİ DENEY LABORATUVARI -->
     <div id="mod-lab" class="module">
-        <h2>Sanal Laboratuvar</h2>
+        <h2>Sanal Laboratuvar</h2><p>Bu deneyler öğretici canlandırmadır; deneyi izlemek puanlanan bir cevap değildir.</p>
         <p class="subtitle">Gerçek bir bilim insanı gibi deney yapmaya hazır mısın?</p>
         
         <div class="lab-container">
@@ -355,8 +356,8 @@
                 1. Vücudumuzun yaralarını iyileştiren ve bizi büyüten içerik <input aria-label="1. boşluk" type="text" class="blank-input" data-ans="protein" size="10">'dir.<br>
                 2. Kemiklerimizin güçlenmesi için sütte bulunan <input aria-label="2. boşluk" type="text" class="blank-input" data-ans="mineral" size="10"> (Kalsiyum) gereklidir.<br>
                 3. Ekmek ve patateste bolca bulunan, bize enerji veren içerik <input aria-label="3. boşluk" type="text" class="blank-input" data-ans="karbonhidrat" size="15">'tır.<br>
-                4. Vücudumuzun %70'ini oluşturan ve hayati önem taşıyan inorganik madde <input aria-label="4. boşluk" type="text" class="blank-input" data-ans="su" size="5">'dur.<br>
-                5. Hastalıklardan korunmak için meyve ve sebzelerden aldığımız <input aria-label="5. boşluk" type="text" class="blank-input" data-ans="vitamin" size="10">'ler önemlidir.
+                4. Vücudumuzun önemli bir bölümünü oluşturan ve hayati önem taşıyan madde <input aria-label="4. boşluk" type="text" class="blank-input" data-ans="su" size="5">'dur.<br>
+                5. Vücudun düzenli çalışmasına yardımcı olan, meyve ve sebzelerden aldığımız <input aria-label="5. boşluk" type="text" class="blank-input" data-ans="vitamin" size="10">'ler önemlidir.
             </div>
             <button class="btn btn-primary" style="margin-top:20px;" onclick="checkBlanks()">Cevapları Kontrol Et</button>
             <span id="blank-msg" style="font-weight:900; margin-left:10px;"></span>
@@ -386,7 +387,7 @@
             <h3>👩‍⚕️ Diyetisyenden Tavsiyeler</h3>
             <p>Sevgili öğrenciler, sağlıklı büyümek için şu altın kurallara dikkat edin:</p>
             <ul style="line-height: 1.8; font-size: 1.1rem;">
-                <li><b>Tabak Modeli:</b> Tabağınızın yarısını sebze ve meyve, çeyreğini tahıl (ekmek/pilav), çeyreğini ise protein (et/süt/yumurta) ile doldurun.</li>
+                <li><b>Tabak Modeli:</b> Farklı besin gruplarına yer vermek besin çeşitliliğini artırır.</li>
                 <li><b>Su İçmeyi Unutmayın:</b> Günde en az 6-8 bardak su için. Susamayı beklemeden için.</li>
                 <li><b>Abur Cubura Dikkat:</b> Cips, kola ve şekerli atıştırmalıklar sizi kısa süre mutlu eder ama hasta eder. Bunlar yerine kuruyemiş, meyve veya yoğurt tercih edin.</li>
                 <li><b>Hareket Edin:</b> Aldığınız enerjinin bir kısmını spor yaparak, oynayarak harcayın. Obeziteden korunun.</li>
@@ -410,6 +411,98 @@
 </svg>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
+    let labVersion=0;
     // --- SEKME GEÇİŞİ ---
     function switchTab(id, btnElement) {
         document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
@@ -420,8 +513,9 @@
         if(btnElement) {
             btnElement.classList.add('active');
         } else {
-            event.target.classList.add('active');
+            const b=[...btns].find(b=>(b.getAttribute('onclick')||'').includes("'"+id+"'"));if(b)b.classList.add('active');
         }
+        const report=document.getElementById('besin-report');if(report)report.hidden=true;
         window.scrollTo(0, 0);
     }
 
@@ -430,17 +524,17 @@
     const experimentsData = [
         {
             id: 'lugol',
-            name: "🧪 Nişasta (Karbonhidrat) Testi",
-            title: "Nişasta (Karbonhidrat) Testi",
-            aim: "Ekmek ve patates gibi besinlerde karbonhidrat olup olmadığını gözlemlemek.",
-            method: "Besinlere Lügol (iyot) çözeltisi damlatılır. Karbonhidrat varsa renk mora döner, yoksa renk değişmez.",
+            name: "🧪 Nişasta Testi",
+            title: "Nişasta Testi",
+            aim: "Ekmek ve patates gibi besinlerde nişasta olup olmadığını model üzerinden gözlemlemek.",
+            method: "Besinlere Lügol (iyot) çözeltisi damlatılır. Nişasta varsa renk koyu mavi-mora döner, yoksa renk değişmez.",
             foods: [{id: 'ekmek', name: 'Ekmek', icon: 'i-ekmek', hasContent: true}, {id: 'patates', name: 'Patates', icon: 'i-patates', hasContent: true}],
             noContentFood: {name: 'Yumurta', icon: 'i-yumurta'},
             testType: 'lugol',
             successText: "Renk mora döndü!",
             failText: "Renk değişmedi.",
-            successExp: "Lügol çözeltisi karbonhidratla (nişasta) tepkimeye girerek mor renk oluşturur. Bu besinde Karbonhidrat vardır.",
-            failExp: "Bu besinde nişasta (karbonhidrat) yok denecek kadar azdır."
+            successExp: "Lügol çözeltisi nişastayla koyu mavi-mor renk verir. Nişasta bir karbonhidrattır; bu test bütün karbonhidratları göstermez.",
+            failExp: "Bu modelde nişasta gözlenmedi. Bu sonuç, besinde hiç karbonhidrat olmadığı anlamına gelmez."
         },
         {
             id: 'kagit',
@@ -454,7 +548,7 @@
             successText: "Kağıtta saydam leke oluştu!",
             failText: "Kağıtta leke oluşmadı, sadece su izi kaldı.",
             successExp: "Kağıda sürülen besin leke bırakıyorsa içinde Yağ vardır.",
-            failExp: "Bu besinde yağ yoktur, sadece su içeriği kağıdı hafifçe ıslatmıştır."
+            failExp: "Bu örnekte belirgin bir yağ lekesi gözlenmedi; yağ oranı düşüktür."
         },
         {
             id: 'kagit2',
@@ -495,9 +589,9 @@
     ];
 
     const tfData = [
-        { text: "Bütün besinlerde su ve mineral bulunur.", ans: true, exp: "Doğru, oranları değişse de hepsinde vardır." },
+        { text: "Taze sebze ve meyvelerde su ve mineraller bulunur.", ans: true, exp: "Doğru, miktarları besine göre değişir." },
         { text: "Sadece ekmek yiyerek dengeli beslenebiliriz.", ans: false, exp: "Yanlış, diğer besinlere de ihtiyacımız var." },
-        { text: "Meyve ve sebzeler protein bakımından çok zengindir.", ans: false, exp: "Yanlış, vitamin ve mineral bakımından zengindir." },
+        { text: "Marul ve salatalık protein bakımından çok zengindir.", ans: false, exp: "Marul ve salatalık protein yönünden zengin sayılmaz; su, vitamin ve mineral içerir." },
         { text: "Sigara dumanı sadece içene zarar verir.", ans: false, exp: "Yanlış, pasif içicilere de zarar verir." },
         { text: "Et, süt ve yumurta hayvansal besinlerdir.", ans: true, exp: "Doğru, hayvanlardan elde edilir." }
     ];
@@ -507,9 +601,19 @@
         { q: "Hangi besinde bol miktarda karbonhidrat bulunur?", opts: ["Zeytinyağı", "Peynir", "Patates", "Yumurta"], a: 2 },
         { q: "Kemik ve diş sağlığımız için gerekli olan mineral hangi besinde bolca bulunur?", opts: ["Süt", "Ekmek", "Elma", "Makarna"], a: 0 },
         { q: "Vücudumuzun düzenli çalışmasını sağlayan ve hastalıklardan koruyan içerik hangisidir?", opts: ["Karbonhidrat", "Vitamin", "Yağ", "Protein"], a: 1 },
-        { q: "Aşağıdakilerden hangisi inorganik (cansız) bir besindir?", opts: ["Bal", "Yumurta", "Maden Suyu", "Muz"], a: 2 }
+        { q: "Su ve mineral içeriğiyle öne çıkan içecek hangisidir?", opts: ["Bal", "Yumurta", "Maden Suyu", "Muz"], a: 2 }
     ];
 
+    const blankInputs=[...document.querySelectorAll('.blank-input')];
+    const IDS=['besin-match',...blankInputs.map((_,i)=>'besin-bosluk-'+(i+1)),...tfData.map((_,i)=>'besin-tf-'+(i+1)),...quizData.map((_,i)=>'besin-test-'+(i+1))];
+    const book=createResultBook('fen-besin-akademisi',IDS),attempted=new Set();let initialized=false;
+    function allowed(id){return book.ready&&!book.finished&&!book.has(id);}
+    function norm(v){return String(v??'').normalize('NFC').toLocaleLowerCase('tr-TR').trim();}
+    function maybeComplete(){if(!book.summary().blank)finishAcademy();}
+    function finishAcademy(){if(!book.ready)return;const a=book.end()||book.summary();document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));let report=document.getElementById('besin-report');if(!report){report=document.createElement('section');report.id='besin-report';report.className='card';document.querySelector('main').append(report);}report.hidden=false;report.innerHTML='<h2>Besin Akademisi Karnem</h2><p id="besin-stats"></p><button class="btn btn-primary" id="besin-restart">Yeniden Başla</button>';document.getElementById('besin-stats').textContent=a.correct+' doğru · '+(a.answered-a.correct)+' yanlış · '+a.blank+' boş · Toplam '+a.total;document.getElementById('besin-restart').onclick=restartAcademy;}
+    function restoreAnswers(){if(!initialized)return;initMatch();blankInputs.forEach((inp,i)=>{const id='besin-bosluk-'+(i+1),a=book.get(id);inp.disabled=book.finished||!!a;inp.value=a?a.answer==='Geçildi'?'':a.answer:'';inp.className='blank-input'+(a?.correct?' correct':a?' wrong':'');const skip=document.querySelector('[data-blank-skip="'+i+'"]');if(skip)skip.disabled=book.finished||!!a;});tfData.forEach((_,i)=>{const a=book.get('besin-tf-'+(i+1));document.querySelectorAll('[data-tf-index="'+i+'"] button').forEach(b=>b.disabled=book.finished||!!a);if(a){tfAnswers[i]=a.answer==='Doğru';document.getElementById('tf-fb-'+i).textContent=a.answer==='Geçildi'?'Geçildi':a.correct?'✓ Doğru':'✗ Yanlış';}});qIndex=quizData.findIndex((_,i)=>!book.has('besin-test-'+(i+1)));if(qIndex<0)qIndex=quizData.length;renderQuiz();if(!book.summary().blank)return finishAcademy();if(book.rows.size){const id=IDS.find(id=>!book.has(id));switchTab(id.startsWith('besin-test')?'test':'etkinlik');}}
+    function restartAcademy(){book.restart();attempted.clear();tfAnswers={};qScore=0;labVersion++;restoreAnswers();if(!book.rows.size)switchTab('konu');}
+    book.configure(restoreAnswers,finishAcademy);
     // --- 1. LABORATUVAR (YENİ MANTIK) ---
     let currentExp = null;
     let currentFoodItem = null; // Test aşamasında seçilen besin
@@ -527,6 +631,7 @@
     }
 
     function selectExperiment(exp, btnElement) {
+        labVersion++;
         currentExp = exp;
         // Menü aktifliğini güncelle
         document.querySelectorAll('.exp-btn').forEach(b => b.classList.remove('active'));
@@ -543,6 +648,7 @@
     }
 
     function startTestPhase() {
+        labVersion++;
         // Bilgi ekranından test ekranına geç
         document.querySelectorAll('.exp-view').forEach(v => v.classList.remove('active'));
         document.getElementById('exp-test').classList.add('active');
@@ -583,6 +689,7 @@
     }
 
     function runTestAnim() {
+        if(!currentExp||!currentFoodItem)return;const run=++labVersion;
         const runBtn = document.getElementById('btn-run-test');
         runBtn.disabled = true;
         runBtn.innerText = "Uygulanıyor...";
@@ -600,6 +707,7 @@
             bench.appendChild(drop);
 
             setTimeout(() => {
+                if(run!==labVersion)return;
                 drop.remove();
                 if (currentFoodItem.hasContent) {
                     svgEl.classList.add('anim-lugol');
@@ -616,6 +724,7 @@
             // Kağıt lekesi animasyonu
             resultDiv.innerHTML = "Kağıt inceleniyor... ⏳";
             setTimeout(() => {
+                if(run!==labVersion)return;
                 if (currentFoodItem.hasContent) {
                     // Leke ekle
                     const stain = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -643,6 +752,7 @@
         } else if (currentExp.testType === 'protein') {
             // Mor renk animasyonu
             setTimeout(() => {
+                if(run!==labVersion)return;
                 if (currentFoodItem.hasContent) {
                     svgEl.style.filter = "hue-rotate(270deg) saturate(3)"; // Mor renk efekti
                     resultDiv.innerHTML = "🎉 " + currentExp.successText;
@@ -673,6 +783,7 @@
     }
 
     function resetLab() {
+        labVersion++;
         document.querySelectorAll('.exp-view').forEach(v => v.classList.remove('active'));
         document.getElementById('exp-empty').classList.add('active');
         document.querySelectorAll('.exp-btn').forEach(b => b.classList.remove('active'));
@@ -683,88 +794,18 @@
     // --- 2. EŞLEŞTİRME ---
     let selectedMatchLeft = null;
     let matchedCount = 0;
-    function initMatch() {
-        const leftCol = document.getElementById('match-left');
-        const rightCol = document.getElementById('match-right');
-        
-        matchData.forEach((item, index) => {
-            const div = document.createElement('div');
-            div.className = 'match-item';
-            div.innerText = item.left;
-            div.dataset.id = index;
-            div.onclick = () => {
-                if(div.classList.contains('matched')) return;
-                document.querySelectorAll('#match-left .match-item').forEach(el => el.classList.remove('selected'));
-                div.classList.add('selected');
-                selectedMatchLeft = index;
-            };
-            leftCol.appendChild(div);
-        });
+    function initMatch(){const left=document.getElementById('match-left'),right=document.getElementById('match-right');left.replaceChildren();right.replaceChildren();selectedMatchLeft=null;matchedCount=0;const matches=new Set(),saved=book.get('besin-match');document.getElementById('match-msg').textContent=saved?(saved.correct?'✓ Eşleştirme kaydedildi':'Geçildi'):'';matchData.forEach((item,i)=>{const b=document.createElement('button');b.className='match-item';b.dataset.id=i;b.textContent=item.left;b.disabled=!!saved||book.finished;b.onclick=()=>{if(!allowed('besin-match')||matches.has(i))return;selectedMatchLeft=i;left.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',+x.dataset.id===i));};left.append(b);});matchData.map((item,i)=>({item,i})).sort(()=>Math.random()-.5).forEach(({item,i})=>{const b=document.createElement('button');b.className='match-item';b.dataset.id=i;b.textContent=item.right;b.disabled=!!saved||book.finished;b.onclick=()=>{if(!allowed('besin-match')||selectedMatchLeft===null||matches.has(i))return;if(selectedMatchLeft!==i){attempted.add('besin-match');selectedMatchLeft=null;document.getElementById('match-msg').textContent='Hatalı eşleşme; tekrar dene.';return;}matches.add(i);left.querySelector('[data-id="'+i+'"]').disabled=true;b.disabled=true;selectedMatchLeft=null;if(matches.size===matchData.length){book.save('besin-match',true,!attempted.has('besin-match'),'Eşleştirme tamamlandı');document.getElementById('match-msg').textContent='✓ Eşleştirme kaydedildi';maybeComplete();}};right.append(b);});}
 
-        const shuffled = [...matchData].sort(() => Math.random() - 0.5);
-        shuffled.forEach((item) => {
-            const originalIndex = matchData.findIndex(m => m.right === item.right);
-            const div = document.createElement('div');
-            div.className = 'match-item';
-            div.innerText = item.right;
-            div.onclick = () => {
-                if(div.classList.contains('matched')) return;
-                if(selectedMatchLeft === null) {
-                    document.getElementById('match-msg').innerText = "Önce soldan bir içerik seç!";
-                    return;
-                }
-                if(selectedMatchLeft === originalIndex) {
-                    div.classList.add('matched');
-                    document.querySelector(`#match-left .match-item[data-id="${selectedMatchLeft}"]`).classList.add('matched');
-                    selectedMatchLeft = null;
-                    matchedCount++;
-                    document.getElementById('match-msg').innerText = "Harika, doğru eşleşme! ✔";
-                    document.getElementById('match-msg').style.color = "#4caf50";
-                    if(matchedCount === matchData.length) {
-                        document.getElementById('match-msg').innerText = "Tebrikler, hepsini eşleştirdin! 🌟";
-                    }
-                } else {
-                    document.getElementById('match-msg').innerText = "Hatalı eşleşme, tekrar dene. ✘";
-                    document.getElementById('match-msg').style.color = "#f44336";
-                }
-            };
-            rightCol.appendChild(div);
-        });
-    }
 
-    // --- 3. BOŞLUK DOLDURMA ---
-    function checkBlanks() {
-        const inputs = document.querySelectorAll('.blank-input');
-        let correct = 0;
-        inputs.forEach(inp => {
-            const ans = inp.dataset.ans.toLowerCase();
-            const val = inp.value.trim().toLowerCase();
-            if (val === ans) {
-                inp.classList.add('correct');
-                inp.classList.remove('wrong');
-                correct++;
-            } else {
-                inp.classList.add('wrong');
-                inp.classList.remove('correct');
-            }
-        });
-        const msg = document.getElementById('blank-msg');
-        if (correct === inputs.length) {
-            msg.innerText = "Mükemmel! Hepsi doğru. 🌟";
-            msg.style.color = "#4caf50";
-        } else {
-            msg.innerText = `${correct}/${inputs.length} doğru. Kırmızıları tekrar dene.`;
-            msg.style.color = "#f44336";
-        }
-    }
+    function checkBlanks(){let correct=0;blankInputs.forEach((inp,i)=>{const id='besin-bosluk-'+(i+1),a=book.get(id);if(a){if(a.correct)correct++;return;}if(!allowed(id)||!inp.value.trim())return;const ok=norm(inp.value)===norm(inp.dataset.ans);inp.classList.toggle('correct',ok);inp.classList.toggle('wrong',!ok);if(ok){book.save(id,true,!attempted.has(id),inp.value.trim());inp.disabled=true;const skip=document.querySelector('[data-blank-skip="'+i+'"]');if(skip)skip.disabled=true;correct++;}else attempted.add(id);});document.getElementById('blank-msg').textContent=correct+'/'+blankInputs.length+' doğru. Boş veya yanlışları tamamlayabilirsin.';maybeComplete();}
 
-    // --- 4. DOĞRU YANLIŞ ---
+
     let tfAnswers = {};
     function initTF() {
         const container = document.getElementById('tf-container');
         tfData.forEach((item, index) => {
             const div = document.createElement('div');
-            div.className = 'tf-item';
+            div.className = 'tf-item';div.dataset.tfIndex=index;
             div.innerHTML = `
                 <div style="flex:1; margin-right:15px;">${item.text}</div>
                 <div class="tf-btns">
@@ -778,37 +819,19 @@
     }
 
     function selectTF(index, val, btn) {
+        if(!allowed('besin-tf-'+(index+1)))return;
         tfAnswers[index] = val;
         const parent = btn.parentElement;
         parent.querySelectorAll('.tf-btn').forEach(b => b.className = 'tf-btn');
         btn.className = `tf-btn ${val ? 'selected-true' : 'selected-false'}`;
     }
 
-    function checkTF() {
-        let correct = 0;
-        tfData.forEach((item, index) => {
-            const fb = document.getElementById(`tf-fb-${index}`);
-            if (tfAnswers[index] === undefined) {
-                fb.innerText = "Cevap vermedin!";
-                fb.style.color = "orange";
-            } else if (tfAnswers[index] === item.ans) {
-                correct++;
-                fb.innerText = "Doğru! " + item.exp;
-                fb.style.color = "#4caf50";
-            } else {
-                fb.innerText = "Yanlış! " + item.exp;
-                fb.style.color = "#f44336";
-            }
-        });
-        const msg = document.getElementById('tf-msg');
-        msg.innerText = `${correct}/${tfData.length} doğru.`;
-        msg.style.color = correct === tfData.length ? "#4caf50" : "#f44336";
-    }
+    function checkTF(){tfData.forEach((item,i)=>{const id='besin-tf-'+(i+1);if(!allowed(id)||tfAnswers[i]===undefined)return;const ok=tfAnswers[i]===item.ans;book.save(id,ok,ok,tfAnswers[i]?'Doğru':'Yanlış');document.getElementById('tf-fb-'+i).textContent=(ok?'✓ Doğru. ':'✗ Yanlış. ')+item.exp;document.querySelectorAll('[data-tf-index="'+i+'"] button').forEach(b=>b.disabled=true);});const count=tfData.filter((_,i)=>book.get('besin-tf-'+(i+1))?.correct).length;document.getElementById('tf-msg').textContent=count+'/'+tfData.length+' doğru.';maybeComplete();}
 
-    // --- 5. TEST ---
-    let qIndex = 0;
-    let qScore = 0;
+
     function renderQuiz() {
+        qScore=quizData.filter((_,i)=>book.get('besin-test-'+(i+1))?.correct).length;
+        if(qIndex<quizData.length&&book.has('besin-test-'+(qIndex+1))){qIndex=quizData.findIndex((_,i)=>!book.has('besin-test-'+(i+1)));if(qIndex<0)qIndex=quizData.length;}
         const container = document.getElementById('quiz-container');
         if (qIndex >= quizData.length) {
             container.innerHTML = `
@@ -816,7 +839,7 @@
                     <h2 style="font-size: 3rem; margin:0;">🏆</h2>
                     <h3>Sınav Bitti!</h3>
                     <p style="font-size: 1.2rem; font-weight: 900;">Puanın: ${qScore} / ${quizData.length}</p>
-                    <button class="btn btn-primary" style="margin-top:15px;" onclick="qIndex=0; qScore=0; renderQuiz();">Tekrar Dene</button>
+                    <button class="btn btn-primary" style="margin-top:15px;" onclick="restoreAnswers();">Tekrar Dene</button>
                 </div>
             `;
             return;
@@ -834,31 +857,17 @@
         `;
     }
 
-    function answerQuiz(selected, el) {
-        const q = quizData[qIndex];
-        const opts = document.querySelectorAll('.quiz-opt');
-        opts.forEach(o => o.style.pointerEvents = 'none');
-
-        if (selected === q.a) {
-            el.classList.add('correct');
-            qScore++;
-        } else {
-            el.classList.add('wrong');
-            opts[q.a].classList.add('correct');
-        }
-
-        setTimeout(() => {
-            qIndex++;
-            renderQuiz();
-        }, 1500);
-    }
-
+    function answerQuiz(selected,el){const id='besin-test-'+(qIndex+1);if(!allowed(id))return;const q=quizData[qIndex],ok=selected===q.a;book.save(id,ok,ok,q.opts[selected]);document.querySelectorAll('.quiz-opt').forEach(o=>o.style.pointerEvents='none');el.classList.add(ok?'correct':'wrong');if(!ok)document.querySelectorAll('.quiz-opt')[q.a].classList.add('correct');const next=document.createElement('button');next.className='btn btn-primary';next.id='quiz-next';next.textContent='Sonraki Soru';next.onclick=()=>{qIndex++;renderQuiz()};document.querySelector('.quiz-card').append(next);maybeComplete();}
     // --- BAŞLAT ---
     window.onload = () => {
         initLabMenu();
         initMatch();
         initTF();
-        renderQuiz();
+        initialized=true;
+        blankInputs.forEach((inp,i)=>{const b=document.createElement('button');b.type='button';b.dataset.blankSkip=i;b.textContent='Geç';b.className='btn';b.onclick=()=>{const id='besin-bosluk-'+(i+1);if(!allowed(id))return;book.save(id,false,false,'Geçildi');inp.disabled=true;b.disabled=true;maybeComplete()};inp.after(b);});
+        tfData.forEach((_,i)=>{const b=document.createElement('button');b.textContent='Geç';b.className='btn';b.dataset.tfSkip=i;b.onclick=()=>{const id='besin-tf-'+(i+1);if(!allowed(id))return;book.save(id,false,false,'Geçildi');document.querySelectorAll('[data-tf-index="'+i+'"] button').forEach(x=>x.disabled=true);document.getElementById('tf-fb-'+i).textContent='Geçildi';maybeComplete()};document.querySelector('[data-tf-index="'+i+'"]').append(b);});
+        const skip=document.createElement('button');skip.textContent='Eşleştirmeyi Geç';skip.className='btn';skip.id='match-skip';skip.onclick=()=>{if(!allowed('besin-match'))return;book.save('besin-match',false,false,'Geçildi');initMatch();maybeComplete()};document.getElementById('match-msg').after(skip);
+        restoreAnswers();
     };
 </script>
 </body>

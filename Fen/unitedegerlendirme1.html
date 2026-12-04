@@ -94,49 +94,687 @@ button.opt:hover,.chipbtn:hover{transform:translateY(-2px);border-color:var(--ac
 @keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.stat{min-width:0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}.reviewitem{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-const DATA=(function(){
-const L='abcd';
-function M(id,p,c,w,e){return{id,type:'mc',prompt:p,opts:[c,...w].map((t,i)=>({id:L[i],t})),correct:'a',explain:e};}
-function F(id,p,c,e){return{id,type:'tf',prompt:p,correct:c,explain:e};}
-function P(id,p,a){return{id,type:'match',prompt:p,pairs:a.map((x,i)=>({id:id+'_'+i,l:x[0],r:x[1]}))};}
-function C(id,p,cats,a){return{id,type:'classify',prompt:p,cats,items:a.map((x,i)=>({id:id+'_'+i,t:x[0],cat:x[1]}))};}
-function O(id,p,a,e){return{id,type:'order',prompt:p,items:a.map((x,i)=>({id:id+'_'+i,t:x})),explain:e};}
-function X(id,p,ans,e,h){return{id,type:'text',prompt:p,answers:ans,explain:e,hint:h};}
-const K=(k,o)=>Object.assign(o,{k});
-const SVG='<svg viewBox="0 0 320 150" width="100%" style="max-width:340px;display:block;margin:8px auto" role="img" aria-label="Güneş ışığı Dünya’nın sol yarısını aydınlatıyor. K ve L şehirleri aydınlık yarıda, M ve N şehirleri karanlık yarıdadır."><circle cx="40" cy="70" r="30" fill="#ffc83d"/><path d="M80 70h30M76 47l24-10M76 93l24 10" stroke="#ffc83d" stroke-width="3"/><circle cx="230" cy="75" r="62" fill="#34396b"/><path d="M230 13A62 62 0 0 0 230 137Z" fill="#ffe9a0"/><g font-size="15" font-weight="700"><circle cx="200" cy="40" r="4" fill="#d6336c"/><text x="188" y="34" fill="#222">K</text><circle cx="185" cy="95" r="4" fill="#d6336c"/><text x="171" y="115" fill="#222">L</text><circle cx="265" cy="55" r="4" fill="#ffc83d"/><text x="272" y="52" fill="#fff">M</text><circle cx="270" cy="100" r="4" fill="#ffc83d"/><text x="277" y="108" fill="#fff">N</text></g><text x="22" y="120" font-size="13" fill="#555">Güneş</text></svg>';
-return[
-K('A',M('q1','Yer kabuğunun kara tabakası neyden oluşur?','Kayaçlardan',['Yalnızca topraktan','Yalnızca sudan','Yalnızca fosillerden'],'Yer kabuğunun kara kısmı kayaçlardan oluşur. Canlılar bu kabuğun üzerinde yaşar.')),
-K('A',F('q2','Okyanus tabanında da kaya ve taşlar bulunur.',true,'Yer kabuğu okyanus tabanlarında da vardır; orada da kaya ve taşlar bulunur.')),
-K('B',C('q3','Kartları doğru kutuya koy: hangisi maden, hangisi fosil?',['Maden','Fosil'],[['Altın','Maden'],['Bor','Maden'],['Bakır','Maden'],['Taşlaşmış deniz kabuğu','Fosil'],['Taşlaşmış balık kalıntısı','Fosil'],['Taşlaşmış yaprak izi','Fosil']])),
-K('B',P('q4','Her madeni ya da kayacı kullanım alanıyla eşleştir.',[['Bor','Isıya dayanıklı cam yapımı'],['Bakır','Elektrik teli yapımı'],['Demir','Tren rayı yapımı'],['Mermer','Heykel ve süs eşyası yapımı']])),
-K('B',M('q5','Ece: “Bor madeni evleri ısıtmak için yakılır.” diyor. Ece’nin hatası nedir?','Isınmada taş kömürü ve linyit kullanılır; bor ise cam ve seramik gibi ürünlerde kullanılır',['Hata yok, bor en iyi yakacaktır','Bor yalnızca mücevher yapımında kullanılır','Isınma için yalnızca altın kullanılır'],'Taş kömürü ve linyit doğal yakacaklardır. Bor; ısıya dayanıklı cam, seramik, deterjan gibi ürünlerde kullanılır.')),
-K('A',M('q6','Elif aynı kıyıdan iki taş topladı: biri beyaz, diğeri kırmızımsı. İkisi de aynı koşullarda durmuş. Renk farkının temel nedeni nedir?','Taşların yapısındaki minerallerin farklı olması',['Birinin daha çok yağmur görmesi','Birinin güneşte daha çok kalması','Birinin daha ağır olması'],'Aynı koşullarda bile taşların rengini yapılarındaki mineraller belirler.')),
-K('C',O('q7','Fosilleşme aşamalarını doğru sıraya diz.',['Ölmüş hayvanlar deniz dibine batar, kalıntıları tortul tabakalarıyla örtülür.','Altta kalan tortul tabakalar taşlaşır, kalıntılar sertleşip fosili oluşturur.','Kayalar kıvrımlanır ve aşınır.','Fosiller yüzeyde açığa çıkar.'],'Önce kalıntılar örtülür, sonra taşlaşır; kayalar aşınınca fosiller yüzeyde açığa çıkar.')),
-K('C',M('q8','“Milyonlarca yıl önce yaşamış canlıların taşlaşmış kalıntılarına ……… denir.” Boşluğa ne gelmelidir?','Fosil',['Maden','Mineral','Kayaç'],'Taşlaşmış canlı kalıntılarına fosil denir. Fosilleri inceleyen bilim dalı paleontolojidir.')),
-K('C',F('q9','Ölen her canlı fosilleşir.',false,'Fosilleşme rastlantılar sonucu ve çok uzun sürede olur. Havayla temasın hemen kesilmesi ve tortullarla örtülmesi gerekir.')),
-K('C',M('q10','Dört canlı kalıntısından hangisinin fosilleşme olasılığı en yüksektir?','Göl dibinde çamurla hemen örtülen balık kemiği',['Toprak yüzeyinde açıkta kalan yaprak','Tarlada havayla temas eden ağaç dalı','Yolun kenarında duran kuş tüyü'],'Fosilleşmesi için kalıntının havayla teması hemen kesilmeli ve tortulla örtülmelidir.')),
-K('C',C('q11','Canlı kısımlarını doğru kutuya yerleştir.',['Fosilleşmesi daha olası','Fosilleşmesi daha az olası'],[['Kemik','Fosilleşmesi daha olası'],['Diş','Fosilleşmesi daha olası'],['Deniz kabuğu','Fosilleşmesi daha olası'],['Kas','Fosilleşmesi daha az olası'],['Deri','Fosilleşmesi daha az olası']])),
-K('C',P('q12','Kavramları açıklamalarıyla eşleştir.',[['Fosil','Taşlaşmış canlı kalıntısı'],['Paleontoloji','Fosilleri inceleyen bilim dalı'],['Paleontolog','Fosillerle ilgilenen bilim insanı'],['Tortul','Kalıntıyı örten kum, kil gibi maddeler']])),
-K('D',M('q13','Aşağıdaki günlük hayat örneklerinden hangisi, Dünya’nın Güneş etrafındaki dolanma hareketine benzer?','Bir koşucunun stadyum pistinde bir tur atması',['Topacın kendi etrafında dönmesi','Vantilatör kanatlarının dönmesi','Çamaşır makinesi kazanının dönmesi'],'Dolanma, bir cismin başka bir cismin çevresinde tur atmasıdır. Diğer örnekler kendi etrafında dönmedir.')),
-K('D',M('q14','Dünya, Güneş’in etrafında bir kez dolandığında kendi etrafında yaklaşık kaç tam dönüş yapar? (1 gün = 24 saat, 1 yıl = 365 gün 6 saat)','365',['24','30','52'],'Dünya her gün bir tam dönüş yapar. Bir yıl yaklaşık 365 gün sürdüğü için yaklaşık 365 dönüş yapar.')),
-K('D',X('q15','Dünya’nın Güneş’in çevresinde bir tam tur atma hareketine ne denir? (tek sözcük yaz)',['dolanma','dolanma hareketi','dolanım'],'Güneş etrafındaki hareket dolanmadır; bir tam turu 1 yıl sürer.','Kendi etrafında olan harekete “dönme” denir. Güneş’in etrafında olanın adı başka.')),
-K('E',M('q16','Ayşe bahçedeki direğin gölgesine saat saat bakıyor: sabah gölge uzun, öğle çok kısa. Öğle gölge neden kısadır?','Öğle saatlerinde Güneş gökyüzünde en yüksekte, tepede görünür',['Öğle saatlerinde Güneş yok olur','Direk öğleyin küçülür','Dünya öğleyin durur'],'Dünya döndükçe Güneş’in gökyüzündeki konumu değişir. Öğle Güneş tepede göründüğü için gölge en kısa olur.')),
-K('E',M('q17','Şekilde Dünya, Güneş’ten ışık alıyor. Şekle bakarak doğru ifadeyi seç.\n'+SVG,'L şehrinde gündüz, M şehrinde gece yaşanır',['K şehrinde gece, L şehrinde gündüz yaşanır','M ve N şehirlerinde gündüz yaşanır','N şehrinde gündüz, L şehrinde gece yaşanır'],'Dünya’nın Güneş’e dönük yarısında gündüz, dönük olmayan yarısında gece yaşanır. K ve L aydınlıkta, M ve N karanlıktadır.')),
-K('E',C('q18','Olayları, hangi hareketin sonucu olduğuna göre yerleştir.',['Dönme sonucu','Dolanma sonucu'],[['Gece ve gündüz','Dönme sonucu'],['Gölge boyunun gün içinde değişmesi','Dönme sonucu'],['Bir günün 24 saat olması','Dönme sonucu'],['Mevsimlerin oluşması','Dolanma sonucu'],['Bir yılın 365 gün 6 saat sürmesi','Dolanma sonucu']])),
-K('E',O('q19','Zaman birimlerini küçükten büyüğe doğru sırala.',['Saniye','Dakika','Saat','Gün','Yıl'],'Saniye, dakika, saat, gün, yıl. Bir gün 24 saat, bir yıl 365 gün 6 saattir.')),
-K('E',F('q20','En uzun gölge boyu öğle saatlerinde oluşur.',false,'Gölge öğle saatinde en kısadır; sabah ve akşam uzundur.')),
-K('E',X('q21','Güneş sabahları hangi yönden doğuyormuş gibi görünür? (yön adı yaz)',['doğu','doğudan','doğu yönü','doğu yönünden'],'Dünya batıdan doğuya döndüğü için Güneş doğudan doğuyormuş gibi görünür.','Gün doğumunu hiç izledin mi? Güneş hangi yönden yükselir?')),
-K('E',F('q22','Van’da Güneş, Sakarya’dan daha önce doğar; çünkü Van daha doğudadır.',true,'Dünya batıdan doğuya döndüğü için doğudaki yerler Güneş’i daha önce görür.')),
-K('E',M('q23','Mert: “Mevsimler, Dünya kendi etrafında döndüğü için oluşur.” Elif: “Mevsimler, Dünya Güneş’in etrafında dolandığı için oluşur.” Kim doğru söylüyor?','Elif; mevsimler dolanma hareketinin sonucudur',['Mert; dönme hareketi mevsimleri oluşturur','İkisi de doğru söylüyor','İkisi de yanlış söylüyor'],'Kendi etrafında dönme gece ve gündüzü, Güneş etrafında dolanma mevsimleri oluşturur.')),
-K('C',M('q24','Bir paleontolog, yüksek bir dağın yamacındaki kayanın içinde deniz kabuğu fosili buldu. Bu durumdan hangi sonuca ulaşılır?','Bölge çok eskiden deniz altındaydı; kalıntılar tortulla örtülüp taşlaştı, sonra yer kabuğunun hareketiyle yüzeye çıktı',['Fosiller birkaç günde oluşmuştur','Deniz kabukları dağa yürüyerek gelmiştir','Fosiller yalnızca dağlarda oluşur'],'Fosiller, bölgenin geçmişteki koşulları hakkında bilgi verir. Yer kabuğundaki hareketler fosilleri yüzeye çıkarabilir.')),
-{id:'r1',type:'reflect',prompt:'Bu ünitede en iyi öğrendiğin konu hangisi? En çok zorlandığın konu hangisiydi? Birkaç cümleyle yaz.'},
-{id:'r2',type:'reflect',prompt:'Dünya’nın dönme ve dolanma hareketini günlük hayattan bir örnekle arkadaşına nasıl anlatırdın?'}
-];})();
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur. */
+function createResultBook(activityId, questionIds) {
+  const portal = window.parent !== window;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    status.hidden = !ready;
+    status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi. Cevaplar değiştirilemez.' : '';
+    panel.querySelector('button').disabled = !ready || finished;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    }
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = 'body{padding-bottom:110px!important}#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:8px 14px;max-height:45vh;overflow:auto;font:16px Arial}#answer-book button{padding:12px;font:700 17px Arial;cursor:pointer}#answer-book p{margin:6px 0}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button">Bitir / karnemi gör</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('button').onclick = () => finishAction(); document.body.append(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
+const DATA=[
+ {
+  "id": "q1",
+  "type": "mc",
+  "prompt": "Yer kabuğunun kara tabakası neyden oluşur?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Kayaçlardan"
+   },
+   {
+    "id": "b",
+    "t": "Yalnızca topraktan"
+   },
+   {
+    "id": "c",
+    "t": "Yalnızca sudan"
+   },
+   {
+    "id": "d",
+    "t": "Yalnızca fosillerden"
+   }
+  ],
+  "correct": "a",
+  "explain": "Yer kabuğunun kara kısmı kayaçlardan oluşur. Canlılar bu kabuğun üzerinde yaşar.",
+  "k": "A"
+ },
+ {
+  "id": "q2",
+  "type": "tf",
+  "prompt": "Okyanus tabanında da kaya ve taşlar bulunur.",
+  "correct": true,
+  "explain": "Yer kabuğu okyanus tabanlarında da vardır; orada da kaya ve taşlar bulunur.",
+  "k": "A"
+ },
+ {
+  "id": "q3",
+  "type": "classify",
+  "prompt": "Kartları doğru kutuya koy: hangisi maden, hangisi fosil?",
+  "cats": [
+   "Maden",
+   "Fosil"
+  ],
+  "items": [
+   {
+    "id": "q3_0",
+    "t": "Altın",
+    "cat": "Maden"
+   },
+   {
+    "id": "q3_1",
+    "t": "Bor",
+    "cat": "Maden"
+   },
+   {
+    "id": "q3_2",
+    "t": "Bakır",
+    "cat": "Maden"
+   },
+   {
+    "id": "q3_3",
+    "t": "Taşlaşmış deniz kabuğu",
+    "cat": "Fosil"
+   },
+   {
+    "id": "q3_4",
+    "t": "Taşlaşmış balık kalıntısı",
+    "cat": "Fosil"
+   },
+   {
+    "id": "q3_5",
+    "t": "Taşlaşmış yaprak izi",
+    "cat": "Fosil"
+   }
+  ],
+  "k": "B"
+ },
+ {
+  "id": "q4",
+  "type": "match",
+  "prompt": "Her madeni ya da kayacı kullanım alanıyla eşleştir.",
+  "pairs": [
+   {
+    "id": "q4_0",
+    "l": "Bor",
+    "r": "Isıya dayanıklı cam yapımı"
+   },
+   {
+    "id": "q4_1",
+    "l": "Bakır",
+    "r": "Elektrik teli yapımı"
+   },
+   {
+    "id": "q4_2",
+    "l": "Demir",
+    "r": "Tren rayı yapımı"
+   },
+   {
+    "id": "q4_3",
+    "l": "Mermer",
+    "r": "Heykel ve süs eşyası yapımı"
+   }
+  ],
+  "k": "B"
+ },
+ {
+  "id": "q5",
+  "type": "mc",
+  "prompt": "Ece: “Bor madeni evleri ısıtmak için yakılır.” diyor. Ece’nin hatası nedir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Isınmada taş kömürü ve linyit kullanılır; bor ise cam ve seramik gibi ürünlerde kullanılır"
+   },
+   {
+    "id": "b",
+    "t": "Hata yok, bor en iyi yakacaktır"
+   },
+   {
+    "id": "c",
+    "t": "Bor yalnızca mücevher yapımında kullanılır"
+   },
+   {
+    "id": "d",
+    "t": "Isınma için yalnızca altın kullanılır"
+   }
+  ],
+  "correct": "a",
+  "explain": "Taş kömürü ve linyit doğal yakacaklardır. Bor; ısıya dayanıklı cam, seramik, deterjan gibi ürünlerde kullanılır.",
+  "k": "B"
+ },
+ {
+  "id": "q6",
+  "type": "mc",
+  "prompt": "Elif aynı kıyıdan iki taş topladı: biri beyaz, diğeri kırmızımsı. İkisi de aynı koşullarda durmuş. Renk farkının temel nedeni nedir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Taşların yapısındaki minerallerin farklı olması"
+   },
+   {
+    "id": "b",
+    "t": "Birinin daha çok yağmur görmesi"
+   },
+   {
+    "id": "c",
+    "t": "Birinin güneşte daha çok kalması"
+   },
+   {
+    "id": "d",
+    "t": "Birinin daha ağır olması"
+   }
+  ],
+  "correct": "a",
+  "explain": "Aynı koşullarda bile taşların rengini yapılarındaki mineraller belirler.",
+  "k": "A"
+ },
+ {
+  "id": "q7",
+  "type": "order",
+  "prompt": "Minerallerle korunmuş bir fosilin oluşum ve yüzeye çıkış aşamalarını sırala.",
+  "items": [
+   {
+    "id": "q7_0",
+    "t": "Ölmüş hayvanlar deniz dibine batar, kalıntıları tortul tabakalarıyla örtülür."
+   },
+   {
+    "id": "q7_1",
+    "t": "Altta kalan tortul tabakalar taşlaşır, kalıntılar sertleşip fosili oluşturur."
+   },
+   {
+    "id": "q7_2",
+    "t": "Kayalar kıvrımlanır ve aşınır."
+   },
+   {
+    "id": "q7_3",
+    "t": "Fosiller yüzeyde açığa çıkar."
+   }
+  ],
+  "explain": "Önce kalıntılar örtülür, sonra taşlaşır; kayalar aşınınca fosiller yüzeyde açığa çıkar.",
+  "k": "C"
+ },
+ {
+  "id": "q8",
+  "type": "mc",
+  "prompt": "Çok eski zamanlarda yaşamış canlıların korunmuş kalıntı ve izlerine ne denir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Fosil"
+   },
+   {
+    "id": "b",
+    "t": "Maden"
+   },
+   {
+    "id": "c",
+    "t": "Mineral"
+   },
+   {
+    "id": "d",
+    "t": "Kayaç"
+   }
+  ],
+  "correct": "a",
+  "explain": "Fosiller korunmuş canlı kalıntıları veya izleridir; hepsi taşlaşmış olmak zorunda değildir.",
+  "k": "C"
+ },
+ {
+  "id": "q9",
+  "type": "tf",
+  "prompt": "Ölen her canlı fosilleşir.",
+  "correct": false,
+  "explain": "Her kalıntı korunmaz. Hızla tortullarla örtülmek, çürüme ve dağılmayı azaltarak korunma olasılığını artırır.",
+  "k": "C"
+ },
+ {
+  "id": "q10",
+  "type": "mc",
+  "prompt": "Dört canlı kalıntısından hangisinin fosilleşme olasılığı en yüksektir?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Göl dibinde çamurla hemen örtülen balık kemiği"
+   },
+   {
+    "id": "b",
+    "t": "Toprak yüzeyinde açıkta kalan yaprak"
+   },
+   {
+    "id": "c",
+    "t": "Tarlada havayla temas eden ağaç dalı"
+   },
+   {
+    "id": "d",
+    "t": "Yolun kenarında duran kuş tüyü"
+   }
+  ],
+  "correct": "a",
+  "explain": "Hızla çamurla örtülen sert kalıntının bozulmadan korunma olasılığı daha yüksektir.",
+  "k": "C"
+ },
+ {
+  "id": "q11",
+  "type": "classify",
+  "prompt": "Canlı kısımlarını doğru kutuya yerleştir.",
+  "cats": [
+   "Fosilleşmesi daha olası",
+   "Fosilleşmesi daha az olası"
+  ],
+  "items": [
+   {
+    "id": "q11_0",
+    "t": "Kemik",
+    "cat": "Fosilleşmesi daha olası"
+   },
+   {
+    "id": "q11_1",
+    "t": "Diş",
+    "cat": "Fosilleşmesi daha olası"
+   },
+   {
+    "id": "q11_2",
+    "t": "Deniz kabuğu",
+    "cat": "Fosilleşmesi daha olası"
+   },
+   {
+    "id": "q11_3",
+    "t": "Kas",
+    "cat": "Fosilleşmesi daha az olası"
+   },
+   {
+    "id": "q11_4",
+    "t": "Deri",
+    "cat": "Fosilleşmesi daha az olası"
+   }
+  ],
+  "k": "C"
+ },
+ {
+  "id": "q12",
+  "type": "match",
+  "prompt": "Kavramları açıklamalarıyla eşleştir.",
+  "pairs": [
+   {
+    "id": "q12_0",
+    "l": "Fosil",
+    "r": "Geçmişten korunmuş canlı kalıntısı veya izi"
+   },
+   {
+    "id": "q12_1",
+    "l": "Paleontoloji",
+    "r": "Fosilleri inceleyen bilim dalı"
+   },
+   {
+    "id": "q12_2",
+    "l": "Paleontolog",
+    "r": "Fosillerle ilgilenen bilim insanı"
+   },
+   {
+    "id": "q12_3",
+    "l": "Tortul",
+    "r": "Kalıntıyı örten kum, kil gibi maddeler"
+   }
+  ],
+  "k": "C"
+ },
+ {
+  "id": "q13",
+  "type": "mc",
+  "prompt": "Aşağıdaki günlük hayat örneklerinden hangisi, Dünya’nın Güneş etrafındaki dolanma hareketine benzer?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Bir koşucunun stadyum pistinde bir tur atması"
+   },
+   {
+    "id": "b",
+    "t": "Topacın kendi etrafında dönmesi"
+   },
+   {
+    "id": "c",
+    "t": "Vantilatör kanatlarının dönmesi"
+   },
+   {
+    "id": "d",
+    "t": "Çamaşır makinesi kazanının dönmesi"
+   }
+  ],
+  "correct": "a",
+  "explain": "Dolanma, bir cismin başka bir cismin çevresinde tur atmasıdır. Diğer örnekler kendi etrafında dönmedir.",
+  "k": "D"
+ },
+ {
+  "id": "q14",
+  "type": "mc",
+  "prompt": "Bir yıl yaklaşık kaç gün sürer?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "365"
+   },
+   {
+    "id": "b",
+    "t": "24"
+   },
+   {
+    "id": "c",
+    "t": "30"
+   },
+   {
+    "id": "d",
+    "t": "52"
+   }
+  ],
+  "correct": "a",
+  "explain": "Dünya’nın Güneş etrafındaki bir dolanımı yaklaşık 365 gün 6 saat sürer; bu süre yaklaşık 365 gündür.",
+  "k": "D"
+ },
+ {
+  "id": "q15",
+  "type": "text",
+  "prompt": "Dünya’nın Güneş’in çevresinde bir tam tur atma hareketine ne denir? (tek sözcük yaz)",
+  "answers": [
+   "dolanma",
+   "dolanma hareketi",
+   "dolanım"
+  ],
+  "explain": "Güneş etrafındaki hareket dolanmadır; bir tam turu 1 yıl sürer.",
+  "hint": "Kendi etrafında olan harekete “dönme” denir. Güneş’in etrafında olanın adı başka.",
+  "k": "D"
+ },
+ {
+  "id": "q16",
+  "type": "mc",
+  "prompt": "Ayşe bahçedeki direğin gölgesine saat saat bakıyor: sabah gölge uzun, öğle çok kısa. Öğle gölge neden kısadır?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Öğle saatlerinde Güneş gökyüzünde daha yüksekte görünür"
+   },
+   {
+    "id": "b",
+    "t": "Öğle saatlerinde Güneş yok olur"
+   },
+   {
+    "id": "c",
+    "t": "Direk öğleyin küçülür"
+   },
+   {
+    "id": "d",
+    "t": "Dünya öğleyin durur"
+   }
+  ],
+  "correct": "a",
+  "explain": "Güneş gökyüzünde daha yüksekken dik duran cismin gölgesi daha kısadır. Güneş’in tam başımızın üzerinde olması gerekmez.",
+  "k": "E"
+ },
+ {
+  "id": "q17",
+  "type": "mc",
+  "prompt": "Şekilde Dünya, Güneş’ten ışık alıyor. Şekle bakarak doğru ifadeyi seç.\n<svg viewBox=\"0 0 320 150\" width=\"100%\" style=\"max-width:340px;display:block;margin:8px auto\" role=\"img\" aria-label=\"Güneş ışığı Dünya’nın sol yarısını aydınlatıyor. K ve L şehirleri aydınlık yarıda, M ve N şehirleri karanlık yarıdadır.\"><circle cx=\"40\" cy=\"70\" r=\"30\" fill=\"#ffc83d\"/><path d=\"M80 70h30M76 47l24-10M76 93l24 10\" stroke=\"#ffc83d\" stroke-width=\"3\"/><circle cx=\"230\" cy=\"75\" r=\"62\" fill=\"#34396b\"/><path d=\"M230 13A62 62 0 0 0 230 137Z\" fill=\"#ffe9a0\"/><g font-size=\"15\" font-weight=\"700\"><circle cx=\"200\" cy=\"40\" r=\"4\" fill=\"#d6336c\"/><text x=\"188\" y=\"34\" fill=\"#222\">K</text><circle cx=\"185\" cy=\"95\" r=\"4\" fill=\"#d6336c\"/><text x=\"171\" y=\"115\" fill=\"#222\">L</text><circle cx=\"265\" cy=\"55\" r=\"4\" fill=\"#ffc83d\"/><text x=\"272\" y=\"52\" fill=\"#fff\">M</text><circle cx=\"270\" cy=\"100\" r=\"4\" fill=\"#ffc83d\"/><text x=\"277\" y=\"108\" fill=\"#fff\">N</text></g><text x=\"22\" y=\"120\" font-size=\"13\" fill=\"#555\">Güneş</text></svg>",
+  "opts": [
+   {
+    "id": "a",
+    "t": "L şehrinde gündüz, M şehrinde gece yaşanır"
+   },
+   {
+    "id": "b",
+    "t": "K şehrinde gece, L şehrinde gündüz yaşanır"
+   },
+   {
+    "id": "c",
+    "t": "M ve N şehirlerinde gündüz yaşanır"
+   },
+   {
+    "id": "d",
+    "t": "N şehrinde gündüz, L şehrinde gece yaşanır"
+   }
+  ],
+  "correct": "a",
+  "explain": "Dünya’nın Güneş’e dönük yarısında gündüz, dönük olmayan yarısında gece yaşanır. K ve L aydınlıkta, M ve N karanlıktadır.",
+  "k": "E"
+ },
+ {
+  "id": "q18",
+  "type": "classify",
+  "prompt": "Olayları, hangi hareketin sonucu olduğuna göre yerleştir.",
+  "cats": [
+   "Dönme sonucu",
+   "Eksen eğikliği ve dolanma",
+   "Dolanma süresi"
+  ],
+  "items": [
+   {
+    "id": "q18_0",
+    "t": "Gece ve gündüz",
+    "cat": "Dönme sonucu"
+   },
+   {
+    "id": "q18_1",
+    "t": "Gölge boyunun gün içinde değişmesi",
+    "cat": "Dönme sonucu"
+   },
+   {
+    "id": "q18_2",
+    "t": "Bir günün 24 saat olması",
+    "cat": "Dönme sonucu"
+   },
+   {
+    "id": "q18_3",
+    "t": "Mevsimlerin oluşması",
+    "cat": "Eksen eğikliği ve dolanma"
+   },
+   {
+    "id": "q18_4",
+    "t": "Bir yılın yaklaşık 365 gün 6 saat sürmesi",
+    "cat": "Dolanma süresi"
+   }
+  ],
+  "k": "E"
+ },
+ {
+  "id": "q19",
+  "type": "order",
+  "prompt": "Zaman birimlerini küçükten büyüğe doğru sırala.",
+  "items": [
+   {
+    "id": "q19_0",
+    "t": "Saniye"
+   },
+   {
+    "id": "q19_1",
+    "t": "Dakika"
+   },
+   {
+    "id": "q19_2",
+    "t": "Saat"
+   },
+   {
+    "id": "q19_3",
+    "t": "Gün"
+   },
+   {
+    "id": "q19_4",
+    "t": "Yıl"
+   }
+  ],
+  "explain": "Saniye, dakika, saat, gün, yıl. Bir gün 24 saat, bir yıl yaklaşık 365 gün 6 saattir.",
+  "k": "E"
+ },
+ {
+  "id": "q20",
+  "type": "tf",
+  "prompt": "En uzun gölge boyu öğle saatlerinde oluşur.",
+  "correct": false,
+  "explain": "Gölge öğle saatinde en kısadır; sabah ve akşam uzundur.",
+  "k": "E"
+ },
+ {
+  "id": "q21",
+  "type": "text",
+  "prompt": "Güneş sabahları hangi yönden doğuyormuş gibi görünür? (yön adı yaz)",
+  "answers": [
+   "doğu",
+   "doğudan",
+   "doğu yönü",
+   "doğu yönünden"
+  ],
+  "explain": "Dünya batıdan doğuya döndüğü için Güneş doğudan doğuyormuş gibi görünür.",
+  "hint": "Gün doğumunu hiç izledin mi? Güneş hangi yönden yükselir?",
+  "k": "E"
+ },
+ {
+  "id": "q22",
+  "type": "tf",
+  "prompt": "Van’da Güneş, Sakarya’dan daha önce doğar; çünkü Van daha doğudadır.",
+  "correct": true,
+  "explain": "Dünya batıdan doğuya döndüğü için doğudaki yerler Güneş’i daha önce görür.",
+  "k": "E"
+ },
+ {
+  "id": "q23",
+  "type": "mc",
+  "prompt": "Mert: “Mevsimler yalnız Dünya’nın kendi etrafında dönmesiyle oluşur.” Elif: “Mevsimlerde eksen eğikliği ve Güneş etrafında dolanma birlikte etkilidir.” Kim doğru söylüyor?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Elif; eksen eğikliği ve dolanma birlikte etkilidir"
+   },
+   {
+    "id": "b",
+    "t": "Mert; dönme hareketi mevsimleri oluşturur"
+   },
+   {
+    "id": "c",
+    "t": "İkisi de doğru söylüyor"
+   },
+   {
+    "id": "d",
+    "t": "İkisi de yanlış söylüyor"
+   }
+  ],
+  "correct": "a",
+  "explain": "Dönme gece-gündüz döngüsünde; eksen eğikliği ve dolanma birlikte mevsimlerin oluşumunda etkilidir.",
+  "k": "E"
+ },
+ {
+  "id": "q24",
+  "type": "mc",
+  "prompt": "Bir paleontolog, yüksek bir dağın yamacındaki kayanın içinde deniz kabuğu fosili buldu. Bu durumdan hangi sonuca ulaşılır?",
+  "opts": [
+   {
+    "id": "a",
+    "t": "Bölge çok eskiden deniz altındaydı; kalıntılar tortulla örtülüp taşlaştı, sonra yer kabuğunun hareketiyle yüzeye çıktı"
+   },
+   {
+    "id": "b",
+    "t": "Fosiller birkaç günde oluşmuştur"
+   },
+   {
+    "id": "c",
+    "t": "Deniz kabukları dağa yürüyerek gelmiştir"
+   },
+   {
+    "id": "d",
+    "t": "Fosiller yalnızca dağlarda oluşur"
+   }
+  ],
+  "correct": "a",
+  "explain": "Fosiller, bölgenin geçmişteki koşulları hakkında bilgi verir. Yer kabuğundaki hareketler fosilleri yüzeye çıkarabilir.",
+  "k": "C"
+ },
+ {
+  "id": "r1",
+  "type": "reflect",
+  "prompt": "Bu ünitede en iyi öğrendiğin konu hangisi? En çok zorlandığın konu hangisiydi? Birkaç cümleyle yaz."
+ },
+ {
+  "id": "r2",
+  "type": "reflect",
+  "prompt": "Dünya’nın dönme ve dolanma hareketini günlük hayattan bir örnekle arkadaşına nasıl anlatırdın?"
+ }
+];
 const KLAB={A:'Yer kabuğu ve kayaçlar (F.4.1.1.1)',B:'Kayaç, maden ve kullanım alanları (F.4.1.1.2)',C:'Fosillerin oluşumu (F.4.1.1.3)',D:'Dönme ve dolanma farkı (F.4.1.2.1)',E:'Hareketlerin sonuçları: gece-gündüz, gün-yıl (F.4.1.2.2)'};
 
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -153,6 +791,13 @@ function freshState(){
     pool:(d.type==='classify'||d.type==='order')?shufOrd(d):null, seq:[],
     placed: d.type==='classify'?{}:null, selItem:null}))};
 }
+const book=createResultBook('fen-unite-degerlendirme-1',DATA.filter(d=>d.type!=='reflect').map(d=>'unite1-'+d.id));
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function canAnswer(){return book.ready&&!book.finished&&ST.idx<DATA.length&&!book.has('unite1-'+D(ST.idx).id);}
+function record(correct,answer){const d=D(ST.idx),t=T(ST.idx);if(!canAnswer()||d.type==='reflect')return;t.status=correct?'correct':'wrong';t.firstTry=correct;t.answer=answer;if(!correct)t.wrong++;book.save('unite1-'+d.id,correct,correct,answer);}
+function restoreProgress(){ST.tasks.forEach((t,i)=>{const a=book.get('unite1-'+D(i).id);if(a)Object.assign(t,{status:a.correct?'correct':a.answer==='Geçildi'?'skipped':'wrong',answer:a.answer,firstTry:a.firstTry,skipped:a.answer==='Geçildi'});});const i=DATA.findIndex(d=>d.type==='reflect'||!book.has('unite1-'+d.id));ST.idx=i<0?DATA.length:i;render();}
+function finishGame(){if(!book.ready)return;book.end();ST.started=true;ST.start??=Date.now();ST.end=Date.now();ST.idx=DATA.length;render();}
+book.configure(restoreProgress,finishGame);
 ST=freshState();
 function T(i){return ST.tasks[i];}
 function D(i){return DATA[i];}
@@ -176,14 +821,16 @@ function progressBar(){
 function taskView(){
  const d=D(ST.idx),t=T(ST.idx);
  let body='';
- if(d.type==='mc') body=mcView(d,t);
+ const saved=book.get('unite1-'+d.id);
+ if(saved)body='<div class="prompt">'+d.prompt+'</div><p>'+safe((saved.correct?'✓ Doğru':'✗ Yanlış')+' · '+saved.answer+' · Kayıtlı cevap değiştirilemez.')+'</p>';
+ else if(d.type==='mc') body=mcView(d,t);
  else if(d.type==='tf') body=tfView(d,t);
  else if(d.type==='match') body=matchView(d,t);
  else if(d.type==='classify') body=classifyView(d,t);
  else if(d.type==='reflect') body=reflectView(d,t);
  else if(d.type==='order') body=orderView(d,t);
  else if(d.type==='text') body=textView(d,t);
- const canNext = t.status==='correct'||t.status==='skipped'||(d.type==='reflect'&&t.text.trim().length>0);
+ const canNext = book.has('unite1-'+d.id)||d.type==='reflect';
  const isLast = ST.idx===DATA.length-1;
  const showSkip = t.status==='pending'||t.status==='retry';
  return `${progressBar()}${mascotBar(t,d)}
@@ -242,8 +889,8 @@ function classifyView(d,t){
  return `<div class="prompt">${d.prompt}</div><div>${poolHtml}</div><div class="cats">${placedHtml}</div>${msg}`;
 }
 function reflectView(d,t){
- return `<div class="prompt">${d.prompt}</div><textarea id="reflectBox" placeholder="Buraya yaz...">${t.text}</textarea>
- <div class="sub" style="margin-top:8px">Bu görev puanlanmaz; öğretmenin görebilmesi için raporun sonunda yer alır.</div>`;
+ return `<div class="prompt">${d.prompt}</div><textarea id="reflectBox" placeholder="Buraya yaz...">${safe(t.text)}</textarea>
+ <div class="sub" style="margin-top:8px">Bu bölüm isteğe bağlıdır; puanlanmaz ve portalın sonuç kaydına eklenmez.</div>`;
 }
 function orderView(d,t){
  const by=id=>d.items.find(i=>i.id===id), ok=t.status==='correct';
@@ -259,6 +906,7 @@ function textView(d,t){
  return `<div class="prompt">${d.prompt}</div><input type="text" id="txtIn" placeholder="Cevabını yaz" value="${String(t.text||'').replace(/"/g,'&quot;')}" ${done?'disabled':''}><button class="navbtn primary" id="txtBtn" style="margin-top:10px" ${done?'disabled':''}>Kontrol Et</button>${msg}`;
 }
 function report(){
+ book.end();
  const graded=ST.tasks.filter((t,i)=>D(i).type!=='reflect');
  const total=graded.length;
  const correct=graded.filter(t=>t.status==='correct').length;
@@ -268,8 +916,8 @@ function report(){
  const dur=ST.end-ST.start; const mm=Math.floor(dur/60000),ss=Math.floor((dur%60000)/1000);
  const wrongList=ST.tasks.map((t,i)=>({t,d:D(i)})).filter(x=>x.d.type!=='reflect'&&x.t.status!=='correct');
  const reflects=ST.tasks.map((t,i)=>({t,d:D(i)})).filter(x=>x.d.type==='reflect');
- const reviewHtml=wrongList.length?wrongList.map(x=>`<div class="reviewitem"><b>${x.t.status==='skipped'?'Geçildi':'Yanlış kaldı'}:</b> ${String(x.d.prompt).replace(/<svg[\s\S]*?<\/svg>/g,'')}${x.d.explain?` — <i>${x.d.explain}</i>`:''}</div>`).join(''):'<div class="sub">Yanlış kalan veya geçilen görev yok.</div>';
- const reflectHtml=reflects.map(x=>`<div class="reviewitem"><b>${x.d.prompt}</b><br>${x.t.text.trim()||'(boş bırakıldı)'}</div>`).join('');
+ const reviewHtml=wrongList.length?wrongList.map(x=>`<div class="reviewitem"><b>${x.t.status==='skipped'?'Geçildi':book.has('unite1-'+x.d.id)?'Yanlış':'Cevaplanmadı'}:</b> ${String(x.d.prompt).replace(/<svg[\s\S]*?<\/svg>/g,'')}${book.has('unite1-'+x.d.id)&&x.d.explain?` — <i>${x.d.explain}</i>`:''}</div>`).join(''):'<div class="sub">Yanlış kalan veya geçilen görev yok.</div>';
+ const reflectHtml=reflects.map(x=>`<div class="reviewitem"><b>${x.d.prompt}</b><br>${safe(x.t.text.trim()||'(boş bırakıldı)')}</div>`).join('');
  const reflectSection = reflects.length ? `<h3>Yansıtma Cevapların</h3>${reflectHtml}` : '';
  const reflectSummary = reflects.length ? `\n\nYansıtma cevapları:\n${reflects.map(x=>`- ${x.d.prompt}\n  ${x.t.text.trim()||'(boş)'}`).join('\n')}` : '';
  let kHtml='',kTxt='';
@@ -287,95 +935,46 @@ function report(){
    <div class="stat"><b>${correct}/${total}</b><span>Doğru</span></div>
    <div class="stat"><b>${firstTry}</b><span>İlk denemede doğru</span></div>
    <div class="stat"><b>${wrongAttempts}</b><span>Yanlış deneme</span></div>
-   <div class="stat"><b>${skipped}</b><span>Geçilen</span></div>
+   <div class="stat"><b>${skipped}</b><span>Geçilen</span></div><div class="stat"><b>${book.summary().blank}</b><span>Boş</span></div>
    <div class="stat"><b>${mm}:${String(ss).padStart(2,'0')}</b><span>Süre</span></div>
    <div class="stat"><b>🏅</b><span>Tebrikler!</span></div>
   </div>
   ${kHtml}${reflectSection}
   <h3>Yanlış / Geçilen Görevleri İncele</h3>
   ${reviewHtml}
-  <h3>Adını Yaz</h3><input type="text" id="nameInput2" placeholder="Adın Soyadın"><h3>Öğretmenine Gönder</h3>
-  <div class="sub">Aşağıdaki metni kopyala ve WhatsApp'tan öğretmenine gönder.</div>
-  <pre id="summaryText">${summary}</pre>
+  <h3>Adın (isteğe bağlı, yalnız bu özet için)</h3><input type="text" id="nameInput2" maxlength="60" placeholder="Boş bırakabilirsin"><h3>Çalışma Özeti</h3>
+  <div class="sub">Sonuçların portaldan açıldığında otomatik iletilir. Bu özeti kendin de saklayabilirsin.</div>
+  <pre id="summaryText">${safe(summary)}</pre>
   <div class="nav"><button class="navbtn" id="copyBtn">Panoya Kopyala</button><button class="navbtn primary" id="replayBtn">Baştan Başla</button></div>
  </div>`;
 }
 function bind(){
- const startBtn=document.getElementById('startBtn');
- if(startBtn) startBtn.onclick=()=>{
-    ST.started=true; ST.start=Date.now(); render();
- };
- const prevBtn=document.getElementById('prevBtn');
- if(prevBtn) prevBtn.onclick=()=>{ if(ST.idx>0){ST.idx--; render();} };
- const nextBtn=document.getElementById('nextBtn');
- if(nextBtn) nextBtn.onclick=()=>{ ST.idx++; if(ST.idx>=DATA.length) ST.end=Date.now(); render(); };
- const skipBtn=document.getElementById('skipBtn');
- if(skipBtn) skipBtn.onclick=()=>{ const t=T(ST.idx); t.status='skipped'; t.skipped=true; ST.idx++; if(ST.idx>=DATA.length) ST.end=Date.now(); render(); };
- document.querySelectorAll('button[data-opt]').forEach(b=>b.onclick=()=>{
-  const d=D(ST.idx),t=T(ST.idx); if(t.status==='correct') return;
-  const val=b.getAttribute('data-opt'); t.answer=val; t.attempts++;
-  const isCorrect = d.type==='tf' ? ((val==='true')===d.correct) : (val===d.correct);
-  if(isCorrect){ t.status='correct'; if(t.firstTry===null) t.firstTry=true; }
-  else{ t.status='retry'; t.wrong++; if(t.firstTry===null) t.firstTry=false; }
-  render();
- });
- document.querySelectorAll('button[data-l]').forEach(b=>b.onclick=()=>{
-  const t=T(ST.idx); const id=b.getAttribute('data-l'); if(t.matched.has(id)) return; t.sel=id; render();
- });
- document.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>{
-  const t=T(ST.idx); const id=b.getAttribute('data-r'); if(t.matched.has(id)||!t.sel) return;
-  t.attempts++;
-  if(t.sel===id){ t.matched.add(id); t.sel=null; t.lastWrong=false;
-    if(t.matched.size===D(ST.idx).pairs.length){ t.status='correct'; t.firstTry=t.wrong===0; }
-  } else { t.wrong++; t.sel=null; t.lastWrong=true; }
-  render();
- });
- document.querySelectorAll('button[data-item]').forEach(b=>b.onclick=()=>{
-  const t=T(ST.idx); t.selItem=b.getAttribute('data-item'); render();
- });
- document.querySelectorAll('.catbtn').forEach(b=>b.onclick=()=>{
-  const d=D(ST.idx),t=T(ST.idx); if(!t.selItem) return;
-  const cat=b.getAttribute('data-cat'); const item=d.items.find(i=>i.id===t.selItem);
-  t.attempts++;
-  if(item.cat===cat){
-   t.placed[cat]=t.placed[cat]||[]; t.placed[cat].push(item.id);
-   t.pool=t.pool.filter(x=>x!==item.id); t.selItem=null; t.lastWrong=false;
-   if(t.pool.length===0){ t.status='correct'; t.firstTry=t.wrong===0; }
-  } else { t.wrong++; t.selItem=null; t.lastWrong=true; }
-  render();
- });
- const rb=document.getElementById('reflectBox');
- if(rb) rb.oninput=(e)=>{ T(ST.idx).text=e.target.value; document.getElementById('nextBtn').disabled = e.target.value.trim().length===0; };
- const copyBtn=document.getElementById('copyBtn');
- if(copyBtn) copyBtn.onclick=()=>{
-   const txt=document.getElementById('summaryText').textContent;
-   navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{copyBtn.textContent='Kopyalandı ✓';}).catch(()=>{});
- };
- const n2=document.getElementById('nameInput2');
- if(n2){n2.value=ST.name;n2.oninput=()=>{ST.name=n2.value.trim();document.getElementById('summaryText').textContent=window.mkSum(ST.name);};}
- document.querySelectorAll('button[data-op]').forEach(b=>b.onclick=()=>{const t=T(ST.idx);if(t.status==='correct')return;const id=b.getAttribute('data-op');t.pool=t.pool.filter(x=>x!==id);t.seq.push(id);t.lastWrong=false;render();});
- document.querySelectorAll('button[data-os]').forEach(b=>b.onclick=()=>{const t=T(ST.idx);if(t.status==='correct')return;const id=b.getAttribute('data-os');t.seq=t.seq.filter(x=>x!==id);t.pool.push(id);render();});
- const ck=document.getElementById('chkBtn');
- if(ck) ck.onclick=()=>{const d=D(ST.idx),t=T(ST.idx);if(t.status==='correct')return;t.attempts++;
-  if(t.seq.join()===d.items.map(i=>i.id).join()){t.status='correct';t.firstTry=t.wrong===0;t.lastWrong=false;}
-  else{t.wrong++;t.lastWrong=true;t.seq=[];t.pool=shufOrd(d);}
-  render();};
- const tb=document.getElementById('txtBtn');
- if(tb){const go=()=>{const d=D(ST.idx),t=T(ST.idx);if(t.status==='correct')return;const v=document.getElementById('txtIn').value;t.text=v;if(!norm(v))return;t.attempts++;t.answer=v;
-   if(d.answers.map(norm).includes(norm(v))){t.status='correct';if(t.firstTry===null)t.firstTry=true;t.lastWrong=false;}
-   else{t.wrong++;t.lastWrong=true;t.status='retry';if(t.firstTry===null)t.firstTry=false;}
-   render();};
-  tb.onclick=go;const ti=document.getElementById('txtIn');ti.onkeydown=e=>{if(e.key==='Enter')go();};}
- const replayBtn=document.getElementById('replayBtn');
- if(replayBtn) replayBtn.onclick=()=>{ ST=freshState(); render(); };
+ const start=document.getElementById('startBtn');if(start)start.onclick=()=>{ST.started=true;ST.start=Date.now();restoreProgress();};
+ const prev=document.getElementById('prevBtn');if(prev)prev.onclick=()=>{if(ST.idx>0){ST.idx--;render();}};
+ function next(){if(!book.ready||(!book.has('unite1-'+D(ST.idx).id)&&D(ST.idx).type!=='reflect'))return;ST.idx++;if(ST.idx>=DATA.length){finishGame();return;}render();}
+ const nb=document.getElementById('nextBtn');if(nb)nb.onclick=next;
+ const sb=document.getElementById('skipBtn');if(sb)sb.onclick=()=>{if(!canAnswer())return;const d=D(ST.idx),t=T(ST.idx);if(d.type!=='reflect'){book.save('unite1-'+d.id,false,false,'Geçildi');t.status='skipped';t.skipped=true;}next();};
+ document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{if(!canAnswer())return;const d=D(ST.idx),id=b.dataset.opt,ok=d.type==='tf'?((id==='true')===d.correct):id===d.correct;record(ok,d.type==='tf'?(id==='true'?'Doğru':'Yanlış'):d.opts.find(o=>o.id===id).t);render();});
+ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(!canAnswer())return;const t=T(ST.idx);if(t.matched.has(b.dataset.l))return;t.sel=b.dataset.l;render();});
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!canAnswer())return;const t=T(ST.idx),d=D(ST.idx),id=b.dataset.r;if(!t.sel||t.matched.has(id))return;if(id!==t.sel){record(false,'Yanlış eşleştirme');render();return;}t.matched.add(id);t.sel=null;if(t.matched.size===d.pairs.length)record(true,'Eşleştirme tamamlandı');render();});
+ document.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>{if(!canAnswer())return;T(ST.idx).selItem=b.dataset.item;render();});
+ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{if(!canAnswer())return;const t=T(ST.idx),d=D(ST.idx);if(!t.selItem)return;const item=d.items.find(i=>i.id===t.selItem),cat=b.dataset.cat;if(item.cat!==cat){record(false,'Yanlış sınıflandırma');render();return;}t.placed[cat]??=[];t.placed[cat].push(item.id);t.pool=t.pool.filter(i=>i!==item.id);t.selItem=null;if(!t.pool.length)record(true,'Sınıflandırma tamamlandı');render();});
+ document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{if(!canAnswer())return;const t=T(ST.idx),id=b.dataset.op;t.pool=t.pool.filter(i=>i!==id);t.seq.push(id);render();});
+ document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{if(!canAnswer())return;const t=T(ST.idx),id=b.dataset.os;t.seq=t.seq.filter(i=>i!==id);t.pool.push(id);render();});
+ const chk=document.getElementById('chkBtn');if(chk)chk.onclick=()=>{if(!canAnswer())return;const d=D(ST.idx),t=T(ST.idx);record(t.seq.length===d.items.length&&t.seq.every((id,i)=>id===d.items[i].id),t.seq.join(' / '));render();};
+ const txt=document.getElementById('txtBtn');if(txt){const submit=()=>{if(!canAnswer())return;const d=D(ST.idx),v=document.getElementById('txtIn').value;if(!norm(v))return;record(d.answers.map(norm).includes(norm(v)),v);render();};txt.onclick=submit;document.getElementById('txtIn').onkeydown=e=>{if(e.key==='Enter')submit();};}
+ const ref=document.getElementById('reflectBox');if(ref)ref.oninput=e=>{T(ST.idx).text=e.target.value;};
+ const replay=document.getElementById('replayBtn');if(replay)replay.onclick=()=>{book.restart();ST=freshState();restoreProgress();};
+ const name=document.getElementById('nameInput2');if(name){name.value=ST.name;name.oninput=()=>{ST.name=name.value.trim();document.getElementById('summaryText').textContent=window.mkSum(ST.name);};}
+ const copy=document.getElementById('copyBtn');if(copy)copy.onclick=()=>{navigator.clipboard?.writeText(document.getElementById('summaryText').textContent).then(()=>copy.textContent='Kopyalandı ✓').catch(()=>{});};
 }
 const HEART='<svg viewBox="-2 0 68 60"><path d="M32 56C4 36-2 18 12 8 22 2 30 8 32 14 34 8 42 2 52 8 66 18 60 36 32 56Z" fill="#ff6b8b"/><circle cx="23" cy="26" r="3.5" fill="#2b2a4c"/><circle cx="41" cy="26" r="3.5" fill="#2b2a4c"/><path d="M24 35q8 8 16 0" stroke="#2b2a4c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="17" cy="32" r="3" fill="#ff9db3"/><circle cx="47" cy="32" r="3" fill="#ff9db3"/></svg>';
 function mascotBar(t,d){
  let c='',m='Dikkatle dinle, sen yaparsın!';
  if(d.type==='reflect') m='Burada doğru ya da yanlış yok. Kendi düşünceni yaz!';
  else if(t.status==='correct'){c='good';m='Harika, doğru yaptın!';}
- else if(t.status==='retry'||t.lastWrong){c='bad';m='Olsun, bir daha dene!';}
- else if(t.status==='skipped') m='Geçtin. İstersen sonra geri dönebilirsin.';
+ else if(t.status==='wrong'){c='bad';m='Cevabın kaydedildi. Sonraki soruya geçebilirsin.';}
+ else if(t.status==='skipped') m='Bu soru geçildi ve kaydedildi.';
  const L=(d.listen&&('speechSynthesis' in window))?'<button class="navbtn" id="listenBtn">🎧 Dinle</button>':'';
  return `<div class="mbar ${c}">${HEART}<div class="bubble">${m}</div>${L}</div>`;
 }

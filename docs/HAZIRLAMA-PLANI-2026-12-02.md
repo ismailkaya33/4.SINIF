@@ -14,7 +14,7 @@ Oyunlar hariç (karar). İnsan Hakları ve Trafik'e defter notu yapılmaz (karar
 |---|---|---|
 | Konu etkinlik kâğıdı (2 sayfa + cevap) | Başlangıçtaki 37 + ilerleme kaydında tamamlanan 15 konu | Listedeki 15 konu kapandı; İH/Trafik kâğıdı yapılmaz (2 Aralık kararı) |
 | Kâğıdın tahta sürümü | Her konu kâğıdının tahtası var | Elle yapılmış 4–5 kâğıt/ödev (Bölüm 3) |
-| Sonuç kodu olan etkinlik | 70 (4 Aralık R3b paketiyle, hepsi kayıt listesinde) | Araçta 12 kodsuz dosya; simülasyon hariç **11 dönüşüm adayı** |
+| Sonuç kodu olan etkinlik | 72 (4 Aralık R3c paketiyle, hepsi kayıt listesinde) | Araçta 10 kodsuz dosya; simülasyon hariç **9 dönüşüm adayı** |
 
 ## 2. Kâğıdı olmayan konular (dönem başından bu yana)
 
@@ -66,7 +66,7 @@ rapor motoru v3 (`4d:answer` soru soru kayıt + `4d:activity-finished`), sabit s
 |---|---|---|
 | R1 Matematik | sayilar, sayilarikarsilastirsirala, yuvarlama, yuvarlama2, oruntuler, toplama, toplama2, zihindentoplama, zihindencikarma, kayipsayilar, sayiproblemleri | 11 yayında; T11–T14 açık, dönüşüm kalmadı |
 | R2 Türkçe | essesli, essesli2, eszitanlam, gercekmecazterim, gercekmecazterim2, dogrusunuyaz, dilkoruyucusu, noktalamaisaretleri, harfhece, metninkonusu, metninbolumleri, metinmimarlari, hikayededektifi | 13 yayında; T15–T18 açık, dönüşüm kalmadı |
-| R3 Fen | madenler, madenler2, fosiller, fosiller2, dunyaninhareketleri, dunyaninhareketleri2, dunyaninhareketleri3, besinakademisi, unitedegerlendirme1 | 9: R3a–b 7 yayında; T19–T20 açık, kalan 2 |
+| R3 Fen | madenler, madenler2, fosiller, fosiller2, dunyaninhareketleri, dunyaninhareketleri2, dunyaninhareketleri3, besinakademisi, unitedegerlendirme1 | 9: R3a–c tamam; T19–T21 gerçek portal denemeleri açık |
 | R4 Sosyal + İH + Trafik | ailetarihi, ilgiihtiyacyetenek, kendinionunyerinekoy, kurtulus, millikultur, millimucadele, cocukveyetiskinfarklar, hakozgurluksorumluluk, temelkavramlar | 9 |
 | — | `Fen/gecegunduz3d.html` (3B simülasyon, sorusu yok) | sonuç kodu almaz (karar 2026-12-02) |
 
@@ -83,6 +83,8 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 - Her parti bitince bu belgedeki tablo güncellenir.
 
 ## 6. İlerleme
+
+- 2026-12-04 R3c: Besin Akademisi (16) ve Ünite Değerlendirme 1 (24). 14 tarayıcı senaryosu, iki gerçek portal HTML’iyle 2 → 3 kayıt/geri yükleme, 84 açılış ve bütün portal testleri geçti. Fen’in 9 dönüşümü tamam; toplam 33/42, kalan R4’te 9. T21 gerçek öğrenci denemesi açık. Yayın kanıtları devir notunun başında.
 
 - 2026-12-04 R3b yayında (`2883aef` / `e85815e`); portal aktarımları, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi ve kodsuz cevap/erken bitirme geçti. Toplam 31/42, kalan 11. T20 gerçek portal denemesi açık; Fen'de yalnız Besin Akademisi ve Ünite Değerlendirme 1 kaldı.
 

@@ -7,6 +7,10 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 
 ### 3 Aralık 2026 doğrulama eki (Codex)
 
+- **4 Aralık R3c yayın paketi:** Besin Akademisi (16) ve Ünite Değerlendirme 1 (24). 14 senaryo, iki kayıt/geri yükleme, 84 açılış ve bütün portal testleri geçti. Fen 9 tamam; toplam 33/42, kalan R4’te 9. Yayın kanıtı devir notunun başında.
+
+- [ ] T21. İki etkinlikte ikişer cevap → kapat/aç → eski kayıtlar kilitli → üçüncü cevap → erken bitir. Toplamlar 16/24; Google tablosuna sonuç yazılmalı. Ünite Değerlendirme’de ilk yanlış değişmemeli, iki yansıtma sorusu puan almamalı. Besin Akademisi’nde laboratuvar izlemek puan vermemeli; boş denetleme boşları kaydetmemeli. Yeniden Başla portal kayıtlarını silmemeli. Gerçek öğrenci denemesi öğretmende.
+
 - **4 Aralık R3b yayında:** main `2883aef` / portal `e85815e`; iki aktarım, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi, kodsuz cevaplama ve erken bitirme geçti. 31 dönüşüm yayında, 11 aday kaldı; T20 gerçek öğrenci denemesi açık.
 
 - **4 Aralık R3b yayın paketi:** Dünya'nın Hareketleri 1–3 (16/16/20); portal `e85815e`. 25 senaryo, üç kayıt/geri yükleme, 82 açılış ve bütün portal testleri geçti. Toplam 31/42 dönüşüm, kalan 11 (Fen 2 + R4 9). Bilimsel düzeltmeler NASA kaynaklarıyla belgelendi. Son yayın kanıtı devir notunun başında.
