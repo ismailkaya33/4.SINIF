@@ -155,7 +155,11 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Turkce/metninkonusu.html',
  'Turkce/metninbolumleri.html',
  'Turkce/metinmimarlari.html',
- 'Turkce/hikayededektifi.html'
+ 'Turkce/hikayededektifi.html',
+ 'Fen/madenler.html',
+ 'Fen/madenler2.html',
+ 'Fen/fosiller.html',
+ 'Fen/fosiller2.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

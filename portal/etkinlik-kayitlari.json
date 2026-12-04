@@ -66,7 +66,11 @@
     {"id":"tur-metnin-konusu","yol":"Turkce/metninkonusu.html","ad":"Türkçe • Oku, Yakala, Konuyu Bul","konu":"Türkçe","kazanim":"Metnin konusu (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"tur-metnin-bolumleri","yol":"Turkce/metninbolumleri.html","ad":"Türkçe • Metnin Bölümleri","konu":"Türkçe","kazanim":"Metnin bölümleri (kazanım kodu doğrulanmalı)","maxTotal":14,"dersListesinde":true,"tur":"etkinlik","soruSayisi":14},
     {"id":"tur-metin-mimarlari","yol":"Turkce/metinmimarlari.html","ad":"Türkçe • Metin Mimarları","konu":"Türkçe","kazanim":"Metnin bölümleri (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
-    {"id":"tur-hikaye-dedektifi","yol":"Turkce/hikayededektifi.html","ad":"Türkçe • Hikâye Dedektifi","konu":"Türkçe","kazanim":"Olayın gelişimini tahmin etme (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
+    {"id":"tur-hikaye-dedektifi","yol":"Turkce/hikayededektifi.html","ad":"Türkçe • Hikâye Dedektifi","konu":"Türkçe","kazanim":"Olayın gelişimini tahmin etme (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"fen-madenler-1","yol":"Fen/madenler.html","ad":"Fen • Madenler ve Fosiller","konu":"Fen Bilimleri","kazanim":"Madenler ve fosiller (kazanım kodu doğrulanmalı)","maxTotal":18,"dersListesinde":true,"tur":"etkinlik","soruSayisi":18},
+    {"id":"fen-madenler-2","yol":"Fen/madenler2.html","ad":"Fen • Maden Kaşifleri","konu":"Fen Bilimleri","kazanim":"Madenler (kazanım kodu doğrulanmalı)","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
+    {"id":"fen-fosiller-1","yol":"Fen/fosiller.html","ad":"Fen • Paleontolog Akademisi","konu":"Fen Bilimleri","kazanim":"Fosiller (kazanım kodu doğrulanmalı)","maxTotal":13,"dersListesinde":true,"tur":"etkinlik","soruSayisi":13},
+    {"id":"fen-fosiller-2","yol":"Fen/fosiller2.html","ad":"Fen • Fosil Laboratuvarı","konu":"Fen Bilimleri","kazanim":"Fosiller (kazanım kodu doğrulanmalı)","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -134,6 +138,10 @@
     {"yol":"Turkce/metninkonusu.html","ad":"Türkçe • Oku, Yakala, Konuyu Bul"},
     {"yol":"Turkce/metninbolumleri.html","ad":"Türkçe • Metnin Bölümleri"},
     {"yol":"Turkce/metinmimarlari.html","ad":"Türkçe • Metin Mimarları"},
-    {"yol":"Turkce/hikayededektifi.html","ad":"Türkçe • Hikâye Dedektifi"}
+    {"yol":"Turkce/hikayededektifi.html","ad":"Türkçe • Hikâye Dedektifi"},
+    {"yol":"Fen/madenler.html","ad":"Fen • Madenler ve Fosiller"},
+    {"yol":"Fen/madenler2.html","ad":"Fen • Maden Kaşifleri"},
+    {"yol":"Fen/fosiller.html","ad":"Fen • Paleontolog Akademisi"},
+    {"yol":"Fen/fosiller2.html","ad":"Fen • Fosil Laboratuvarı"}
   ]
 }

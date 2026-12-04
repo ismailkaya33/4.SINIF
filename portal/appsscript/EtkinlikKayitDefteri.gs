@@ -68,7 +68,11 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'tur-metnin-konusu': Object.freeze({konu:'Türkçe',kazanim:'Metnin konusu (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'tur-metnin-bolumleri': Object.freeze({konu:'Türkçe',kazanim:'Metnin bölümleri (kazanım kodu doğrulanmalı)',maxTotal:14,tur:'etkinlik',soruSayisi:14}),
   'tur-metin-mimarlari': Object.freeze({konu:'Türkçe',kazanim:'Metnin bölümleri (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
-  'tur-hikaye-dedektifi': Object.freeze({konu:'Türkçe',kazanim:'Olayın gelişimini tahmin etme (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16})
+  'tur-hikaye-dedektifi': Object.freeze({konu:'Türkçe',kazanim:'Olayın gelişimini tahmin etme (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'fen-madenler-1': Object.freeze({konu:'Fen Bilimleri',kazanim:'Madenler ve fosiller (kazanım kodu doğrulanmalı)',maxTotal:18,tur:'etkinlik',soruSayisi:18}),
+  'fen-madenler-2': Object.freeze({konu:'Fen Bilimleri',kazanim:'Madenler (kazanım kodu doğrulanmalı)',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
+  'fen-fosiller-1': Object.freeze({konu:'Fen Bilimleri',kazanim:'Fosiller (kazanım kodu doğrulanmalı)',maxTotal:13,tur:'etkinlik',soruSayisi:13}),
+  'fen-fosiller-2': Object.freeze({konu:'Fen Bilimleri',kazanim:'Fosiller (kazanım kodu doğrulanmalı)',maxTotal:11,tur:'etkinlik',soruSayisi:11})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

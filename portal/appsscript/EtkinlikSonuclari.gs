@@ -161,7 +161,11 @@ const paths = {
     'tur-metnin-konusu':'Turkce/metninkonusu.html',
     'tur-metnin-bolumleri':'Turkce/metninbolumleri.html',
     'tur-metin-mimarlari':'Turkce/metinmimarlari.html',
-    'tur-hikaye-dedektifi':'Turkce/hikayededektifi.html'
+    'tur-hikaye-dedektifi':'Turkce/hikayededektifi.html',
+    'fen-madenler-1':'Fen/madenler.html',
+    'fen-madenler-2':'Fen/madenler2.html',
+    'fen-fosiller-1':'Fen/fosiller.html',
+    'fen-fosiller-2':'Fen/fosiller2.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
