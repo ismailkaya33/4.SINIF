@@ -66,7 +66,7 @@ rapor motoru v3 (`4d:answer` soru soru kayıt + `4d:activity-finished`), sabit s
 |---|---|---|
 | R1 Matematik | sayilar, sayilarikarsilastirsirala, yuvarlama, yuvarlama2, oruntuler, toplama, toplama2, zihindentoplama, zihindencikarma, kayipsayilar, sayiproblemleri | 11 yayında; T11–T14 açık, dönüşüm kalmadı |
 | R2 Türkçe | essesli, essesli2, eszitanlam, gercekmecazterim, gercekmecazterim2, dogrusunuyaz, dilkoruyucusu, noktalamaisaretleri, harfhece, metninkonusu, metninbolumleri, metinmimarlari, hikayededektifi | 13 yayında; T15–T18 açık, dönüşüm kalmadı |
-| R3 Fen | madenler, madenler2, fosiller, fosiller2, dunyaninhareketleri, dunyaninhareketleri2, dunyaninhareketleri3, besinakademisi, unitedegerlendirme1 | 9: R3a 4 yayında, R3b 3 yayın paketi; kalan 2 |
+| R3 Fen | madenler, madenler2, fosiller, fosiller2, dunyaninhareketleri, dunyaninhareketleri2, dunyaninhareketleri3, besinakademisi, unitedegerlendirme1 | 9: R3a–b 7 yayında; T19–T20 açık, kalan 2 |
 | R4 Sosyal + İH + Trafik | ailetarihi, ilgiihtiyacyetenek, kendinionunyerinekoy, kurtulus, millikultur, millimucadele, cocukveyetiskinfarklar, hakozgurluksorumluluk, temelkavramlar | 9 |
 | — | `Fen/gecegunduz3d.html` (3B simülasyon, sorusu yok) | sonuç kodu almaz (karar 2026-12-02) |
 
@@ -83,6 +83,8 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 - Her parti bitince bu belgedeki tablo güncellenir.
 
 ## 6. İlerleme
+
+- 2026-12-04 R3b yayında (`2883aef` / `e85815e`); portal aktarımları, Pages ve main kontrolleri başarılı. Üç canlı kaynak eşleşmesi ve kodsuz cevap/erken bitirme geçti. Toplam 31/42, kalan 11. T20 gerçek portal denemesi açık; Fen'de yalnız Besin Akademisi ve Ünite Değerlendirme 1 kaldı.
 
 - 2026-12-04 R3b: Dünya'nın Hareketleri 1–3 hazır (16/16/20); portal `e85815e`. 25 senaryo, üç kayıt/geri yükleme, 82 açılış ve bütün portal testleri geçti. T20 açık. Toplam 31 dönüşüm, kalan 11 (Fen 2 + R4 9). Bilimsel düzeltmeler `docs/R3b-ICERIK-KONTROLU-2026-12-04.md` içinde kaynaklıdır; canlı kanıt devir notunun başında tutulur.
 

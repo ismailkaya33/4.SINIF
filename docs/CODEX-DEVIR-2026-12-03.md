@@ -4,6 +4,8 @@
 
 ### Son ilerleme
 
+**4 Aralık — R3b yayında:** main `2883aefff9df3e9eb601e73ed3cd15e371b44da3`, portal `e85815e956d1db2eab892b09214d8053195b4d3a`. Öğrenci aktarımı `47398175490`, öğretmen aktarımı `47398175489`, Pages `47398463246`, içerik bekçisi `47398465523`, katalog `47398465354` başarılı. Üç canlı HTML yerel yayın kaynağıyla aynı; telefonda kodsuz bir doğru cevap ve erken bitirme geçti, JavaScript hatası yok. T20 gerçek öğrenci/Google tablosu denemesi açık. 31/42 dönüşüm yayında; kalan 11 (Fen 2 + R4 9). Sırada besinakademisi ve unitedegerlendirme1 var; bu ikisine bu grupta dokunulmadı. Aşağıdaki yayın paketi ifadeleri hazırlık tarihçesidir.
+
 **4 Aralık — R3b yayın paketi:** Dünya'nın Hareketleri 1/2/3 (`fen-dunya-hareketleri-1/2/3`, 16/16/20). Portal `e85815e956d1db2eab892b09214d8053195b4d3a`. 25 senaryo, bütün 52 görev, üç gerçek portal HTML'iyle kayıt/geri yükleme ve kodsuz açılış, 82 açılış, bütün portal testleri ve entegrasyon geçti. Ortak yardımcılar aynı; bekleme uyarısı yok.
 
 - İlk iki dosya aynı bankayı içeriyordu; URL'ler ve ayrı etkinlik kimlikleri korundu. Soru kimlikleri sabit DATA kimliğinden gelir. Yanlışta çözüm gösterilmeden ikinci şans korunur; kesin doğru/geç kaydı kilitlenir. Yarım kartlar ve çözüme ulaşılmamış denemeler ayrı kayıt değildir.
