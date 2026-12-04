@@ -4,6 +4,8 @@
 
 ### Son ilerleme
 
+**4 Aralık — R2d yayında, Türkçe tamam:** main `7b6d08a259383e65739e0cfe6d7a657235f22bfe`, portal `4bcc06577469db5640c38ead0ef9c09f87dfc71c`. Öğrenci aktarımı `47283368642`, öğretmen aktarımı `47283368534`, Pages `47283547262`, içerik bekçisi `47283548831`, katalog `47283548826` başarılı. Dört canlı HTML yerel yayın kaynağıyla aynı; telefonda kodsuz bir doğru cevap ve erken bitirme geçti, JavaScript hatası yok. T18 gerçek öğrenci/Google tablosu denemesi açık. Matematik 11 + Türkçe 13 = 24/42 dönüşüm yayında; kalan 18 adayın 9'u Fen, 9'u R4. Sırada Fen var; bu oturumda Fen dosyalarına dokunulmadı. Aşağıdaki yayın paketi ifadeleri hazırlık tarihçesidir.
+
 **4 Aralık — R2d yayın paketi:** Metnin Konusu (`tur-metnin-konusu`, 16), Metnin Bölümleri (`tur-metnin-bolumleri`, 14), Metin Mimarları (`tur-metin-mimarlari`, 16), Hikâye Dedektifi (`tur-hikaye-dedektifi`, 16). Portal `4bcc06577469db5640c38ead0ef9c09f87dfc71c`. 26 senaryo, bütün 62 görev, dört gerçek portal HTML'iyle kayıt/geri yükleme ve kodsuz kullanım, 75 açılış, bütün portal testleri ve entegrasyon geçti. Ortak yardımcılar aynı; açılışta bekleme uyarısı yok. Gerçek portal denemesi **T18 açık**.
 
 - Metnin Bölümleri eski 18 yerine 14 bağımsız soru kaydeder: 6 tür, 6 terim, bir hikâye sırası, bir bilgi metni sırası. Çok parçalı sıralama tek sorudur. Boş diziyi doğru sayma ve tekrar puan verme engellendi. Geç ve erken rapor ekli; yeniden oyna portal kayıtlarını korur.

@@ -65,7 +65,7 @@ rapor motoru v3 (`4d:answer` soru soru kayıt + `4d:activity-finished`), sabit s
 | Dalga | Etkinlikler | Sayı |
 |---|---|---|
 | R1 Matematik | sayilar, sayilarikarsilastirsirala, yuvarlama, yuvarlama2, oruntuler, toplama, toplama2, zihindentoplama, zihindencikarma, kayipsayilar, sayiproblemleri | 11 yayında; T11–T14 açık, dönüşüm kalmadı |
-| R2 Türkçe | essesli, essesli2, eszitanlam, gercekmecazterim, gercekmecazterim2, dogrusunuyaz, dilkoruyucusu, noktalamaisaretleri, harfhece, metninkonusu, metninbolumleri, metinmimarlari, hikayededektifi | 13: R2a–c 9 yayında, R2d son 4 yayın paketi; dönüşüm kalmadı |
+| R2 Türkçe | essesli, essesli2, eszitanlam, gercekmecazterim, gercekmecazterim2, dogrusunuyaz, dilkoruyucusu, noktalamaisaretleri, harfhece, metninkonusu, metninbolumleri, metinmimarlari, hikayededektifi | 13 yayında; T15–T18 açık, dönüşüm kalmadı |
 | R3 Fen | madenler, madenler2, fosiller, fosiller2, dunyaninhareketleri, dunyaninhareketleri2, dunyaninhareketleri3, besinakademisi, unitedegerlendirme1 | 9 |
 | R4 Sosyal + İH + Trafik | ailetarihi, ilgiihtiyacyetenek, kendinionunyerinekoy, kurtulus, millikultur, millimucadele, cocukveyetiskinfarklar, hakozgurluksorumluluk, temelkavramlar | 9 |
 | — | `Fen/gecegunduz3d.html` (3B simülasyon, sorusu yok) | sonuç kodu almaz (karar 2026-12-02) |
@@ -83,6 +83,8 @@ Not: `Sosyal/kurtulus.html` 12 MB; dönüştürülürken görsel küçültme de 
 - Her parti bitince bu belgedeki tablo güncellenir.
 
 ## 6. İlerleme
+
+- 2026-12-04 R2d yayında (`7b6d08a` / `4bcc065`); portal aktarımları, Pages ve main kontrolleri başarılı. Dört canlı kaynak eşleşmesi ve kodsuz cevap/erken bitirme geçti. Türkçe R2'nin 13 dönüşümü yayında. Toplam 24/42, kalan 18. T18 gerçek portal denemesi açık; sırada Fen var.
 
 - 2026-12-04 R2d: son dört Türkçe metin etkinliği hazır (16/14/16/16); portal `4bcc065`. 26 senaryo, dört kayıt/geri yükleme, 75 açılış ve bütün portal testleri geçti. T18 açık. Matematik 11 + Türkçe 13 = 24 dönüşüm; kalan 18 (Fen 9 + R4 9). Sırada Fen var. Canlı yayın kanıtı devir notunun başında tutulur.
 
