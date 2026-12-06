@@ -156,6 +156,23 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   (15 kâğıt 3 partide; R1–R4 dönüşüm dalgaları). Parti 1 (Fen 3 + Mat 3) , Parti 2 (Sosyal 3 + Türkçe 2) ve Parti 3 (Türkçe 4) basıldı + tahta, 2026-12-02 — 15 konu kapandı.
   Kalan: elle kâğıtların tahtası, R1–R4 sonuç kodu dalgaları.
 
+- [ ] (2026-12-07, öğretmen istedi) **Fen deney sırası** — Kuvvet Deney Atölyesi gibi kendi çizdiğimiz simülasyonlar
+  (PhET yok; tahmin → dene → gözle → seç; üst sınıf kavramı yok). Codex üretir, Claude denetler, yayın onaylı. Konu adları
+  yıllık plandaki kodlardan çıkarıldı, kazanım metni **doğrulanmalı**. Sıra planın haftasına göre:
+  1. (13. hf, 14–18 Ara) Kuvvet Atölyesi 3. istasyon **Halat Çekme** c1–c3: eşit iki yan → kıpırdamaz; bir yan güçlü → o yana
+     gider; hepsi aynı yana → daha kolay gider. Etkinlik 12 soruya çıkar.
+  2. (15–16. hf, 28 Ara–8 Oca) **Mıknatıs** F.4.3.2.x: mevcut `Fen/miknatislaboratuvari.html` var; yalnız eksik deney varsa
+     (hangi cisim çekilir, kutuplar iter/çeker, araya engel koyma) ek istasyon. Önce mevcut etkinlik incelenir.
+  3. (17. hf) **Maddeyi tanıyalım** F.4.4.1–2: sert/yumuşak, kırılır/bükülür, suda batar/yüzer, mıknatısa yapışır — nesneleri
+     deneyip sınıflandırma masası. (Bu ünitede ders kitabı "esnek" gibi sözcükleri kullanıyorsa yasak listesi o üniteye göre gözden geçirilir.)
+  4. (19–20. hf) **Maddenin halleri** F.4.4.3.x: buz–su–buhar; kaba konunca şekil alır mı, yayılır mı.
+  5. (21–22. hf) **Isının etkisi** F.4.4.4.x: buzu ısıt → erir, suyu ısıt → buharlaşır, soğut → donar; termometreye sayı koymadan "sıcak/soğuk".
+  6. (23–24. hf) **Karışımlar** F.4.4.5.x: karıştır, sonra ayır (elek, süzgeç kâğıdı, mıknatıs, bekletme).
+  7. (25–30. hf) **Işık ve ses** F.4.5.x: ses kaynağına yaklaş/uzaklaş → ses azalır/artar; ses her yöne yayılır; ışık kirliliği gece
+     gökyüzü (yıldız görünür/görünmez).
+  8. (34–37. hf) **Basit elektrik devresi** F.4.7.1.x: pil–kablo–ampul bağla; devre açık/kapalı → ampul yanar/yanmaz; anahtar ekle.
+  Her biri ayrı etkinlik dosyası (ya da atölyeye istasyon), sonuç kodlu ve takipte; öğretmen sırayı değiştirebilir.
+
 - [ ] (2026-11-30, öğretmen istedi; **11 Aralık sonrası**) "📊 Aylık Portal Karnem": öğrenci ve veli portal kullanımını ve
   doğruluğu kendi kodlarıyla görür. Plan: `docs/plan-aylik-portal-karnesi.md` (KVKK 3 soru: evet/evet/ders yılı sonu).
   Kararlar tamam: doğruluk yüzde + söz; öğretmen notu yok. Yapıma hazır.
