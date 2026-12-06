@@ -1,5 +1,6 @@
 // Türkçe noktalama; kazanım kodu doğrulanmalı — kazanım kodu yıllık plandan; içerik MEB 4. sınıf
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Noktalama İşaretleri',
   sayfalar: [[
     { tur: 'eslestir', genis: true, baslik: 'İşaret ve görev', ciftler: [

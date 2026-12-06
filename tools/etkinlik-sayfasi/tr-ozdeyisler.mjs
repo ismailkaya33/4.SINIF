@@ -1,5 +1,6 @@
 // Defter notu: Turkce/DefterNotlari/ozdeyisler.png — kazanım kodu doğrulanmalı (yıllık planda bulunamadı)
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Özdeyişler',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Özdeyiş nedir?', kutu: ['özdeyiş', 'bellidir', 'belli değildir', 'düşündürür', 'vecize'], maddeler: [

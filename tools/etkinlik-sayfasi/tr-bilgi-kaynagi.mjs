@@ -1,5 +1,6 @@
 // Defter notu: Turkce/DefterNotlari/tr-bilgi-kaynagi-1..2.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Bilgi Kaynağı Güvenilir mi?',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Hatırlayalım', kutu: ['bilgi kaynağı', 'güvenilir', 'yazarı', 'güncel', 'karşılaştırmalıyız'], maddeler: [

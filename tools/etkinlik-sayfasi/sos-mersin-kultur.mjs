@@ -1,5 +1,6 @@
 // Defter notu: Sosyal/DefterNotlari/mersinkultur.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Yaşadığımız Çevre: Mersin\'in Kültür Ögeleri',
   sayfalar: [[
     { tur: 'siniflandir', genis: true, baslik: 'Mersin\'in kültür ögelerini grupla', kelimeler: ['tantuni', 'Silifke kaşık oyunları', 'iğne oyası', 'Kızkalesi', 'cezerye', 'kıl çadır dokumacılığı', 'yaylaya çıkma', 'Tarihi Tarsus evleri', 'kerebiç', 'kilim dokumacılığı', 'Cennet-Cehennem mağaraları', 'batırık'], gruplar: [

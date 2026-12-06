@@ -1,5 +1,6 @@
 // SB.4.3.3 — kazanım kodu yıllık plandan; içerik MEB 4. sınıf. Kod doğrulanmalı.
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Doğal ve Beşerî Unsurlar',
   sayfalar: [[
     {tur:'bosluk',genis:true,baslik:'Oluşumunu düşün',kutu:['doğal','beşerî','insan','oluşumuna'],maddeler:[

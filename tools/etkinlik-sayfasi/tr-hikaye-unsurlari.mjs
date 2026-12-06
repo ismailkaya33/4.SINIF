@@ -1,5 +1,6 @@
 // Türkçe hikâye unsurları; kazanım kodu doğrulanmalı — kazanım kodu yıllık plandan; içerik MEB 4. sınıf
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Hikâye Unsurları',
   sayfalar: [[
     { tur: 'eslestir', genis: true, baslik: 'Hikâyenin yapı taşları', ciftler: [

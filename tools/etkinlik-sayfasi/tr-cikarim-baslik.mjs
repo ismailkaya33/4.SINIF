@@ -1,5 +1,6 @@
 // Defter notu: Turkce/DefterNotlari/tr-cikarim-baslik-1..2.png — kazanım (bekleyen): T.4.3.28, T.4.3.21 — doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Çıkarım Yapma ve Başlık Bulma',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Hatırlayalım', kutu: ['ipuçlarından', 'çıkarım', 'başlık', 'konusunu', 'kısa'], maddeler: [

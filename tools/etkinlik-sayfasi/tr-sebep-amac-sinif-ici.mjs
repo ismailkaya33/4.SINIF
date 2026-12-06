@@ -1,5 +1,6 @@
 ﻿const b = (tur, baslik, alanlar) => ({ tur, baslik, genis: true, ...alanlar });
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Sebep mi, Amaç mı? — Sınıf İçi Çalışma',
   css: '.ust h1{font-size:13pt}.tablo td{padding:1.6mm}.liste>li{margin-bottom:2mm}.esles li{min-height:10mm}.ANAHTAR .esles li{min-height:10mm}',
   sayfalar: [[

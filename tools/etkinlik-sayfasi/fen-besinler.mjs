@@ -1,5 +1,6 @@
 // Defter notu: Fen/DefterNotlari/besinler1..3.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Fen', baslik: 'Besinler ve Besin İçerikleri',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Kavramları tamamla', kutu: ['besin', 'karbonhidrat', 'yağ', 'protein', 'vitamin', 'mineral', 'su'], maddeler: [

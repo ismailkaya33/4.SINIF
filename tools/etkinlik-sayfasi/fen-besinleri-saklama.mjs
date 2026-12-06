@@ -1,5 +1,6 @@
 // Defter notu: Fen/DefterNotlari/besinlerisaklama.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Fen', baslik: 'Besinleri Saklama',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Saklama yöntemleri', kutu: ['buzdolabında', 'dondurma', 'kurutma', 'konserve', 'turşu', 'kuru ve serin'], maddeler: [

@@ -17,6 +17,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { simge, TUR_SIMGE, DERS_SIMGE } from './gorsel-kutuphane.mjs';
+import { labirentKur, sifreKur, resimKur, GORSEL_TUR_AD } from './gorsel-sorular.mjs';
 
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const KLASOR = path.join(KOK, 'tools', 'etkinlik-sayfasi');
@@ -33,7 +35,7 @@ const DERS = {
   Turkce: ['Türkçe', '#e76f51', '📖'], Matematik: ['Matematik', '#3a86ff', '🔢'], Fen: ['Fen Bilimleri', '#2a9d8f', '🔬'],
   Sosyal: ['Sosyal Bilgiler', '#9b5de5', '🗺️'], Insanhaklari: ['İnsan Hakları', '#c9871a', '⚖️'], Trafik: ['Trafik Güvenliği', '#e63946', '🚦'],
 };
-const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', coktan: '🔘', tablo: '📋', yaz: '📝', islem: '➗', problem: '🧩', siniflandir: '🗂️', kelimeavi: '🔍', html: '🧭' };
+const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', coktan: '🔘', tablo: '📋', yaz: '📝', islem: '➗', problem: '🧩', siniflandir: '🗂️', kelimeavi: '🔍', html: '🧭', labirent: '🌀', sifre: '🔐', resim: '🎨' };
 
 let SINIF = null;
 try { SINIF = JSON.parse(fs.readFileSync(path.join(KOK, 'Baski', 'tahta', 'sinif-listesi.json'), 'utf8')); } catch { /* düğme çıkmaz */ }
@@ -130,6 +132,22 @@ const BLOK = {
     return tek(cvp(`<table class="izgara">${izgara.map((s, r) => `<tr>${s.map((h, c) => `<td${isaret.has(r + ',' + c) ? ' class="a"' : ''}>${h}</td>`).join('')}</tr>`).join('')}</table>`, 'v avi') +
       `<div class="havuz">${b.kelimeler.map(k => `<span>${kac(k.toLocaleUpperCase('tr'))}</span>`).join('')}</div>`);
   },
+  // görsel soru türleri: yerleşim kâğıtla ortak (gorsel-sorular.mjs); tıklayınca doğru yol/kutular/harfler açılır
+  labirent: b => {
+    const { hucre, yol } = labirentKur(b);
+    return tek(`<div class="lab"><span class="lgir">GİRİŞ ➜</span>${cvp(`<table class="izg">${hucre.map((s, y) => `<tr>${s.map((h, x) => `<td${yol.has(y + ',' + x) ? ' class="a"' : ''}>${duz(h)}</td>`).join('')}</tr>`).join('')}</table>`, 'v avi')}<span class="lcik">➜ ÇIKIŞ</span></div>`);
+  },
+  sifre: b => {
+    const { harfler, sorular } = sifreKur(b);
+    // her soru ayrı ekran; son ekranda gizli kelime harf harf açılır
+    return [...sorular.map((q, i) => `<p class="soru">${i + 1}. ${satir(q.s)}</p><div class="secenek${b.alt ? ' alt' : ''}">${q.sec.map(o =>
+      o.dogru ? cvp(`<b>${o.harf})</b> ${satir(o.metin)}`, 'v sec') : `<span class="sec"><b>${o.harf})</b> ${satir(o.metin)}</span>`).join('')}</div>`),
+      `<div class="sifrek"><b>Gizli kelime:</b> ${harfler.map(h => cvp(h, 'kutu')).join('')}</div>`];
+  },
+  resim: b => {
+    const { hucre, boya } = resimKur(b);
+    return tek(cvp(`<table class="izg rs">${hucre.map((s, y) => `<tr>${s.map((h, x) => `<td${boya.has(y + ',' + x) ? ' class="a"' : ''}>${duz(h)}</td>`).join('')}</tr>`).join('')}</table>`, 'v avi'));
+  },
   // kâğıda özel şekiller (yön gülü, kutulu çarpma…) kendi kâğıt CSS'iyle ayrı bir "gölge" içinde çizilir; tahtanın görünüşünü bozmaz
   html: b => tek(b.anahtarHtml ? cvp(`<div class="sh"><template><div class="og">${b.html}</div><div class="ak">${b.anahtarHtml}</div></template></div>`, 'v takas')
     : `<div class="sh"><template><div class="og">${b.html}</div></template></div>`),
@@ -207,6 +225,12 @@ h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.
 .c.sec.acik{outline:.18em solid var(--yesil);background:#e3f6f3}
 .c.sonuc{display:block}
 .avi.acik td.a{background:#ffd6d6;color:#c0392b}
+.lab{display:flex;align-items:center;gap:.6em}.lab .lgir,.lab .lcik{font-weight:900;color:var(--c);white-space:nowrap}
+.lab .lgir{align-self:flex-start;margin-top:1em}.lab .lcik{align-self:flex-end;margin-bottom:1em}.lab .c{flex:1}
+.izg{border-collapse:collapse;width:100%;table-layout:fixed}
+.izg td{border:.15em solid var(--yazi);text-align:center;vertical-align:middle;padding:.35em .2em;line-height:1.15;background:#fff}
+.izg.rs{width:auto;margin:0 auto}.izg.rs td{width:10vh;height:10vh;padding:0;font-weight:800}.avi.acik .izg.rs td.a{background:var(--c);color:#fff}
+.sifrek{display:flex;align-items:center;gap:.4em;flex-wrap:wrap;margin-top:.8em}
 .takas.acik{background:none}.sh{display:block}
 .soru{margin:0 0 .6em;font-weight:700}
 .etiket{font-size:.62em;font-weight:900;color:var(--soluk);text-transform:uppercase;letter-spacing:.05em;margin-top:.5em}
@@ -232,6 +256,14 @@ h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.
 @media (prefers-reduced-motion:no-preference){.kutuk{animation:gir .25s ease-out}@keyframes gir{from{opacity:0;transform:translateY(1.5vh)}}}
 `;
 
+const CSS_GORSEL = `
+.dsim{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;border:.08em solid var(--c);color:var(--c);vertical-align:middle;margin-right:.2em}
+.dsim svg{width:.95em;height:.95em}
+.kart .ik{display:grid;place-items:center;width:6vh;height:6vh;border-radius:1.4vh;border:.3vh solid var(--c);color:var(--c);flex:none}
+.kart .ik svg{width:4vh;height:4vh}
+.bik{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:.3em;border:.08em solid var(--c);color:var(--c);vertical-align:middle;margin-right:.35em}
+.bik svg{width:.85em;height:.85em}
+`;
 function motor() { /* tarayıcıda çalışır */
   const $ = id => document.getElementById(id);
   let i = -1, acilan = [], zam = null;
@@ -253,7 +285,7 @@ function motor() { /* tarayıcıda çalışır */
     i = k; acilan = []; const e = E[k]; goruldu.add(e.no);
     $('ana').classList.add('gizli'); $('sunum').classList.remove('gizli');
     $('rozet').textContent = e.tur === 'metin' ? '📄' : e.no;
-    $('baslik').innerHTML = (e.baslik || (e.tur === 'metin' ? 'Okuma parçası' : 'Bölüm ' + e.no)) + (e.alt ? '<small>' + e.alt + '</small>' : '');
+    $('baslik').innerHTML = (G && e.tur !== 'metin' ? '<span class="bik">' + e.ik + '</span>' : '') + (e.baslik || (e.tur === 'metin' ? 'Okuma parçası' : 'Bölüm ' + e.no)) + (e.alt ? '<small>' + e.alt + '</small>' : '');
     $('yon').innerHTML = e.yonerge; $('yon').classList.toggle('gizli', !e.yonerge);
     $('metinBtn').classList.toggle('gizli', e.metin == null);
     const ic = $('icerik'); ic.innerHTML = e.html;
@@ -325,8 +357,11 @@ function motor() { /* tarayıcıda çalışır */
 
 function belge(k, ad) {
   const [dersAd, renk, ik] = DERS[k.ders] || [k.ders, '#3a86ff', '📘'];
-  const E = ekranlar(k);
-  const TUR = { bosluk: 'Boşluk doldurma', dy: 'Doğru / yanlış', eslestir: 'Eşleştirme', coktan: 'Çoktan seçmeli', tablo: 'Tablo', yaz: 'Yazma', islem: 'İşlemler', problem: 'Problem', siniflandir: 'Sınıflandırma', kelimeavi: 'Kelime avı', html: 'Şekil' };
+  // Görselli tarz (2026-12-05): kâğıttaki ders/görev simgeleri tahtada da; maskot yok (öğretmenin isteği)
+  const G = k.gorsel !== false;
+  const E = ekranlar(k).map(e => G ? { ...e, ik: simge(TUR_SIMGE[e.tur]) } : e);
+  const basIk = G ? `<span class="dsim">${simge(DERS_SIMGE[k.ders])}</span>` : ik;
+  const TUR = { bosluk: 'Boşluk doldurma', dy: 'Doğru / yanlış', eslestir: 'Eşleştirme', coktan: 'Çoktan seçmeli', tablo: 'Tablo', yaz: 'Yazma', islem: 'İşlemler', problem: 'Problem', siniflandir: 'Sınıflandırma', kelimeavi: 'Kelime avı', html: 'Şekil', ...GORSEL_TUR_AD };
   const js = s => JSON.stringify(s).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="tr">
@@ -337,11 +372,11 @@ function belge(k, ad) {
 <!-- 4/D akıllı tahta: "${ad}" kâğıdının tahta sürümü. tools/tahta-sunum-yap.mjs üretir; elle değiştirmeyin,
      konu dosyasını (tools/etkinlik-sayfasi/ ya da tools/tahta-sunum/ içinde ${ad}.mjs) değiştirip aracı yeniden çalıştırın. İnternetsiz çalışır.
      Şanslı numara için öğrenci adı ve okul numarası içerir: yalnız öğretmenin bilgisayarında/Drive'ında durur, GitHub'a gitmez. -->
-<style>${CSS}${k.tahtaCss || ''}</style>
+<style>${CSS}${G ? CSS_GORSEL : ''}${k.tahtaCss || ''}</style>
 </head>
 <body style="--c:${renk}">
 <section class="ekran" id="ana">
-  <header><h1>${ik} ${kac(k.baslik)}<small>${dersAd} · Etkinlik sayfası · Hangi bölümü birlikte yapalım?</small></h1></header>
+  <header><h1>${basIk} ${kac(k.baslik)}<small>${dersAd} · Etkinlik sayfası · Hangi bölümü birlikte yapalım?</small></h1></header>
   <div class="kartlar" id="kartlar"></div>
 </section>
 <section class="ekran gizli" id="sunum">
@@ -360,6 +395,7 @@ function belge(k, ad) {
 const E = ${js(E)};
 const TUR = ${js(TUR)};
 const SINIF = ${SINIF ? js(SINIF) : 'null'};
+const G = ${G};
 const KCSS = ${js(KAGIT_CSS + (k.css || ''))};
 (${motor.toString()})();
 </script>

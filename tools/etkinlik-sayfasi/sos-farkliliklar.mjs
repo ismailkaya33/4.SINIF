@@ -1,5 +1,6 @@
 // Defter notu: Sosyal/DefterNotlari/farkliliklarimizvesaygi.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Farklılıklarımız ve Farklılıklara Saygı',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Kavramları tamamla', kutu: ['empati', 'saygı', 'ayrımcılık', 'farklılık', 'dezavantajlı'], maddeler: [

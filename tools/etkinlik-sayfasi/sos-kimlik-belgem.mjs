@@ -1,5 +1,6 @@
 // SB.4.1.1 — kazanım kodu yıllık plandan; içerik MEB 4. sınıf
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Kimlik Belgem',
   sayfalar: [[
     { tur: 'html', genis: true, baslik: 'Kurgu kimlik kartını incele', yonerge: 'Bütün bilgiler uydurmadır. Kendi kimlik bilgilerini yazma.', html: '<div style="border:2px solid #111;padding:3mm;display:flex;gap:5mm"><div style="border:1px solid #111;width:27mm;display:grid;place-items:center">FOTOĞRAF<br>ÇERÇEVESİ</div><div><b>ÖRNEKTİR — Gerçek belge değildir</b><br>T.C. kimlik no: 12345678901 (örnek)<br>Ad: ECE · Soyad: YILDIZ · Cinsiyet: K<br>Doğum tarihi: 14.03.2016 · Seri no: A00ÖRNEK1<br>Son geçerlilik: 14.03.2031<br>Arka yüz bilgileri: Anne adı: DERYA · Baba adı: UMUT</div></div>', anahtarHtml: '<p>Kurgu kart; öğrenciye ait bilgi istenmez.</p>' },

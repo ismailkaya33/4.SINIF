@@ -1,5 +1,6 @@
 // Defter notu: Fen/DefterNotlari/dengelibeslenme.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Fen', baslik: 'Dengeli Beslenme',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Tanımı tamamla', kutu: ['dengeli', 'yeterli', 'kahvaltı', 'çeşitli', 'su', 'abur cubur'], maddeler: [

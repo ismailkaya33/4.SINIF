@@ -1,5 +1,6 @@
 // Defter notu: Turkce/DefterNotlari/gercekmecaz.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Gerçek, Mecaz ve Terim Anlam',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Kuralı tamamla', kutu: ['gerçek', 'mecaz', 'terim'], maddeler: [

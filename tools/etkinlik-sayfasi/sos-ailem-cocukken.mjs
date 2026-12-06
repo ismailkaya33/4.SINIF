@@ -1,5 +1,6 @@
 // Defter notu: Sosyal/DefterNotlari/ailemcocuk.jpg ("Ailem Çocukken") — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Ailem Çocukken: Geçmişte ve Günümüzde Çocukluk',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Hatırlayalım', kutu: ['geleneksel çocuk oyunları', 'kültürümüzün', 'sokaklarda', 'kendileri', 'fabrikalarda'], maddeler: [

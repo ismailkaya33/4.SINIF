@@ -1,5 +1,6 @@
 // F.4.1.1.1 — kazanım kodu yıllık plandan; içerik MEB 4. sınıf
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   "ders": "Fen",
   "baslik": "Yer Kabuğu ve Kayaçlar",
   "sayfalar": [

@@ -1,5 +1,6 @@
 // Defter notu: Turkce/DefterNotlari/pekistirme.JPG — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Pekiştirmeler',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Pekiştirme nedir?', kutu: ['pekiştirme', 'ilk hecesine', 'm, p, r, s', 'bitişik'], maddeler: [

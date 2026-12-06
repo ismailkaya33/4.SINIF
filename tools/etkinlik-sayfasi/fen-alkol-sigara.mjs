@@ -1,5 +1,6 @@
 // Defter notu: Fen/DefterNotlari/fen-alkol-sigara-1..2.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Fen', baslik: 'Sigara ve Alkolün Zararları',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Kavramları tamamla', kutu: ['akciğerlere', 'pasif içicilik', 'bağımlılık', 'hayır', 'beyne', 'karaciğere'], maddeler: [

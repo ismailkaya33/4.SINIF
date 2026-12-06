@@ -1,5 +1,6 @@
 // Defter notu: Matematik/DefterNotlari/zihindentoplama.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Matematik', baslik: 'Zihinden Toplama',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Onlukları ve birlikleri ayrı topla', maddeler: [

@@ -1,5 +1,6 @@
 // Defter notu: Matematik/DefterNotlari/toplamacikarmaproblemleri.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Matematik', baslik: 'Toplama ve Çıkarma Problemleri',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Problem çözme adımları', kutu: ['anlarım', 'plan', 'kontrol', 'isteneni'], maddeler: [

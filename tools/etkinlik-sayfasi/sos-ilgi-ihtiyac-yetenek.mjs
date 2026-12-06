@@ -1,5 +1,6 @@
 // SB.4.1.3, SB.4.1.4 — kazanım kodu yıllık plandan; içerik MEB 4. sınıf
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'İlgi, İhtiyaç, Yetenek ve Empati',
   sayfalar: [[
     { tur: 'metin', genis: true, baslik: 'Kavram kutusu', metin: ['İlgi, merak edip zevkle yöneldiğimiz alanlardır. İhtiyaç, yaşamak ve gelişmek için gerekli olandır. Su, beslenme ve barınma temel ihtiyaçlardır; eğitim ve iletişim de gelişimimiz için gereklidir. İstek, zorunlu olmadığı hâlde sahip olmak istediğimiz şeydir. Yetenek, bir işi yapabilme becerisidir; doğuştan gelen özellikler ve çalışma ile gelişir.'] },

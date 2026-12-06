@@ -1,5 +1,6 @@
 // Defter notu: Sosyal/DefterNotlari/millikultur.png — kazanım: SB.4.2.2 (tools/defter-kazanim.json)
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Millî Kültür Ögelerimiz',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Kavramları tamamla', kutu: ['kültür', 'millî kültür', 'korumak', 'birlik ve beraberliğini'], maddeler: [

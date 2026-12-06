@@ -1,5 +1,6 @@
 // Defter notu: Turkce/DefterNotlari/ikilemeler.jpeg — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'İkilemeler',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'İkileme nedir?', kutu: ['ikileme', 'virgül', 'güçlendirir', 'yansıma'], maddeler: [

@@ -12,11 +12,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { kurt, simge, TUR_SIMGE, DERS_SIMGE } from './gorsel-kutuphane.mjs';
+import { labirentKur, sifreKur, resimKur } from './gorsel-sorular.mjs';
 
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const KLASOR = path.join(KOK, 'tools', 'etkinlik-sayfasi');
 const arg = process.argv.slice(2);
 const secenek = { hepsi: arg.includes('--hepsi'), htmlYalniz: arg.includes('--html-yalniz'), sessiz: arg.includes('--sessiz') };
+// Görselli tarz (öğretmenin kararı 2026-12-05): maskot, ders/görev simgeleri, kendini değerlendirme, öğrenci bilgisi
+// yalnız 1. sayfada. Yeni konular için varsayılan; o tarihten önceki konu dosyalarında `gorsel: false` yazar (eski hâli korunur).
+let GORSEL = true;
 const dosyalar = secenek.hepsi
   ? fs.readdirSync(KLASOR).filter(f => f.endsWith('.mjs')).sort().map(f => path.join(KLASOR, f))
   : arg.filter(a => !a.startsWith('--')).map(a => path.resolve(a));
@@ -124,12 +129,27 @@ const BLOK = {
       `<div class="aranan">${b.kelimeler.map(k => `<span>☐ ${kac(k.toLocaleUpperCase('tr'))}</span>`).join('')}</div></div>`;
   },
   html: b => ANAHTAR && b.anahtarHtml ? b.anahtarHtml : b.html,
+  // ---- görsel soru türleri (2026-12-05; yerleşim tools/gorsel-sorular.mjs'de, tahtayla ortak) ----
+  labirent: b => {
+    const { R, C, hucre, yol } = labirentKur(b);
+    return `<div class="lab"><span class="lgir">GİRİŞ ➜</span><table class="izg lb">${hucre.map((s, y) => `<tr>${s.map((h, x) => `<td${ANAHTAR && yol.has(y + ',' + x) ? ' class="a"' : ''}>${satir(h)}</td>`).join('')}</tr>`).join('')}</table><span class="lcik">➜ ÇIKIŞ</span></div>`;
+  },
+  sifre: b => {
+    const { harfler, sorular } = sifreKur(b);
+    return `<ol class="liste coktan">${sorular.map(q => `<li>${satir(q.s)}<div class="secenek${b.alt ? ' alt' : ''}">${q.sec.map(o => `<span class="${ANAHTAR && o.dogru ? 'dogru' : ''}"><b class="sh">${o.harf}</b> ${satir(o.metin)}</span>`).join('')}</div></li>`).join('')}</ol>` +
+      `<div class="sifrek"><b>Gizli kelime:</b>${harfler.map((h, i) => `<span class="gk2"><i>${i + 1}</i><span class="kutucuk${ANAHTAR ? ' a' : ''}">${ANAHTAR ? h : ''}</span></span>`).join('')}</div>`;
+  },
+  resim: b => {
+    const { hucre, boya } = resimKur(b);
+    return `<table class="izg rs">${hucre.map((s, y) => `<tr>${s.map((h, x) => `<td${ANAHTAR && boya.has(y + ',' + x) ? ' class="a"' : ''}>${satir(h)}</td>`).join('')}</tr>`).join('')}</table>`;
+  },
 };
 
 function blokHtml(b, no) {
   const ic = BLOK[b.tur]; if (!ic) throw new Error('Bilinmeyen blok türü: ' + b.tur);
   const sinif = ['blok', b.genis ? 'genis' : '', b.tur === 'metin' ? 'okuma' : ''].join(' ');
-  const bas = b.baslik === false ? '' : `<h3>${b.tur === 'metin' ? '' : `<b class="no">${no}</b>`}${satir(b.baslik || '')}${b.puan ? `<em>${b.puan}</em>` : ''}</h3>`;
+  const ik = !GORSEL ? '' : b.tur === 'metin' ? `<i class="gk">${kurt()}</i>` : `<i class="gs">${simge(TUR_SIMGE[b.tur])}</i>`;
+  const bas = b.baslik === false ? '' : `<h3>${b.tur === 'metin' ? '' : `<b class="no">${no}</b>`}${ik}${satir(b.baslik || '')}${b.puan ? `<em>${b.puan}</em>` : ''}</h3>`;
   return `<section class="${sinif}"${b.kenar === false ? ' data-k="0"' : ''}>${bas}${b.yonerge ? `<p class="yon">${satir(b.yonerge)}</p>` : ''}${ic(b)}</section>`;
 }
 
@@ -217,6 +237,34 @@ body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: #111; font-
 svg text { font-family: "Segoe UI", Arial, sans-serif; }
 .a, .ak { color: #c00; }
 .ak-yaln { display: none; } .ANAHTAR .ak-yaln { display: inline; } .ANAHTAR .ogr-yaln { display: none; }
+.lab { display: flex; align-items: center; gap: 1.2mm; }
+.lab .lgir, .lab .lcik { font-size: 8pt; font-weight: 700; white-space: nowrap; }
+.lab .lgir { align-self: flex-start; margin-top: 3mm; } .lab .lcik { align-self: flex-end; margin-bottom: 3mm; }
+.izg { border-collapse: collapse; flex: 1; width: 100%; table-layout: fixed; }
+.izg td { border: 1.2px solid #111; text-align: center; vertical-align: middle; padding: .6mm; font-size: 10pt; line-height: 1.15; height: 10mm; }
+.izg.rs { width: auto; margin: 0 auto; } .izg.rs td { width: 12mm; height: 12mm; padding: 0; font-size: 9.5pt; font-weight: 600; }
+.izg td.a { background: #ffd6d6; color: #c00; font-weight: 700; }
+.sh { display: inline-grid; place-items: center; width: 5mm; height: 5mm; border: 1.2px solid #111; border-radius: 50%; font-size: 8.5pt; }
+.dogru .sh { border-color: #c00; }
+.sifrek { display: flex; align-items: flex-end; gap: 1.6mm; flex-wrap: wrap; margin-top: 1.4mm; padding-top: 1.2mm; border-top: 1px dashed #999; }
+.gk2 { display: inline-flex; flex-direction: column; align-items: center; } .gk2 i { font-size: 7pt; font-style: normal; color: #555; }
+.gk2 .kutucuk { width: 7mm; height: 7.5mm; font-size: 12pt; }
+`;
+// --gorsel eki: sade, siyah-beyaz; soru alanını küçültmez
+const CSS_GORSEL = `
+.ust .dsim { flex: none; width: 10.5mm; height: 10.5mm; border: 1.4px solid #111; border-radius: 50%; display: grid; place-items: center; align-self: center; }
+.ust .dsim svg { width: 6.4mm; height: 6.4mm; }
+.ust .mas { flex: none; width: 10mm; align-self: center; opacity: .9; }
+.ust { background: repeating-linear-gradient(135deg, #fff 0 2.4mm, #f3f3f3 2.4mm 3.2mm); }
+.ust .sol, .ust .kim { background: #fff; border-radius: 1.4mm; padding: 0 1mm; }
+.gs { flex: none; width: 5.6mm; height: 5.6mm; border: 1.2px solid #111; border-radius: 1.4mm; display: inline-grid; place-items: center; }
+.gs svg { width: 4mm; height: 4mm; }
+.gk { flex: none; width: 7mm; height: 7mm; display: inline-block; }
+.blok h3 { border-bottom: 1px dashed #aaa; padding-bottom: .7mm; }
+.okuma { background: #f6f6f6; border-style: dashed; }
+.alt .kd { display: flex; align-items: center; gap: 1.6mm; color: #333; }
+.alt .kd i { display: inline-flex; align-items: center; gap: .5mm; font-style: normal; }
+.alt .kd svg { width: 3.8mm; height: 3.8mm; }
 `;
 
 // Taşma ve doluluk denetimi (tarayıcıda çalışır, sonucu <body data-…> içine yazar)
@@ -237,15 +285,18 @@ addEventListener('load', () => {
 
 function sayfaHtml(k, sayfa, i, toplam) {
   const ders = DERS_ADI[k.ders] || k.ders;
-  const ust = `<header class="ust${ANAHTAR ? ' anahtar' : ''}"><div class="sol"><div class="ders">${kac(ders)} · Etkinlik sayfası ${i + 1}/${toplam}</div><h1>${kac(k.baslik)}${ANAHTAR ? ' — CEVAP ANAHTARI' : ''}</h1></div>` +
-    (ANAHTAR ? '' : `<div class="kim"><b>Ad Soyad:</b><span></span><b>No / Tarih:</b><span></span></div>`) + `</header>`;
-  return `<div class="sayfa">${ust}<main class="icerik">${sayfa.map(b => blokHtml(b, ++NO)).join('')}</main><footer class="alt"><span>4/D · ${kac(ders)}</span><span>${kac(k.baslik)} · ${i + 1}/${toplam}</span></footer></div>`;
+  const dsim = GORSEL ? `<div class="dsim">${simge(DERS_SIMGE[k.ders])}</div>` : '';
+  const mas = GORSEL && !ANAHTAR ? `<div class="mas">${kurt()}</div>` : '';
+  const kd = GORSEL && !ANAHTAR ? `<span class="kd">Bu sayfa benim için: <i>${simge('gulen')} kolaydı</i><i>${simge('duz')} biraz zordu</i><i>${simge('uzgun')} zordu</i></span>` : `<span>${kac(k.baslik)} · ${i + 1}/${toplam}</span>`;
+  const ust = `<header class="ust${ANAHTAR ? ' anahtar' : ''}">${dsim}<div class="sol"><div class="ders">${kac(ders)} · Etkinlik sayfası ${i + 1}/${toplam}</div><h1>${kac(k.baslik)}${ANAHTAR ? ' — CEVAP ANAHTARI' : ''}</h1></div>` +
+    (ANAHTAR || (GORSEL && i > 0) ? '' : `<div class="kim"><b>Ad Soyad:</b><span></span><b>No / Tarih:</b><span></span></div>`) + `${mas}</header>`;
+  return `<div class="sayfa">${ust}<main class="icerik">${sayfa.map(b => blokHtml(b, ++NO)).join('')}</main><footer class="alt"><span>4/D · ${kac(ders)}${GORSEL ? ` · ${i + 1}/${toplam}` : ''}</span>${kd}</footer></div>`;
 }
 let NO = 0;
 function belge(k, anahtar) {
   ANAHTAR = anahtar; NO = 0;
   const govde = k.sayfalar.map((s, i) => sayfaHtml(k, s, i, k.sayfalar.length)).join('');
-  return `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${kac(k.baslik)}${anahtar ? ' — Cevap Anahtarı' : ' — Etkinlik Sayfası'}</title><style>${CSS}${k.css || ''}</style></head><body class="${anahtar ? 'ANAHTAR' : ''}">${govde}${DENETIM}</body></html>`;
+  return `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${kac(k.baslik)}${anahtar ? ' — Cevap Anahtarı' : ' — Etkinlik Sayfası'}</title><style>${CSS}${GORSEL ? CSS_GORSEL : ''}${k.css || ''}</style></head><body class="${anahtar ? 'ANAHTAR' : ''}">${govde}${DENETIM}</body></html>`;
 }
 
 // ---------- tarayıcı ----------
@@ -258,10 +309,11 @@ const ozellik = (dom, ad) => { const m = (dom.match(/<body[^>]*>/) || [''])[0].m
 let hataVar = false;
 const ozet = [];
 for (const dosya of dosyalar) {
-  const ad = path.basename(dosya, '.mjs');
+  let ad = path.basename(dosya, '.mjs');
   let k;
   try { k = (await import(pathToFileURL(dosya).href + '?t=' + Date.now())).default; }
   catch (e) { console.error(`✗ ${ad}: konu dosyası okunamadı → ${e.message}`); hataVar = true; continue; }
+  GORSEL = k.gorsel !== false;
   // Sayısal denetim: metindeki "a + b = [c]" kalıpları ve problemlerdeki işlem cevapları hesaplanır
   const yanlis = [];
   const sayi = s => Number(String(s).replace(/[\s.]/g, ''));

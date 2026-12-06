@@ -1,5 +1,6 @@
 // Defter notu: Turkce/DefterNotlari/deyimler.png — kazanım: T.4.3.11 (tools/defter-kazanim.json)
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Deyimler',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Deyim nedir?', kutu: ['kalıplaşmış', 'mecaz', 'ilgi çekici', '-mak/-mek', 'öğüt vermez'], maddeler: [

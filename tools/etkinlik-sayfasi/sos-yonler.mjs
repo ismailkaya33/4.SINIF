@@ -12,6 +12,7 @@ function yonGulu(anahtar) {
   return `<svg viewBox="0 0 200 200" style="width:62mm;display:block;margin:0 auto">${parca}<circle cx="100" cy="100" r="5" fill="#111"/></svg>`;
 }
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Yönler',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Ana yönler ve ara yönler', kutu: ['kuzey', 'güney', 'doğu', 'batı', 'ara yönler', 'kuzeydoğu', 'güneybatı'], maddeler: [

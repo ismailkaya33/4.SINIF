@@ -1,5 +1,6 @@
 // Türkçe söz varlığı (eş sesli); kazanım kodu doğrulanmalı — kazanım kodu yıllık plandan; içerik MEB 4. sınıf
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Eş Sesli Sözcükler',
   sayfalar: [[
     { tur: 'metin', genis: true, baslik: 'Aynı ses, farklı anlam', metin: ['Yazılışı ve söylenişi aynı, anlamları birbirinden farklı ve ilişkisiz sözcüklere eş sesli (sesteş) sözcükler denir. “Çay içtim.” cümlesinde çay bir içecektir. “Çayın üstünde köprü var.” cümlesinde ise bir akarsudur. Anlamı cümleden buluruz.'] },

@@ -1,5 +1,6 @@
 // Türkçe söz varlığı (eş ve zıt anlam); kazanım kodu doğrulanmalı — kazanım kodu yıllık plandan; içerik MEB 4. sınıf
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Eş ve Zıt Anlamlı Sözcükler',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Kavramları tamamla', kutu: ['eş anlamlı', 'zıt anlamlı', 'olumsuz'], maddeler: ['Yazılışları farklı, anlamları aynı olan sözcüklere [eş anlamlı] sözcükler denir.', 'Anlamca birbirinin karşıtı olan sözcüklere [zıt anlamlı] sözcükler denir.', '“Güzel değil” sözü, güzel sözcüğünün [olumsuz] biçimidir; zıttı “çirkin”dir.'] },

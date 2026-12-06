@@ -1,5 +1,6 @@
 // M.4.1.1.6 — kazanım kodu yıllık plandan; içerik MEB 4. sınıf
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   "ders": "Matematik",
   "baslik": "Sayı Örüntüleri",
   "sayfalar": [

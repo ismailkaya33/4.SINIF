@@ -1,5 +1,6 @@
 // Defter notu: Fen/DefterNotlari/fen-kuvvetin-etkileri-1..2.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Fen', baslik: 'Kuvvetin Etkileri',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Kuvvet nedir?', kutu: ['itme', 'çekme', 'kuvvet', 'göremeyiz', 'uzaklaştırır', 'yaklaştırır'], maddeler: [

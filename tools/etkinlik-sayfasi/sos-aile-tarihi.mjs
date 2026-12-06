@@ -13,6 +13,7 @@ const AGAC = (anahtar) => {
   </svg>`;
 };
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Aile Tarihim',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Hatırlayalım', kutu: ['aile ağacı', 'aile büyüklerimizden', 'fotoğraf', 'belgeler', 'kronolojik'], maddeler: [

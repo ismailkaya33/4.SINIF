@@ -1,5 +1,6 @@
 // SB.4.1.2 — kazanım kodu yıllık plandan; içerik MEB 4. sınıf
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Yaşamımdaki Olaylar',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Zamanı düzenleyelim', kutu: ['kronoloji', 'geçmiş', 'şimdi', 'gelecek'], maddeler: ['Olayları oluş sırasına dizmeye [kronoloji] denir.', 'Daha önce yaşanan olaylar [geçmiş] içindedir.', 'İçinde bulunduğumuz zaman [şimdi] olarak adlandırılır.', 'Henüz yaşanmamış olaylar [gelecek] ile ilgilidir.'] },

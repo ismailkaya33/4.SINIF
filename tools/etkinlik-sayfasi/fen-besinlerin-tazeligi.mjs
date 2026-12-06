@@ -1,5 +1,6 @@
 // Defter notu: Fen/DefterNotlari/besinlerintazeligi.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Fen', baslik: 'Besinlerin Tazeliği',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Tazeliği nasıl anlarız?', kutu: ['renk', 'koku', 'son tüketim', 'küf', 'ambalaj', 'sertlik'], maddeler: [

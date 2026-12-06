@@ -11,6 +11,7 @@ const KROKI = `<svg viewBox="0 0 320 210" style="width:100%;display:block">
   <g><line x1="298" y1="40" x2="298" y2="12" stroke="#111" stroke-width="2"/><path d="M298 8 l-6 10 h12z" fill="#111"/><text x="298" y="52" font-size="11" text-anchor="middle" font-weight="700">K</text></g>
 </svg>`;
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Kroki',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Kroki nedir?', kutu: ['kuşbakışı', 'ölçü', 'simgelerle', 'yön oku', 'açıklama kutusu'], maddeler: [

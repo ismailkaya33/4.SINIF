@@ -1,5 +1,6 @@
 // Defter notu: Turkce/DefterNotlari/tr-gercek-hayal-1..2.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Gerçek ve Hayalî Ögeler, Kahramanlar',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Hatırlayalım', kutu: ['gerçek', 'hayalî', 'kahraman', 'dış görünüş', 'karakter'], maddeler: [

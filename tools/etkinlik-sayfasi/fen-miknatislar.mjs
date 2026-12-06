@@ -1,6 +1,7 @@
 // Defter notu: tools/sketchnote/notlar/fen-miknatislar.js (4 alt konu) — kazanım kodları doğrulanmalı
 // Bilgi kontrolü: alüminyum, bakır, altın mıknatısa yapışmaz; etki kâğıt/karton/cam/su/plastikten geçer; çekim kutuplarda en güçlü.
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Fen', baslik: 'Mıknatıslar',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Mıknatısı tanıyalım', kutu: ['mıknatıs', 'demir', 'nikel', 'kobalt', 'kutup', 'kuzey', 'güney', 'kutuplarında'], maddeler: [

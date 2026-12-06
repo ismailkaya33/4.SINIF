@@ -1,5 +1,6 @@
 // Defter notu: Turkce/DefterNotlari/metninbolumleri.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Metnin Bölümleri',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Bölümleri tanıyalım', kutu: ['giriş', 'gelişme', 'sonuç'], maddeler: [

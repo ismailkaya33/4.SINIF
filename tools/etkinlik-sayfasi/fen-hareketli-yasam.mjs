@@ -1,5 +1,6 @@
 // Defter notu: Fen/DefterNotlari/hareketliyasam.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Fen', baslik: 'Hareketli Yaşam ve Besin İsrafı',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Hareketli yaşıyorum', kutu: ['fiziksel aktivite', 'kaslarımızı', 'kemiklerimizi', 'uyumamıza', 'hareketsiz', 'enerjik'], maddeler: [

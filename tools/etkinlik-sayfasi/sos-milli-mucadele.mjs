@@ -1,5 +1,6 @@
 // Defter notu: Sosyal/DefterNotlari/millimucadele1..7.png — kazanım: SB.4.2.4 (tools/defter-kazanim.json)
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Kurtuluş Destanımız: Millî Mücadele',
   sayfalar: [[
     { tur: 'tablo', genis: true, baslik: 'Tarih şeridi', yonerge: 'Olayların tarihini yaz.', basliklar: ['Olay', 'Tarih', 'Olay', 'Tarih'], genislik: ['31%', '19%', '31%', '19%'], satirlar: [

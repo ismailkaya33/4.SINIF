@@ -4,6 +4,7 @@ const hatirla = (baslik, maddeler) => b('bosluk', baslik + ' — Hatırlayalım'
 const yaz = (baslik, sorular, yonerge) => b('yaz', baslik, { yonerge, sorular: sorular.map(([s, cevap]) => ({ s, cevap, satir: 1 })) });
 const tablo = (baslik, basliklar, satirlar, yonerge) => b('tablo', baslik, { basliklar, satirlar, yonerge });
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Cümle Bilgisi',
   sayfalar: [
     [

@@ -1,5 +1,6 @@
 // Defter notu: Insanhaklari/DefterNotlari/ih-hak-ihlali-1..2.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Insanhaklari', baslik: 'Haklarım Kısıtlanırsa',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Hatırlayalım', kutu: ['hak ihlali', 'doğaldır', 'Ben dili', 'güvendiğim bir yetişkine', 'kısıtlanması'], maddeler: [

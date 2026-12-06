@@ -1,5 +1,6 @@
 // Defter notu: Matematik/DefterNotlari/mat-carpma-1..3.png (tools/sketchnote/notlar/mat-carpma.js) — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Matematik', baslik: 'Çarpma İşlemi',
   sayfalar: [[
     { tur: 'bosluk', baslik: 'Anlamı ve terimleri', maddeler: [

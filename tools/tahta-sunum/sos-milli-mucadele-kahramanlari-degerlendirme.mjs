@@ -27,6 +27,7 @@ const HARITA3 = `<svg viewBox="196 -6 130 110" role="img" aria-label="İstiklal 
   isaretler([[33.76, 41.98, 'İnebolu', 270, 15, 'start'], [33.78, 41.38, 'Kastamonu', 272, 36, 'start'], [33.62, 40.60, 'Çankırı', 270, 66, 'start'], [32.85, 39.93, '?', 236, 96, 'middle']], 6.5, 2) + '</svg>';
 
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Millî Mücadele Kahramanları', tahtaTur: 'değerlendirme',
   sayfalar: [[
     { tur: 'siniflandir', baslik: '1. Kavram Haritası: Kahramanlar Hangi Cephede? (10 puan)',

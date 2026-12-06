@@ -1,5 +1,6 @@
 // Defter notu: Matematik/DefterNotlari/toplama.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Matematik', baslik: 'Toplama İşlemi',
   sayfalar: [[
     { tur: 'islem', genis: true, baslik: 'Alt alta topla. Eldeleri unutma!', islemler: ['4678+2595', '3809+1497', '2956+4048', '5387+2765'] },

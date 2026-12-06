@@ -1,5 +1,6 @@
 // Defter notu: Turkce/DefterNotlari/atasozleri.png — kazanım: T.4.3.11 (tools/defter-kazanim.json)
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Atasözleri',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Atasözü nedir?', kutu: ['deneyimler', 'öğüt', 'kalıplaşmış', 'belli değildir', 'kısa'], maddeler: [

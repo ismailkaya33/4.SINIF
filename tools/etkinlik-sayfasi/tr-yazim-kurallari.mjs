@@ -1,5 +1,6 @@
 // Türkçe yazım kuralları; kazanım kodu doğrulanmalı — kazanım kodu yıllık plandan; içerik MEB 4. sınıf
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Sözcüklerin Doğru Yazımı',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Büyük harfi yerleştir', yonerge: 'Parantezdeki küçük harfli sözcüğü doğru biçimiyle yaz.', maddeler: [

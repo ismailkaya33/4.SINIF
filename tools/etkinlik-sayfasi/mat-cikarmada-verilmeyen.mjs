@@ -1,5 +1,6 @@
 // Defter notu: Matematik/DefterNotlari/cikarmadaverilmeyen.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Matematik', baslik: 'Çıkarma İşleminde Verilmeyenleri Bulma',
   sayfalar: [[
     { tur: 'bosluk', genis: true, baslik: 'Kuralı tamamla', kutu: ['toplarız', 'çıkarırız'], maddeler: [

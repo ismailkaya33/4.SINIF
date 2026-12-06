@@ -1,5 +1,6 @@
 // Defter notu: Matematik/DefterNotlari/cikarmadefternotu.png — kazanım kodu doğrulanmalı
 export default {
+  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Matematik', baslik: 'Çıkarma İşlemi',
   sayfalar: [[
     { tur: 'islem', genis: true, baslik: 'Alt alta çıkar. Gerekirse onluk boz!', islemler: ['7254-3876', '8003-2647', '6420-1785', '9100-4356'] },

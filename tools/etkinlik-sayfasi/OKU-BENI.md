@@ -33,6 +33,13 @@ sınıflandırma sırası kâğıttakiyle aynıdır (`karistir`/`kelimeAvi` iki 
 her soru ayrı ekrandır. `kaydırma gerekir` uyarısı hata değildir (tahtada kaydırılır). Şanslı numara listesi
 `Baski/tahta/sinif-listesi.json` (yerel; depoya girmez). Konu dosyasına `tahtaCss` yazılırsa yalnız tahtaya eklenir.
 
+## Görselli tarz (öğretmenin kararı 2026-12-05)
+
+Yeni konu dosyaları kendiliğinden görselli basılır: yavru kurt maskotu (küçük), ders simgesi, her bloğun başında görev
+simgesi, sayfa altında kendini değerlendirme yüzleri; öğrenci bilgisi yalnız 1. sayfada. Tahta sürümü aynı simgeleri
+kullanır (maskot yok). Çizimler `tools/gorsel-kutuphane.mjs` içinde, kodla (SVG) çizilmiştir; yenisi oraya eklenir.
+2026-12-05'ten önceki konu dosyalarında `gorsel: false` yazar: eski görünüm korunur, bu satır silinmez.
+
 ## Konu dosyası
 
 ```js
@@ -58,6 +65,12 @@ Her blok `{ tur, baslik, yonerge?, genis? }` alır (`genis: true` iki sütunu ka
 | `kelimeavi` | `kelimeler`, `boyut` (ızgara; en uzun kelimeden küçük olamaz) |
 | `metin` | `metin: [paragraflar]` (okuma parçası, numarasız) |
 | `html` | `html`, `anahtarHtml` (SVG yön gülü, kroki, aile ağacı gibi) |
+| `labirent` | `dogru` (yol üstündekiler, sırayla), `yanlis` (tuzaklar), `sutun?` 5, `satir?` 4. Yol sol üstten sağ alta, tek doğru yol. Doğru sayısı en az sütun+satır−1; araç tek/çift uyumunu ve tuzak sayısını söyler. Genelde `genis: true` |
+| `sifre` | `kelime` (ör. 'KURT'), `sorular: [{ s, sec, d }]` (soru sayısı = harf sayısı), `alt?`. Doğru seçeneğin harfi gizli kelimeyi verir |
+| `resim` | `sekil` (kalp, onay, ev, ok, gulen, yildiz) ya da `desen: ['..X..']`, `dogru` (X sayısı kadar), `yanlis` (nokta sayısı kadar; 7×6 şekillerde toplam 42). Doğru kutular boyanınca resim çıkar |
+
+Görsel türler (`labirent`, `sifre`, `resim`) çeşitlilik içindir: her yeni konuya en az biri konur (öğretmenin isteği 2026-12-05).
+Aynı yazı iki kutuda olamaz (araç durdurur). Yerleşim `tools/gorsel-sorular.mjs`'de; kâğıt ve tahta aynı çıkar.
 
 Satır içi: `[cevap]` boşluk, `{7}` rakam kutusu, `**kalın**`, `__altı çizili__`. Boşluktan sonra gelen ek ve
 noktalama boşluğa yapışır (`[su] dan` → `____dan`).
