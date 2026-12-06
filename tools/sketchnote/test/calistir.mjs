@@ -71,6 +71,8 @@ const UC_DURUMLAR = [
   ['harita-kutusuz', K, 1, ['kutular'], ['Kontrol tamam']],
   ['harita-uzun-baslik', K, 0, ['Kontrol tamam'], ['HATA']],
   ['cagri-yok', K, 1, ['çağrısı yok'], ['Kontrol tamam']],
+  ['yeni-tarz', K, 0, ['Kontrol tamam: not 2 sayfa'], ['HATA', 'Uyarı']],
+  ['mat-yeni-tarz-bolme', K, 0, ['Kontrol tamam: not 1 sayfa.'], ['HATA', 'Uyarı']],
   // ---- 2) Komut satırı ----
   ['tek-gorsel', ['--kess', 'x.pdf'], 1, ['Bilinmeyen seçenek: --kess'], []],
   ['tek-gorsel', ['--png'], 1, ['--png seçeneğinden sonra'], []],

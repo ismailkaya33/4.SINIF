@@ -65,6 +65,9 @@ Son tarama: 2026-11-29 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 - Devir ve devam adımları: `docs/CODEX-DEVIR-2026-12-03.md`. Eski tarihli maddeler geçmiş kayıt olarak korundu; bu ek güncel dosya durumunu belirtir.
 
 ## Öğretmen kararları (ajan bunlara uyar)
+- 2026-12-05: Basılı etkinlik sayfaları çok tek düzeydi → yeni sayfalar **görselli tarzda**: küçük, dikkat çekmeyen yavru kurt maskotu, ders/görev simgeleri, "kolaydı / biraz zordu / zordu" yüzleri; öğrenci bilgisi yalnız 1. sayfada. Tahta sürümünde simgeler var, maskot yok. Görseller her seferinde ChatGPT'ye gidilmeden, kodla çizilir (`tools/gorsel-kutuphane.mjs`). **Eski içeriklere uygulanmaz** (konu dosyalarında `gorsel: false`). Görsel soru türleri (labirent, şifre, gizli resim) aynı gün araca eklendi; her yeni konuda en az biri olur.
+- 2026-12-06: Defter notu yazı tipi **Patrick Hand** (yuvarlak, dik çocuk yazısı; eski eğik Kalam yerine). Zemin: matematik ve fen **kareli**, diğer dersler **çizgili** spiral defter. Kavram haritaları eskisi gibi. Yeni tasarım yalnız yeni notlara uygulanır; mevcut notlar yeniden basılmaz.
+- 2026-12-06: Defter notu **yeni sayfa tarzı** (araca taşındı, `tools/sketchnote/defter.js`): dalgalı kenarlı başlık kutusu, kabataslak (el çizimi) kutular, boyanmamış hatırlatıcı bulutlar, tahtadan okunacak büyük yazı; tablo ve kavram haritalarını öğrenci **"defterine çizer"**; konu daha çok örnekle işlenir; "Görsel N — buraya yapıştır" kutuları kalır. **Görsel tarzı: "C – Serbest eskiz"** (siyah tükenmez/mürekkep, gevşek tarama, renk ve gri yok; 4 örnek arasından öğretmen seçti). Yalnız yeni notlar; mevcutlar yeniden basılmaz.
 - 2026-12-03: Öğretmen “Tüm görevler için onay almadan devam et” dedi. Mevcut eksik listesi kapsamındaki hazırlık, düzeltme ve yayın adımları için her grupta yeniden onay istenmez. Yeni kapsam/özellik eklenmez; giriş gerektiren canlı öğrenci denemeleri öğretmene bırakılır.
 - Türkçe'de ders kitabı metinleri ve kitap çalışmaları sınıfta KİTAPTAN yapılır; portala metne özel etkinlik yapılmaz (ör. Çanakkale Türküsü, Yılın Babası için etkinlik gerekmez).
 - Türkçe etkinlik önerileri yalnızca DİL BİLGİSİ ve OKUMA ANLAMA (kazanım temelli, metinden bağımsız/özgün kısa metinli) alanlarında üretilir.
@@ -106,7 +109,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - 2026-11-13: Büyük eski dosyalar şimdilik küçültülmez; yeni etkinlik < 500 KB.
 - 2026-11-13: Kavram haritası/şema kodla çizilir (`sketchnote-yap.mjs`), ChatGPT'ye değil.
 - 2026-11-14: Resmi ChatGPT çizer (yedek Gemini web), Claude indirir. ~~2026-11-21: tarz karikatür~~; kes-yapıştır varsayılan siyah-beyaz.
-- 2026-12-03: **Çizim tarzı: minimalist ama etkileyici çizim** (kalabalık, her yeri boyalı renkli karikatür değil): sade çizgi, beyaz zemin, az ve büyük öğe, arka plan yok ya da çok az; renk yalnız bilgi taşıyorsa (ör. mıknatısın kırmızı-mavi uçları). Şema/nesne çizimleri önce kodla (sketchnote) yapılır; ChatGPT yalnız kodla anlatılamayan sahnede, aynı sade tarzla.
+- ~~2026-12-03: **Çizim tarzı: minimalist ama etkileyici çizim** (kalabalık, her yeri boyalı renkli karikatür değil): sade çizgi, beyaz zemin, az ve büyük öğe, arka plan yok ya da çok az; renk yalnız bilgi taşıyorsa (ör. mıknatısın kırmızı-mavi uçları). Şema/nesne çizimleri önce kodla (sketchnote) yapılır; ChatGPT yalnız kodla anlatılamayan sahnede, aynı sade tarzla.~~ (2026-12-06'da "C – Serbest eskiz" ile değişti; "önce kodla" kuralı sürüyor.)
 - 2026-11-20: İnsan Hakları ve Trafik için defter notu yok.
 - 2026-11-21: Her defter notu konusuna 2 sayfa A4 etkinlik sayfası + cevap anahtarı; sayfa dolu, satır arası sıkı.
 - 2026-11-22: Tahta sorularında gerçek öğrenci adı (yalnız ad) + okul no, yalnız `Baski/` altında, olumlu rolde.

@@ -138,7 +138,7 @@
   async function ciz(fn) {
     let S = null;
     try {
-      await Promise.all(['400 32px Kalam', '700 40px Kalam'].map(f => document.fonts.load(f, 'İğşıÇÖÜ0123456789')));
+      await Promise.all(['400 32px Yazi', '700 40px Yazi'].map(f => document.fonts.load(f, 'İğşıÇÖÜ0123456789')));
       const svg = document.getElementById('s');
       S = araclar(svg);
       await fn(S);

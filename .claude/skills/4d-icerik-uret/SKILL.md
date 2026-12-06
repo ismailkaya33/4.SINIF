@@ -108,11 +108,15 @@ node tools/gorsel-uret.mjs --istem <istem.txt> --cikti Baski/<Ders>/<konu>-boyam
 `--modeller` ile güncel görsel modeli bulunur, `--model` ile verilir. Yedek: `--saglayici openai` (`OPENAI_API_KEY`).
 Çıktı resmi Claude açıp (Read) bölüm 3'teki gibi kontrol eder.
 
-**Çizim tarzı = MİNİMALİST ÇİZİM (öğretmenin kararı, 2026-12-03; aşağıdaki karikatür kuralının yerine):** sade çizgi,
-beyaz zemin, az ve büyük öğe, arka plan yok ya da çok az, dikkat çeken tek bir fikir; renk yalnız bilgi taşıyorsa.
-Şema ve nesne görselleri önce **kodla** (4.3, sketchnote; örnek `tools/sketchnote/notlar/fen-miknatislar.js`); ChatGPT yalnız kodla
-anlatılamayan sahnede. ChatGPT istemindeki tarz cümlesi: "Tarz: minimalist el çizimi; beyaz zemin, net siyah çizgi, az sayıda
-büyük öğe, arka plan ve süs yok; [renk gerekiyorsa yalnız şu öğe:] …; etkileyici ve sade, kalabalık değil; yazı/harf/sayı yok."
+**Çizim tarzı = SERBEST ESKİZ (öğretmenin kararı, 2026-12-06; 4 örnek arasından "C – Serbest eskiz" seçildi; minimalist
+kuralının yerine):** siyah tükenmez/mürekkep kalemle hızlı elle çizilmiş görünüm, gevşek tarama, renk ve gri dolgu yok
+(fotokopide temiz çıkar). Şema ve nesne görselleri yine önce **kodla** (4.3); ChatGPT kodla anlatılamayan sahnede.
+ChatGPT istemindeki tarz cümlesi (not dosyalarında `TARZ`): "TARZ: hızlı serbest eskiz — siyah tükenmez/mürekkep kalemle
+elle çizilmiş gibi, yer yer üst üste geçilmiş canlı çizgiler, az ve gevşek tarama, kara kalem defteri havası, samimi ve
+sıcak; gri dolgu ve renk yok. Beyaz zemin, arka plan yok ya da çok az; az sayıda büyük öğe; yatay 3:2; resimde hiçbir
+yazı, harf ya da sayı olmasın." Örnekler: `Baski/ornekler/defter-notu-stili/resimler/` (yalnız bu bilgisayarda).
+Resmin altına kısa yazı gerekirse görselde `altyazi: '…'` (resim küçülür, bütünü görünür).
+~~**Çizim tarzı = MİNİMALİST ÇİZİM** (öğretmenin kararı, 2026-12-03)~~ — 2026-12-06'da serbest eskizle değişti.
 Eski kural (yalnız geçmiş çizimler için):
 **~~Çizim tarzı = KARİKATÜR~~ (öğretmenin kararı, 2026-11-21; 2026-11-12'deki "olgun, karakter yok" kuralının yerine):**
 ChatGPT'ye çizdirilen her sahne/nesne resmi (kes-yapıştır görseli, poster, resimli kâğıt) **renkli karikatür** tarzında
@@ -179,7 +183,7 @@ Tarayıcı yolu:
 süreç, karşılaştırma, "Unutma!" özetli şema) → **kodla sketchnote**. Sahne, manzara, karakter, ayrıntılı resim,
 boyama sayfası → ChatGPT (4.2). Kodla çizimde Türkçe yazım hatası olmaz, PDF vektördür (her boyutta keskin),
 indirme adımı yoktur, tek HTML dosyası internetsiz açılır. Simgeler basit karalama düzeyindedir; illüstrasyon beklenmez.
-- Araç: `tools/sketchnote/` (rough.js MIT + Kalam yazı tipi OFL, lisansları klasörde; `sketchnote.js` ortak çizim,
+- Araç: `tools/sketchnote/` (rough.js MIT + yazı tipleri OFL: defter notunda Patrick Hand, kavram haritasında Kalam; lisansları klasörde; `sketchnote.js` ortak çizim,
   `sayfa.html` kabuk). Her not `tools/sketchnote/notlar/<ders>-<konu>.js` dosyasıdır ve yalnız içeriği tutar:
   ```js
   Sketchnote.kavramHaritasi({ baslik: 'BESİN İÇERİKLERİ', giris: '…', merkez: ['BESİN','İÇERİKLERİ'], rozet: '6',
@@ -233,6 +237,12 @@ yazar; hedef %85–100). Etkinlik çeşitli olur: boşluk doldurma, D/Y, eşleş
 tablo, alt alta işlem, problem, kelime avı; zorluk kuralı (çok adımlı, hata bulma) geçerlidir. Araç ve konu dosyası biçimi:
 `tools/etkinlik-sayfasi/OKU-BENI.md`. Çıktı `Baski/<Ders>/etkinlik-sayfalari/` (portala gitmez). Yeni defter notu
 eklenince aynı konunun etkinlik dosyası da yazılır.
+**Görselli tarz (öğretmenin kararı 2026-12-05):** yeni konular kendiliğinden görselli basılır: küçük yavru kurt maskotu
+(dikkat çekmez; başlıkta ve hatırlatma kutusunda), ders ve görev simgeleri, sayfa altında "kolaydı / biraz zordu / zordu"
+yüzleri, öğrenci bilgisi **yalnız 1. sayfada**. Tahta sürümünde simgeler var, maskot yok. Görseller kodla çizilir
+(`tools/gorsel-kutuphane.mjs`); her sayfa için ChatGPT'ye gidilmez. Eski konu dosyalarında `gorsel: false` yazar, değiştirilmez.
+Her yeni konuya en az bir **görsel soru türü** konur: `labirent` (doğru kutulardan çıkışa), `sifre` (doğru seçeneklerin
+harfi gizli kelime), `resim` (doğruları boya, gizli resim çıksın). Biçim `tools/etkinlik-sayfasi/OKU-BENI.md`.
 
 ### 6.0b Tahta sürümü — HER etkinlik kâğıdı, ev ödevi VE değerlendirme için (öğretmenin kararı, 2026-11-30; değerlendirme 2026-12-02)
 Basılı her etkinlik kâğıdı, sınıf içi çalışma kâğıdı, ev ödevi ve değerlendirme (sınav) **tahta sürümüyle birlikte** teslim
@@ -256,7 +266,9 @@ dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
 
 ### 6.0 Defter notu + kes-yapıştır görselleri — VARSAYILAN YOL (öğretmenin kararı, 2026-11-13)
 Defter notu kodla üretilir (`Sketchnote.defterNotu`, bkz. 4.3); her not iki çıktı verir:
-1. **Not sayfası** (renkli, A4, spiral defter görünümü; portala gider): ara başlık hapları, renkli madde imleri,
+1. **Not sayfası** (renkli, A4, spiral defter görünümü; portala gider). Zemin: matematik ve fen **kareli**, diğer dersler
+   **çizgili** (araç dosya adının başından — `mat-`/`fen-` — kendisi seçer; notta `zemin: 'kareli' | 'cizgili'` yazılırsa o geçer).
+   Yazı tipi **Patrick Hand** (yuvarlak, dik çocuk yazısı; öğretmenin kararı 2026-12-06; kavram haritası Kalam'da kalır). Ara başlık hapları, renkli madde imleri,
    `**anahtar kelime**` kırmızı-kalın. Not için gereken görseller (genelde **2**) ilgili yazının yanında
    **"✂ Görsel N — buraya yapıştır"** kesik çizgili kutuyla gösterilir; öğrenci yeri buradan görür.
 2. **Kes-yapıştır sayfaları** (A4, çıktı alınır, portala gitmez): görseller ikişerli gruplanır (1+2, 3+4 …); her grup
@@ -281,9 +293,18 @@ Defter notu kodla üretilir (`Sketchnote.defterNotu`, bkz. 4.3); her not iki ç�
   İstemleri listelemek: `node tools/sketchnote-yap.mjs <not>.js --istemler`. Akış: Claude istemleri Chrome'da ChatGPT'ye
   verir → Claude tam boyutlu resmi indirir (4.2 adım 4) → `İndirilenler`'den `Baski/<Ders>/resimler/`'e o adla kopyalar →
   notu yeniden basar. (Bulut oturumu tarayıcıya erişemez; bu adım öğretmenin bilgisayarında yapılır.)
+- **Sayfa tarzı (öğretmenin kararı, 2026-12-06; yalnız yeni notlar, basılmış notlar yeniden basılmaz):** dalgalı kenarlı
+  kırmızı başlık kutusu (yanında yıldız/kalp), kabataslak (el çizimi, hafif dalgalı) kutular, boyanmamış hatırlatıcı
+  bulutlar (rengi öğrenci seçer), tahtadan okunacak büyüklükte yazı, yıldız madde imleri. Tablolar ve kavram haritaları
+  **"…defterine çiz"** etiketiyle verilir; öğrenci kendisi çizer (kes-yapıştır görseli yapılmaz). Konu daha çok örnekle,
+  ayrıntılı işlenir (çözümlü örnek, örnek durum/fıkra kutusu, "Sıra sende", "Hatayı bul"). Örnek: `tools/sketchnote/test/ornekler/yeni-tarz.js`.
 - Not dosyası: `tools/sketchnote/notlar/<ders>-<konu>.js` (tam örnek: `mat-carpma`). Bloklar: `konu` (alt konu
-  başlığı), `ara`, `madde`, `adim` (numaralı), `ornek`, `gorsel` (sağda görsel, solda maddeler), `gorseller` (yan yana),
-  `dikkat`, `sayfa` (zorunlu sayfa sonu); `birlikte: true` bir bloğu sonrakiyle aynı sayfada tutar. Alt alta işlem
+  başlığı), `ara`, `tanim` (mavi dalgalı tanım kutusu), `madde`, `adim` (numaralı), `ornek`, `dikkat` (Dikkat! bulutu),
+  `hatirlatici` (bulut; `baslik`, `simge: 'yildiz'|'unlem'`), `kutu` (örnek metin/problem; `baslik`, `renk`),
+  `tablo` (+ `satirlar`), `harita` (örümcek kavram haritası, + `kollar` 2–6), `agac` (+ `dallar` 1–4, `{ t, alt }`),
+  `bolme` (uzun bölme, adımları kendisi hesaplar; `bos: true` öğrenci çözer), `iki` (iki sütun: `[[sol], [sağ]]`, sağda
+  `{ gorsel: N }` olabilir), `gorsel` (sağda görsel, solda maddeler), `gorseller` (yan yana),
+  `sayfa` (zorunlu sayfa sonu); `birlikte: true` bir bloğu sonrakiyle aynı sayfada tutar. Notta `ders: 'Matematik'` sağ üstte görünür. Alt alta işlem
   görseli için `Sketchnote.dikey(...)` (basamaklar hizalı, elde, soluk sıfır). Görsel çizimi 510 × 360 birimlik alanda; `S.r(renk)` / `S.m(renk)` siyah-beyazda
   dolguyu kaldırır / yazıyı siyah yapar (ayrıntı `tools/sketchnote/defter.js` başı).
 - Basmak: `node tools/sketchnote-yap.mjs tools/sketchnote/notlar/<ad>.js --png <Ders>/DefterNotlari/<ad>.png

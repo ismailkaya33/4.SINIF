@@ -74,6 +74,10 @@ function notVerisi() {
   return { veri: v || {}, tur };
 }
 const { veri: VERI, tur: NOT_TURU } = notVerisi();
+// Defter notu zemini: matematik ve fen kareli, diğer dersler çizgili (öğretmenin kararı 2026-12-06).
+// Ders dosya adının başından anlaşılır (mat-…, fen-…); not içinde zemin: 'kareli' | 'cizgili' yazılırsa o geçerli.
+const ZEMIN = ['kareli', 'cizgili'].includes(VERI.zemin) ? VERI.zemin
+  : /^(mat|fen)-/i.test(path.basename(notYolu)) ? 'kareli' : 'cizgili';
 const GORSELLER = Array.isArray(VERI.gorseller) ? VERI.gorseller.filter(g => g && typeof g === 'object') : [];
 
 // Resim dosyasını bulur: önce çalışılan klasöre, sonra depo köküne göre.
@@ -102,12 +106,16 @@ if ((kesCikti || kesPng) && NOT_TURU !== 'defter') dur('--kes yalnız defter not
 
 // 1) Tek parça HTML
 const oku = (p) => fs.readFileSync(path.join(KOK, p), 'utf8');
+// Yazı tipi ailesi sayfada 'Yazi' adıyla kullanılır. Defter notu: Patrick Hand (yuvarlak, dik çocuk yazısı; tek
+// kalınlık, kalın yazıyı tarayıcı kalınlaştırır — öğretmenin kararı 2026-12-06). Kavram haritası/serbest: Kalam + Andika rakamlar.
 const fontYuzu = (dosya, kalinlik, aralik) =>
-  `@font-face{font-family:'Kalam';font-style:normal;font-display:block;font-weight:${kalinlik};` +
+  `@font-face{font-family:'Yazi';font-style:normal;font-display:block;font-weight:${kalinlik};` +
   `src:url(data:font/woff2;base64,${fs.readFileSync(path.join(KOK, 'fontlar', dosya)).toString('base64')}) format('woff2');unicode-range:${aralik};}`;
 const LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
 const LATIN_EK = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF';
-const fontlar = [
+const fontlar = NOT_TURU === 'defter' || process.env.SKETCHNOTE_YAZI === 'patrick' ? [
+  fontYuzu('patrick-hand-latin-ext-400-normal.woff2', 400, LATIN_EK), fontYuzu('patrick-hand-latin-400-normal.woff2', 400, LATIN),
+].join('\n') : [
   fontYuzu('kalam-latin-ext-400-normal.woff2', 400, LATIN_EK), fontYuzu('kalam-latin-400-normal.woff2', 400, LATIN),
   fontYuzu('kalam-latin-ext-700-normal.woff2', 700, LATIN_EK), fontYuzu('kalam-latin-700-normal.woff2', 700, LATIN),
   // Rakamlar Andika'dan (Kalam'ın 1'i I harfine benziyor); sonra tanımlandığı için 0–9'da bu yüz kullanılır
@@ -132,7 +140,7 @@ const html = oku('sayfa.html')
   .replace('/*ROUGH*/', () => '/* rough.js 4.6.6 — MIT, (c) Preet Shihn */\n' + oku('rough.js'))
   .replace('/*SKETCHNOTE*/', () => oku('sketchnote.js'))
   .replace('/*DEFTER*/', () => oku('defter.js'))
-  .replace('/*NOT*/', () => resimBetigi() + NOT_METNI.replace(/<\/script/gi, '<\\/script'));
+  .replace('/*NOT*/', () => resimBetigi() + `Sketchnote.ZEMIN = ${JSON.stringify(ZEMIN)};\n` + NOT_METNI.replace(/<\/script/gi, '<\\/script'));
 if (!htmlCikti) geciciHtml = path.join(os.tmpdir(), `sketchnote-${path.basename(notYolu, '.js')}-${process.pid}.html`);
 const hedefHtml = htmlCikti || geciciHtml;
 fs.mkdirSync(path.dirname(path.resolve(hedefHtml)), { recursive: true });
