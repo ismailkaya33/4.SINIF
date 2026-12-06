@@ -173,7 +173,8 @@ const paths = {
     'fen-unite-degerlendirme-1':'Fen/unitedegerlendirme1.html',
     'sos-aile-tarihi':'Sosyal/ailetarihi.html',
     'sos-ilgi-ihtiyac-yetenek':'Sosyal/ilgiihtiyacyetenek.html',
-    'sos-kendini-onun-yerine-koy':'Sosyal/kendinionunyerinekoy.html'
+    'sos-kendini-onun-yerine-koy':'Sosyal/kendinionunyerinekoy.html',
+    'fen-kuvvet-atolyesi':'Fen/kuvvetatolyesi.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
