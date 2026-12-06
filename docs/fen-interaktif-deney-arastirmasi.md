@@ -2,6 +2,10 @@
 
 Amaç: portalda Fen altında, yıllık plandaki konularla örtüşen interaktif deneyler.
 
+> **Öğretmenin kararı (2026-12-06):** İlk deneme olan PhET "Kuvvet ve Hareket" sayfası yayınlanmadı, bırakıldı.
+> Gerekçe: simülasyonda 4. sınıfın bilmediği kavramlar görünüyor (newton, sürtünme kuvveti, hız göstergesi) ve bu yazılar
+> değiştirilemiyor. Aşağıdaki öneriler bu gözle yeniden elenmeli: ekranında üst sınıf kavramı ya da birimi olan simülasyon portala konmaz.
+
 ## Sonuç (kısa)
 - Tek güçlü kaynak **PhET** (Colorado Üniversitesi): ücretsiz, Türkçe, girişsiz, tarayıcıda çalışır.
   İlkokul düzeyinde 28 Türkçe simülasyon var; aşağıdakilerin Türkçe sürümü tek tek açılarak doğrulandı.
