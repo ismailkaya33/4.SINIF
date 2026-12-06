@@ -1,0 +1,32 @@
+:root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#172335;background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0}p{line-height:1.55;margin:.45rem 0 .75rem}
+.wrap{width:min(100%,1060px);margin:auto;padding:20px 16px}
+header{background:#173455;color:#fff}header .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header p{color:#e0ebff;margin:4px 0 0}header a{color:white;display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:clamp(1.35rem,4vw,1.8rem);margin:0}h2{font-size:1.16rem;margin:0 0 8px}h3{font-size:1rem;color:#415671;margin:18px 0 7px}
+.card,.ders{background:white;border:1px solid #dce5ef;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 3px 16px #1b34550b}
+.ders h2{border-bottom:1px solid #dce5ef;padding:0 0 10px}
+label{display:block;font-weight:700;margin-top:14px}input{margin-top:5px;width:min(100%,540px);min-height:46px;padding:10px 12px;border:1px solid #8195aa;border-radius:9px;font:inherit}
+button{background:#2463c5;color:white;border:0;border-radius:9px;min-height:44px;padding:8px 14px;font:inherit;cursor:pointer}
+button:hover{background:#194d9e}.secondary{background:#e8f0fb;color:#173455}.secondary:hover{background:#d7e7fd}
+:focus-visible{outline:3px solid #ed9f19;outline-offset:3px}.muted{color:#4d627a}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+li{border:1px solid #e1e9f2;border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+li strong{overflow-wrap:anywhere}.aksiyonlar,.dialog-actions,.dialog-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+dialog{width:min(480px,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid #b7c5d4;
+  border-radius:16px;padding:16px;color:#172335;background:white}
+dialog::backdrop{background:#112947a0}.dialog-form{justify-content:space-between}
+.qr-etkinlik{font-weight:700;overflow-wrap:anywhere}#qr-cizim{margin:auto;width:min(100%,320px)}
+#qr-cizim svg{display:block;width:100%;height:auto}.qr-adres{font-size:.95rem;overflow-wrap:anywhere;user-select:all}
+.bildirim{position:sticky;bottom:8px;padding:12px 14px;margin:0;background:#173455;color:white;border-radius:9px}
+[hidden]{display:none!important}
+@media(max-width:460px){.wrap{padding:14px 12px}.card,.ders{padding:12px}.aksiyonlar{width:100%}.aksiyonlar button{flex:1}}
+@media print{
+  :root,body{background:white;color:black}
+  header,main,.dialog-form button,.dialog-actions,#qr-durum{display:none!important}
+  dialog[open]{position:static;margin:0 auto;padding:0;border:0;border-radius:0;
+    max-height:none;max-width:none;width:100%;overflow:visible;box-shadow:none;break-inside:avoid}
+  dialog::backdrop{display:none}
+  #qr-cizim{width:68mm;margin:4mm auto}
+  .qr-etkinlik,.qr-adres,.dialog-form{justify-content:center;text-align:center}
+}
