@@ -136,7 +136,10 @@ export function paketleriUret({ kok = KOK, denetle = false, an = new Date() } = 
   }
 
   const beklenenYollar = new Set([...beklenen.values()].map(paket => paket.goreli));
-  const yaz = [...beklenen.values()].filter(paket => eski.get(paket.goreli) !== paket.metin);
+  const yaz = [...beklenen.values()].filter(paket => {
+    const onceki = eski.get(paket.goreli);
+    return (denetle ? onceki?.replace(/\r\n/g, '\n') : onceki) !== paket.metin;
+  });
   const sil = [...eski.keys()].filter(goreli => !beklenenYollar.has(goreli));
   // Windows'ta yalnız harf büyüklüğü değiştirilmiş dosyanın eski yazımını önce kaldır.
   if (!denetle) {
