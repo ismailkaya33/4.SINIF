@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Programa etkinlik ekle | 4. Sınıf</title>
+<link rel="stylesheet" href="./paketler.css">
+<script type="module" src="./paketler.mjs"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>Programa etkinlik ekle</h1><p>4. Sınıf Öğretmen Paneli</p></div>
+  <a href="./index.html">Öğretmen paneline dön</a>
+</div></header>
+<main class="wrap" id="ana">
+  <section class="card" aria-labelledby="rehber">
+    <h2 id="rehber">Sınıf Asistanı’na ekleme</h2>
+    <p>Etkinliğin bağlantısını kopyalayıp programda <strong>Kütüphane → Portaldan ekle</strong> bölümüne yapıştırın ya da QR kodunun ekran görüntüsünü oraya bırakın.</p>
+    <p>Bu bağlantıda öğrenci bilgisi yoktur.</p>
+    <label for="ara">Etkinlik ara</label>
+    <input id="ara" type="search" placeholder="Örneğin: örüntü, Fen veya Besinlerimiz" autocomplete="off" disabled>
+    <p id="sonuc" class="muted" role="status">Etkinlikler yükleniyor…</p>
+    <button id="yeniden" type="button" hidden>Yeniden dene</button>
+  </section>
+  <div id="liste"></div>
+  <p id="bildirim" class="bildirim" role="status" hidden></p>
+</main>
+<dialog id="qr-pencere" aria-labelledby="qr-baslik">
+  <div class="dialog-form">
+    <h2 id="qr-baslik">Etkinlik QR kodu</h2>
+    <button id="kapat" class="secondary" type="button" autofocus>Kapat</button>
+  </div>
+  <p id="qr-etkinlik" class="qr-etkinlik"></p>
+  <div id="qr-cizim"></div>
+  <p id="qr-adres" class="qr-adres"></p>
+  <p id="qr-durum" role="status" class="muted"></p>
+  <div class="dialog-actions">
+    <button id="qr-kopyala" class="secondary" type="button">Bağlantıyı kopyala</button>
+    <button id="yazdir" type="button">Yazdır</button>
+  </div>
+</dialog>
+</body>
+</html>
