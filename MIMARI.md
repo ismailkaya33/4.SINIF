@@ -185,6 +185,9 @@ Bunlar korunduğu sürece arka taraf (Google, Firebase…) değişse bile etkinl
 | Rapor | `classdojo-rapor.py` (aylık ClassDojo → tablo satırları) |
 | Portal dalında | `tools/katalog-esitle.mjs` (takipli etkinlik listesi) |
 
+- `paket/`: Her görünür etkinliğin Sınıf Asistanı’na aktarılabilen, öğrenci bilgisi içermeyen bağlantı kaydı.
+- `tools/paket-uret.mjs`: Katalog ve etkinlik dosyalarından paketleri üretir; `--denetle` disk üzerinde değişiklik yapmadan güncelliği doğrular.
+
 **Belgeler:** asıl kaynak `CLAUDE.md` + skill'ler + bu dosya. Kararlar `IYILESTIRME-LISTESI.md` → "Öğretmen kararları".
 Diğer yapay zekâlar için kopyalar: `GEMINI.md`, `docs/antigravity/`, `Promptlar/`, `SOHBET-BASLANGIC.md`,
 `docs/PORTAL-OZETI-YAPAY-ZEKA-ICIN.md` — kural değişince bunlar da güncellenir.
