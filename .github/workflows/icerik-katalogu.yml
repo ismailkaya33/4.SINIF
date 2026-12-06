@@ -31,17 +31,19 @@ jobs:
           node-version: '22'
       - name: Listeyi klasörlerle eşitle
         run: node tools/icerik-katalogu-guncelle.mjs
+      - name: İçerik paketlerini güncelle
+        run: node tools/paket-uret.mjs
       - name: Değişiklik varsa kaydet
         id: kaydet
         run: |
           set -eu
-          if git diff --quiet -- icerik-katalogu.json; then
-            echo "degisti=0" >> "$GITHUB_OUTPUT"; echo "Liste zaten güncel."; exit 0
+          git add -A -- icerik-katalogu.json paket/
+          if git diff --cached --quiet -- icerik-katalogu.json paket/; then
+            echo "degisti=0" >> "$GITHUB_OUTPUT"; echo "Liste ve içerik paketleri zaten güncel."; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add icerik-katalogu.json
-          git commit -m "İçerik listesini güncelle (otomatik)"
+          git commit -m "İçerik listesini ve paketlerini güncelle (otomatik)"
           git pull --rebase origin main
           git push origin HEAD:main
           echo "degisti=1" >> "$GITHUB_OUTPUT"
