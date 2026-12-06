@@ -81,7 +81,7 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'sos-aile-tarihi': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'Aile tarihi (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'sos-ilgi-ihtiyac-yetenek': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'İlgi, ihtiyaç ve yetenek (kazanım kodu doğrulanmalı)',maxTotal:9,tur:'etkinlik',soruSayisi:9}),
   'sos-kendini-onun-yerine-koy': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'Empati ve farklılıklara saygı (kazanım kodu doğrulanmalı)',maxTotal:13,tur:'etkinlik',soruSayisi:13}),
-  'fen-kuvvet-atolyesi': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.3.1.1 Kuvvetin cisimlere hareket kazandırması',maxTotal:5,tur:'etkinlik',soruSayisi:5})
+  'fen-kuvvet-atolyesi': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.3.1.1 Kuvvetin hareket ve şekil üzerindeki etkileri',maxTotal:9,tur:'etkinlik',soruSayisi:9})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
