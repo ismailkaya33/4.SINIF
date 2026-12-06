@@ -117,6 +117,26 @@ test('ikinci çalıştırmada dosya ve zaman aynı; sadece HTML özeti değişin
   assert.equal(JSON.parse(oku(MAT_OUT)).icerik.guncelleme, '2026-12-07');
 });
 
+test('LF, CRLF ve tek CR satır sonları özeti ve güncelleme tarihini değiştirmez', t => {
+  const { oku, yaz, uret } = kur(t);
+  const lf = '<h1>Örüntüler</h1>\n' + MAT_HTML + '\n';
+  yaz(MAT_PATH, lf);
+  uret();
+  const ilkPaket = oku(MAT_OUT);
+  const ilkIcerik = JSON.parse(ilkPaket).icerik;
+  assert.equal(ilkIcerik.ozet, createHash('sha256').update(lf).digest('hex').slice(0, 12));
+  for (const satirSonu of ['\r\n', '\r']) {
+    yaz(MAT_PATH, lf.replaceAll('\n', satirSonu));
+    assert.deepEqual(uret(SONRA).guncellenen, [], JSON.stringify(satirSonu));
+    assert.equal(oku(MAT_OUT), ilkPaket);
+  }
+  yaz(MAT_PATH, lf.replace('Örüntüler', 'Sayı örüntüleri').replaceAll('\n', '\r\n'));
+  assert.deepEqual(uret(SONRA).guncellenen, [MAT_OUT]);
+  const yeniIcerik = JSON.parse(oku(MAT_OUT)).icerik;
+  assert.notEqual(yeniIcerik.ozet, ilkIcerik.ozet);
+  assert.equal(yeniIcerik.guncelleme, '2026-12-07');
+});
+
 test('--denetle güncel değilse veya fazla alan varsa 1 döndürür, dosyaya dokunmaz', t => {
   const { kok, yaz, oku } = kur(t);
   for (const file of ['paket-uret.mjs', 'paket-adresi.mjs']) {

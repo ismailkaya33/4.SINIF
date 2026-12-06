@@ -76,7 +76,9 @@ function duzMetin(ad, bosOlabilir = false) {
 
 /** Dışa verilen alanlar izin listesidir; kaynak satır veya HTML asla kopyalanmaz. */
 function paketOlustur(satir, html, eskiMetin, bugun) {
-  const ozet = createHash('sha256').update(html).digest('hex').slice(0, 12);
+  // Latin-1 keeps the original bytes intact except for the line endings.
+  const lfHtml = html.toString('latin1').replace(/\r\n?/g, '\n');
+  const ozet = createHash('sha256').update(lfHtml, 'latin1').digest('hex').slice(0, 12);
   let onceki;
   try { onceki = JSON.parse(eskiMetin)?.icerik; } catch { /* eski dosya onarılabilir */ }
   const guncelleme = onceki?.ozet === ozet && isoGun(onceki?.guncelleme) ? onceki.guncelleme : bugun;

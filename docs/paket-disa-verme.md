@@ -23,7 +23,7 @@
 
 ## Seçimlerim
 
-- Eski gün, ancak ham HTML özeti aynıysa ve tarih geçerliyse korunur. İlk set yayımlanacak Git HTML’iyle aynı LF çalışma kopyasında üretildi; CRLF’ye dönüştürülmüş yerel dosya aynı görünse de farklı ham özet verir. Sözleşmedeki ham dosya özeti kuralı değiştirilmedi.
+- Özet hesaplanırken HTML’deki CRLF ve tek CR satır sonları LF’ye çevrilir (§7.1). Böylece aynı içerik Windows ve GitHub’da aynı özeti verir; özet aynı ve önceki tarih geçerliyse güncelleme tarihi korunur. 84 LF paketi bayt düzeyinde değişmedi. Git’te zaten CRLF olan iki oyun dosyasının (Maden Kaşifi ve Toplama Oyunu) yalnız paket özetleri bir kez güncellendi; tarihleri korundu. Geçişten sonra üretim ve denetim 86 pakette 0 değişiklik gösterdi.
 - Ünite yoksa paket alanı boş metin, listede “Ünitesi belirtilmeyenler”. 43 paketin eşleşen MEB 2018 kodu yok (4 oyun dahil); kod uydurulmadı.
 - Türkçe harfli mevcut `Turkce/sozavcıları.html` dosyası yeniden adlandırılmadı. `yol` ve `site + yol` metni §7.1 uyarınca olduğu gibi kalır; kopya ve QR UTF‑8 olarak aynı adresi taşır. 9a'nın son uçtan uca denemesinde bu örnek de kullanılmalı. Ortak sözleşmede değişiklik yok.
 - QR, [Kazuhiko Arase qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator/tree/js2.0.4) ile yerel üretilir (MIT, M düzeyi, dört modül beyaz kenar). Dağıtım dosyası `83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8` sürümünden değiştirilmeden kopyalandı; lisansı `ogretmen/vendor/` içinde. Npm bağımlılığı eklenmedi.
