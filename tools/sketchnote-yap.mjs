@@ -162,9 +162,30 @@ function tarayici() {
 const TAR = tarayici();
 const url = pathToFileURL(path.resolve(hedefHtml)).href;
 const ortak = ['--headless', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=10000', ...(process.platform === 'win32' ? [] : ['--no-sandbox'])];
-const calistir = (ek, mod) => {
-  try { return execFileSync(TAR, [...ortak, ...ek, mod ? url + '#' + mod : url], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 256 << 20 }); }
-  catch (e) { return dur('Tarayıcı çalıştırılamadı: ' + String(e.message).split('\n')[0]); }
+const calistir = (ek, mod, tekrar = true) => {
+  // Eşzamanlı Edge işlemleri varsayılan profili paylaşırsa birbirlerini engelleyebilir.
+  let profil, sonuc, hata;
+  try {
+    profil = fs.mkdtempSync(path.join(os.tmpdir(), 'sketchnote-profil-'));
+    sonuc = execFileSync(TAR, [...ortak, '--user-data-dir=' + profil, ...ek, mod ? url + '#' + mod : url], {
+      encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 << 20, windowsHide: true, timeout: 60_000
+    });
+  } catch (e) { hata = e; }
+  finally {
+    if (profil) {
+      try { fs.rmSync(profil, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); }
+      catch (e) { console.error('Uyarı: Geçici tarayıcı profili kaldırılamadı: ' + (e.code || e.message)); }
+    }
+  }
+  if (hata) {
+    const stderr = String(hata.stderr || '');
+    // Retry only the observed Chromium breakpoint crash, never a layout error.
+    if (tekrar && process.platform === 'win32' && hata.status === 0x80000003 && stderr.includes('unretained_dangling_ptr'))
+      return calistir(ek, mod, false);
+    const ayrinti = stderr.trim().split(/\r?\n/).slice(-2).join(' ');
+    return dur('Tarayıcı çalıştırılamadı: ' + (hata.code || hata.signal || hata.status || hata.message) + (ayrinti ? ' — ' + ayrinti : ''));
+  }
+  return sonuc;
 };
 
 // 3) Kontrol: çizim bitti mi, hata/taşma/uyarı var mı?  4) Bas
