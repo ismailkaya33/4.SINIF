@@ -175,7 +175,8 @@ const paths = {
     'sos-ilgi-ihtiyac-yetenek':'Sosyal/ilgiihtiyacyetenek.html',
     'sos-kendini-onun-yerine-koy':'Sosyal/kendinionunyerinekoy.html',
     'fen-kuvvet-atolyesi':'Fen/kuvvetatolyesi.html',
-    'fen-miknatis-atolyesi':'Fen/miknatisatolyesi.html'
+    'fen-miknatis-atolyesi':'Fen/miknatisatolyesi.html',
+    'fen-madde-atolyesi':'Fen/maddeatolyesi.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

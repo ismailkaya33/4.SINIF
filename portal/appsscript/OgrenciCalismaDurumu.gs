@@ -169,7 +169,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Sosyal/ilgiihtiyacyetenek.html',
  'Sosyal/kendinionunyerinekoy.html',
  'Fen/kuvvetatolyesi.html',
- 'Fen/miknatisatolyesi.html'
+ 'Fen/miknatisatolyesi.html',
+ 'Fen/maddeatolyesi.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

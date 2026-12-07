@@ -82,7 +82,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'sos-ilgi-ihtiyac-yetenek': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'İlgi, ihtiyaç ve yetenek (kazanım kodu doğrulanmalı)',maxTotal:9,tur:'etkinlik',soruSayisi:9}),
   'sos-kendini-onun-yerine-koy': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'Empati ve farklılıklara saygı (kazanım kodu doğrulanmalı)',maxTotal:13,tur:'etkinlik',soruSayisi:13}),
   'fen-kuvvet-atolyesi': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.3.1.1 Kuvvetin hareket ve şekil üzerindeki etkileri',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
-  'fen-miknatis-atolyesi': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.3.2.1 Mıknatısı tanır ve kutupları olduğunu keşfeder / F.4.3.2.2 Mıknatısın etki ettiği maddeleri deney yaparak keşfeder',maxTotal:8,tur:'etkinlik',soruSayisi:8})
+  'fen-miknatis-atolyesi': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.3.2.1 Mıknatısı tanır ve kutupları olduğunu keşfeder / F.4.3.2.2 Mıknatısın etki ettiği maddeleri deney yaparak keşfeder',maxTotal:8,tur:'etkinlik',soruSayisi:8}),
+  'fen-madde-atolyesi': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.1.1 Maddeyi niteleyen temel özellikler / F.4.4.2.1 Kütle ve hacmi ölçerek karşılaştırma / F.4.4.2.2 Ölçülebilir özelliklerle maddeyi tanımlama',maxTotal:10,tur:'etkinlik',soruSayisi:10})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
