@@ -176,7 +176,11 @@ const paths = {
     'sos-kendini-onun-yerine-koy':'Sosyal/kendinionunyerinekoy.html',
     'fen-kuvvet-atolyesi':'Fen/kuvvetatolyesi.html',
     'fen-miknatis-atolyesi':'Fen/miknatisatolyesi.html',
-    'fen-madde-atolyesi':'Fen/maddeatolyesi.html'
+    'fen-madde-atolyesi':'Fen/maddeatolyesi.html',
+    'sos-hava-gozlem':'Sosyal/havagozlem.html',
+    'mat-carpma-problemleri':'Matematik/carpmaproblemleri.html',
+    'insan-hak-birlikte':'Insanhaklari/birlikteyasam.html',
+    'trafik-gecis-ustunlugu':'Trafik/gecisustunlugu.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

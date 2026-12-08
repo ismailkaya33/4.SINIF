@@ -83,7 +83,11 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'sos-kendini-onun-yerine-koy': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'Empati ve farklılıklara saygı (kazanım kodu doğrulanmalı)',maxTotal:13,tur:'etkinlik',soruSayisi:13}),
   'fen-kuvvet-atolyesi': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.3.1.1 Kuvvetin hareket ve şekil üzerindeki etkileri',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
   'fen-miknatis-atolyesi': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.3.2.1 Mıknatısı tanır ve kutupları olduğunu keşfeder / F.4.3.2.2 Mıknatısın etki ettiği maddeleri deney yaparak keşfeder',maxTotal:8,tur:'etkinlik',soruSayisi:8}),
-  'fen-madde-atolyesi': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.1.1 Maddeyi niteleyen temel özellikler / F.4.4.2.1 Kütle ve hacmi ölçerek karşılaştırma / F.4.4.2.2 Ölçülebilir özelliklerle maddeyi tanımlama',maxTotal:10,tur:'etkinlik',soruSayisi:10})
+  'fen-madde-atolyesi': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.1.1 Maddeyi niteleyen temel özellikler / F.4.4.2.1 Kütle ve hacmi ölçerek karşılaştırma / F.4.4.2.2 Ölçülebilir özelliklerle maddeyi tanımlama',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
+  'sos-hava-gozlem': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.4 Çevresinde meydana gelen hava olaylarını gözlemleyerek bulgularını resimli grafiklere aktarır',maxTotal:18,tur:'etkinlik',soruSayisi:18}),
+  'mat-carpma-problemleri': Object.freeze({konu:'Matematik',kazanim:'M.4.1.4.6 Doğal sayılarla çarpma işlemini gerektiren problemleri çözer',maxTotal:18,tur:'etkinlik',soruSayisi:18}),
+  'insan-hak-birlikte': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.2.7 Hak ve özgürlüklerin kullanılmasının birlikte yaşama kültürüne etkisini değerlendirir',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
+  'trafik-gecis-ustunlugu': Object.freeze({konu:'Trafik Güvenliği',kazanim:'TG.4.1.8 Trafikte geçiş üstünlüğü olan taşıtları tanır',maxTotal:14,tur:'etkinlik',soruSayisi:14})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
