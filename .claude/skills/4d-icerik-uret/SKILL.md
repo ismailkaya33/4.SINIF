@@ -89,6 +89,31 @@ gri düğmeden oluşan "sade" ekran kabul edilmez. Görsel, öğrenmeyi destekle
 - Bu bölüm **baskı materyaline uygulanmaz** (defter notu, çalışma kâğıdı, ev ödevi az mürekkepli kalır; ama küçük
   siyah-beyaz çizim ve simge eklenebilir).
 
+## 4.1a Kalıp değil, macera (öğretmenin kararı, 2026-12-09)
+Neden: Öğrenciler "Kargo Problem Atölyesi"ni sıkıcı buldu. Etkinlik 18 düz soruyu tek ekranda sırayla soruyordu, tema
+yalnız adda kalıyordu, 13. haftanın dört etkinliği aynı kalıptan çıkmıştı. **Beğenilen ölçü:** `Insanhaklari/insanolmasorumlulugu.html`
+ve `Insanhaklari/farkliyasamlar.html`. Yeni etkinlik brifinde bu iki dosya "görünüş ve akış örneği" olarak verilir.
+Brif ve denetim şu maddelere bakar (Oyunlar/ ve `*-sinav.html` hariç; değerlendirmeye yalnız görünüş maddeleri uygulanır):
+1. **Hikâye ve kahraman:** Adı olan bir ya da iki çocuk kahraman (ör. Ada ile Umut) ve çözülecek bir dert var. Sorular
+   hikâyenin içinden doğar ("Ada'nın kargo arabası 6 koli alıyor…"); tema yalnız başlıkta kalmaz.
+2. **3–4 adlı bölüm, her biri başka oyun türü:** ör. "Yaşam Pencereleri" (karşılaştır) → "Senaryo Dedektifi" (karar ver) →
+   "Haklar Köprüsü" (kart sınıfla / sürükle-bırak) → "Yarışma". Bölüm başında kısa giriş ekranı; bölüm sonunda küçük kutlama.
+   Aynı "soru + yaz/seç + Kontrol et" ekranının 10'dan fazla kez art arda gelmesi yasak.
+3. **Matematikte de oyun hissi:** Problem bir işin parçasıdır (kargo yükle, rafı doldur, bütçeyi tut); sonuç ekranda bir
+   şeyi değiştirir (araba dolar, kutular dizilir). Hata bulma, eksik veri, tahmin et-kontrol et gibi farklı görevler karışır.
+4. **Görünüş:** Sıcak renk geçişleri (gradyan), gölgeli yuvarlak kartlar, **yuvarlak görünümlü yazı tipi** (Nunito/Fredoka
+   benzeri). Beğenilen örnekler yazı tipini ve süsleri internetten çekiyor; yenilerde bu yasak (4. bölüm): yazı tipi dosyaya
+   gömülür ya da en yakın sistem yazısı kullanılır. Sade form görünümü (tek koyu renk, sistem yazısı, düz numaralı soru
+   listesi) teslim edilmez.
+5. **Sonda ödül:** adı yazılabilen, çerçeveli bir sertifika ya da rozet ekranı (öğrenci adı sunucuya gitmez); ardından Kazanım Karnem.
+6. **İnsan sesiyle geri bildirim:** Açıklama bir öğretmen gibi konuşur. Makine izi (ör. "124 × 6 + 0 = 744", "Değişim: 0")
+   ve her soruda aynı kalıp cümle olmaz.
+7. **Kalıp tekrarı yok:** Aynı haftanın etkinlikleri aynı motor dosyasından yalnız soruları değiştirilerek üretilmez.
+   Rapor motoru/cevap defteri ortak kalır; ekran ve akış her etkinlikte konuya göre tasarlanır. Başka etkinliğe ait artık kod
+   (ör. matematikte hava grafiği kodu) bulunmaz.
+8. **Son soru:** Ekran görüntülerine bakılırken "Bu, sevilen İnsan Hakları etkinliklerinin yanına konsa sönük kalır mı?"
+   diye sorulur. Cevap evetse Codex'e yeniden tasarım turu verilir.
+
 ## 4.2 Resimli materyal: ChatGPT ile çizim, Gemini yedek (öğretmenin kararı, 2026-11-12)
 Claude kodla (SVG) ancak basit çizim yapar. **Boyama sayfası, poster, resimli defter notu gibi illüstrasyon kalitesi
 gereken işlerde resmi yapay zekâ çizer**; Claude istemi yazar, kontrol eder, sayfaya yerleştirir.
@@ -366,6 +391,8 @@ filigranı ve metni kopyalanmaz — yalnız düzen ve tarz örneğidir). Her def
       (MIMARI.md "Cevap defteri"); takip listesinde `tur` ve `soruSayisi` var
 - [ ] Bilgi görselle taşınıyor (4.1): konu gerektirdiği yerde tablo/infografik/şema/zaman çizelgesi/sembol var; düz metin + soru dizisi değil (değerlendirmeler dahil)
 - [ ] Görsel zenginlik (4.1): tema + rehber karakter + her soruda görsel + kutlama efekti + ödül/ilerleme + ses düğmesi var; ekran görüntüleri alındı
+- [ ] Kalıp değil, macera (4.1a): hikâye + kahraman, 3–4 adlı bölüm ve her birinde başka oyun türü, yuvarlak yazı + sıcak renk,
+      sonda sertifika; makine izi açıklama ve başka etkinlikten artık kod yok; sevilen İnsan Hakları örneklerinin yanında sönük değil
 - [ ] Türkçe karakter ve yazım doğru; süre hedefe uygun; final bölümü kısa
 - [ ] Sınanmayan/kurulmayan özellik için iddia yok
 

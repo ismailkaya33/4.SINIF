@@ -33,6 +33,10 @@ Ana oturum sana şunları verir: dosya yolu, iddia edilen kazanım kod(lar)ı, t
    doğru şık konumu dengeli mi (hep aynı şık değil).
 4. **Dil:** 10–11 yaşa uygun, kısa cümle, Türkçe yazım ve noktalama (İ/ı, ş, ğ, "de/da", "ki").
 5. **Görsel taşıyıcılık:** bilgi yalnız düz metinle mi veriliyor (kural: tablo, şema, sembol)?
+5a. **Sıkıcılık (öğretmenin kararı 2026-12-09, `4d-icerik-uret` 4.1a):** hikâye ve adı olan kahraman var mı; 3–4 adlı bölümde
+   farklı oyun türleri mi var, yoksa aynı "soru + Kontrol et" ekranı 10'dan fazla kez art arda mı geliyor; makine izi açıklama
+   ("+ 0", "Değişim: 0") ya da başka etkinlikten artık kod var mı; görünüş sade form mu? Ölçü: `Insanhaklari/insanolmasorumlulugu.html`.
+   Sade form görünümü ve düz soru dizisi **ÖNEMLİ** bulgudur (Oyunlar/ ve `*-sinav.html` için yalnız görünüşe bak).
 6. **Erişilebilirlik:** doğru/yanlış yalnız renkle mi gösteriliyor (✓/✗ ve yazı da olmalı); düğmelerde anlaşılır ad;
    küçük ekranda okunur yazı; `alert/confirm/prompt` kullanımı (portal penceresinde engellenebilir).
 7. **Sonuç mesajı (Oyunlar hariç):** `4d:activity-finished`, `schemaVersion:1`, sabit `activityId`, `correct+wrong=total`,
