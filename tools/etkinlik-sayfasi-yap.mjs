@@ -289,7 +289,7 @@ function sayfaHtml(k, sayfa, i, toplam) {
   const mas = GORSEL && !ANAHTAR ? `<div class="mas">${kurt()}</div>` : '';
   const kd = GORSEL && !ANAHTAR ? `<span class="kd">Bu sayfa benim için: <i>${simge('gulen')} kolaydı</i><i>${simge('duz')} biraz zordu</i><i>${simge('uzgun')} zordu</i></span>` : `<span>${kac(k.baslik)} · ${i + 1}/${toplam}</span>`;
   const ust = `<header class="ust${ANAHTAR ? ' anahtar' : ''}">${dsim}<div class="sol"><div class="ders">${kac(ders)} · Etkinlik sayfası ${i + 1}/${toplam}</div><h1>${kac(k.baslik)}${ANAHTAR ? ' — CEVAP ANAHTARI' : ''}</h1></div>` +
-    (ANAHTAR || (GORSEL && i > 0) ? '' : `<div class="kim"><b>Ad Soyad:</b><span></span><b>No / Tarih:</b><span></span></div>`) + `${mas}</header>`;
+    (k.kimliksiz || ANAHTAR || (GORSEL && i > 0) ? '' : `<div class="kim"><b>Ad Soyad:</b><span></span><b>No / Tarih:</b><span></span></div>`) + `${mas}</header>`;
   return `<div class="sayfa">${ust}<main class="icerik">${sayfa.map(b => blokHtml(b, ++NO)).join('')}</main><footer class="alt"><span>4/D · ${kac(ders)}${GORSEL ? ` · ${i + 1}/${toplam}` : ''}</span>${kd}</footer></div>`;
 }
 let NO = 0;
@@ -302,7 +302,8 @@ function belge(k, anahtar) {
 // ---------- tarayıcı ----------
 const TAR = [process.env.SKETCHNOTE_TARAYICI, 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe', '/usr/bin/chromium', '/usr/bin/google-chrome']
   .find(p => p && fs.existsSync(p));
-const ORTAK = ['--headless', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=5000', ...(process.platform === 'win32' ? [] : ['--no-sandbox'])];
+const profil = arg.find(a => a.startsWith('--tarayici-profili='));
+const ORTAK = ['--headless', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=5000', ...(process.platform !== 'win32' || arg.includes('--no-sandbox') ? ['--no-sandbox'] : []), ...(profil ? ['--user-data-dir=' + path.resolve(profil.split('=').slice(1).join('='))] : [])];
 const calistir = (ek, dosya) => execFileSync(TAR, [...ORTAK, ...ek, pathToFileURL(dosya).href], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 });
 const ozellik = (dom, ad) => { const m = (dom.match(/<body[^>]*>/) || [''])[0].match(new RegExp(`data-${ad}="([^"]*)"`)); return m ? m[1] : null; };
 

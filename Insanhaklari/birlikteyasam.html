@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Birlikte Yaşam Bahçesi</title><style>*{box-sizing:border-box}body{margin:0;padding:16px 16px 110px;color:#182d46;font:20px system-ui;background:radial-gradient(circle at 10% 0,#fff0b5,transparent 40%),linear-gradient(135deg,#e1f4ef,#dde8ff);min-height:100vh}header,main,aside{max-width:920px;margin:auto}header{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-top:44px}h1{font-size:clamp(30px,6vw,44px);margin:16px 0}h2{font-size:clamp(24px,4vw,30px)}button,input,textarea{font:inherit;color:inherit;max-width:100%}button{min-height:48px;padding:10px 16px;margin:4px;border:2px solid #95a9bd;border-radius:14px;background:white;cursor:pointer}button:hover,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d69c12;outline-offset:2px}button:disabled{opacity:.65;cursor:default}#basla,#bitir,#kontrol,#dev{background:var(--ana);color:white;font-weight:700}.kart{padding:clamp(16px,4vw,32px);background:#fffef9;border-radius:26px;box-shadow:0 10px 32px #12345020;margin:16px 0;border-top:7px solid var(--ana)}.scene{display:flex;gap:16px;align-items:center;background:#e9f4fa;border-radius:20px;padding:16px;flex-wrap:wrap}.scene svg{width:min(100%,440px);max-height:240px}.rehber{display:flex;align-items:center;gap:10px}.rehber svg{width:90px;flex-shrink:0}.rehber p{background:#fff4cd;border-radius:18px;padding:16px;flex:1}.choices{display:grid;gap:8px}.choices button{text-align:left}.big{font-size:64px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row b{width:130px}.row svg{width:32px;height:32px}.sheet{width:100%;border-collapse:collapse;margin:12px 0}.sheet th,.sheet td{padding:8px;border:1px solid #b2c5d5;text-align:left}progress{width:100%;height:20px}.nav{display:flex;gap:3px;flex-wrap:wrap}.nav button{min-width:44px;padding:4px 8px;margin:1px;font-size:18px}.nav .done{background:#d2eddc}.drop{min-height:68px;border:3px dashed var(--ana);padding:10px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center}.token{touch-action:none;border:2px solid var(--ana)}.token svg{width:36px;height:36px}.plan{display:flex;gap:10px;flex-wrap:wrap}.plan span{background:#edf1ff;padding:12px;border-radius:12px;flex:1;min-width:120px}input{width:100%;padding:14px;border:2px solid #9aabc1;border-radius:12px}textarea{width:100%;min-height:100px;padding:12px}footer{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fffef7f2;text-align:center;border-top:2px solid #a8bac9;padding:5px}footer button{margin:0}.feedback{padding:14px;background:#fff1c2;border-radius:14px;margin:12px 0}#defter details{background:white;padding:12px;border-radius:14px}.locked{border-bottom:1px solid #bbc7d4;padding:10px;overflow-wrap:anywhere}.badge{font-size:60px}.celebrate{animation:hop .6s}.stars{font-size:28px;color:#976900}@keyframes hop{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}@media(max-width:460px){body{padding:8px 8px 110px;font-size:18px}.kart{padding:16px}.rehber svg{width:60px}.row b{width:100%;font-size:18px}.sheet th,.sheet td{padding:5px;font-size:18px}.nav button{min-width:40px}.scene{padding:10px}.row{gap:3px}}
+</style></head><body style="--ana:#74519a"><header><b>Keşif atölyesi</b><button id="ses">🔊 Ses açık</button></header><main id="app"></main><aside id="defter" aria-label="Cevap defterim"></aside><footer><button id="bitir">Bitir / karnemi gör</button></footer><script>
+// Kimlikleri değiştirme. Kazanımlar onaylı briften; tek dosya, çevrimdışı.
+const OYUN = {
+  "file": "Insanhaklari/birlikteyasam.html",
+  "id": "insan-hak-birlikte",
+  "ad": "Birlikte Yaşam Bahçesi",
+  "tur": "etkinlik",
+  "soruSayisi": 12,
+  "kazanimlar": [
+    {
+      "kod": "Y.4.2.7",
+      "ad": "Hak ve özgürlüklerin birlikte yaşamaya etkisini açıklarım."
+    }
+  ],
+  "tema": "Bahçe rehberiyle ortak yaşam kararlarını incele. Seçimin yanında gerekçesini de düşün. Burada puan yarışı yok.",
+  "renk": "#74519a",
+  "icon": "🌿",
+  "maddeler": [
+    {
+      "id": "erisim",
+      "kad": 1,
+      "soru": "Ortak atölyenin duyurusu yüksek bir panoda; herkes okuyamıyor. Katılım hakkını korumak için ne yapılmalı?",
+      "dogru": "Duyuruyu herkesin kolayca okuyup ulaşabileceği bir yere de asmak.",
+      "yanlislar": [
+        [
+          "Duyuruyu yalnız atölyeye daha önce katılan kişilere tek tek okumak.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Duyuruyu panoya ulaşanların birbirine anlatmasını yeterli saymak.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Herkes duyuruyu okuyabilirse katılmak için eşit fırsat bulur.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Bu düzenlemeden kimlerin yararlanabildiğini düşün.",
+      "simge": "📢"
+    },
+    {
+      "id": "sandik",
+      "kad": 1,
+      "soru": "Toplantıda yalnız yöneticiler öneri sunuyor. Herkesin ifade hakkı korunursa ortak kararlar nasıl etkilenir?",
+      "dogru": "Farklı ihtiyaçlar duyulur, kararlar daha çok kişiyi düşünerek alınır.",
+      "yanlislar": [
+        [
+          "Toplantı daha kısa sürer, yöneticilerin ihtiyaçları konuşulmuş olur.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Öneriler daha az değişir, eski kararları uygulamak hep yeterli olur.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "İfade hakkı, herkesin düşüncesini söylemesini ve ihtiyaçların duyulmasını sağlar.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Bu düzenlemeden kimlerin yararlanabildiğini düşün.",
+      "simge": "🗳️"
+    },
+    {
+      "id": "altyazi",
+      "kad": 1,
+      "soru": "Bir eğitim gösteriminde açıklamalar yalnız sesle veriliyor. Yazılı açıklamalar da eklemek eğitim hakkını nasıl destekler?",
+      "dogru": "Bilgiye farklı yollarla ulaşılır, daha çok kişi anlayıp katılır.",
+      "yanlislar": [
+        [
+          "Bilgiyi hızlı okuyanlar öğrenir, diğerleri gösterimden uzak kalır.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Bilgiye ulaşmak aynı kalır, yalnız gösterimin süresi biraz uzar.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Sesi duyamayan veya yazıyla daha iyi anlayan kişiler de bilgiye ulaşır.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Bu düzenlemeden kimlerin yararlanabildiğini düşün.",
+      "simge": "📝"
+    },
+    {
+      "id": "itiraz",
+      "kad": 2,
+      "soru": "Proje seçiminde kurallar önceden açıklanıyor, itirazlar dinleniyor. Eşitlik hakkını koruyan bu yolun etkisi nedir?",
+      "dogru": "Kararların nedeni anlaşılır, adil davranıldığına duyulan güven giderek artar.",
+      "yanlislar": [
+        [
+          "İtirazlar yalnız işi geciktirir, kararların nedenini açıklamak gereksiz kalır.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Kurallar sadece seçilenleri ilgilendirir, diğerlerinin kararı anlaması gerekmez.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Kuralların açık olması ve itirazların dinlenmesi güveni artırır.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Kararın nasıl alındığı kişilerin güvenini nasıl etkiler?",
+      "simge": "⚖️"
+    },
+    {
+      "id": "acik-yol",
+      "kad": 2,
+      "soru": "Ortak üretim alanının girişinde malzemeler var. Girişi açık tutmak birlikte yaşamı nasıl etkiler?",
+      "dogru": "Herkes alana kolayca ulaşır, birlikte çalışmaya katılma fırsatı artar.",
+      "yanlislar": [
+        [
+          "Sadece malzeme taşıyanlar yararlanır, diğerlerinin alana ulaşması aynı kalır.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Çalışanların işi kolaylaşır, yeni gelenlerin katılmasına etkisi olmaz.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Açık bir giriş, herkesin ortak çalışmaya ulaşmasını kolaylaştırır.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Kararın nasıl alındığı kişilerin güvenini nasıl etkiler?",
+      "simge": "🚪"
+    },
+    {
+      "id": "gorev",
+      "kad": 2,
+      "soru": "Ortak bahçede kişilere görüşleri sorulmadan hep aynı görev veriliyor. Katılım hakkı için görüş almak ne sağlar?",
+      "dogru": "İstek ve beceriler öğrenilir, birlikte isteyerek iş yapmak kolaylaşır.",
+      "yanlislar": [
+        [
+          "Sadece görevler çabuk biter, kişilerin ne istediği öğrenilmiş olmaz.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Görevleri ilk konuşan belirler, diğerlerinin ne istediği önemini kaybeder.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Görüşleri öğrenmek görevleri birlikte ve adil paylaşmayı kolaylaştırır.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Kararın nasıl alındığı kişilerin güvenini nasıl etkiler?",
+      "simge": "🌱"
+    },
+    {
+      "id": "az-gorus",
+      "kad": 3,
+      "soru": "Az oy alanlar sonraki toplantıda konuşturulmuyor. İfade hakkının engellenmesi ortak yaşamı nasıl etkiler?",
+      "dogru": "Bazı ihtiyaçlar duyulmaz, ortak kararlara duyulan güven zamanla azalabilir.",
+      "yanlislar": [
+        [
+          "Toplantılar daha kısa sürer, herkesin ihtiyacı yeterince öğrenilmiş olur.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Yeni öneriler daha kolay bulunur, farklı ihtiyaçları dinlemek gerekmez.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Az oy alanların da düşüncelerini açıklama hakkı vardır.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Kimlerin ihtiyacı duyuluyor, kimler dışarıda kalıyor?",
+      "simge": "💡"
+    },
+    {
+      "id": "kisit",
+      "kad": 3,
+      "soru": "On kişilik atölyeye yirmi kişi başvurdu. Eşitlik hakkını koruyan katılım planı hangisidir?",
+      "dogru": "Aynı kurallarla iki oturum açıp herkese bir katılma sırası vermek.",
+      "yanlislar": [
+        [
+          "İlk on kişiye bütün oturumları ayırıp kalanları sonraki aya bırakmak.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Atölyeyi tanıyanlara her oturumda yer verip yeni gelenleri bekletmek.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Yer sınırlıysa oturumları paylaşmak herkese katılma fırsatı verir.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Kimlerin ihtiyacı duyuluyor, kimler dışarıda kalıyor?",
+      "simge": "🛠️"
+    },
+    {
+      "id": "bilgi",
+      "kad": 3,
+      "soru": "Ortak alandaki tamirat yalnız bir gruba bildiriliyor. Diğerleri hazırlıksız geliyor. Sorunu hangi plan azaltır?",
+      "dogru": "Tamirat duyurusunu herkesin okuyabileceği yere asıp aynı bilgiyi paylaşmak.",
+      "yanlislar": [
+        [
+          "Tamirat haberini yalnız alanı sık kullanan kişilere ayrıca bildirmek.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Tamirat haberini sadece o gün alana gelen kişilere sırayla anlatmak.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Aynı bilgiye ulaşmak insanların birbirini düşünerek plan yapmasını sağlar.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Kimlerin ihtiyacı duyuluyor, kimler dışarıda kalıyor?",
+      "simge": "🔧"
+    },
+    {
+      "id": "gizli-oy",
+      "kad": 4,
+      "soru": "Bir ortak kararda herkes baskı olmadan gizli oy kullanıyor. Oy hakkını böyle korumanın yararı nedir?",
+      "dogru": "Kişiler düşüncelerini rahatça belirtir, karar özgürce yapılan seçimleri yansıtır.",
+      "yanlislar": [
+        [
+          "Kişiler yöneticinin isteğini seçer, karar yalnız onun düşüncesini yansıtır.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Kişiler arkadaşlarının seçimini öğrenir, karar birbirine uyma isteğini yansıtır.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Gizli oy, başkalarının baskısı olmadan tercih belirtmeyi kolaylaştırır.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Kişinin kendi tercihini rahatça yapabilmesi için gerekenleri düşün.",
+      "simge": "📮"
+    },
+    {
+      "id": "duzenleme",
+      "kad": 4,
+      "soru": "Ortak alana farklı ihtiyaçlar için rampalı giriş ekleniyor. Bu düzenleme birlikte yaşamı nasıl etkiler?",
+      "dogru": "Daha çok kişi alanı kullanır, birlikte etkinlik yapma fırsatı artar.",
+      "yanlislar": [
+        [
+          "Girişin görünüşü değişir, alanı kullanabilen kişilerin sayısı aynı kalır.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Etkinlikler daha kısa sürer, alana ulaşma güçlüğü eskisi gibi sürer.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Rampalı giriş, basamakları kullanmakta zorlananların da katılmasını sağlar.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Farklı ihtiyaçları aynı planda düşünmenin etkisini incele.",
+      "simge": "🛤️"
+    },
+    {
+      "id": "uzlasi",
+      "kad": 4,
+      "soru": "Çalışma saatleri için farklı ihtiyaçlar dinlenip dönüşümlü bir plan yapılıyor. Bu plan neden işe yarar?",
+      "dogru": "İhtiyaçlar düşünülür, anlaşmazlıkları konuşup adil çözüm bulmak kolaylaşır.",
+      "yanlislar": [
+        [
+          "Sadece ilk grubun işi kolaylaşır, diğerlerinin zamanı önemini kaybeder.",
+          "etkiyi-yanlis-yorumlama"
+        ],
+        [
+          "Yalnız toplantı süresi kısalır, ihtiyaçları yeniden konuşmak gereksiz olur.",
+          "hakkı-sinirsiz-yorumlama"
+        ]
+      ],
+      "why": "Birbirini dinlemek ve zamanı paylaşmak birlikte yaşamı kolaylaştırır.",
+      "kaz": "Y.4.2.7",
+      "tur": "secim",
+      "ipucu": "Farklı ihtiyaçları aynı planda düşünmenin etkisini incele.",
+      "simge": "🤝"
+    }
+  ],
+  "yansitmalar": [
+    "Ortak bahçeye dinlenme köşesi mi, üretim masası mı eklenmeli? Tek bir doğru yok. İki ihtiyacı birlikte gözeten bir öneri düşün.",
+    "Toplantı saati için farklı öneriler var. Herkes için uygun zamanı ararken hangi bilgileri öğrenmek isterdin?",
+    "Ortak alanın duvarı nasıl renklendirilmeli? Farklı beğenileri dinleyince önerin nasıl değişebilir?",
+    "Bugün bir hakkın gözetilmesinin iş birliğini kolaylaştırdığı bir durum tasarla. Kimin hangi ihtiyacı gözetildi?"
+  ]
+};
+const HAVA = {"gunes":"<svg viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><path d=\"M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8\"/></svg>","bulut":"<svg viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 18h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.3A3.4 3.4 0 0 0 7 18z\"/></svg>","yagmur":"<svg viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 14h10.5a3.8 3.8 0 0 0 .4-7.6 5.3 5.3 0 0 0-10.2 1.2A3.2 3.2 0 0 0 7 14z\"/><path d=\"M8 17l-1 3M12 17l-1 3M16 17l-1 3\"/></svg>","kar":"<svg viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 13h10.5a3.8 3.8 0 0 0 .4-7.6 5.3 5.3 0 0 0-10.2 1.2A3.2 3.2 0 0 0 7 13z\"/><circle cx=\"7.5\" cy=\"17\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"19.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.5\" cy=\"17\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"9.8\" cy=\"21.6\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.2\" cy=\"21.6\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/></svg>","ruzgar":"<svg viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 9h11a3 3 0 1 0-3-3\"/><path d=\"M3 14h15a3 3 0 1 1-3 3\"/><path d=\"M3 19h7\"/></svg>"};
+const RaporMotoru = (() => {
+  const SURUM = 3;
+  const ESIK = { ustalik: 0.85, gelisiyor: 0.6, ipucuUst: 0.25, minMadde: 3 };
+  let meta = null, kayit = [], t0 = Date.now(), denemeKimligi = '', bitisGonderildi = false;
+  /* Alıştırma turu (2026-12-04, öğrenci şikâyeti "tekrar yapamıyoruz"): adres #alistirma ise portala HİÇBİR mesaj
+   * gitmez, kayıtlı cevap gelmez → kilit yok, sonuç değişmez. Karnedeki düğme bu turu başlatır. */
+  const ALISTIRMA = /(^|[#&])alistirma(&|$)/.test(location.hash);
+  const CERCEVE = window.parent !== window;
+
+  function yeniKimlik() {
+    let r = '';
+    try { const a = new Uint8Array(12); crypto.getRandomValues(a); a.forEach(b => { r += b.toString(16).padStart(2, '0'); }); }
+    catch (e) { r = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+    return 'rm_' + r;
+  }
+  function portalaGonder(mesaj) {
+    if (ALISTIRMA) return;
+    try { if (window.parent && window.parent !== window) window.parent.postMessage(mesaj, '*'); } catch (e) { /* portal yok */ }
+  }
+  /* Cevaptan sonra açılan açıklama "Devam" düğmesini ekranın altına iterse düğmeyi görünür alana getir. */
+  function devamGoster() {
+    const re = /devam|sonraki|sıradaki|ileri|next/;
+    const bak = () => {
+      const b = Array.prototype.find.call(document.querySelectorAll('button,a,[role="button"]'), x => {
+        if (x.disabled || x.hidden || x.getAttribute('aria-disabled') === 'true') return false;
+        const r = x.getBoundingClientRect(), s = getComputedStyle(x);
+        return r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && re.test((x.textContent || '').toLocaleLowerCase('tr'));
+      });
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 8 || r.top < 0) b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+    setTimeout(bak, 350); setTimeout(bak, 1300);
+  }
+  function alistirmaBaslat() { location.hash = 'alistirma'; location.reload(); }
+  if (ALISTIRMA && CERCEVE) {
+    const rozet = () => {
+      if (document.getElementById('rm-alistirma')) return;
+      const d = document.createElement('div'); d.id = 'rm-alistirma'; d.setAttribute('role', 'status');
+      d.textContent = '🔁 Alıştırma turu: cevapların kaydedilmez, öğretmenine giden puanın değişmez.';
+      d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2000;background:#fff4d6;color:#4a3300;border:2px solid #c98a00;border-radius:10px;padding:4px 10px;font:700 13px Arial;max-width:calc(100% - 16px);pointer-events:none';
+      document.body.appendChild(d);
+    };
+    if (document.body) rozet(); else document.addEventListener('DOMContentLoaded', rozet);
+  }
+
+
+  /* --- Cevap defteri (v3, öğretmenin kararı 2026-11-27) ---
+   * Her ilk kez çözülen madde portala tek tek gider (4d:answer); portal Google tablosuna yazar, İLK kayıt kilitlidir.
+   * Etkinlik açılınca (init) portal kayıtlı cevapları geri verir (4d:saved-answers) → RaporMotoru.kayitli(id).
+   * Etkinlik isterse RaporMotoru.onKayitli(fn) ile kayıtlı maddeleri atlar/kilitler. Onay (4d:answer-ack) gelene
+   * kadar cevap 5 saniyede bir yeniden gönderilir; portal yoksa hiçbir şey gitmez. */
+  let kayitliCevaplar = {}, kayitliDinleyiciler = [], bekleyenCevaplar = {}, cevapZamanlayici = null;
+  function hazirGonder() { if (meta) portalaGonder({ type: '4d:ready', schemaVersion: 1, activityId: meta.oyunId }); }
+  function bekleyenleriGonder() {
+    const k = Object.keys(bekleyenCevaplar);
+    k.forEach(q => portalaGonder(bekleyenCevaplar[q]));
+    if (!k.length && cevapZamanlayici) { clearInterval(cevapZamanlayici); cevapZamanlayici = null; }
+  }
+  function cevapGonder(x) {
+    if (ALISTIRMA || !meta || x.r || !x.m || kayitliCevaplar[x.m] || bekleyenCevaplar[x.m]) return;
+    bekleyenCevaplar[x.m] = { type: '4d:answer', schemaVersion: 1, activityId: meta.oyunId, questionId: x.m,
+      correct: !x.c, firstTry: !!x.i && !x.c, answer: x.answer };
+    portalaGonder(bekleyenCevaplar[x.m]);
+    if (!cevapZamanlayici && window.parent !== window) cevapZamanlayici = setInterval(bekleyenleriGonder, 5000);
+  }
+  try {
+    window.addEventListener('message', ev => {
+      const d = ev.data;
+      if (ev.source !== window.parent || !d || typeof d !== 'object' || !meta || d.activityId !== meta.oyunId) return;
+      if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+        d.answers.forEach(a => { if (a && typeof a.questionId === 'string') kayitliCevaplar[a.questionId] = { correct: !!a.correct, firstTry: !!a.firstTry, answer: String(a.answer || '') }; });
+        Object.keys(kayitliCevaplar).forEach(q => { delete bekleyenCevaplar[q]; });
+        kayitliDinleyiciler.forEach(fn => { try { fn(Object.assign({}, kayitliCevaplar)); } catch (e) { /* etkinlik hatası */ } });
+      } else if (d.type === '4d:answer-ack' && typeof d.questionId === 'string') {
+        delete bekleyenCevaplar[d.questionId];
+        if (d.saved && typeof d.saved === 'object') kayitliCevaplar[d.questionId] = { correct: !!d.saved.correct, firstTry: !!d.saved.firstTry, answer: String(d.saved.answer || '') };
+      }
+    });
+  } catch (e) { /* tarayıcı mesaj dinleyemiyor */ }
+  /** Daha önce kaydedilmiş madde: {correct, firstTry, answer} ya da null. */
+  function kayitli(madde) { return kayitliCevaplar[String(madde)] || null; }
+  /** Portal kayıtlı cevapları verdiğinde çağrılır: fn({maddeId: {correct, firstTry, answer}}). */
+  function onKayitli(fn) { if (typeof fn === 'function') kayitliDinleyiciler.push(fn); }
+
+  /** m = {oyunId, oyunAdi, kazanimlar:[{kod, ad}]}  (kod = MEB kazanım kodu, ör. "M.4.1.2.3") */
+  function init(m) {
+    meta = { oyunId: String(m.oyunId), oyunAdi: String(m.oyunAdi), kazanimlar: m.kazanimlar.map(k => ({ kod: String(k.kod), ad: String(k.ad) })) };
+    kayit = []; t0 = Date.now(); denemeKimligi = yeniKimlik(); bitisGonderildi = false;
+    bekleyenCevaplar = {}; hazirGonder();
+  }
+
+  /** r = {kazanim:kod, madde:id, yanilgi:'etiket'|'', ilkDenemeDogru:bool, deneme:n, ipucu:0-3,
+   *       cozumGoruldu:bool, sureMs:n, tekrar:bool}   tekrar=true → seviye hesabına katılmaz */
+  function kaydet(r) {
+    const i = meta ? meta.kazanimlar.findIndex(k => k.kod === r.kazanim) : -1;
+    if (i < 0) { console.warn('RaporMotoru: bilinmeyen kazanım', r.kazanim); return false; }
+    const x = {
+      answer: String(r.answer || '').slice(0,80), k: i, m: String(r.madde || '').slice(0, 40), y: String(r.yanilgi || '').slice(0, 40),
+      i: r.ilkDenemeDogru ? 1 : 0, d: Math.max(1, r.deneme | 0), h: Math.max(0, Math.min(3, r.ipucu | 0)),
+      c: r.cozumGoruldu ? 1 : 0, s: Math.max(0, Math.round((r.sureMs || 0) / 1000)), r: r.tekrar ? 1 : 0
+    };
+    kayit.push(x);
+    portalaGonder({ type: '4d:item-result', schemaVersion: 1, activityId: meta.oyunId, attemptId: denemeKimligi,
+      kazanim: meta.kazanimlar[i].kod, madde: x.m, yanilgi: x.y, ilkDogru: x.i, deneme: x.d, ipucu: x.h,
+      cozum: x.c, sureSn: x.s, tekrar: x.r });
+    cevapGonder(x);
+    devamGoster();
+    return true;
+  }
+
+  function seviye(a) {            // a: ilk kez sorulan madde kayıtları
+    const n = a.length;
+    if (n < ESIK.minMadde) return 'veri-az';
+    const p = a.filter(x => x.i).length / n, h = a.filter(x => x.h > 0).length / n;
+    if (p >= ESIK.ustalik && h <= ESIK.ipucuUst) return 'ustalasti';
+    if (p >= ESIK.gelisiyor) return 'gelisiyor';
+    return 'destek';
+  }
+
+  /** Önceki açılışlarda kaydedilmiş, bu açılışta yeniden çözülmeyen maddeler: karnede ve bitişte sayılır (2026-12-02). */
+  function oncekiKayitlar() {
+    if (!meta) return [];
+    const bu = new Set(kayit.map(x => x.m)), harita = {};
+    try {
+      const ms = (typeof OYUN !== 'undefined' && OYUN && Array.isArray(OYUN.maddeler)) ? OYUN.maddeler : [];
+      ms.forEach(m => { if (m && m.id != null) harita[String(m.id)] = String(m.kaz || m.kazanim || ''); });
+    } catch (e) { /* OYUN yok */ }
+    return Object.keys(kayitliCevaplar).filter(q => !bu.has(q)).map(q => {
+      const a = kayitliCevaplar[q];
+      let k = meta.kazanimlar.findIndex(z => z.kod === harita[q]);
+      if (k < 0 && meta.kazanimlar.length === 1) k = 0;
+      return { k, m: q, y: '', i: a.firstTry ? 1 : 0, d: a.firstTry ? 1 : 2, h: 0, c: a.correct ? 0 : 1, s: 0, r: 0, once: 1 };
+    });
+  }
+
+  function kesinKayit(x) {
+ const a=kayitliCevaplar[x.m];
+ return a ? {...x,i:a.firstTry?1:0,c:a.correct?0:1,answer:a.answer} : x;
+}
+function ozet() {
+    const tum = kayit.map(kesinKayit).concat(oncekiKayitlar());
+    return meta.kazanimlar.map((k, idx) => {
+      const hepsi = tum.filter(x => x.k === idx), a = hepsi.filter(x => !x.r);
+      const yan = {};
+      hepsi.forEach(x => { if (x.y) yan[x.y] = (yan[x.y] || 0) + 1; });
+      return {
+        kod: k.kod, ad: k.ad, n: a.length, dogru: a.filter(x => x.i).length,
+        p: a.length ? a.filter(x => x.i).length / a.length : null,
+        ipucuOran: a.length ? a.filter(x => x.h > 0).length / a.length : 0,
+        seviye: seviye(a), yanilgilar: yan
+      };
+    });
+  }
+
+  /** Oyun sonu: portaldaki mevcut sonuç kaydı için tek mesaj (çift gönderim yok). */
+  function bitir() {
+    if (!meta || bitisGonderildi) return;
+    const a = kayit.filter(x => !x.r).map(kesinKayit).concat(oncekiKayitlar());
+    // Boş bitiriş de sonuç üretir.
+    bitisGonderildi = true;
+    const toplam = OYUN.soruSayisi, ilk = a.filter(x => x.i).length, cozulen = a.filter(x => !x.c).length;
+    portalaGonder({ type: '4d:activity-finished', schemaVersion: 1, activityId: meta.oyunId, attemptId: denemeKimligi,
+      correct: cozulen, wrong: toplam - cozulen, total: toplam,
+      wrongAttempts: a.reduce((t, x) => t + (x.d - 1), 0), firstTry: Math.min(ilk, cozulen),
+      durationSeconds: Math.min(86400, Math.round((Date.now() - t0) / 1000)) });
+  }
+
+  const ETIKET = {
+    ustalasti: ['Harika! Bu konuyu iyi biliyorsun.', '#1b7f4b'],
+    gelisiyor: ['Gelişiyorsun. Biraz daha tekrar iyi gelir.', '#b26a00'],
+    destek: ['Bu konuyu birlikte tekrar edelim.', '#b3261e'],
+    'veri-az': ['Bu konuda daha fazla soru çözmen gerek.', '#5b6470']
+  };
+
+  /** Öğrenciye olumlu dilli "Kazanım Karnem" ekranı; sonucu portala da gönderir. */
+  function ekranCiz(el) {
+    bitir();
+    if (!document.getElementById('rm-css')) {
+      const st = document.createElement('style'); st.id = 'rm-css';
+      st.textContent = '.rm{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:inherit}' +
+        '.rm h2{margin:0 0 4px;font-size:1.5rem}.rm p{margin:4px 0 12px;opacity:.85}' +
+        '.rm-k{border:1px solid #c9d1dc;border-radius:14px;padding:12px 14px;margin:10px 0}' +
+        '.rm-k b{display:block;font-size:1.05rem}.rm-bar{height:14px;background:#e8ebf0;border-radius:8px;overflow:hidden;margin:8px 0}' +
+        '.rm-tekrar{padding:10px 16px;font:700 16px system-ui,Arial;border-radius:12px;border:2px solid #c98a00;background:#fff4d6;color:#4a3300;cursor:pointer}' +
+        '.rm-bar i{display:block;height:100%;border-radius:8px}.rm-m{font-size:.95rem;font-weight:700}.rm-d{font-size:.9rem;opacity:.8}';
+      document.head.appendChild(st);
+    }
+    const o = ozet();
+    const guclu = o.filter(x => x.seviye === 'ustalasti').length, tekrar = o.filter(x => x.seviye === 'destek' || x.seviye === 'gelisiyor').length;
+    let h = '<div class="rm"><h2>Kazanım Karnem</h2><p>' + esc(meta.oyunAdi) + '</p><p>' + guclu + ' konuda güçlüsün' +
+      (tekrar ? ', ' + tekrar + ' konuyu tekrar edeceksin.' : '.') + '</p>';
+    o.forEach(x => {
+      const e = ETIKET[x.seviye], yuzde = x.p === null ? 0 : Math.round(x.p * 100);
+      h += '<div class="rm-k"><b>' + esc(x.ad) + '</b><div class="rm-bar" role="img" aria-label="ilk denemede doğru: %' + yuzde + '"><i style="width:' + yuzde + '%;background:' + e[1] + '"></i></div>' +
+        '<span class="rm-m" style="color:' + e[1] + '">' + e[0] + '</span> <span class="rm-d">(' + x.dogru + '/' + x.n + ' ilk denemede doğru)</span></div>';
+    });
+    const once = oncekiKayitlar();
+    if (once.length) h += '<p class="rm-d">Bu karnede daha önce cevaplayıp kilitlenen ' + once.length + ' soru da sayıldı (' +
+      once.filter(x => x.i).length + ' tanesi ilk denemede doğru).</p>';
+    if (ALISTIRMA && CERCEVE) h += '<p class="rm-d">Bu bir alıştırma turuydu; öğretmenine giden ilk sonucun değişmedi.</p>';
+    else h += '<p class="rm-d">' + (CERCEVE ? 'Sonucun öğretmenine gönderildi.' : 'Sonucunun öğretmenine gitmesi için etkinliği öğrenci portalından aç.') + '</p>';
+    if (CERCEVE) h += '<p><button type="button" class="rm-tekrar">🔁 Alıştırma olarak tekrar çöz</button></p><p class="rm-d">Alıştırmada bütün sorular baştan gelir; cevapların kaydedilmez.</p>';
+    el.innerHTML = h + '</div>';
+    const tb = el.querySelector('.rm-tekrar'); if (tb) tb.onclick = alistirmaBaslat;
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+
+  return { init, kaydet, ozet, bitir, ekranCiz, seviye, kayitli, onKayitli, alistirmaBaslat, ALISTIRMA, ESIK, SURUM };
+})();
+
+
+// Etkinlik arayüzü. Veri OYUN'da; tek geçici durum state'te.
+const app=document.getElementById('app');
+const practice=/(^|[#&])alistirma(&|$)/.test(location.hash);
+const framed=parent!==window&&!practice;
+const state={idx:0,started:false,finished:false,ready:!framed,rows:new Map(),attempt:0,hints:0,locked:false,count:0,sound:true,t0:0,firstError:'',selected:'',reflections:new Set()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const current=()=>OYUN.maddeler[state.idx];
+function sound(ok){if(!state.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:294;g.gain.setValueAtTime(.05,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.start();o.stop(c.currentTime+.2);o.onended=()=>c.close()}catch{}}
+function character(){const color=OYUN.renk;let body;
+ if(OYUN.id.startsWith('sos'))body='<path d="M17 70C-5 51 15 27 34 37C40 7 83 15 83 42C110 42 107 80 82 80H26Z" fill="#fff" stroke="'+color+'" stroke-width="4"/>';
+ else if(OYUN.id.startsWith('mat'))body='<rect x="14" y="23" width="74" height="62" rx="12" fill="#e3c696" stroke="'+color+'" stroke-width="4"/><path d="M50 23V85M34 13H66M50 13V23" stroke="'+color+'" stroke-width="4"/>';
+ else if(OYUN.id.startsWith('insan'))body='<path d="M50 90V34M50 55Q5 65 15 20Q48 15 50 55M50 42Q87 48 91 9Q58 7 50 42" fill="#a9d9a0" stroke="'+color+'" stroke-width="4"/>';
+ else body='<circle cx="50" cy="50" r="40" fill="#ffdf82" stroke="'+color+'" stroke-width="6"/><path d="M17 78L32 70M83 78L68 70" stroke="'+color+'" stroke-width="6"/>';
+ return '<svg viewBox="0 0 105 100" role="img" aria-label="Rehber karakter">'+body+'<circle cx="38" cy="48" r="4"/><circle cx="65" cy="48" r="4"/><path d="M37 62Q51 77 66 62" fill="none" stroke="#182d46" stroke-width="3"/></svg>';
+}
+function guide(text){return '<div class="rehber">'+character()+'<p id="balon" role="status">'+esc(text)+'</p></div>';}
+function progress(){return '<h1>'+esc(OYUN.ad)+'</h1><p>'+state.rows.size+' / '+OYUN.soruSayisi+' görev tamamlandı · '+(OYUN.id.startsWith('insan')?'Düşünme yolculuğu':'Keşif yolu')+'</p><progress max="'+OYUN.soruSayisi+'" value="'+state.rows.size+'"></progress>';}
+function book(){document.getElementById('defter').innerHTML='<details><summary>Cevap defterim · '+state.rows.size+' kilitli kayıt</summary>'+OYUN.maddeler.filter(q=>state.rows.has(q.id)).map(q=>{const a=state.rows.get(q.id);return '<div class="locked" data-cd-locked data-question-id="'+q.id+'"><b>🔒 Tamamlandı · '+(a.correct?'✓':'↻')+'</b><p>'+esc(q.soru)+'</p><p>Cevabın: '+esc(a.answer||'Önceki kayıt')+'</p></div>'}).join('')+'</details>';}
+function persist(){if(framed||practice)return;try{localStorage.setItem(OYUN.id+':v1',JSON.stringify([...state.rows]))}catch{}}
+function nav(){return '<nav class="nav" aria-label="Görevler">'+OYUN.maddeler.map((q,i)=>'<button data-nav="'+i+'" class="'+(state.rows.has(q.id)?'done':'')+'" aria-label="Görev '+(i+1)+(state.rows.has(q.id)?', kilitli':'')+'">'+(i+1)+(state.rows.has(q.id)?'🔒':'')+'</button>').join('')+'</nav>';}
+function bindNav(){app.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{if(state.attempt&&!state.locked){document.getElementById('feedback').textContent='İkinci denemeni tamamla; sonra başka soruya geçebilirsin.';return}state.idx=+b.dataset.nav;render()});}
+function weather(q){const label=['Güneşli','Bulutlu','Yağmurlu','Karlı','Rüzgârlı'];const table=()=>'<table class="sheet"><caption>Hava gözlem tablosu</caption><thead><tr><th>Hava olayı</th><th>Gün sayısı</th></tr></thead><tbody>'+q.counts.map((n,i)=>'<tr><th>'+label[i]+'</th><td>'+n*q.unit+'</td></tr>').join('')+'</tbody></table>';
+ const chart='<div aria-label="Resimli hava grafiği"><h3>Gözlem grafiği</h3><p>Simge anahtarı: Her simge '+q.unit+' gün.</p>'+q.counts.map((n,i)=>'<div class="row"><b>'+label[i]+'</b>'+(q.tur==='tamamla'&&q.target===i?'<div class="drop" id="drop" tabindex="0" role="group" aria-label="Eksik grafik satırı"></div>':Array.from({length:n-(q.view==='hata'&&q.error===i?1:0)},()=>HAVA[q.hava[i]]).join('')+(n===0?'0 gün':''))+'</div>').join('')+'</div>';
+ return (['tablo-grafik','hata'].includes(q.view)?table():'')+chart+(q.view==='grafik-tablo'?'<p>Tabloda eksik: '+label[q.hesap.param]+' → ? gün</p>':'');
+}
+function vehicle(v){const labels={ambulans:'AMBULANS',itfaiye:'İTFAİYE',polis:'POLİS',kurtarma:'KURTARMA',otomobil:'OTOMOBİL'};return '<svg viewBox="0 0 420 140" role="img" aria-label="'+labels[v]+' çizimi"><rect x="70" y="38" width="240" height="70" rx="12" fill="'+(v==='itfaiye'?'#d84c3f':v==='polis'?'#b3d4f5':'#fff')+'" stroke="#234" stroke-width="4"/><path d="M310 60H350L380 108H310" fill="#d8edf5" stroke="#234" stroke-width="4"/><rect x="175" y="24" width="44" height="14" rx="4" fill="#446cce"/><circle cx="125" cy="111" r="20" fill="#293a4d"/><circle cx="325" cy="111" r="20" fill="#293a4d"/><text x="190" y="82" text-anchor="middle" font-family="system-ui" font-size="22">'+labels[v]+'</text></svg>';}
+function intersection(q){const letter=q.id==='kavsak-itfaiye'?'B':'A';return '<svg viewBox="0 0 420 250" role="img" aria-label="Kavşak: '+letter+' acil görev aracı, diğer araç bekleme çizgisinde"><rect width="420" height="250" fill="#d2e8ce"/><path d="M0 85H420V165H0M170 0H250V250H170Z" fill="#8c98a3"/><path d="M0 125H165M255 125H420M210 0V80M210 170V250" stroke="white" stroke-width="3" stroke-dasharray="12 8"/><rect x="72" y="92" width="75" height="27" rx="6" fill="#fff" stroke="#234"/><text x="108" y="113" font-size="20" text-anchor="middle">'+letter+'</text><rect x="218" y="188" width="27" height="48" rx="6" fill="#ffdf83" stroke="#234"/><text x="230" y="217" text-anchor="middle" font-size="19">'+(letter==='A'?'B':'A')+'</text><path d="M151 86V121M214 181H248" stroke="white" stroke-width="5"/></svg><p>'+letter+': acil görevde, siren + ışıklı uyarı. Diğer araç normal trafikte.</p>';}
+function vehicleScene(q){let svg=vehicle(q.vehicle);if(q.kad!==1)return svg;
+ // Tanıma görevinde taşıt adı cevap olarak resmin üzerinde yazmaz.
+ const details={ambulans:['Sağlık işaretli, uyarı lambalı araç','<path d="M105 76H145L157 54L173 94L188 68H230" stroke="#3569a9" stroke-width="5" fill="none"/>'],itfaiye:['Merdivenli, uyarı lambalı büyük araç','<path d="M94 52H290M94 65H290M104 52V65M130 52V65M156 52V65M182 52V65M208 52V65M234 52V65M260 52V65M286 52V65" stroke="#fff" stroke-width="4"/>'],polis:['Mavi beyaz desenli, uyarı lambalı devriye aracı','<path d="M94 75H278" stroke="#3569a9" stroke-width="14" stroke-dasharray="16 16"/><path d="M165 48H196V66Q180 81 165 66Z" fill="#3569a9"/>'],kurtarma:['Kanca ve kurtarma ekipmanı taşıyan uyarı lambalı araç','<path d="M110 58H240V82Q240 99 224 92M120 58L150 91" stroke="#9d4820" stroke-width="6" fill="none"/>']};const d=details[q.vehicle];return svg.replace(/aria-label="[^"]*"/,'aria-label="'+d[0]+'"').replace(/<text[\s\S]*?<\/text>/,d[1]);}
+function scene(q){if(q.counts)return weather(q);if(q.vehicle)return '<div class="scene">'+vehicleScene(q)+(q.kavsak?intersection(q):'')+'</div>';if(q.sema)return '<div class="scene"><span class="big">📦</span><div class="plan">'+q.sema.map(x=>'<span>'+esc(x)+'</span>').join(' → ')+'</div></div>';return '<div class="scene"><span class="big">'+q.simge+'</span><p>Haklar gözetilir → Katılım ve güven → Birlikte yaşam</p></div>';}
+function startScreen(){app.innerHTML=progress()+'<section class="kart"><div class="scene">'+character()+'<span class="big">'+OYUN.icon+'</span></div><h2>Bir keşif görevin var!</h2><p>'+esc(OYUN.tema)+'</p><p>İpucu alabilir, iki kez deneyebilir ve soruya sonra dönebilirsin. Cevabını tamamlayınca kayıt kilitlenir.</p>'+(!state.ready?'<p role="status">Kayıtlı cevapların bekleniyor.</p>':'')+'<button id="basla" '+(!state.ready?'disabled':'')+'>Keşfe başla →</button></section>';document.getElementById('basla').onclick=()=>{state.started=true;nextOpen(0)};book();}
+function nextOpen(from){for(let n=0;n<OYUN.maddeler.length;n++){const i=(from+n)%OYUN.maddeler.length;if(!state.rows.has(OYUN.maddeler[i].id)){state.idx=i;render();return}}finish();}
+function render(){if(state.finished)return;const q=current(),saved=state.rows.get(q.id);state.attempt=0;state.hints=0;state.locked=!!saved;state.count=0;state.selected='';state.firstError='';state.t0=Date.now();
+ let controls='';if(!saved){if(q.tur==='sayi')controls='<label for="cevap">Sonuç (yalnız sayı):</label><input id="cevap" inputmode="numeric" autocomplete="off" placeholder="Örnek: 12 480"><button id="kontrol">Kontrol et</button>';
+ else if(q.tur==='tamamla')controls='<p>Simgeyi satıra sürükle veya “Simge ekle”ye dokun. Klavyeyle düğmeleri kullan.</p><button class="token" id="token" draggable="true" aria-label="Simge ekle">'+HAVA[q.hava[q.target]]+' Simge ekle</button><button id="sil">Son simgeyi çıkar</button><button id="kontrol">Grafiği kontrol et</button>';
+ else{state.options=shuffle([{id:'dogru',text:q.dogru,tag:''},...q.yanlislar.map((x,i)=>({id:'y'+i,text:x[0],tag:x[1]}))]);controls='<div class="choices">'+state.options.map((o,i)=>'<button data-choice="'+o.id+'">'+(i+1)+'. '+esc(o.text)+'</button>').join('')+'</div>';}}
+ app.innerHTML=progress()+nav()+'<section class="kart"><p>Kademe '+q.kad+' · Görev '+(state.idx+1)+' / '+OYUN.soruSayisi+'</p>'+scene(q)+'<h2>'+esc(q.soru)+'</h2>'+(saved?'<p class="feedback">🔒 Kayıtlı cevap: '+esc(saved.answer||'Önceki kayıt')+'</p><p>'+esc(q.why)+'</p><button id="dev">Sonraki göreve geç →</button>':controls+'<div><button id="ip">💡 İpucu</button><button id="sonra">Sonra dön →</button></div><div id="feedback" role="status"></div><div id="next"></div>')+'</section>'+guide(saved?'Tamamlanan cevap değiştirilemez. Açıklamayı inceleyebilirsin.':'Önce veriyi incele, sonra karar ver.');
+ bindNav();book();if(saved){document.getElementById('dev').onclick=()=>nextOpen(state.idx+1);return;}
+ app.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>submit(b.dataset.choice));
+ const ctrl=document.getElementById('kontrol');if(ctrl)ctrl.onclick=()=>submit();
+ const input=document.getElementById('cevap');if(input)input.onkeydown=e=>{if(e.key==='Enter')submit()};
+ document.getElementById('ip').onclick=()=>{if(state.locked)return;state.hints=Math.min(3,state.hints+1);document.getElementById('balon').textContent=q.ipucu;};
+ document.getElementById('sonra').onclick=()=>{if(state.locked)return;if(state.attempt){document.getElementById('feedback').textContent='İkinci denemeni tamamla; sonra başka soruya geçebilirsin.';return}state.idx=(state.idx+1)%OYUN.soruSayisi;render()};
+ if(q.tur==='tamamla')bindDrag(q);
+}
+function countChange(delta){if(state.locked)return;state.count=Math.max(0,Math.min(16,state.count+delta));const q=current();document.getElementById('drop').innerHTML=Array.from({length:state.count},()=>HAVA[q.hava[q.target]]).join('')+'<span>'+state.count+' simge</span>';}
+function bindDrag(q){const token=document.getElementById('token'),drop=document.getElementById('drop');token.onclick=()=>countChange(1);document.getElementById('sil').onclick=()=>countChange(-1);token.ondragstart=e=>e.dataTransfer.setData('text/plain',q.id);drop.ondragover=e=>e.preventDefault();drop.ondrop=e=>{e.preventDefault();if(e.dataTransfer.getData('text/plain')===q.id)countChange(1)};
+ token.onpointerdown=e=>{if(e.pointerType==='mouse')return;token.setPointerCapture(e.pointerId)};token.onpointerup=e=>{if(e.pointerType==='mouse')return;const at=document.elementFromPoint(e.clientX,e.clientY);if(at&&drop.contains(at)){countChange(1);token.dataset.suppress='1';setTimeout(()=>delete token.dataset.suppress,500)}};token.onclick=()=>{if(!token.dataset.suppress)countChange(1)};
+ countChange(0);
+}
+function submit(choice){const q=current();if(!state.ready||state.locked||state.rows.has(q.id)||state.finished)return;
+ let answer,tag='';if(q.tur==='sayi'){answer=document.getElementById('cevap').value.replace(/\s/g,'');if(!/^\d+$/.test(answer)){document.getElementById('feedback').textContent='Sonucu rakamlarla yaz.';return}answer=String(Number(answer));tag='problem-plani-veya-islem';}
+ else if(q.tur==='tamamla'){answer=String(state.count);tag='olcek-ve-simge-sayisi';}
+ else{const option=state.options.find(o=>o.id===choice);if(!option)return;const button=app.querySelector('[data-choice="'+choice+'"]');if(button.disabled)return;answer=option.text;tag=option.tag;state.selected=choice;}
+ const ok=q.tur==='sayi'?answer===q.dogru.replace(/ /g,''):answer===q.dogru;state.attempt++;if(!ok){state.firstError ||=tag;sound(false);if(choice)app.querySelector('[data-choice="'+choice+'"]').disabled=true;if(state.attempt<2){document.getElementById('feedback').textContent='Henüz değil. '+q.ipucu+' Bir daha dene.';return}}
+ state.locked=true;const r={kazanim:q.kaz,madde:q.id,yanilgi:state.firstError,ilkDenemeDogru:ok&&state.attempt===1,deneme:state.attempt,ipucu:state.hints,cozumGoruldu:!ok,sureMs:Date.now()-state.t0,tekrar:false,answer};
+ state.rows.set(q.id,{correct:ok,firstTry:r.ilkDenemeDogru,answer,r});RaporMotoru.kaydet(r);persist();book();sound(ok);
+ app.querySelectorAll('.choices button,#kontrol,#ip,#sonra,#token,#sil,#cevap').forEach(b=>b.disabled=true);
+ document.getElementById('feedback').textContent=(ok?'✨ Buldun! ':'📘 Birlikte inceleyelim. ')+q.why;
+ document.getElementById('next').innerHTML='<p class="stars">'+(ok?'✦ ✧ ✦':'✧ Yeniden düşün, öğrenmeye devam et')+'</p><button id="dev">Devam →</button>';app.querySelector('.kart').classList.add('celebrate');document.getElementById('dev').onclick=()=>nextOpen(state.idx+1);
+}
+function reflections(){if(!OYUN.yansitmalar.length)return '';return '<h2>Düşünme bahçesi · Puanlanmaz</h2><p>Bu dört soruda tek bir doğru cevap yok. Yazdıkların kaydedilmez ve gönderilmez.</p>'+OYUN.yansitmalar.map((q,i)=>'<details><summary>'+esc(q)+'</summary><label for="reflection-'+i+'">Önerim ve gerekçem:</label><textarea id="reflection-'+i+'" placeholder="Kendi önerini düşün veya buraya yaz."></textarea></details>').join('');}
+function finish(){if(!state.ready||state.finished)return;state.finished=true;state.locked=true;app.innerHTML=progress()+'<section class="kart celebrate"><div class="badge">🏅</div><h2>Keşif rozeti senin!</h2>'+guide('Düşünmek, denemek ve açıklamak öğrenmenin parçalarıdır.')+'<div id="karne"></div><p>'+state.rows.size+' cevap tamamlandı, '+(OYUN.soruSayisi-state.rows.size)+' soru boş kaldı.</p>'+reflections()+'<h3>Bir şans daha · Kayıt değişmez</h3>'+OYUN.maddeler.filter(q=>{const a=state.rows.get(q.id);return a&&!a.firstTry}).map(q=>'<details><summary>'+esc(q.soru)+'</summary><p>Yeniden düşün, sonra çözümü aç.</p><details><summary>Çözümü incele</summary>'+esc(q.why)+'</details></details>').join('')+'<button id="incele">Görevleri incele</button><button id="alistirma">Alıştırma olarak tekrar çöz</button></section>';RaporMotoru.ekranCiz(document.getElementById('karne'));
+ if(OYUN.yansitmalar.length){const karne=document.getElementById('karne');const bildirim=[...karne.querySelectorAll('p')].find(p=>/Sonucun öğretmenine|Sonucunun öğretmenine|Bu bir alıştırma turuydu/.test(p.textContent));karne.innerHTML='<h2>Kazanım Karnem · Düşünme günlüğü</h2><p>Hangi karar katılımı, güveni veya iş birliğini etkiledi? Bir örneği gerekçesiyle anlat.</p>'+(bildirim?bildirim.outerHTML:'');}
+ document.getElementById('incele').onclick=()=>{state.idx=0;review()};document.getElementById('alistirma').onclick=()=>{location.hash='alistirma';location.reload()};book();
+}
+function review(){const q=current(),a=state.rows.get(q.id);app.innerHTML=progress()+'<section class="kart"><h2>'+esc(q.soru)+'</h2>'+scene(q)+'<p>'+esc(a?'🔒 '+a.answer:'Bu soru boş kaldı.')+'</p><details><summary>Açıklama</summary>'+esc(q.why)+'</details><button id="prev">Önceki</button><button id="nextReview">Sonraki</button><button id="backResult">Karneme dön</button></section>';document.getElementById('prev').onclick=()=>{state.idx=(state.idx+OYUN.soruSayisi-1)%OYUN.soruSayisi;review()};document.getElementById('nextReview').onclick=()=>{state.idx=(state.idx+1)%OYUN.soruSayisi;review()};document.getElementById('backResult').onclick=()=>{state.finished=false;finish()};}
+RaporMotoru.onKayitli(answers=>{state.ready=true;for(const q of OYUN.maddeler)if(answers[q.id])state.rows.set(q.id,answers[q.id]);if(state.finished){book();return}if(state.started)render();else startScreen();});
+window.addEventListener('message',ev=>{const d=ev.data;if(!framed||ev.source!==parent||d?.activityId!==OYUN.id||d.type!=='4d:answer-ack'||!OYUN.maddeler.some(q=>q.id===d.questionId)||typeof d.saved?.correct!=='boolean')return;const a=state.rows.get(d.questionId),b=d.saved;const changed=!a||a.correct!==b.correct||a.firstTry!==b.firstTry||a.answer!==b.answer;state.rows.set(d.questionId,{correct:b.correct,firstTry:!!b.firstTry,answer:String(b.answer||'')});if(changed&&state.started&&!state.finished&&current().id===d.questionId)render();else book();});
+RaporMotoru.init({oyunId:OYUN.id,oyunAdi:OYUN.ad,kazanimlar:OYUN.kazanimlar});
+if(!framed&&!practice)try{const rows=JSON.parse(localStorage.getItem(OYUN.id+':v1')||'[]');for(const [id,a] of rows){if(!OYUN.maddeler.some(q=>q.id===id)||!a.r)continue;state.rows.set(id,a);RaporMotoru.kaydet(a.r);}}catch{}
+document.getElementById('bitir').onclick=finish;
+document.getElementById('ses').onclick=()=>{state.sound=!state.sound;document.getElementById('ses').textContent=state.sound?'🔊 Ses açık':'🔇 Ses kapalı'};
+document.addEventListener('keydown',e=>{if(state.finished||!state.started||state.locked||/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName))return;if(/^[1-4]$/.test(e.key)){const o=state.options?.[Number(e.key)-1];if(o)submit(o.id)}});
+startScreen();
+
+</script></body></html>

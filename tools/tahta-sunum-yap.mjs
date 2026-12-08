@@ -38,7 +38,9 @@ const DERS = {
 const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', coktan: '🔘', tablo: '📋', yaz: '📝', islem: '➗', problem: '🧩', siniflandir: '🗂️', kelimeavi: '🔍', html: '🧭', labirent: '🌀', sifre: '🔐', resim: '🎨' };
 
 let SINIF = null;
-try { SINIF = JSON.parse(fs.readFileSync(path.join(KOK, 'Baski', 'tahta', 'sinif-listesi.json'), 'utf8')); } catch { /* düğme çıkmaz */ }
+if (!arg.includes('--sinif-listesiz')) {
+  try { SINIF = JSON.parse(fs.readFileSync(path.join(KOK, 'Baski', 'tahta', 'sinif-listesi.json'), 'utf8')); } catch { /* düğme çıkmaz */ }
+}
 
 // ---------- kâğıtla AYNI kalması gerekenler (etkinlik-sayfasi-yap.mjs'den kopya; orada değişirse burada da değişmeli) ----------
 function karistir(dizi, tohum) {
@@ -407,7 +409,8 @@ const KCSS = ${js(KAGIT_CSS + (k.css || ''))};
 // ---------- denetim (Edge) ----------
 const TAR = [process.env.SKETCHNOTE_TARAYICI, 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe', '/usr/bin/chromium', '/usr/bin/google-chrome']
   .find(p => p && fs.existsSync(p));
-const denetle = dosya => execFileSync(TAR, ['--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1920,1080', '--virtual-time-budget=8000', ...(process.platform === 'win32' ? [] : ['--no-sandbox']), '--dump-dom', pathToFileURL(dosya).href + '?denetim'],
+const profil = arg.find(a => a.startsWith('--tarayici-profili='));
+const denetle = dosya => execFileSync(TAR, ['--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1920,1080', '--virtual-time-budget=8000', ...(process.platform !== 'win32' || arg.includes('--no-sandbox') ? ['--no-sandbox'] : []), ...(profil ? ['--user-data-dir=' + path.resolve(profil.split('=').slice(1).join('='))] : []), '--dump-dom', pathToFileURL(dosya).href + '?denetim'],
   { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 });
 const ozellik = (dom, ad) => { const m = (dom.match(/<body[^>]*>/) || [''])[0].match(new RegExp(`data-${ad}="([^"]*)"`)); return m ? m[1] : null; };
 
@@ -419,7 +422,7 @@ for (const dosya of dosyalar) {
   const ad = path.basename(dosya, '.mjs');
   try {
     const k = (await import(pathToFileURL(dosya).href + '?t=' + Date.now())).default;
-    const klasor = path.join(HEDEF, (DERS[k.ders] || [k.ders])[0]);
+    const klasor = path.join(HEDEF, k.tahtaKlasor || (DERS[k.ders] || [k.ders])[0]);
     fs.mkdirSync(klasor, { recursive: true });
     const yol = path.join(klasor, `${dosyaAdi(k.tahtaAd || k.baslik)} (${k.tahtaTur || 'etkinlik'}).html`);
     if (yazilan.has(yol)) throw new Error(`aynı dosya adı: ${path.basename(yol)} (${yazilan.get(yol)} ile); konu dosyasına tahtaAd yazın`);

@@ -3,6 +3,31 @@
 // Kullanım: node tools/haftalik-hatirlatma.mjs [YYYY-AA-GG]   (tarih verilmezse bugün)
 // Önce: node tools/yillik-plan-oku.mjs   (YillikPlan/yillik-plan.json oluşur)
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+// Git yoksa veya bağlantı kurulamazsa haftalık rapor yine hazırlanır.
+function git(args) {
+  try {
+    return execFileSync('git', args, {
+      encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 15000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+    }).trim();
+  } catch {
+    return null;
+  }
+}
+
+const portalDali = 'hazirlik/kazanim-takibi-20261101';
+if (git(['show-ref', '--verify', '--quiet', `refs/heads/${portalDali}`]) !== null) {
+  const cevrimdisi = git(['fetch', 'origin', portalDali]) === null;
+  const sayim = git(['rev-list', '--count', `refs/heads/${portalDali}..refs/remotes/origin/${portalDali}`]);
+  if (sayim !== null && /^\d+$/.test(sayim) && Number(sayim) > 0) {
+    console.log(`⚠ Portal dalı kopyası GitHub'dan ${sayim} değişiklik geride — önce güncelle (git fetch + pull).${cevrimdisi ? ' (çevrimdışı, son indirilen kopyaya göre)' : ''}`);
+  }
+}
+if (git(['rev-parse', '--is-shallow-repository']) === 'true') {
+  console.log('⚠ Bu klasör sığ kopya (geçmişin bir kısmı yok).');
+}
 
 const PLAN = 'YillikPlan/yillik-plan.json';
 if (!existsSync(PLAN)) { console.error(`${PLAN} yok. Önce: node tools/yillik-plan-oku.mjs`); process.exit(1); }
