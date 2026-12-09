@@ -1,7 +1,7 @@
 // Düzeltme brifindeki anlam, seçenek dengesi ve bitiş bildirimi için regresyon.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=p=>fs.readFileSync(p,'utf8');
-const game=p=>JSON.parse(read(p).match(/const OYUN = ([\s\S]*?);\s*const HAVA/)[1]);
+const game=p=>JSON.parse(read(p).match(/const OYUN = ([\s\S]*?);\s*const (?:HAVA|RaporMotoru)/)[1]);
 const s=game('Sosyal/havagozlem.html'),m=game('Matematik/carpmaproblemleri.html'),h=game('Insanhaklari/birlikteyasam.html'),t=game('Trafik/gecisustunlugu.html');
 assert.deepEqual([s,m,h,t].map(o=>o.soruSayisi),[18,18,12,14]);
 assert.match(s.maddeler.find(q=>q.id==='toplam-kayit').soru,/gözlem simgesi/);
@@ -12,6 +12,15 @@ for(const q of s.maddeler.filter(q=>q.unit===1&&/^\d+$/.test(q.dogru))){
 }
 assert.match(m.maddeler.find(q=>q.id==='uc-islem').why,/1 250 × 8 − 1 680 \+ 430 = 8 750/);
 assert.equal(Number(m.maddeler.find(q=>q.id==='ters-kutu').dogru),1368-132*9);
+assert.equal(m.id,'mat-carpma-problemleri');assert.equal(m.tur,'etkinlik');
+assert.deepEqual(m.kazanimlar.map(k=>k.kod),['M.4.1.4.6']);
+const kargoCevaplari={koli:744,etiket:3072,kitap:2008,kalem:1540,fidan:4350,kart:5045,bilet:6700,tohum:5496,'ters-kutu':180,'ters-satilan':720,'iki-yuk':4024,'iki-gider':3250,'hata-toplama':3498,'hata-elde':2700,'hata-onlar':3600,'hata-isaret':5375,'uc-islem':8750,'iki-carpim':6060};
+assert.deepEqual(Object.fromEntries(m.maddeler.map(q=>[q.id,Number(q.dogru.replace(/ /g,''))])),kargoCevaplari);
+assert.deepEqual(m.bolumler.map(b=>b.ids.length),[4,6,4,4]);
+assert.equal(new Set(m.bolumler.flatMap(b=>b.ids)).size,18);
+assert(!/http|const HAVA|function weather|startsWith\('insan'\)|Değişim: 0|\+ 0 =/.test(read(m.file)));
+assert(Buffer.byteLength(read(m.file))<500000);
+assert.match(read('tools/hafta13-uret.mjs'),/games\.filter\(o=>o\.id!=='mat-carpma-problemleri'\)/);
 let rights=0;
 for(const q of h.maddeler){
  const options=[q.dogru,...q.yanlislar.map(x=>x[0])],lengths=options.map(x=>x.length);
@@ -42,5 +51,18 @@ for(const id of ['hata-yaya','kavsak-ic'])assert.equal(t.maddeler.find(q=>q.id==
   await f.locator('#incele').click();await f.locator('#backResult').click();
   assert(await f.getByText('Sonucun öğretmenine gönderildi.',{exact:true}).isVisible());
   console.log(`✓ ${rights} açık hak adı; KAR eşleşmesi; 62 soru; komşu satır seçenekleri; yansıtma sonrası görünür sonuç bildirimi.`);
+  // Kargo: erken bitişte de bildirim, adın yalnız ekranda kalması ve incelemeden dönüş.
+  await p.route('https://review.test/kargo',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:read(m.file)}));
+  await f.goto('https://review.test/kargo');await f.locator('#basla').click();await f.locator('#bitir').click();
+  assert(await f.getByText('Günün Kargo Ustası',{exact:true}).isVisible());
+  assert(await f.getByText('Sonucun öğretmenine gönderildi.',{exact:true}).isVisible());
+  const stored=await f.evaluate(()=>JSON.stringify({...localStorage}));
+  await f.locator('#student-name').fill('Deneme İsmi');assert.equal(await f.locator('#cert-name').textContent(),'Deneme İsmi');
+  assert.equal(await f.evaluate(()=>JSON.stringify({...localStorage})),stored);
+  await f.locator('#incele').click();await f.locator('#backResult').click();
+  assert(await f.getByText('Sonucun öğretmenine gönderildi.',{exact:true}).isVisible());
+  assert.equal(await f.locator('#student-name').inputValue(),'');
+  console.log('✓ Kargo: 18 sabit kimlik/cevap, dört bölüm, çevrimdışı dosya, sertifika ve sonuç bildirimi.');
+
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

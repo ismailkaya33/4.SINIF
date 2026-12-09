@@ -1,9 +1,10 @@
+const kargo=require('./kargo-test-yardimci.cjs');
 // Bu sınama yalnız teslimdeki dört HTML'i okur. Hesap/kayıt/arayüz, kişisel veri yok.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 let pw;try{pw=require('playwright')}catch{pw=require(process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')}
 const files=['Sosyal/havagozlem.html','Matematik/carpmaproblemleri.html','Insanhaklari/birlikteyasam.html','Trafik/gecisustunlugu.html'];
 const dest=path.resolve('tmp/hafta13');fs.mkdirSync(dest,{recursive:true});
-const contents=files.map(file=>{const html=fs.readFileSync(file,'utf8');const o=JSON.parse(html.match(/const OYUN = ([\s\S]*?);\s*const HAVA/)[1]);
+const contents=files.map(file=>{const html=fs.readFileSync(file,'utf8');const o=JSON.parse(html.match(/const OYUN = ([\s\S]*?);\s*const (?:HAVA|RaporMotoru)/)[1]);
  assert(Buffer.byteLength(html)<500000);assert.equal(o.soruSayisi,o.maddeler.length);assert.equal(new Set(o.maddeler.map(q=>q.id)).size,o.soruSayisi);assert(!/<(?:script|img|link)\b[^>]*(?:src|href)=["']https?:/i.test(html));
  for(const q of o.maddeler){assert(/^[a-z0-9-]{1,40}$/.test(q.id));assert(q.why&&q.ipucu);assert.equal(new Set([q.dogru,...q.yanlislar.map(x=>x[0])]).size,1+q.yanlislar.length);}
  return {file,html,o};});
@@ -36,7 +37,7 @@ try{for(const item of contents.filter(x=>!process.argv[2]||x.file===process.argv
   await page.evaluate(({id,q})=>document.querySelector('iframe').contentWindow.postMessage({type:'4d:saved-answers',activityId:id,answers:[{questionId:q,correct:true,firstTry:true,answer:'Gecikmiş kayıt'}]},'*'),{id:item.o.id,q:item.o.maddeler[0].id});
  }
  if(mode==='dogru')await shot('baslik');
- await frame.locator('#basla').click();
+ await frame.locator('#basla').click();if(item.o.id==='mat-carpma-problemleri')await kargo.goreveGir(frame);
  if(mode==='kayitli'||mode==='gec-kayit'){
   assert.equal(await frame.evaluate(()=>state.rows.size),1);await frame.locator('[data-nav="0"]').click();assert.equal(await frame.locator('#kontrol,.choices').count(),0);assert(await frame.locator('[data-cd-locked]').count());await frame.locator('#dev').click();
  }
@@ -44,8 +45,11 @@ try{for(const item of contents.filter(x=>!process.argv[2]||x.file===process.argv
  else{
   const max=['dogru','yanilgili','alistirma'].includes(mode)?item.o.soruSayisi:2;
   for(let n=0;n<max;n++){
+   if(item.o.id==='mat-carpma-problemleri')await kargo.goreveGir(frame);
    if(await frame.evaluate(()=>state.finished))break;
    if(mode==='dogru'&&n===0)await shot('soru');
+   if(item.o.id==='mat-carpma-problemleri'&&mode==='dogru'&&await frame.evaluate(()=>OYUN.bolumler[current().bolum].ids[0]===current().id))await shot('durak-'+await frame.evaluate(()=>current().bolum+1));
+   if(item.o.id==='mat-carpma-problemleri')await kargo.hazirla(frame);
    if(mode==='yanilgili'){
     await frame.locator('#ip').click();
     await frame.evaluate(()=>{const q=current();if(q.tur==='sayi'){document.getElementById('cevap').value='999999';submit();submit()}else if(q.tur==='tamamla'){state.count=16;submit();submit()}else{const opts=state.options.filter(x=>x.id!=='dogru');submit(opts[0].id);submit(opts[1].id)}});
@@ -61,11 +65,14 @@ try{for(const item of contents.filter(x=>!process.argv[2]||x.file===process.argv
    assert(await frame.locator('#dev').isVisible());
    if(n<max-1)await frame.locator('#dev').click();
   }
+  if(item.o.id==='mat-carpma-problemleri'&&max===18){await frame.locator('#dev').click();assert(await frame.locator('#bolum-devam').isVisible());await kargo.goreveGir(frame)}
   await frame.locator('#bitir').click();await frame.locator('#bitir').click();
  }
  if(mode==='dogru'||mode==='yanilgili')await shot(mode==='dogru'?'bitis':'telefon-bitis');
  assert.equal(await frame.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'taşma: '+item.file+'/'+mode);
  if(mode!=='depo-kapali'){
+ // postMessage eşzamansız: bitiş mesajı gelene kadar kısa bekle (alıştırmada mesaj yok, yalnız süre dolar).
+ await page.waitForFunction(()=>messages.some(m=>m.type==='4d:activity-finished'),null,{timeout:mode==='alistirma'?400:5000}).catch(()=>{});
  const messages=await page.evaluate(()=>messages),ends=messages.filter(m=>m.type==='4d:activity-finished'),answers=messages.filter(m=>m.type==='4d:answer');
  if(mode==='alistirma'){assert.equal(messages.length,0,'alıştırma mesaj üretmemeli');}
  else{
@@ -78,7 +85,7 @@ try{for(const item of contents.filter(x=>!process.argv[2]||x.file===process.argv
  if(mode==='kayitli'){
   assert(!unique.has(item.o.maddeler[0].id));assert.equal(unique.size,2);
   // İkinci açılışta üç kayıt geri gelir, tamamlanan sorular tekrar gönderilmez.
-  await frame.goto('https://lesson.test/activity');await frame.locator('#basla').click();assert.equal(await frame.evaluate(()=>state.rows.size),3);await frame.locator('[data-nav="0"]').click();assert.equal(await frame.locator('.choices,#kontrol').count(),0);
+  await frame.goto('https://lesson.test/activity');await frame.locator('#basla').click();if(item.o.id==='mat-carpma-problemleri')await kargo.goreveGir(frame);assert.equal(await frame.evaluate(()=>state.rows.size),3);await frame.locator('[data-nav="0"]').click();assert.equal(await frame.locator('.choices,#kontrol').count(),0);
  }
  }
  }

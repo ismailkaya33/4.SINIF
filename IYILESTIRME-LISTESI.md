@@ -182,6 +182,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Kararlar tamam: doğruluk yüzde + söz; öğretmen notu yok. Yapıma hazır.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T34. (2026-12-09) Yenilenen "Kargo Problem Atölyesi" (4.1a; Codex yazdı, denetçi + 4 test geçti): portaldan aç → Yükleme Rampası'nda bir görevi çöz (kamyon dolmalı) → Hatalı Fiş Avı'nda önce yanlış satıra dokun (ipucu çıkmalı) → kapat/aç → çözülen görev kilitli olmalı → "Bitir / karnemi gör"; Google tablosunda sonuç görünmeli. Öğrencilere "eskisinden eğlenceli mi?" diye sor.
 - [ ] T33. (2026-12-09, yayında) Portal maskotu: turuncu yavru kurt (ChatGPT, kâğıtlardaki kurdun renkli sürümü; `gorseller/maskot-kurt.png`). Giriş ekranında başlığın üstünde, girişten sonra "Hoş geldin" yanında (🎓 yerine) görünmeli; telefonda da. Portal sonuç testi 82/94 geçti.
 - [ ] T26. (2026-12-08 eklendi; R4b) Sosyal "İlgi, İhtiyaç ve Yeteneklerimiz" (9 görev) ve "Kendini Onun Yerine Koy" (13): ikişer cevap → kapat/aç → eski cevaplar kilitli ve korunmuş olmalı → yeni cevap → erken bitir; Google tablosuna sonuç yazılmalı. Düşünce soruları puan almamalı ve portala gitmemeli. Yerel/sahte portal testleri geçti (`docs/R4b-ICERIK-KONTROLU-2026-12-04.md`); canlı deneme öğretmende.
 - [ ] T22. (2026-12-08 onay kutusu eklendi; R4a, 4 Aralık yayında) Sosyal "Aile Tarihi" (16): iki cevap → kapat/aç → üçüncü cevap → erken bitir; Google tablosunda cevaplar ve 3/16 yarım sonuç görünmeli. Not: T15–T21 bu dosyanın en üstündeki 3 Aralık ekinde duruyor.
