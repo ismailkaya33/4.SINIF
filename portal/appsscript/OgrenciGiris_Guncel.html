@@ -55,6 +55,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .kutu{position:relative;width:100%;max-width:1200px;min-height:85vh;margin:16px auto 28px;padding:clamp(18px,2.6vw,36px);background:var(--yuzey);border:1px solid var(--cizgi);border-radius:26px;box-shadow:var(--golge)}
 .kutu>h1{margin:0;font-size:clamp(28px,3.2vw,40px);font-weight:900;letter-spacing:-.5px}
 .kutu>h1::before{content:"📚";margin-right:12px;font-size:.85em}
+.maskotGiris{display:block;width:clamp(88px,9vw,116px);height:auto;margin:0 0 10px}body.studentView .maskotGiris{display:none}body.loginView .kutu>h1::before{content:none}
 .kutu>h2{margin:2px 0 22px;color:var(--mor);font-size:clamp(18px,1.8vw,22px);font-weight:800}
 .hint{color:var(--soluk);font-size:17px;font-weight:600}
 
@@ -78,7 +79,7 @@ body.loginView .kutu{min-height:min(640px,calc(100vh - 48px));display:flex;flex-
 .portalTopStrip{display:grid;gap:14px;margin:0 0 16px}
 .welcomeBar{order:-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--cizgi);border-radius:var(--r-orta);background:linear-gradient(105deg,#eaf3ff,#f3eeff)}
 .welcomeIdentity{display:flex;align-items:center;gap:12px;min-width:0}
-.welcomeAvatar{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;background:#d7e6fd;font-size:30px}
+.welcomeAvatar{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;background:#fde4d6;font-size:30px;overflow:hidden}.welcomeAvatar img{width:84%;height:84%;object-fit:contain}
 .welcomeIdentity>div{display:grid;min-width:0}
 .welcomeLabel{color:var(--soluk);font-size:15px}
 #welcomeName{font-size:clamp(20px,2.2vw,26px);font-weight:900;overflow-wrap:anywhere}
@@ -431,6 +432,7 @@ body.lessonView :is(#anaUst,#anaKose){display:none!important}
 @media(min-width:1200px){#dersIzgarasi{grid-template-columns:repeat(7,minmax(0,1fr))}#dersIzgarasi>.course>summary{justify-items:center;text-align:center}}
 @media(min-width:1500px){.anaKart h4{font-size:24px}.anaSatirAd{font-size:21px}#dersIzgarasi>.course>summary>strong{font-size:23px}}
 </style></head><body class="loginView"><main class="kutu">
+<img class="maskotGiris" src="https://ismailkaya33.github.io/4.SINIF/gorseller/maskot-kurt.png" alt="" width="116" height="116">
 <h1>4/D Öğrenci Portalı</h1><h2>Akıllı Sınıf</h2>
 <p id="sonuc" role="status" aria-live="polite"></p>
 <div id="girisAlani"><p id="kod-yardim">Öğretmeninin verdiği 6 karakterli sınıf kodunu yaz.</p><input id="kod" maxlength="6" autocomplete="off" autocapitalize="characters" inputmode="text" enterkeyhint="go" spellcheck="false" aria-label="Öğrenci kodu" aria-describedby="kod-yardim"><button id="giris" type="button">Giriş Yap</button><a class="teacherAccess" href="https://script.google.com/macros/s/AKfycbzYet4urwswVKhlxobxrH6R0IC_a1e8hUzpj42d_XwqZkA7N0Gwl4epC1P5XvZBt3DcyQ/exec" target="_blank" rel="noopener">🔒 Öğretmen Paneli</a><a class="teacherAccess privacyAccess" href="https://ismailkaya33.github.io/4.SINIF/gizlilik.html" target="_blank" rel="noopener">🛡️ Gizlilik ve KVKK (veliler için)</a></div>
@@ -438,7 +440,7 @@ body.lessonView :is(#anaUst,#anaKose){display:none!important}
 <div class="portalTopStrip">
 <section class="noticeTopCard" aria-labelledby="notice-heading"><h3 id="notice-heading">📌 Duyurular</h3><p class="hint" id="duyuruDurum">Duyurular girişten sonra yüklenir.</p><div id="duyuruListe"></div></section>
 <div id="anketAlani" hidden></div>
-<div class="welcomeBar"><div class="welcomeIdentity"><span class="welcomeAvatar" aria-hidden="true">🎓</span><div><span class="welcomeLabel">Hoş geldin,</span><strong id="welcomeName">Öğrenci</strong><small class="sessionActive">● Oturum açık</small></div></div><button id="cikis" type="button" hidden>Güvenli Çıkış Yap</button></div>
+<div class="welcomeBar"><div class="welcomeIdentity"><span class="welcomeAvatar" aria-hidden="true"><img src="https://ismailkaya33.github.io/4.SINIF/gorseller/maskot-kurt.png" alt="" width="48" height="48"></span><div><span class="welcomeLabel">Hoş geldin,</span><strong id="welcomeName">Öğrenci</strong><small class="sessionActive">● Oturum açık</small></div></div><button id="cikis" type="button" hidden>Güvenli Çıkış Yap</button></div>
 </div>
 <dialog id="newContentDialog" class="newContentDialog" aria-labelledby="newContentHeading">
  <div class="newContentDialogHead"><h3 id="newContentHeading">✨ Yeni İçerikler</h3><button id="newContentClose" class="newContentClose" type="button" aria-label="Kapat">×</button></div>
