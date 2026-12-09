@@ -1,0 +1,122 @@
+// sinavlar.js
+// ============================================================================
+// 4. Sınıf Online Deneme Sınavı Modülü - Sınav Veri ve Ayar Dosyası
+// ----------------------------------------------------------------------------
+// YENİ DENEME EKLEME:
+// 1. Soru görsellerini `denemeler/deneme-2/sorular/01.png` ... `80.png` (veya
+//    sayfa görsellerini `denemeler/deneme-2/01.png` ... `16.png`) olarak koyun.
+// 2. Aşağıdaki `SINAVLAR` nesnesine `"deneme-2": { ... }` bloğunu ekleyin.
+// 3. Bağlantı olarak `deneme.html?id=deneme-2` adresini paylaşın.
+//    (`?id=` verilmezse listedeki ilk sınav açılır.)
+// ============================================================================
+
+const GAS_WEB_APP_URL =
+  "https://script.google.com/macros/s/AKfycbzXyUUynqADi0RQjqvEq4lvUUnwQ6bJa1aPueWfsgQTMNiuEbrFnZw5phWg_Eztwjer/exec";
+
+const SINAVLAR = {
+  "deneme-1": {
+    baslik: "4. Sınıf Genel Deneme Sınavı - 1",
+    aciklama: "Türkçe, Matematik, Sosyal Bilgiler ve Fen Bilimleri (Toplam 80 Soru)",
+
+    // Randevu Giriş Penceresi (Türkiye Saati +03:00)
+    // randevuAktif: true  -> Öğrenciler yalnızca başlangıç-bitiş aralığında giriş yapabilir.
+    // randevuAktif: false -> Saat kilidi kapatılır, sınav her zaman girişe açık olur.
+    randevuAktif: true,
+    baslangicZamani: "2026-12-12T20:00:00+03:00",
+    bitisZamani: "2026-12-12T21:00:00+03:00",
+
+    // Öğrenci "Sınava Başla" dedikten sonraki toplam sınav süresi (dakika)
+    sinavSuresiDakika: 120,
+
+    // Öğretmen Kontrol ve Saat Ayar Kodu:
+    // Giriş kodu alanına bu kod yazıldığında randevu kilidi olmadan sınavı test edebilir
+    // ve sınav saatini düzenleyip güncel sinavlar.js dosyasını indirebilirsiniz.
+    // (Kapatmak için "" bırakabilirsiniz.)
+    ogretmenTestKodu: "OGRETMEN2026",
+
+    // Görsellerin bulunduğu ana klasör yolu
+    klasor: "denemeler/deneme-1",
+
+    // Giriş Kodu Ayarları:
+    // - kodZorunlu: false -> Kodu olan kodunu girer; olmayan kodsuz devam edebilir.
+    // - kodZorunlu: true  -> Yalnızca kodKurallari listesindeki geçerli kodlarla giriş yapılır.
+    // - kodKurallari içindeki değer (örn. "4/D") doluysa sınıf otomatik seçilir,
+    //   boşsa ("") öğrenci kendi sınıfını veya "Diğer Sınıf / Okul" seçeneğini girer.
+    kodZorunlu: false,
+    kodKurallari: {
+      "4D2026": "4/D", // Kendi sınıfınız için örnek kod
+      "DENEME1": ""    // Diğer sınıflara/okullara paylaşabileceğiniz ortak kod
+    },
+
+    // Öğrencilerin seçebileceği sınıf listesi
+    sinifSecenekleri: [
+      "4/A",
+      "4/B",
+      "4/C",
+      "4/D",
+      "4/E",
+      "4/F",
+      "Diğer Sınıf / Okul"
+    ],
+
+    // Ders tanımları, netleştirilmiş tek-soru görselleri ve 20'şer soruluk cevap anahtarları
+    dersler: [
+      {
+        id: "turkce",
+        ad: "Türkçe",
+        baslangicSoru: 1,
+        bitisSoru: 20,
+        sayfalar: ["01.png", "02.png", "03.png", "04.png"],
+        soruGorselleri: [
+          "sorular/01.png", "sorular/02.png", "sorular/03.png", "sorular/04.png", "sorular/05.png",
+          "sorular/06.png", "sorular/07.png", "sorular/08.png", "sorular/09.png", "sorular/10.png",
+          "sorular/11.png", "sorular/12.png", "sorular/13.png", "sorular/14.png", "sorular/15.png",
+          "sorular/16.png", "sorular/17.png", "sorular/18.png", "sorular/19.png", "sorular/20.png"
+        ],
+        cevaplar: "DCCBDCADCADBCBACCCAD"
+      },
+      {
+        id: "matematik",
+        ad: "Matematik",
+        baslangicSoru: 21,
+        bitisSoru: 40,
+        sayfalar: ["05.png", "06.png", "07.png", "08.png"],
+        soruGorselleri: [
+          "sorular/21.png", "sorular/22.png", "sorular/23.png", "sorular/24.png", "sorular/25.png",
+          "sorular/26.png", "sorular/27.png", "sorular/28.png", "sorular/29.png", "sorular/30.png",
+          "sorular/31.png", "sorular/32.png", "sorular/33.png", "sorular/34.png", "sorular/35.png",
+          "sorular/36.png", "sorular/37.png", "sorular/38.png", "sorular/39.png", "sorular/40.png"
+        ],
+        cevaplar: "DCBCDBACCADDBDACCDBD"
+      },
+      {
+        id: "sosyal",
+        ad: "Sosyal Bilgiler",
+        baslangicSoru: 41,
+        bitisSoru: 60,
+        sayfalar: ["09.png", "10.png", "11.png", "12.png"],
+        soruGorselleri: [
+          "sorular/41.png", "sorular/42.png", "sorular/43.png", "sorular/44.png", "sorular/45.png",
+          "sorular/46.png", "sorular/47.png", "sorular/48.png", "sorular/49.png", "sorular/50.png",
+          "sorular/51.png", "sorular/52.png", "sorular/53.png", "sorular/54.png", "sorular/55.png",
+          "sorular/56.png", "sorular/57.png", "sorular/58.png", "sorular/59.png", "sorular/60.png"
+        ],
+        cevaplar: "CDCDBBACBCDDBCBCDCBD"
+      },
+      {
+        id: "fen",
+        ad: "Fen Bilimleri",
+        baslangicSoru: 61,
+        bitisSoru: 80,
+        sayfalar: ["13.png", "14.png", "15.png", "16.png"],
+        soruGorselleri: [
+          "sorular/61.png", "sorular/62.png", "sorular/63.png", "sorular/64.png", "sorular/65.png",
+          "sorular/66.png", "sorular/67.png", "sorular/68.png", "sorular/69.png", "sorular/70.png",
+          "sorular/71.png", "sorular/72.png", "sorular/73.png", "sorular/74.png", "sorular/75.png",
+          "sorular/76.png", "sorular/77.png", "sorular/78.png", "sorular/79.png", "sorular/80.png"
+        ],
+        cevaplar: "DDCDAAADACAAABDBBCDD"
+      }
+    ]
+  }
+};

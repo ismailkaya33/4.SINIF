@@ -1,5 +1,7 @@
 # 4/D Sınıf Portalı — Claude için sistem özeti
 
+> Bu depo kendi kurallarıyla yürür; burada üretilen araç ve kodlar `B:\Claude Program` altına kurulmaz, depo içinde kalır (kişisel CLAUDE.md istisnası).
+
 Sahibi: İsmail Kaya (ismailkaya33), 4/D sınıf öğretmeni. **Kod bilmiyor:** sade Türkçe konuş, teknik terimi benzetmeyle
 açıkla, kullanıcıdan bir adım istenecekse tıklanacak yeri tek tek yaz. Müfredat: MEB 4. sınıf.
 
@@ -140,3 +142,6 @@ sütununu okumaz, TEST hesaplarını saymaz; .xlsx kodları içerdiği için rap
 55–69 +3, 45–54 +2, tamamladı +1; e-Okul aralıkları); geliştirmesi gerek 6 (−1, kötü davranış −2). İngilizce adlı
 beceriler İngilizce öğretmeninindir, dokunulmaz. Silinen/yeniden adlandırılan becerilerin geçmiş puanları raporda
 eski adıyla kalır.
+
+## İlgili proje
+SınıfAsistanı → `B:\Projeler\SinifAsistani` (ayrı depo, Electron masaüstü programı). Bu bölüm yalnız bilgi amaçlıdır; bu oturumda oraya dosya yazılmaz, oradan kod alınmaz.

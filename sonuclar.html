@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Öğretmen Sonuç Okuma Paneli | 4. Sınıf Online Deneme</title>
+  <script src="sinavlar.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .hidden { display: none !important; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+    .btn-success { background: var(--success); }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+
+    /* Login Card */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 28px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    .alert {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .alert-err { background: var(--danger-bg); color: var(--danger-text); border: 1px solid #fca5a5; }
+    .alert-info { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #bfdbfe; }
+
+    /* Dashboard Shell */
+    .topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.12rem; }
+    .topbar-sub { font-size: 0.82rem; color: #cbd5e1; margin-top: 2px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: 1.6rem; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .kpi-val.blue { color: var(--primary); }
+    .kpi-val.green { color: var(--success); }
+
+    .filter-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      flex: 1;
+    }
+    .filter-item { min-width: 160px; flex: 1; max-width: 240px; }
+    .filter-item label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .filter-item select, .filter-item input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .dedupe-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      padding-bottom: 6px;
+    }
+    .dedupe-row input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .view-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .view-tab {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .view-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid var(--border-soft); padding: 10px 10px; text-align: center; }
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #334155;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    td.left, th.left { text-align: left; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .rank-1 { background: #fef08a; color: #854d0e; }
+    .rank-2 { background: #e2e8f0; color: #1e293b; }
+    .rank-3 { background: #fed7aa; color: #9a3412; }
+
+    .class-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+    .net-strong { font-weight: 800; color: var(--primary-dark); font-size: 0.96rem; }
+
+    /* Question Analysis Grid */
+    .qa-section { margin-bottom: 22px; }
+    .qa-section h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border-soft);
+    }
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .qa-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: #f8fafc;
+      font-size: 0.82rem;
+    }
+    .qa-item.hard { background: var(--danger-bg); border-color: #fca5a5; }
+    .qa-item.mid { background: var(--warning-bg); border-color: #fcd34d; }
+    .qa-item.easy { background: var(--success-bg); border-color: #86efac; }
+    .qa-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      margin: 5px 0;
+    }
+    .qa-bar > span { display: block; height: 100%; background: var(--success); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+    .key-item {
+      padding: 6px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .key-ok { background: var(--success-bg); border-color: #86efac; color: var(--success-text); }
+    .key-bad { background: var(--danger-bg); border-color: #fca5a5; color: var(--danger-text); }
+    .key-empty { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .container { padding: 0; max-width: 100%; }
+      .panel-card, .kpi-card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. ÖĞRETMEN GİRİŞ EKRANI -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <span class="badge">Öğretmen Sonuç Okuma Paneli</span>
+      <h2 style="margin-top:0; margin-bottom:6px;">Deneme Sınavı Sonuçları</h2>
+      <p style="color:var(--muted); margin-top:0; font-size:0.92rem;">
+        Kendi sınıfınız (4/D) ve linkle katılan tüm 4. sınıf öğrencilerinin sonuçlarını tek ekranda görüntüleyin, sınıflara göre karşılaştırın ve Excel olarak indirin.
+      </p>
+
+      <div id="loginError" class="alert alert-err hidden"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="examSelect">Deneme Sınavı</label>
+          <select id="examSelect"></select>
+        </div>
+        <div class="field">
+          <label for="teacherCodeInput">Öğretmen Okuma Kodu</label>
+          <input id="teacherCodeInput" type="password" required placeholder="Örn: OGRETMEN2026" autocomplete="off" />
+        </div>
+        <button id="loginBtn" type="submit" class="btn" style="width:100%; padding:12px;">
+          Sonuçları Getir
+        </button>
+      </form>
+
+      <div style="margin-top:14px; text-align:center;">
+        <a href="deneme.html" style="font-size:0.86rem; color:var(--primary); font-weight:700; text-decoration:none;">← Sınav Giriş Ekranına Dön</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SONUÇ OKUMA VE ANALİZ PANELİ -->
+  <div id="dashboardScreen" class="hidden">
+    <div class="topbar no-print">
+      <div>
+        <h1 id="dashTitle">4. Sınıf Deneme Sonuçları</h1>
+        <div id="dashSubtitle" class="topbar-sub"></div>
+      </div>
+      <div class="topbar-actions">
+        <button id="refreshBtn" type="button" class="btn btn-sm">Yenile</button>
+        <button id="exportCsvBtn" type="button" class="btn btn-success btn-sm">Excel (CSV) İndir</button>
+        <button id="printBtn" type="button" class="btn btn-outline btn-sm">Yazdır / PDF</button>
+        <a href="deneme.html" class="btn btn-outline btn-sm">Sınav Ekranı</a>
+        <button id="logoutBtn" type="button" class="btn btn-outline btn-sm">Çıkış</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div id="dashError" class="alert alert-err hidden"></div>
+      <div id="dashNotice" class="alert alert-info hidden"></div>
+
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      <div class="filter-card no-print">
+        <div class="filter-group">
+          <div class="filter-item">
+            <label for="classFilter">Sınıf / Okul Filtresi</label>
+            <select id="classFilter">
+              <option value="__ALL__">Tüm Okul (Tümü)</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="sortSelect">Sıralama Ölçütü</label>
+            <select id="sortSelect">
+              <option value="net_desc">Toplam Net (Yüksekten Düşüğe)</option>
+              <option value="tr_desc">Türkçe Net (Yüksekten Düşüğe)</option>
+              <option value="mat_desc">Matematik Net (Yüksekten Düşüğe)</option>
+              <option value="sos_desc">Sosyal Net (Yüksekten Düşüğe)</option>
+              <option value="fen_desc">Fen Net (Yüksekten Düşüğe)</option>
+              <option value="name_asc">Ad Soyad (A - Z)</option>
+              <option value="date_desc">Gönderim Zamanı (En Yeni)</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="searchInput">Öğrenci / Sınıf / Kod Ara</label>
+            <input id="searchInput" type="search" placeholder="İsim veya sınıf yazın..." />
+          </div>
+        </div>
+        <label class="dedupe-row" title="Aynı öğrenci sınavı birden fazla gönderdiyse yalnızca ilk kaydını sıralamaya alır">
+          <input id="dedupeCheck" type="checkbox" checked />
+          <span>Tekrarlı gönderimleri gizle (İlk kayıt)</span>
+        </label>
+      </div>
+
+      <div class="view-tabs no-print">
+        <button type="button" class="view-tab active" data-view="students">Öğrenci Sıralaması</button>
+        <button type="button" class="view-tab" data-view="classes">Sınıf Ortalamaları</button>
+        <button type="button" class="view-tab" data-view="questions">Soru Bazlı Analiz</button>
+      </div>
+
+      <!-- GÖRÜNÜM 1: ÖĞRENCİ SIRALAMASI -->
+      <div id="viewStudents" class="panel-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sıra</th>
+                <th class="left">Ad Soyad</th>
+                <th>Sınıf / Okul</th>
+                <th>Kod</th>
+                <th>Türkçe Net</th>
+                <th>Matematik Net</th>
+                <th>Sosyal Net</th>
+                <th>Fen Net</th>
+                <th>D / Y / B</th>
+                <th>Toplam Net</th>
+                <th>Süre</th>
+                <th>Gönderim</th>
+                <th class="no-print">Detay</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+        <div id="studentsEmpty" class="empty-state hidden">Henüz kayıtlı sınav sonucu bulunmuyor.</div>
+      </div>
+
+      <!-- GÖRÜNÜM 2: SINIF ORTALAMALARI -->
+      <div id="viewClasses" class="panel-card hidden">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="left">Sınıf / Okul</th>
+                <th>Katılımcı</th>
+                <th>Türkçe Ort.</th>
+                <th>Matematik Ort.</th>
+                <th>Sosyal Ort.</th>
+                <th>Fen Ort.</th>
+                <th>Toplam Ort. Net</th>
+                <th>En Yüksek Net</th>
+              </tr>
+            </thead>
+            <tbody id="classesTableBody"></tbody>
+          </table>
+        </div>
+        <div id="classesEmpty" class="empty-state hidden">Karşılaştırma için yeterli veri yok.</div>
+      </div>
+
+      <!-- GÖRÜNÜM 3: SORU BAZLI ANALİZ -->
+      <div id="viewQuestions" class="panel-card hidden">
+        <p style="margin-top:0; font-size:0.88rem; color:var(--muted);">
+          Seçili sınıf filtresindeki öğrencilerin her soruyu doğru yapma yüzdesi (Kırmızı: %50 altı zor soru, Sarı: %50–74, Yeşil: %75+).
+        </p>
+        <div id="questionsAnalysisBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÖĞRENCİ KARNE DETAY MODALI -->
+  <div id="studentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalStudentName" style="margin:0 0 4px;"></h3>
+          <div id="modalStudentMeta" style="font-size:0.88rem; color:var(--muted);"></div>
+        </div>
+        <button id="closeModalBtn" type="button" class="btn btn-outline btn-sm no-print">Kapat</button>
+      </div>
+      <div id="modalSubjectSummary" class="table-wrap" style="margin-bottom:14px;"></div>
+      <div id="modalAnswersContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const hasSinavlar = typeof SINAVLAR === "object" && SINAVLAR !== null;
+      const examKeys = hasSinavlar ? Object.keys(SINAVLAR) : [];
+      const urlParams = new URLSearchParams(window.location.search);
+
+      const loginScreen = document.getElementById("loginScreen");
+      const dashboardScreen = document.getElementById("dashboardScreen");
+      const examSelectEl = document.getElementById("examSelect");
+      const teacherCodeInput = document.getElementById("teacherCodeInput");
+      const loginError = document.getElementById("loginError");
+      const loginBtn = document.getElementById("loginBtn");
+
+      const dashError = document.getElementById("dashError");
+      const dashNotice = document.getElementById("dashNotice");
+      const classFilterEl = document.getElementById("classFilter");
+      const sortSelectEl = document.getElementById("sortSelect");
+      const searchInputEl = document.getElementById("searchInput");
+      const dedupeCheckEl = document.getElementById("dedupeCheck");
+
+      let currentExamId = urlParams.get("id") || examKeys[0] || "";
+      let currentCode = "";
+      let rawResults = [];
+      let activeView = "students";
+
+      // Sınav listesini doldur
+      examKeys.forEach((key) => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = `${SINAVLAR[key].baslik || key} (${key})`;
+        if (key === currentExamId) opt.selected = true;
+        examSelectEl.appendChild(opt);
+      });
+
+      function showLoginError(msg) {
+        loginError.textContent = msg;
+        loginError.classList.remove("hidden");
+      }
+
+      function num(v) {
+        const n = Number(String(v ?? 0).replace(",", "."));
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function fmtNet(v) {
+        return num(v).toFixed(2);
+      }
+
+      function parseAnswersMap(cevaplarStr) {
+        const map = {};
+        if (!cevaplarStr) return map;
+        String(cevaplarStr).split(",").forEach((part) => {
+          const [k, v] = part.trim().split(":");
+          const q = parseInt(k, 10);
+          if (!Number.isNaN(q) && v && v !== "-") {
+            map[q] = v.trim().toUpperCase();
+          }
+        });
+        return map;
+      }
+
+      function getFilteredResults() {
+        let list = rawResults.slice();
+
+        // Mükerrer (aynı ad + aynı sınıf) filtresi -> ilk kaydı tut
+        if (dedupeCheckEl.checked) {
+          const seen = new Set();
+          list = list.filter((r) => {
+            const key = `${r.adSoyad.trim().toLocaleLowerCase("tr-TR")}__${r.sinif.trim().toLocaleLowerCase("tr-TR")}`;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
+        }
+
+        const cls = classFilterEl.value;
+        if (cls && cls !== "__ALL__") {
+          list = list.filter((r) => r.sinif === cls);
+        }
+
+        const q = searchInputEl.value.trim().toLocaleLowerCase("tr-TR");
+        if (q) {
+          list = list.filter((r) =>
+            r.adSoyad.toLocaleLowerCase("tr-TR").includes(q) ||
+            r.sinif.toLocaleLowerCase("tr-TR").includes(q) ||
+            r.girisKodu.toLocaleLowerCase("tr-TR").includes(q)
+          );
+        }
+
+        const sortBy = sortSelectEl.value;
+        list.sort((a, b) => {
+          if (sortBy === "tr_desc") return num(b.dersOzet?.turkce?.net) - num(a.dersOzet?.turkce?.net);
+          if (sortBy === "mat_desc") return num(b.dersOzet?.matematik?.net) - num(a.dersOzet?.matematik?.net);
+          if (sortBy === "sos_desc") return num(b.dersOzet?.sosyal?.net) - num(a.dersOzet?.sosyal?.net);
+          if (sortBy === "fen_desc") return num(b.dersOzet?.fen?.net) - num(a.dersOzet?.fen?.net);
+          if (sortBy === "name_asc") return a.adSoyad.localeCompare(b.adSoyad, "tr-TR");
+          if (sortBy === "date_desc") return (b.satirNo || 0) - (a.satirNo || 0);
+          // Varsayılan: Toplam Net yüksekten düşüğe, eşitlikte doğru sayısı yüksek olan önde
+          const diff = num(b.toplamNet) - num(a.toplamNet);
+          if (Math.abs(diff) > 0.001) return diff;
+          return num(b.toplamDogru) - num(a.toplamDogru);
+        });
+
+        return list;
+      }
+
+      function populateClassFilter() {
+        const prev = classFilterEl.value;
+        const classes = Array.from(new Set(rawResults.map((r) => r.sinif).filter(Boolean)))
+          .sort((a, b) => a.localeCompare(b, "tr-TR"));
+
+        classFilterEl.innerHTML = `<option value="__ALL__">Tüm Okul (Tümü — ${rawResults.length} kayıt)</option>`;
+        classes.forEach((cls) => {
+          const count = rawResults.filter((r) => r.sinif === cls).length;
+          const opt = document.createElement("option");
+          opt.value = cls;
+          opt.textContent = `${cls} (${count} kayıt)`;
+          classFilterEl.appendChild(opt);
+        });
+
+        if (classes.includes(prev)) classFilterEl.value = prev;
+      }
+
+      function renderKPIs(filtered) {
+        const kpiGrid = document.getElementById("kpiGrid");
+        const count = filtered.length;
+        const avgNet = count ? filtered.reduce((s, r) => s + num(r.toplamNet), 0) / count : 0;
+        const maxNet = count ? Math.max(...filtered.map((r) => num(r.toplamNet))) : 0;
+        const uniqueClasses = new Set(filtered.map((r) => r.sinif).filter(Boolean)).size;
+
+        kpiGrid.innerHTML = "";
+        const items = [
+          { label: "Görüntülenen Katılımcı", val: String(count), cls: "" },
+          { label: "Ortalama Net (3Y=1D)", val: avgNet.toFixed(2), cls: "blue" },
+          { label: "En Yüksek Net", val: maxNet.toFixed(2), cls: "green" },
+          { label: "Katılan Sınıf / Okul", val: String(uniqueClasses), cls: "" }
+        ];
+        items.forEach((it) => {
+          const card = document.createElement("div");
+          card.className = "kpi-card";
+          card.innerHTML = `<div class="kpi-label">${it.label}</div><div class="kpi-val ${it.cls}">${it.val}</div>`;
+          kpiGrid.appendChild(card);
+        });
+      }
+
+      function renderStudentsTable(filtered) {
+        const tbody = document.getElementById("studentsTableBody");
+        const emptyEl = document.getElementById("studentsEmpty");
+        tbody.innerHTML = "";
+
+        if (filtered.length === 0) {
+          emptyEl.classList.remove("hidden");
+          return;
+        }
+        emptyEl.classList.add("hidden");
+
+        filtered.forEach((r, idx) => {
+          const tr = document.createElement("tr");
+          const rank = idx + 1;
+          const rankCls = rank === 1 ? "rank-1" : rank === 2 ? "rank-2" : rank === 3 ? "rank-3" : "";
+
+          const tdRank = document.createElement("td");
+          tdRank.innerHTML = `<span class="rank-pill ${rankCls}">${rank}</span>`;
+
+          const tdName = document.createElement("td");
+          tdName.className = "left";
+          const nameStrong = document.createElement("strong");
+          nameStrong.textContent = r.adSoyad;
+          tdName.appendChild(nameStrong);
+
+          const tdClass = document.createElement("td");
+          const clsSpan = document.createElement("span");
+          clsSpan.className = "class-pill";
+          clsSpan.textContent = r.sinif || "-";
+          tdClass.appendChild(clsSpan);
+
+          const tdCode = document.createElement("td");
+          tdCode.textContent = r.girisKodu || "-";
+          tdCode.style.fontSize = "0.82rem";
+          tdCode.style.color = "var(--muted)";
+
+          const tdTr = document.createElement("td");
+          tdTr.textContent = fmtNet(r.dersOzet?.turkce?.net);
+          const tdMat = document.createElement("td");
+          tdMat.textContent = fmtNet(r.dersOzet?.matematik?.net);
+          const tdSos = document.createElement("td");
+          tdSos.textContent = fmtNet(r.dersOzet?.sosyal?.net);
+          const tdFen = document.createElement("td");
+          tdFen.textContent = fmtNet(r.dersOzet?.fen?.net);
+
+          const tdDyb = document.createElement("td");
+          tdDyb.innerHTML = `<span style="color:var(--success);font-weight:700;">${r.toplamDogru}</span> / <span style="color:var(--danger);font-weight:700;">${r.toplamYanlis}</span> / ${r.toplamBos}`;
+
+          const tdNet = document.createElement("td");
+          tdNet.className = "net-strong";
+          tdNet.textContent = fmtNet(r.toplamNet);
+
+          const tdTime = document.createElement("td");
+          tdTime.textContent = `${r.sureDakika || 0} dk`;
+
+          const tdDate = document.createElement("td");
+          tdDate.textContent = r.tarihSaat || "-";
+          tdDate.style.fontSize = "0.8rem";
+          tdDate.style.color = "var(--muted)";
+
+          const tdAct = document.createElement("td");
+          tdAct.className = "no-print";
+          const detailBtn = document.createElement("button");
+          detailBtn.type = "button";
+          detailBtn.className = "btn btn-outline btn-sm";
+          detailBtn.textContent = "Karne";
+          detailBtn.addEventListener("click", () => openStudentModal(r));
+          tdAct.appendChild(detailBtn);
+
+          tr.append(tdRank, tdName, tdClass, tdCode, tdTr, tdMat, tdSos, tdFen, tdDyb, tdNet, tdTime, tdDate, tdAct);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderClassesTable(filtered) {
+        const tbody = document.getElementById("classesTableBody");
+        const emptyEl = document.getElementById("classesEmpty");
+        tbody.innerHTML = "";
+
+        if (filtered.length === 0) {
+          emptyEl.classList.remove("hidden");
+          return;
+        }
+        emptyEl.classList.add("hidden");
+
+        const groups = new Map();
+        filtered.forEach((r) => {
+          const key = r.sinif || "Belirtilmemiş";
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(r);
+        });
+
+        const rows = Array.from(groups.entries()).map(([cls, list]) => {
+          const n = list.length;
+          const avg = (fn) => list.reduce((s, r) => s + fn(r), 0) / n;
+          return {
+            cls,
+            n,
+            tr: avg((r) => num(r.dersOzet?.turkce?.net)),
+            mat: avg((r) => num(r.dersOzet?.matematik?.net)),
+            sos: avg((r) => num(r.dersOzet?.sosyal?.net)),
+            fen: avg((r) => num(r.dersOzet?.fen?.net)),
+            tot: avg((r) => num(r.toplamNet)),
+            max: Math.max(...list.map((r) => num(r.toplamNet)))
+          };
+        }).sort((a, b) => b.tot - a.tot);
+
+        rows.forEach((g) => {
+          const tr = document.createElement("tr");
+          const tdCls = document.createElement("td");
+          tdCls.className = "left";
+          const strong = document.createElement("strong");
+          strong.textContent = g.cls;
+          tdCls.appendChild(strong);
+
+          const cells = [
+            String(g.n),
+            g.tr.toFixed(2),
+            g.mat.toFixed(2),
+            g.sos.toFixed(2),
+            g.fen.toFixed(2),
+            g.tot.toFixed(2),
+            g.max.toFixed(2)
+          ];
+          tr.appendChild(tdCls);
+          cells.forEach((txt, idx) => {
+            const td = document.createElement("td");
+            td.textContent = txt;
+            if (idx === 5) td.className = "net-strong";
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderQuestionAnalysis(filtered) {
+        const container = document.getElementById("questionsAnalysisBody");
+        container.innerHTML = "";
+        const exam = hasSinavlar ? SINAVLAR[currentExamId] : null;
+        if (!exam || filtered.length === 0) {
+          container.innerHTML = `<div class="empty-state">Soru analizi için yeterli kayıt yok.</div>`;
+          return;
+        }
+
+        const parsedList = filtered.map((r) => parseAnswersMap(r.cevaplar));
+        const totalStudents = parsedList.length;
+
+        exam.dersler.forEach((ders) => {
+          const sec = document.createElement("div");
+          sec.className = "qa-section";
+          const h3 = document.createElement("h3");
+          h3.textContent = ders.ad;
+          sec.appendChild(h3);
+
+          const grid = document.createElement("div");
+          grid.className = "qa-grid";
+
+          const keyStr = ders.cevaplar.trim().toUpperCase();
+          for (let i = 0; i < keyStr.length; i++) {
+            const qNo = ders.baslangicSoru + i;
+            const correctOpt = keyStr[i];
+            let d = 0, y = 0, b = 0;
+            parsedList.forEach((ans) => {
+              const v = ans[qNo];
+              if (!v) b++;
+              else if (v === correctOpt) d++;
+              else y++;
+            });
+            const pct = Math.round((d / totalStudents) * 100);
+            const cls = pct < 50 ? "hard" : pct < 75 ? "mid" : "easy";
+
+            const card = document.createElement("div");
+            card.className = `qa-item ${cls}`;
+            card.innerHTML =
+              `<div style="display:flex;justify-content:space-between;font-weight:800;">` +
+              `<span>Soru ${i + 1}</span><span>Doğru: ${correctOpt}</span></div>` +
+              `<div class="qa-bar"><span style="width:${pct}%;"></span></div>` +
+              `<div><strong>%${pct} doğru</strong> (${d}D · ${y}Y · ${b}B)</div>`;
+            grid.appendChild(card);
+          }
+
+          sec.appendChild(grid);
+          container.appendChild(sec);
+        });
+      }
+
+      function openStudentModal(r) {
+        const modal = document.getElementById("studentModal");
+        document.getElementById("modalStudentName").textContent = `${r.adSoyad} (${r.sinif})`;
+        document.getElementById("modalStudentMeta").textContent =
+          `Toplam Net: ${fmtNet(r.toplamNet)} (${r.toplamDogru}D / ${r.toplamYanlis}Y / ${r.toplamBos}B) • Süre: ${r.sureDakika} dk • Kod: ${r.girisKodu} • ${r.tarihSaat}`;
+
+        const exam = hasSinavlar ? SINAVLAR[currentExamId] : null;
+        const summaryEl = document.getElementById("modalSubjectSummary");
+        const ders = r.dersOzet || {};
+        summaryEl.innerHTML = `
+          <table style="min-width:420px;">
+            <thead><tr><th class="left">Ders</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Net</th></tr></thead>
+            <tbody>
+              <tr><td class="left"><strong>Türkçe</strong></td><td>${ders.turkce?.d ?? 0}</td><td>${ders.turkce?.y ?? 0}</td><td>${ders.turkce?.b ?? 0}</td><td><strong>${fmtNet(ders.turkce?.net)}</strong></td></tr>
+              <tr><td class="left"><strong>Matematik</strong></td><td>${ders.matematik?.d ?? 0}</td><td>${ders.matematik?.y ?? 0}</td><td>${ders.matematik?.b ?? 0}</td><td><strong>${fmtNet(ders.matematik?.net)}</strong></td></tr>
+              <tr><td class="left"><strong>Sosyal Bilgiler</strong></td><td>${ders.sosyal?.d ?? 0}</td><td>${ders.sosyal?.y ?? 0}</td><td>${ders.sosyal?.b ?? 0}</td><td><strong>${fmtNet(ders.sosyal?.net)}</strong></td></tr>
+              <tr><td class="left"><strong>Fen Bilimleri</strong></td><td>${ders.fen?.d ?? 0}</td><td>${ders.fen?.y ?? 0}</td><td>${ders.fen?.b ?? 0}</td><td><strong>${fmtNet(ders.fen?.net)}</strong></td></tr>
+              <tr style="background:#f8fafc;font-weight:800;"><td class="left">TOPLAM</td><td>${r.toplamDogru}</td><td>${r.toplamYanlis}</td><td>${r.toplamBos}</td><td>${fmtNet(r.toplamNet)}</td></tr>
+            </tbody>
+          </table>
+        `;
+
+        const ansContainer = document.getElementById("modalAnswersContainer");
+        ansContainer.innerHTML = "";
+        if (exam) {
+          const ansMap = parseAnswersMap(r.cevaplar);
+          exam.dersler.forEach((dObj) => {
+            const h4 = document.createElement("h4");
+            h4.style.margin = "12px 0 6px";
+            h4.textContent = dObj.ad;
+            ansContainer.appendChild(h4);
+
+            const grid = document.createElement("div");
+            grid.className = "key-grid";
+            const keyStr = dObj.cevaplar.trim().toUpperCase();
+            for (let i = 0; i < keyStr.length; i++) {
+              const qNo = dObj.baslangicSoru + i;
+              const corr = keyStr[i];
+              const stud = ansMap[qNo] || "";
+              const cell = document.createElement("div");
+              if (!stud) {
+                cell.className = "key-item key-empty";
+                cell.innerHTML = `<strong>${i + 1}</strong> · Boş (D:${corr})`;
+              } else if (stud === corr) {
+                cell.className = "key-item key-ok";
+                cell.innerHTML = `<strong>${i + 1}</strong> · ✓ ${stud}`;
+              } else {
+                cell.className = "key-item key-bad";
+                cell.innerHTML = `<strong>${i + 1}</strong> · ✗ ${stud} (D:${corr})`;
+              }
+              grid.appendChild(cell);
+            }
+            ansContainer.appendChild(grid);
+          });
+        }
+
+        modal.classList.remove("hidden");
+      }
+
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("studentModal").classList.add("hidden");
+      });
+      document.getElementById("studentModal").addEventListener("click", (e) => {
+        if (e.target.id === "studentModal") {
+          document.getElementById("studentModal").classList.add("hidden");
+        }
+      });
+
+      function renderAll() {
+        const filtered = getFilteredResults();
+        renderKPIs(filtered);
+        renderStudentsTable(filtered);
+        renderClassesTable(filtered);
+        renderQuestionAnalysis(filtered);
+      }
+
+      function exportCsv() {
+        const filtered = getFilteredResults();
+        if (!filtered.length) return;
+        const headers = [
+          "Sıra", "Ad Soyad", "Sınıf", "Giriş Kodu",
+          "Türkçe D", "Türkçe Y", "Türkçe B", "Türkçe Net",
+          "Matematik D", "Matematik Y", "Matematik B", "Matematik Net",
+          "Sosyal D", "Sosyal Y", "Sosyal B", "Sosyal Net",
+          "Fen D", "Fen Y", "Fen B", "Fen Net",
+          "Toplam D", "Toplam Y", "Toplam B", "Toplam Net",
+          "Süre (dk)", "Tarih/Saat"
+        ];
+        const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const lines = [headers.map(esc).join(";")];
+        filtered.forEach((r, idx) => {
+          const d = r.dersOzet || {};
+          const row = [
+            idx + 1, r.adSoyad, r.sinif, r.girisKodu,
+            d.turkce?.d ?? 0, d.turkce?.y ?? 0, d.turkce?.b ?? 0, fmtNet(d.turkce?.net).replace(".", ","),
+            d.matematik?.d ?? 0, d.matematik?.y ?? 0, d.matematik?.b ?? 0, fmtNet(d.matematik?.net).replace(".", ","),
+            d.sosyal?.d ?? 0, d.sosyal?.y ?? 0, d.sosyal?.b ?? 0, fmtNet(d.sosyal?.net).replace(".", ","),
+            d.fen?.d ?? 0, d.fen?.y ?? 0, d.fen?.b ?? 0, fmtNet(d.fen?.net).replace(".", ","),
+            r.toplamDogru, r.toplamYanlis, r.toplamBos, fmtNet(r.toplamNet).replace(".", ","),
+            r.sureDakika, r.tarihSaat
+          ];
+          lines.push(row.map(esc).join(";"));
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        const clsTag = classFilterEl.value === "__ALL__" ? "tum-okul" : classFilterEl.value.replace(/[^a-zA-Z0-9_-]/g, "_");
+        a.download = `sonuclar_${currentExamId}_${clsTag}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      async function fetchResults(examId, code, fromLogin) {
+        dashError.classList.add("hidden");
+        dashNotice.classList.add("hidden");
+        loginError.classList.add("hidden");
+
+        if (typeof GAS_WEB_APP_URL !== "string" || !GAS_WEB_APP_URL.trim()) {
+          const msg = "sinavlar.js içinde GAS_WEB_APP_URL tanımlı değil.";
+          if (fromLogin) showLoginError(msg);
+          else { dashError.textContent = msg; dashError.classList.remove("hidden"); }
+          return;
+        }
+
+        // İstemci tarafı hızlı kod doğrulama (sinavlar.js'te tanımlıysa)
+        const exam = hasSinavlar ? SINAVLAR[examId] : null;
+        const expectedLocal = exam && exam.ogretmenTestKodu ? exam.ogretmenTestKodu.trim().toUpperCase() : "";
+        if (expectedLocal && code.trim().toUpperCase() !== expectedLocal) {
+          showLoginError("Öğretmen okuma kodu hatalı. Lütfen kontrol edin.");
+          return;
+        }
+
+        if (fromLogin) {
+          loginBtn.disabled = true;
+          loginBtn.textContent = "Sonuçlar yükleniyor...";
+        } else {
+          dashNotice.textContent = "Sonuçlar Google Tablo'dan güncelleniyor...";
+          dashNotice.classList.remove("hidden");
+        }
+
+        try {
+          const reqUrl = `${GAS_WEB_APP_URL}?tur=deneme_sonuclari&sinavId=${encodeURIComponent(examId)}&kod=${encodeURIComponent(code.trim().toUpperCase())}`;
+          const res = await fetch(reqUrl, { method: "GET" });
+          const text = await res.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (parseErr) {
+            throw new Error("Apps Script JSON yanıtı döndürmedi. Lütfen apps_script_deneme.gs kodunun Google Apps Script'e eklenip 'Herkes' erişimiyle yeni sürüm olarak dağıtıldığından emin olun.");
+          }
+
+          if (!data || data.ok !== true) {
+            throw new Error(data && data.error ? data.error : "Sonuçlar alınamadı.");
+          }
+
+          currentExamId = examId;
+          currentCode = code.trim().toUpperCase();
+          rawResults = Array.isArray(data.results) ? data.results : [];
+          try {
+            sessionStorage.setItem("deneme_teacher_code", currentCode);
+            sessionStorage.setItem("deneme_teacher_exam", currentExamId);
+          } catch (e) {}
+
+          loginScreen.classList.add("hidden");
+          dashboardScreen.classList.remove("hidden");
+          document.getElementById("dashTitle").textContent = exam ? `${exam.baslik} — Sonuç Paneli` : `${examId} Sonuç Paneli`;
+          document.getElementById("dashSubtitle").textContent =
+            `Son güncelleme: ${new Date().toLocaleTimeString("tr-TR")} • Toplam ham kayıt: ${rawResults.length}`;
+
+          dashNotice.classList.add("hidden");
+          populateClassFilter();
+          renderAll();
+        } catch (err) {
+          const msg = err && err.message ? err.message : "Bağlantı hatası oluştu.";
+          if (fromLogin) {
+            showLoginError(msg);
+          } else {
+            dashNotice.classList.add("hidden");
+            dashError.textContent = msg;
+            dashError.classList.remove("hidden");
+          }
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Sonuçları Getir";
+        }
+      }
+
+      // Olay Dinleyicileri
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        fetchResults(examSelectEl.value, teacherCodeInput.value, true);
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", () => {
+        fetchResults(currentExamId, currentCode, false);
+      });
+      document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        try {
+          sessionStorage.removeItem("deneme_teacher_code");
+        } catch (e) {}
+        dashboardScreen.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+        teacherCodeInput.value = "";
+      });
+
+      [classFilterEl, sortSelectEl, dedupeCheckEl].forEach((el) => {
+        el.addEventListener("change", renderAll);
+      });
+      searchInputEl.addEventListener("input", renderAll);
+
+      document.querySelectorAll(".view-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeView = tab.dataset.view;
+          document.querySelectorAll(".view-tab").forEach((t) => t.classList.toggle("active", t === tab));
+          document.getElementById("viewStudents").classList.toggle("hidden", activeView !== "students");
+          document.getElementById("viewClasses").classList.toggle("hidden", activeView !== "classes");
+          document.getElementById("viewQuestions").classList.toggle("hidden", activeView !== "questions");
+        });
+      });
+
+      // Aynı oturumda daha önce kod girildiyse otomatik yükle
+      try {
+        const savedCode = sessionStorage.getItem("deneme_teacher_code");
+        const savedExam = sessionStorage.getItem("deneme_teacher_exam") || currentExamId;
+        if (savedCode && savedExam) {
+          examSelectEl.value = savedExam;
+          teacherCodeInput.value = savedCode;
+          fetchResults(savedExam, savedCode, true);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
