@@ -26,3 +26,8 @@ KaynakKitap/icindekiler/
 
 # Öğretmenlere/velilere dağıtılan paylaşım paketi (broşür, bilgilendirme metni): yalnız öğretmenin bilgisayarında durur
 Paylasim/
+
+# Geçici dosyalar ve yedekler: GitHub'a gitmez
+tmp/
+_yedek-*/
+.claude/launch.json
