@@ -27,7 +27,8 @@ Antigravity = Türkçe dil denetimi + küçük düzeltme dalları · ChatGPT web
 Gemini CLI (ücretsiz Flash) emekli; kullanılmaz.
 
 **Antigravity masaüstü (2026-11-27):** kuralları `GEMINI.md`, görevleri `docs/antigravity/GOREVLER.md`; yalnız
-`antigravity/` dallarına gönderir. Denetim **yalnız öğretmen sohbette "yayınla" deyince**, tek sefer, `docs/antigravity/DENETIM-TALIMATI.md`'ye
+`antigravity/` dallarına gönderir. **Portal yetkisi (2026-12-10):** `portal/` klasörünü okuyabilir ve `antigravity/`
+dalında portal dosyaları düzenleyebilir/ekleyebilir; portal dalına doğrudan push yasak, Claude denetleyip birleştirir. Denetim **yalnız öğretmen sohbette "yayınla" deyince**, tek sefer, `docs/antigravity/DENETIM-TALIMATI.md`'ye
 göre yapılır (amaç Claude kotasını rahatlatmak; öğretmenin kararı 2026-11-27). Bulut otonom görevi Antigravity dallarını denetlemez, dokunmaz.
 
 **Kota bitince başka yapay zekâ:** her iş türü için hazır prompt `Promptlar/` klasöründe (`00-OKU-BENI.txt`). Öğretmen dışarıda

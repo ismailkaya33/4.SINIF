@@ -29,8 +29,12 @@ Müfredat MEB 4. sınıf. Ayrıntılı proje kuralları `CLAUDE.md` ve `MIMARI.m
 
 ## 3. Kesin yasaklar
 - `main` ve `hazirlik/kazanim-takibi-20261101` dallarına commit, push, merge **yok**. `claude/` dallarına dokunma.
-  Birleştirme (main'e alma) kararı öğretmenin; Claude denetledikten sonra yapılır.
-- `portal/`, `.github/`, `KVKK/`, `VeliRaporlari/`, `YillikPlan/` klasörlerine dokunma, içeriklerini okuma.
+  Birleştirme (main'e alma ve portal dalına alma) kararı öğretmenin; Claude denetledikten sonra yapılır.
+- **Portal düzenleme yetkisi (öğretmenin kararı 2026-12-10):** `portal/` klasörünü **okuyabilirsin**; `antigravity/` dalında
+  `portal/appsscript/` veya `portal/ogretmen-rapor/` altındaki dosyaları düzenleyebilir/ekleyebilirsin.
+  `hazirlik/kazanim-takibi-20261101` dalına doğrudan push **yasak** — değişiklik `antigravity/<dal-adı>` dalına gider,
+  Claude denetler, öğretmen onaylar, sonra portal dalına alınır.
+- `.github/`, `KVKK/`, `VeliRaporlari/`, `YillikPlan/` klasörlerine dokunma, içeriklerini okuma.
 - **Dosya adı değiştirme, dosya taşıma, dosya silme yok.** Etkinlik dosyasının yolu kimliktir; değişirse öğrenci
   kayıtları kopar.
 - `icerik-katalogu.json` ve `bu-hafta.json` dosyalarının yapısını değiştirme. Sonuç mesajlarını
