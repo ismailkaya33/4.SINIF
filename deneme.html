@@ -495,7 +495,10 @@
     }
     .canvas-stage.pan-mode canvas {
       pointer-events: none;
-      cursor: grab;
+      cursor: default;
+    }
+    .draw-toolbar.draw-off .color-dot {
+      opacity: 0.48;
     }
     .canvas-stage.eraser-mode canvas {
       cursor: cell;
@@ -683,6 +686,9 @@
       flex-direction: column;
       gap: 6px;
       padding-right: 2px;
+    }
+    .optik-list.tall {
+      max-height: 680px;
     }
     .optik-row {
       display: flex;
@@ -1011,17 +1017,17 @@
     <div class="workspace">
       <!-- Sol / Ana Alan: Soru Görseli + Şeffaf Çizim Katmanı -->
       <div class="sheet-panel">
-        <div class="draw-toolbar">
+        <div class="draw-toolbar draw-off" id="drawToolbar">
           <div class="tool-group">
-            <span style="font-size:0.84rem; font-weight:800; color:#334155;">Kalem:</span>
-            <button type="button" class="color-dot active" data-tool="pen" data-color="#ef4444" style="background:#ef4444;" title="Kırmızı Kalem" aria-label="Kırmızı Kalem"></button>
-            <button type="button" class="color-dot" data-tool="pen" data-color="#2563eb" style="background:#2563eb;" title="Mavi Kalem" aria-label="Mavi Kalem"></button>
-            <button type="button" class="color-dot" data-tool="pen" data-color="#16a34a" style="background:#16a34a;" title="Yeşil Kalem" aria-label="Yeşil Kalem"></button>
-            <button type="button" class="color-dot" data-tool="pen" data-color="#0f172a" style="background:#0f172a;" title="Siyah Kalem" aria-label="Siyah Kalem"></button>
-            <button type="button" class="color-dot highlighter" data-tool="highlighter" data-color="rgba(250, 204, 21, 0.38)" title="Fosforlu Sarı" aria-label="Fosforlu Sarı"></button>
+            <button type="button" id="panModeBtn" class="btn btn-outline btn-sm" aria-pressed="false" title="Soru üzerinde çizimi aç veya kapat">🔒 Çizim: Kapalı</button>
+            <span class="tool-sep"></span>
+            <button type="button" class="color-dot" data-tool="pen" data-color="#ef4444" style="background:#ef4444;" title="Kırmızı Kalem (çizimi açar)" aria-label="Kırmızı Kalem"></button>
+            <button type="button" class="color-dot" data-tool="pen" data-color="#2563eb" style="background:#2563eb;" title="Mavi Kalem (çizimi açar)" aria-label="Mavi Kalem"></button>
+            <button type="button" class="color-dot" data-tool="pen" data-color="#16a34a" style="background:#16a34a;" title="Yeşil Kalem (çizimi açar)" aria-label="Yeşil Kalem"></button>
+            <button type="button" class="color-dot" data-tool="pen" data-color="#0f172a" style="background:#0f172a;" title="Siyah Kalem (çizimi açar)" aria-label="Siyah Kalem"></button>
+            <button type="button" class="color-dot highlighter" data-tool="highlighter" data-color="rgba(250, 204, 21, 0.38)" title="Fosforlu Sarı (çizimi açar)" aria-label="Fosforlu Sarı"></button>
             <span class="tool-sep"></span>
             <button type="button" id="eraserBtn" class="btn btn-outline btn-sm">Silgi</button>
-            <button type="button" id="panModeBtn" class="btn btn-outline btn-sm" title="Dokunmatik ekranda çizim yapmadan sayfayı kaydır">Kaydır</button>
             <button type="button" id="undoPageBtn" class="btn btn-outline btn-sm" title="Son çizimi geri al">Geri Al</button>
             <button type="button" id="clearPageDrawBtn" class="btn btn-outline btn-sm">Temizle</button>
           </div>
@@ -1052,12 +1058,12 @@
         </div>
       </div>
 
-      <!-- Sağ Panel: Kareli Karalama Alanı + Ders Bazlı Optik Form -->
+      <!-- Sağ Panel: Matematik İşlem Alanı + Ders Bazlı Optik Form -->
       <div class="side-panel">
-        <div class="box">
+        <div id="scratchBox" class="box hidden">
           <div class="box-header">
             <span class="box-title">Kareli İşlem / Karalama Alanı</span>
-            <small style="color:var(--muted); font-size:0.76rem;">Matematik & Fen için</small>
+            <small style="color:var(--muted); font-size:0.76rem;">Matematik için</small>
           </div>
           <div class="scratch-toolbar">
             <div class="tool-group">
@@ -1187,6 +1193,7 @@
       const canvasStage = document.getElementById("canvasStage");
       const stageStatus = document.getElementById("stageStatus");
 
+      const scratchBox = document.getElementById("scratchBox");
       const scratchPadWrap = document.getElementById("scratchPadWrap");
       const scratchCanvas = document.getElementById("scratchCanvas");
       const sCtx = scratchCanvas.getContext("2d");
@@ -1207,9 +1214,9 @@
       let pageDrawings = {};   // { "01.png": [ { mode, color, width, points: [[x,y], ...] } ] }
       let scratchStrokes = []; // [ { mode, color, width, points: [[x,y], ...] } ]
 
-      // Çizim aracı ayarları
+      // Çizim aracı ayarları (varsayılan: çizim kapalı - gezinirken kazara çizilmez)
       let pageTool = { mode: "pen", color: "#ef4444", width: 0.0032 };
-      let isPanMode = false;
+      let isPanMode = true;
       let scratchTool = { mode: "pen", color: "#0f172a", width: 0.0065 };
 
       function createInitialState() {
@@ -1950,19 +1957,27 @@
       });
 
       // Sayfa Araç Çubuğu Olayları
+      const drawToolbarEl = document.getElementById("drawToolbar");
       const pageColorDots = document.querySelectorAll(".draw-toolbar .color-dot");
       const eraserBtn = document.getElementById("eraserBtn");
       const panModeBtn = document.getElementById("panModeBtn");
 
       function updatePageToolUI() {
-        eraserBtn.classList.toggle("btn-danger", !isPanMode && pageTool.mode === "eraser");
-        eraserBtn.classList.toggle("btn-outline", isPanMode || pageTool.mode !== "eraser");
-        panModeBtn.classList.toggle("active-tool", isPanMode);
+        const drawOn = !isPanMode;
+        eraserBtn.classList.toggle("btn-danger", drawOn && pageTool.mode === "eraser");
+        eraserBtn.classList.toggle("btn-outline", !drawOn || pageTool.mode !== "eraser");
+
+        panModeBtn.textContent = drawOn ? "✏️ Çizim: Açık" : "🔒 Çizim: Kapalı";
+        panModeBtn.classList.toggle("btn-success", drawOn);
+        panModeBtn.classList.toggle("btn-outline", !drawOn);
+        panModeBtn.setAttribute("aria-pressed", drawOn ? "true" : "false");
+
+        if (drawToolbarEl) drawToolbarEl.classList.toggle("draw-off", !drawOn);
         canvasStage.classList.toggle("pan-mode", isPanMode);
-        canvasStage.classList.toggle("eraser-mode", !isPanMode && pageTool.mode === "eraser");
+        canvasStage.classList.toggle("eraser-mode", drawOn && pageTool.mode === "eraser");
 
         pageColorDots.forEach((dot) => {
-          const match = !isPanMode && pageTool.mode !== "eraser" && dot.dataset.color === pageTool.color;
+          const match = drawOn && pageTool.mode !== "eraser" && dot.dataset.color === pageTool.color;
           dot.classList.toggle("active", match);
         });
       }
@@ -2202,11 +2217,42 @@
         });
       }
 
+      function isMathSubject(subj) {
+        if (!subj) return false;
+        const id = String(subj.id || "").toLocaleLowerCase("tr-TR");
+        const ad = String(subj.ad || "").toLocaleLowerCase("tr-TR");
+        return id === "matematik" || ad.includes("matematik");
+      }
+
+      function updateScratchVisibility() {
+        const showScratch = isMathSubject(getCurrentSubject());
+        if (scratchBox) {
+          scratchBox.classList.toggle("hidden", !showScratch);
+        }
+        const optikListEl = document.getElementById("optikList");
+        if (optikListEl) {
+          optikListEl.classList.toggle("tall", !showScratch);
+        }
+        if (showScratch) {
+          const syncNow = () => {
+            resizeScratchCanvas();
+            redrawCanvas(scratchCanvas, sCtx, scratchStrokes);
+          };
+          if (typeof requestAnimationFrame === "function") {
+            requestAnimationFrame(syncNow);
+          } else {
+            syncNow();
+          }
+        }
+      }
+
       function loadPage() {
         const subj = getCurrentSubject();
         const screens = getSubjectScreens(subj);
         const singleMode = isSingleQuestionMode(subj);
         if (state.currentPageIdx >= screens.length) state.currentPageIdx = 0;
+
+        updateScratchVisibility();
 
         const file = getCurrentPageFile();
         const token = ++pageLoadToken;
