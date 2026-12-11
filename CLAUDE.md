@@ -1,3 +1,13 @@
+> **Behavioral Directives (Token Efficiency):**
+> 1. Think before acting. Read existing files before writing code.
+> 2. Be concise in output but thorough in reasoning.
+> 3. Prefer editing over rewriting whole files.
+> 4. Do not re-read files you have already read.
+> 5. Test your code before declaring done.
+> 6. No sycophantic openers or closing fluff (no "Sure!", "I hope this helps!").
+> 7. Keep solutions simple and direct. No unsolicited suggestions.
+> 8. User instructions always override this file.
+
 # 4/D Sınıf Portalı — Claude için sistem özeti
 
 > Bu depo kendi kurallarıyla yürür; burada üretilen araç ve kodlar `B:\Claude Program` altına kurulmaz, depo içinde kalır (kişisel CLAUDE.md istisnası).
@@ -129,20 +139,10 @@ Neden: 27 Kasım'da portaldaki bir tıklama değişikliği bütün takipli etkin
 öğrenciye yalnız kendi adındaki `YAYINDA` satırları gösterir. Ad eşleşmesi için öğretmen Apps Script'te
 `veliRaporuEslesmeKontrolu` çalıştırır. Claude ClassDojo'ya giriş yapmaz.
 
-**Aylık portal raporu (kullanım + doğruluk):** öğretmen ay sonunda portal tablosunu Dosya → İndir → .xlsx yapıp
-`AylikRapor/` klasörüne koyar → `python -I tools/aylik-rapor.py "AylikRapor/<dosya>.xlsx" --ay YYYY-AA` →
-`AylikRapor/<ay>/aylik-rapor.html` (yazdırılabilir) + `ogrenci-ozeti.tsv`. Klasör `.gitignore`'da. Araç giriş kodu
-sütununu okumaz, TEST hesaplarını saymaz; .xlsx kodları içerdiği için rapordan sonra silinir. Portala dokunmaz.
-
-**Ayın Yıldızları:** aynı araç `yildizlar-yapistir.tsv` de üretir (ilk üç = net puan olumlu−geliştirme; "GELİŞEN" =
-önceki aya göre olumlu yüzdesi en çok artan, ilk üç hariç). Öğretmen `AYIN_YILDIZLARI` sayfasına yapıştırır; portal
-`AyinYildizlari.gs` ile gösterir (ad "AD S." biçiminde; kayıt adı yalnız "Bu sensin" için, tarayıcıya gitmez).
-Ödül: istediği yemeği ısmarlama hakkı. Eşitlikte öğretmen karar verir.
-
-**ClassDojo beceri düzeni (2026-11-11):** olumlu 8 davranış (+1/+2) + 5 değerlendirme düzeyi (85–100 +5, 70–84 +4,
-55–69 +3, 45–54 +2, tamamladı +1; e-Okul aralıkları); geliştirmesi gerek 6 (−1, kötü davranış −2). İngilizce adlı
-beceriler İngilizce öğretmeninindir, dokunulmaz. Silinen/yeniden adlandırılan becerilerin geçmiş puanları raporda
-eski adıyla kalır.
+## Aylık raporlar (ClassDojo, portal raporu, Ayın Yıldızları)
+Bu işler **yalnız ay sonunda** yapılır. Başlamadan önce `@docs/aylik-raporlar.md` dosyasını **baştan sona** oku:
+ClassDojo PDF işleme, portal .xlsx raporu, `VELI_RAPORLARI` / `AYIN_YILDIZLARI` sayfalarına yapıştırma, ad eşleştirme
+(`veliRaporuEslesmeKontrolu`) ve ClassDojo beceri düzeni kuralları orada. Bu bölümdeki hiçbir iş portal kodunu değiştirmez.
 
 ## İlgili proje
 SınıfAsistanı → `B:\Projeler\SinifAsistani` (ayrı depo, Electron masaüstü programı). Bu bölüm yalnız bilgi amaçlıdır; bu oturumda oraya dosya yazılmaz, oradan kod alınmaz.
