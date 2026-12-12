@@ -309,7 +309,7 @@ dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
 `istem-5-sayfa.txt` = sayfa istemi, `istem-5-kes.txt` = kes-yapıştır istemi, `kes-yapistir-5.html` = 4'lü A4 dizimi;
 örnek resimler `ornek-zenginlik.png`, `ornek-resim-tarzi*.jpg`).
 - **Not sayfası yalnız ekranda/tahtada** gösterilir; baskıya gitmez. **Baskıya yalnız kes-yapıştır görselleri** gider
-  (1 A4 = 4 öğrenci; kesme çizgili). Öğrenci yazıyı, basit tablo/grafik/haritayı kendisi deftere yazar-çizer.
+  (kesme çizgili; çoğunlukla 1 A4 = 4 öğrenci, ama sayı resme göre: ayrıntılı/etiketli resim büyük basılır, ör. 1 A4 = 2). Öğrenci yazıyı, basit tablo/grafik/haritayı kendisi deftere yazar-çizer.
 - Tarz: çizgili/kareli defter sayfası, Patrick Hand benzeri yuvarlak çocuk yazısı, mürekkep + suluboya manzaralı
   resimler, renkli kavram haritası, vurgu boyaları; dolu ama öğrencinin yazacağı kadar kısa.
 1. Claude konunun sayfa metnini (başlık, tanım, kavram haritası etiketleri, maddeler, "Sıra sende") `istem-5-sayfa.txt`
@@ -319,7 +319,7 @@ dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
    (PowerShell `run_in_background`). Çıktıyı istenen dosyaya kaydettir.
 3. Claude yazıyı **harf harf** denetler (Türkçe karakter, sayılar, hesap). Hata varsa düzeltme istemiyle Codex yeniden
    çizer; yazı hatalı sayfa kullanılmaz.
-4. Kes-yapıştır: `istem-5-kes.txt` kalıbıyla aynı resimler beyaz zeminde ayrı ayrı çizdirilir, 4'lü A4'e dizilir
+4. Kes-yapıştır: `istem-5-kes.txt` kalıbıyla aynı resimler beyaz zeminde ayrı ayrı çizdirilir, A4'e dizilir (genelde 4'lü; yazısı küçük kalacak ayrıntılı resimde 2'li, tam genişlik)
    (kalıp: `Baski/Turkce/defter-notu/karsilastirma-cumleleri/kes-yapistir.html`), Edge headless ile PDF basılır. Kes-yapıştırda maskot yok.
 5. Görseller öğretmene gösterilir; onaysız baskıya/portala gitmez. Portal PNG'si ve `defter-notlari.json` adımı aşağıdaki
    gibidir (4. adım).

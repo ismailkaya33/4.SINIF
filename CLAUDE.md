@@ -62,7 +62,7 @@ tam sayfa notta zemin konuya göre **el yazısı defter** ya da **sketchnote** (
 **Kavram haritası / şema / süreç** gibi yazının doğru olması gereken sketchnote'lar ChatGPT'siz, kodla çizilir:
 `node tools/sketchnote-yap.mjs tools/sketchnote/notlar/<ad>.js --png … --pdf …` (öğretmenin kararı 2026-11-13; ayrıntı `4d-icerik-uret` 4.3).
 **Defter notu (Yol A, öğretmenin kararı 2026-12-12):** bütün sayfayı Codex CLI çizer (ChatGPT Plus, arka planda);
-not sayfası yalnız ekranda/tahtada, baskıya yalnız kes-yapıştır görselleri (1 A4 = 4 öğrenci). Claude yazıyı harf harf
+not sayfası yalnız ekranda/tahtada, baskıya yalnız kes-yapıştır görselleri (genelde 1 A4 = 4 öğrenci; ayrıntılı resimde 2). Claude yazıyı harf harf
 denetler. Ayrıntı `4d-icerik-uret` 6.0.
 
 **İyileştirme listesi:** `IYILESTIRME-LISTESI.md` (site kökü). Bekleyen işler, fikirler ve **öğretmen kararları** burada;
