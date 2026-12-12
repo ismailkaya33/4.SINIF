@@ -170,6 +170,40 @@
     }
     .field-hint.ok { color: var(--success); }
     .field-hint.warn { color: var(--warning); }
+    .field input.upper { text-transform: uppercase; font-weight: 700; letter-spacing: 0.02em; }
+    .field input.upper::placeholder { text-transform: none; font-weight: 400; letter-spacing: 0; }
+    .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .name-row { grid-template-columns: 1fr; } }
+    .session-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .entry-notice {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 12px;
+      padding: 4px;
+    }
 
     .error-msg {
       background: var(--danger-bg);
@@ -912,33 +946,45 @@
 
       <div id="scheduleBox" class="schedule-box">Sınav takvimi kontrol ediliyor...</div>
 
+      <div id="entryNotice" class="entry-notice hidden" role="status"></div>
+      <div id="sessionInfo" class="session-info"></div>
+
       <form id="startForm" novalidate>
-        <div class="field" id="codeFieldWrap">
-          <label for="accessCode" id="codeLabel">Giriş / Portal Kodu</label>
-          <input id="accessCode" type="text" placeholder="Varsa giriş kodunuzu yazın" autocomplete="off" />
-          <div id="codeHint" class="field-hint hidden"></div>
-        </div>
-
         <div class="field">
-          <label for="studentName">Öğrenci Adı Soyadı</label>
-          <input id="studentName" type="text" required placeholder="Örn: Ahmet Yılmaz" autocomplete="name" />
-        </div>
-
-        <div class="field">
-          <label for="studentClass">Sınıfı</label>
+          <label for="studentClass">Sınıfın</label>
           <select id="studentClass" required></select>
         </div>
 
         <div id="customSchoolWrap" class="field hidden">
           <label for="customSchool">Okul / Sınıf Bilgisi</label>
-          <input id="customSchool" type="text" placeholder="Örn: Cumhuriyet İlkokulu - 4/B" />
+          <input id="customSchool" type="text" class="upper" placeholder="Örn: Cumhuriyet İlkokulu - 4/B" />
+        </div>
+
+        <div class="name-row">
+          <div class="field">
+            <label for="studentFirstName">Adın</label>
+            <input id="studentFirstName" type="text" class="upper" required placeholder="Örn: AHMET" autocomplete="given-name" autocapitalize="characters" spellcheck="false" />
+          </div>
+          <div class="field">
+            <label for="studentLastName">Soyadın</label>
+            <input id="studentLastName" type="text" class="upper" required placeholder="Örn: YILMAZ" autocomplete="family-name" autocapitalize="characters" spellcheck="false" />
+          </div>
+        </div>
+
+        <div class="field hidden" id="codeFieldWrap">
+          <label for="accessCode" id="codeLabel">Giriş Kodu</label>
+          <input id="accessCode" type="text" class="upper" placeholder="Giriş kodu" autocomplete="off" />
+          <div id="codeHint" class="field-hint hidden"></div>
         </div>
 
         <div id="formError" class="error-msg hidden" role="alert"></div>
         <button id="startBtn" type="submit" class="btn" style="width:100%; padding:13px 18px; font-size:1rem;">
-          Sınava Başla
+          Sınava Gir
         </button>
       </form>
+      <div style="text-align:center;">
+        <button type="button" id="teacherToggle" class="link-btn">Öğretmen girişi</button>
+      </div>
 
       <!-- ÖĞRETMEN KONTROL VE SAAT AYAR PANELİ -->
       <div id="teacherPanel" class="teacher-panel hidden">
@@ -1007,7 +1053,9 @@
       </div>
       <div class="topbar-right">
         <button id="exitTeacherBtn" type="button" class="btn btn-outline btn-sm hidden">Kontrolden Çık</button>
+        <span id="sessionPill" class="student-pill"></span>
         <div id="timerDisplay" class="timer" aria-live="off">120:00</div>
+        <button id="pauseBtn" type="button" class="btn btn-outline btn-sm hidden">Ara Ver ve Çık</button>
         <button id="finishBtn" type="button" class="btn btn-success">Sınavı Bitir ve Gönder</button>
       </div>
     </div>
@@ -1148,7 +1196,7 @@
 
     <div class="report-actions no-print">
       <button type="button" id="printReportBtn" class="btn">Sonuç Karnesini Yazdır / PDF Kaydet</button>
-      <button type="button" id="newStudentBtn" class="btn btn-outline">Farklı Öğrenciyle Giriş Yap</button>
+      <button type="button" id="newStudentBtn" class="btn btn-outline">Çıkış (Giriş Ekranına Dön)</button>
     </div>
   </div>
 
@@ -1166,9 +1214,27 @@
       const examId = requestedId || examKeys[0] || "";
       const exam = hasSinavlar && examId ? SINAVLAR[examId] : null;
 
-      const STORAGE_KEY = `sinav_durum_v2_${examId}`;
-      const DRAWINGS_KEY = `sinav_cizim_v2_${examId}`;
-      const SCRATCH_KEY = `sinav_karalama_v2_${examId}`;
+      // Kayıt anahtarları öğrenciye özeldir (aynı cihazı birden çok öğrenci kullanabilir).
+      // Öğrenci girişi yapılınca setStudentKeys() ile belirlenir.
+      let STORAGE_KEY = "";
+      let DRAWINGS_KEY = "";
+      let SCRATCH_KEY = "";
+      const MAX_SESSIONS = exam ? Math.max(1, parseInt(exam.oturumSayisi, 10) || 2) : 2;
+
+      function studentKeyOf(cls, fullName) {
+        return `${String(cls).trim()}|${String(fullName).trim()}`.toLocaleUpperCase("tr-TR").replace(/\s+/g, " ");
+      }
+
+      function setStudentKeys(key) {
+        if (!key) {
+          STORAGE_KEY = DRAWINGS_KEY = SCRATCH_KEY = "";
+          return;
+        }
+        const k = encodeURIComponent(key);
+        STORAGE_KEY = `sinav_durum_v3_${examId}_${k}`;
+        DRAWINGS_KEY = `sinav_cizim_v3_${examId}_${k}`;
+        SCRATCH_KEY = `sinav_karalama_v3_${examId}_${k}`;
+      }
 
       // DOM Referansları
       const entryScreen = document.getElementById("entryScreen");
@@ -1182,7 +1248,11 @@
       const codeHintEl = document.getElementById("codeHint");
       const customSchoolWrap = document.getElementById("customSchoolWrap");
       const customSchoolEl = document.getElementById("customSchool");
-      const studentNameEl = document.getElementById("studentName");
+      const firstNameEl = document.getElementById("studentFirstName");
+      const lastNameEl = document.getElementById("studentLastName");
+      const entryNoticeEl = document.getElementById("entryNotice");
+      const sessionInfoEl = document.getElementById("sessionInfo");
+      const pauseBtn = document.getElementById("pauseBtn");
       const formError = document.getElementById("formError");
       const examPickerWrap = document.getElementById("examPickerWrap");
       const examPickerEl = document.getElementById("examPicker");
@@ -1232,6 +1302,10 @@
           sentToServer: false,
           isTeacherPreview: false,
           sendTeacherTestToGas: false,
+          oturum: 0,          // kaçıncı oturumda (1..MAX_SESSIONS)
+          paused: false,      // ara verildi mi
+          kalanMs: null,      // ara verildiğinde / son kayıtta kalan süre
+          lastSaveAt: null,
           currentSubjectIdx: 0,
           currentPageIdx: 0,
           answers: {}
@@ -1349,10 +1423,15 @@
       }
 
       function normalizeName(name) {
-        return name.trim().replace(/\s+/g, " ")
-          .split(" ")
-          .map((w) => w.charAt(0).toLocaleUpperCase("tr-TR") + w.slice(1).toLocaleLowerCase("tr-TR"))
-          .join(" ");
+        return String(name || "").trim().replace(/\s+/g, " ").toLocaleUpperCase("tr-TR");
+      }
+
+      function totalExamMs() {
+        return (exam.sinavSuresiDakika || 120) * 60 * 1000;
+      }
+
+      function minutesText(ms) {
+        return `${Math.max(0, Math.ceil(ms / 60000))} dakika`;
       }
 
       function formatDateTimeTr(ms) {
@@ -1380,21 +1459,85 @@
       }
 
       function saveCoreState() {
+        if (!STORAGE_KEY) return;
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
       }
 
       function saveDrawings() {
+        if (!DRAWINGS_KEY) return;
         try {
           localStorage.setItem(DRAWINGS_KEY, JSON.stringify(pageDrawings));
         } catch (e) {}
       }
 
       function saveScratch() {
+        if (!SCRATCH_KEY) return;
         try {
           localStorage.setItem(SCRATCH_KEY, JSON.stringify(scratchStrokes));
         } catch (e) {}
+      }
+
+      function readSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && parsed.startedAt ? Object.assign(createInitialState(), parsed) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // ---- Sunucuda devam kaydı (sinavlar.js: sunucuDevamKaydi: true ise) ----
+      function serverResumeEnabled() {
+        return Boolean(exam && exam.sunucuDevamKaydi && typeof GAS_WEB_APP_URL === "string" && GAS_WEB_APP_URL.trim());
+      }
+
+      function sendProgressToServer(durum) {
+        if (!serverResumeEnabled() || state.isTeacherPreview) return;
+        const remaining = state.paused ? state.kalanMs : Math.max(0, state.endAt - Date.now());
+        const body = {
+          tur: "deneme_ara",
+          sinavId: examId,
+          adSoyad: state.studentName,
+          sinif: state.studentClass,
+          girisKodu: state.accessCode,
+          durum: durum,
+          oturum: state.oturum,
+          kalanMs: remaining,
+          cevaplar: JSON.stringify(state.answers)
+        };
+        try {
+          fetch(GAS_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(body)
+          }).catch(() => {});
+        } catch (e) {}
+      }
+
+      async function fetchServerStatus(fullName, cls) {
+        if (!serverResumeEnabled()) return null;
+        const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        const timer = setTimeout(() => ctrl && ctrl.abort(), 8000);
+        try {
+          const res = await fetch(GAS_WEB_APP_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ tur: "deneme_durum", sinavId: examId, adSoyad: fullName, sinif: cls }),
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          const data = await res.json();
+          return data && data.ok ? data : null;
+        } catch (e) {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
       }
 
       function loadSavedDrawings() {
@@ -1533,15 +1676,43 @@
         });
 
         const codeLabel = document.getElementById("codeLabel");
+        const codeFieldWrap = document.getElementById("codeFieldWrap");
+        const teacherToggle = document.getElementById("teacherToggle");
         if (exam.kodZorunlu) {
           codeLabel.textContent = "Sınav Giriş Kodu (Zorunlu)";
-          accessCodeEl.placeholder = "Öğretmeninizin verdiği giriş kodunu yazın";
+          accessCodeEl.placeholder = "Öğretmeninin verdiği giriş kodunu yaz";
           accessCodeEl.required = true;
+          codeFieldWrap.classList.remove("hidden");
+          teacherToggle.classList.add("hidden");
         } else {
-          codeLabel.textContent = "Giriş / Portal Kodu (İsteğe Bağlı)";
-          accessCodeEl.placeholder = "Varsa giriş kodunuzu yazın, yoksa boş bırakın";
+          codeLabel.textContent = "Öğretmen Kodu";
+          accessCodeEl.placeholder = "Öğretmen kontrol kodu";
           accessCodeEl.required = false;
+          teacherToggle.addEventListener("click", () => {
+            codeFieldWrap.classList.toggle("hidden");
+            if (!codeFieldWrap.classList.contains("hidden")) accessCodeEl.focus();
+          });
         }
+
+        const totalMin = exam.sinavSuresiDakika || 120;
+        sessionInfoEl.innerHTML = MAX_SESSIONS > 1
+          ? `<strong>Sınav süren: ${totalMin} dakika.</strong> Sınavı ${MAX_SESSIONS} oturumda bitirebilirsin. ` +
+            `Yorulursan <strong>“Ara Ver ve Çık”</strong> düğmesine bas; süren durur. ` +
+            `Sonra aynı <strong>sınıf, ad ve soyadla</strong> girince kaldığın yerden devam edersin. ` +
+            `Aynı cihazı (telefon / tablet / bilgisayar) kullanmalısın.`
+          : `<strong>Sınav süren: ${totalMin} dakika.</strong> Sınavı tek oturumda bitirmelisin.`;
+
+        // Ad / soyad kutularını yazarken büyük harfe çevir (Türkçe: i → İ)
+        [firstNameEl, lastNameEl, customSchoolEl].forEach((el) => {
+          el.addEventListener("input", () => {
+            const pos = el.selectionStart;
+            const up = el.value.toLocaleUpperCase("tr-TR");
+            if (up !== el.value) {
+              el.value = up;
+              try { el.setSelectionRange(pos, pos); } catch (e) {}
+            }
+          });
+        });
 
         accessCodeEl.addEventListener("input", () => {
           const code = accessCodeEl.value.trim().toUpperCase();
@@ -1627,8 +1798,10 @@
           scheduleBox.className = "schedule-box status-ended";
           scheduleBox.innerHTML =
             `<strong>🔒 Sınav giriş süresi sona erdi.</strong>` +
-            `<div class="schedule-meta">Giriş Penceresi: ${formatDateTimeTr(info.startMs)} – ${formatDateTimeTr(info.endMs)}</div>`;
-          startBtn.disabled = true;
+            `<div class="schedule-meta">Giriş Penceresi: ${formatDateTimeTr(info.startMs)} – ${formatDateTimeTr(info.endMs)}</div>` +
+            (MAX_SESSIONS > 1 ? `<div class="schedule-meta">Ara verip bitiremeyen öğrenci adıyla girerse işaretlediği cevaplar öğretmene gönderilir.</div>` : ``);
+          // Düğme açık kalır: ara vermiş öğrenci girip yarım cevaplarını gönderebilsin (yeni giriş engellenir)
+          startBtn.disabled = false;
         } else {
           scheduleBox.className = "schedule-box status-active";
           scheduleBox.innerHTML =
@@ -1644,64 +1817,232 @@
         formError.classList.remove("hidden");
       }
 
-      startForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        formError.classList.add("hidden");
+      function isScheduleOpen(info) {
+        return info.status === "active" || info.status === "always_open";
+      }
 
-        // Randevu penceresini anlık yeniden doğrula
-        const scheduleInfo = getScheduleState();
-        if (scheduleInfo.status !== "active" && scheduleInfo.status !== "always_open") {
-          checkSchedule();
-          showFormError("Sınav şu anda girişe açık değil. Lütfen randevu saatini kontrol edin.");
+      function stateFromServer(d, fullName, cls, code) {
+        const s = createInitialState();
+        s.accessCode = code || "KODSUZ";
+        s.studentName = fullName;
+        s.studentClass = cls;
+        s.startedAt = Date.now();
+        s.oturum = Math.max(1, parseInt(d.oturum, 10) || 1);
+        s.kalanMs = Math.max(0, Number(d.kalanMs) || 0);
+        s.paused = true;
+        try {
+          const ans = typeof d.cevaplar === "string" ? JSON.parse(d.cevaplar) : d.cevaplar;
+          if (ans && typeof ans === "object") s.answers = ans;
+        } catch (e) {}
+        return s;
+      }
+
+      // Kayıtlı (yarım kalmış) sınavı sürdür: oturum ve kalan süreyi çöz
+      function resumeSavedExam(scheduleInfo) {
+        const now = Date.now();
+        if (!state.paused) {
+          if (state.oturum >= MAX_SESSIONS) {
+            // Son oturum zaten başlamıştı: süre gerçek zamanlı akar
+            if (now >= state.endAt) {
+              submitExam(true);
+            } else {
+              launchExamUI();
+            }
+            return;
+          }
+          // Oturum beklenmedik kapanmış (sekme/pil): son kayıttaki süreyle ara verilmiş say
+          const lastSave = state.lastSaveAt || now;
+          state.kalanMs = Math.max(0, state.kalanMs != null ? state.kalanMs : state.endAt - lastSave);
+          state.paused = true;
+        }
+
+        if (state.kalanMs <= 0) {
+          submitExam(true);
+          return;
+        }
+        if (!isScheduleOpen(scheduleInfo)) {
+          if (scheduleInfo.status === "ended") {
+            // Sınav kapandı: işaretlediği cevaplar öğretmene gönderilir
+            submitExam(true);
+          } else {
+            showFormError("Sınav şu anda girişe açık değil. Lütfen sınav saatini bekle.");
+          }
           return;
         }
 
-        const code = accessCodeEl.value.trim().toUpperCase();
+        state.paused = false;
+        state.oturum = Math.min(state.oturum + 1, MAX_SESSIONS);
+        state.endAt = now + state.kalanMs;
+        state.lastSaveAt = now;
+        saveCoreState();
+        sendProgressToServer("DEVAM");
+        launchExamUI();
+      }
+
+      startForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        formError.classList.add("hidden");
+        entryNoticeEl.classList.add("hidden");
+        if (!exam) return;
+
+        const code = accessCodeEl.value.trim().toLocaleUpperCase("tr-TR");
+        if (isTeacherCode(code)) {
+          showFormError("Öğretmen kodu yazıldı. Aşağıdaki paneldeki “Kontrol Modunda Hemen Sınava Gir” düğmesini kullanın.");
+          return;
+        }
         if (exam.kodZorunlu) {
           if (!code || !Object.prototype.hasOwnProperty.call(normalizedCodeRules, code)) {
-            showFormError("Geçersiz sınav giriş kodu. Lütfen öğretmeninizden aldığınız kodu kontrol edin.");
+            showFormError("Geçersiz sınav giriş kodu. Öğretmeninden aldığın kodu kontrol et.");
             accessCodeEl.focus();
             return;
           }
         }
 
-        const name = studentNameEl.value.trim();
-        if (name.length < 3) {
-          showFormError("Lütfen adınızı ve soyadınızı eksiksiz yazın.");
-          studentNameEl.focus();
-          return;
-        }
-
         let selectedClass = studentClassEl.value;
         if (!selectedClass) {
-          showFormError("Lütfen sınıfınızı seçin.");
+          showFormError("Lütfen sınıfını seç.");
           studentClassEl.focus();
           return;
         }
-
         if (isOtherClassOption(selectedClass)) {
-          const customSchool = customSchoolEl.value.trim();
+          const customSchool = normalizeName(customSchoolEl.value);
           if (customSchool.length < 2) {
-            showFormError("Lütfen okul ve sınıf bilginizi yazın.");
+            showFormError("Lütfen okul ve sınıf bilgini yaz.");
             customSchoolEl.focus();
             return;
           }
           selectedClass = customSchool;
         }
 
+        const first = normalizeName(firstNameEl.value);
+        const last = normalizeName(lastNameEl.value);
+        if (first.length < 2) {
+          showFormError("Lütfen adını yaz.");
+          firstNameEl.focus();
+          return;
+        }
+        if (last.length < 2) {
+          showFormError("Lütfen soyadını yaz.");
+          lastNameEl.focus();
+          return;
+        }
+        const fullName = `${first} ${last}`;
+
+        setStudentKeys(studentKeyOf(selectedClass, fullName));
+        const oldBtnText = startBtn.textContent;
+        startBtn.disabled = true;
+        startBtn.textContent = "Kontrol ediliyor...";
+
+        try {
+          let saved = readSavedState();
+          const server = saved && saved.submitted ? null : await fetchServerStatus(fullName, selectedClass);
+
+          if (saved && saved.submitted) {
+            state = saved;
+            if (!state.sentToServer) {
+              // Önceki gönderim başarısız olmuştu: karneyi göster ve yeniden gönder
+              const report = evaluateExam();
+              lastSubmittedPayload = report.payload;
+              renderResultReport(report);
+              await sendPayloadToGAS(report.payload);
+              return;
+            }
+            setStudentKeys("");
+            state = createInitialState();
+            showFormError("Bu sınavı daha önce bitirdin. Sonuçların öğretmenine gönderildi; sınava tekrar giremezsin.");
+            return;
+          }
+          if (server && server.bitti) {
+            setStudentKeys("");
+            showFormError("Bu sınavı daha önce bitirdin. Sonuçların öğretmenine gönderildi; sınava tekrar giremezsin.");
+            return;
+          }
+          if (!saved && server && server.devam) {
+            saved = stateFromServer(server.devam, fullName, selectedClass, code);
+          }
+
+          const scheduleInfo = getScheduleState();
+
+          if (saved) {
+            state = saved;
+            if (code) state.accessCode = code;
+            pageDrawings = {};
+            scratchStrokes = [];
+            loadSavedDrawings();
+            resumeSavedExam(scheduleInfo);
+            return;
+          }
+
+          if (!isScheduleOpen(scheduleInfo)) {
+            showFormError("Sınav şu anda girişe açık değil. Lütfen sınav saatini kontrol et.");
+            return;
+          }
+
+          state = createInitialState();
+          state.accessCode = code || "KODSUZ";
+          state.studentName = fullName;
+          state.studentClass = selectedClass;
+          state.startedAt = Date.now();
+          state.oturum = 1;
+          state.kalanMs = totalExamMs();
+          state.endAt = state.startedAt + state.kalanMs;
+          state.lastSaveAt = state.startedAt;
+          pageDrawings = {};
+          scratchStrokes = [];
+          saveCoreState();
+          saveDrawings();
+          saveScratch();
+          sendProgressToServer("BASLADI");
+          launchExamUI();
+        } finally {
+          startBtn.textContent = oldBtnText;
+          checkSchedule();
+        }
+      });
+
+      function backToEntry(noticeText) {
+        clearInterval(timerInterval);
+        examScreen.classList.add("hidden");
+        resultScreen.classList.add("hidden");
+        entryScreen.classList.remove("hidden");
+        setStudentKeys("");
         state = createInitialState();
-        state.accessCode = code || "KODSUZ";
-        state.studentName = normalizeName(name);
-        state.studentClass = selectedClass;
-        state.startedAt = Date.now();
-        state.endAt = state.startedAt + exam.sinavSuresiDakika * 60 * 1000;
         pageDrawings = {};
         scratchStrokes = [];
+        firstNameEl.value = "";
+        lastNameEl.value = "";
+        if (noticeText) {
+          entryNoticeEl.textContent = noticeText;
+          entryNoticeEl.classList.remove("hidden");
+        }
+        checkSchedule();
+        clearInterval(scheduleInterval);
+        scheduleInterval = setInterval(checkSchedule, 1000);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      pauseBtn.addEventListener("click", () => {
+        if (state.submitted || state.oturum >= MAX_SESSIONS) return;
+        const rem = Math.max(0, state.endAt - Date.now());
+        const left = MAX_SESSIONS - state.oturum;
+        const ok = window.confirm(
+          `Ara vermek istiyor musun?\n\n` +
+          `Kalan süren: ${minutesText(rem)}. Ara verince süren durur.\n` +
+          `Sınava ${left} kez daha girebilirsin.` +
+          (left === 1 ? ` Son oturumda ara veremezsin, sınavı bitirmen gerekir.` : ``) +
+          `\n\nTekrar girmek için aynı sınıfı, adı ve soyadı yaz.`
+        );
+        if (!ok) return;
+        clearInterval(timerInterval);
+        state.kalanMs = rem;
+        state.paused = true;
+        state.lastSaveAt = Date.now();
         saveCoreState();
         saveDrawings();
         saveScratch();
-
-        launchExamUI();
+        sendProgressToServer("ARA");
+        const who = state.studentName;
+        backToEntry(`${who}, ara verdin. Kalan süren ${minutesText(rem)}. Devam etmek için aynı sınıf, ad ve soyadla tekrar gir.`);
       });
 
       // Öğretmen Kontrol ve Saat Ayar Paneli Olayları
@@ -1714,20 +2055,25 @@
       if (teacherStartBtn) {
         teacherStartBtn.addEventListener("click", () => {
           if (!exam || !isTeacherCode(accessCodeEl.value)) return;
-          const typedName = studentNameEl.value.trim();
+          const typedName = normalizeName(`${firstNameEl.value} ${lastNameEl.value}`);
           let typedClass = studentClassEl.value;
           if (isOtherClassOption(typedClass)) {
-            typedClass = customSchoolEl.value.trim() || "Kontrol";
+            typedClass = normalizeName(customSchoolEl.value) || "KONTROL";
           }
 
+          setStudentKeys("OGRETMEN|KONTROL");
+          clearLocalSession();
           state = createInitialState();
           state.accessCode = accessCodeEl.value.trim().toUpperCase();
-          state.studentName = typedName || "Öğretmen Kontrol";
-          state.studentClass = typedClass || "Kontrol";
+          state.studentName = typedName || "ÖĞRETMEN KONTROL";
+          state.studentClass = typedClass || "KONTROL";
           state.isTeacherPreview = true;
           state.sendTeacherTestToGas = Boolean(teacherSendGasEl && teacherSendGasEl.checked);
           state.startedAt = Date.now();
-          state.endAt = state.startedAt + (exam.sinavSuresiDakika || 120) * 60 * 1000;
+          state.oturum = 1;
+          state.kalanMs = totalExamMs();
+          state.endAt = state.startedAt + state.kalanMs;
+          state.lastSaveAt = state.startedAt;
           pageDrawings = {};
           scratchStrokes = [];
           saveCoreState();
@@ -2497,14 +2843,28 @@
       function startTimer() {
         clearInterval(timerInterval);
         const timerEl = document.getElementById("timerDisplay");
+        let lastServerSync = Date.now();
         const tick = () => {
-          const remMs = Math.max(0, state.endAt - Date.now());
+          const now = Date.now();
+          const remMs = Math.max(0, state.endAt - now);
           const totalSec = Math.floor(remMs / 1000);
           const min = String(Math.floor(totalSec / 60)).padStart(2, "0");
           const sec = String(totalSec % 60).padStart(2, "0");
           timerEl.textContent = `${min}:${sec}`;
           timerEl.classList.toggle("warn", totalSec <= 600 && totalSec > 300);
           timerEl.classList.toggle("low", totalSec <= 300);
+
+          // Kalan süreyi 5 saniyede bir kaydet (sekme kapanırsa süre buradan devam eder)
+          if (!state.lastSaveAt || now - state.lastSaveAt >= 5000) {
+            state.kalanMs = remMs;
+            state.lastSaveAt = now;
+            saveCoreState();
+          }
+          // Sunucuya 5 dakikada bir ilerleme yedeği
+          if (now - lastServerSync >= 5 * 60 * 1000) {
+            lastServerSync = now;
+            sendProgressToServer("SURUYOR");
+          }
 
           if (remMs <= 0) {
             clearInterval(timerInterval);
@@ -2532,6 +2892,11 @@
         if (exitTeacherBtn) {
           exitTeacherBtn.classList.toggle("hidden", !state.isTeacherPreview);
         }
+        if (!state.oturum) state.oturum = 1;
+        const sessionPill = document.getElementById("sessionPill");
+        sessionPill.textContent = MAX_SESSIONS > 1 ? `${state.oturum}. oturum / ${MAX_SESSIONS}` : "";
+        sessionPill.classList.toggle("hidden", MAX_SESSIONS <= 1);
+        pauseBtn.classList.toggle("hidden", state.oturum >= MAX_SESSIONS);
 
         updatePageToolUI();
         updateScratchToolUI();
@@ -2545,6 +2910,14 @@
       }
 
       // Aktif sınavda kazara sekme kapatmayı uyar
+      window.addEventListener("pagehide", () => {
+        if (!examScreen.classList.contains("hidden") && !state.submitted && !state.paused && state.endAt) {
+          state.kalanMs = Math.max(0, state.endAt - Date.now());
+          state.lastSaveAt = Date.now();
+          saveCoreState();
+        }
+      });
+
       window.addEventListener("beforeunload", (e) => {
         if (!examScreen.classList.contains("hidden") && !state.submitted) {
           e.preventDefault();
@@ -2666,8 +3039,9 @@
         });
 
         const totalNet = Math.max(0, sumD - sumY / 3).toFixed(2);
-        const endTimestamp = state.finishedAt || Date.now();
-        const rawMinutes = Math.round((endTimestamp - state.startedAt) / 60000);
+        // Kullanılan süre = toplam süre - kalan süre (aradaki molalar sayılmaz)
+        const remainingMs = state.kalanMs != null ? state.kalanMs : 0;
+        const rawMinutes = Math.round((totalExamMs() - remainingMs) / 60000);
         const usedMinutes = Math.min(exam.sinavSuresiDakika, Math.max(1, rawMinutes));
 
         const payload = {
@@ -2678,6 +3052,7 @@
           adSoyad: state.studentName,
           sinif: state.studentClass,
           sureDakika: usedMinutes,
+          oturum: state.oturum,
           toplamDogru: sumD,
           toplamYanlis: sumY,
           toplamBos: sumB,
@@ -2849,6 +3224,10 @@
         if (!state.finishedAt) {
           state.finishedAt = autoSubmit && state.endAt ? Math.min(Date.now(), state.endAt) : Date.now();
         }
+        if (!state.paused && state.endAt) {
+          state.kalanMs = Math.max(0, state.endAt - state.finishedAt);
+        }
+        state.paused = false;
         saveCoreState();
 
         const report = evaluateExam();
@@ -2880,9 +3259,10 @@
       });
 
       document.getElementById("newStudentBtn").addEventListener("click", () => {
-        const ok = window.confirm("Mevcut sonuç ekranı kapatılacak ve yeni öğrenci girişi için başlangıç ekranına dönülecek. Devam edilsin mi?");
+        const ok = window.confirm("Sonuç ekranı kapanacak ve giriş ekranına dönülecek. Devam edilsin mi?");
         if (!ok) return;
-        clearLocalSession();
+        // Öğrencinin "bitirdi" kaydı cihazda kalır (aynı öğrenci tekrar giremesin); öğretmen testi silinir
+        if (state.isTeacherPreview) clearLocalSession();
         window.location.reload();
       });
 
@@ -2896,29 +3276,14 @@
       if (exam) {
         scheduleInterval = setInterval(checkSchedule, 1000);
 
-        const savedRaw = localStorage.getItem(STORAGE_KEY);
-        if (savedRaw) {
-          try {
-            const parsed = JSON.parse(savedRaw);
-            if (parsed && parsed.startedAt) {
-              state = Object.assign(createInitialState(), parsed);
-              loadSavedDrawings();
-
-              if (state.submitted) {
-                // Tamamlanan sınav: localStorage temizle, giriş ekranında başlat
-                // (Sonuç karnesini yalnız gönderim anında göster; sayfayı kapatıp açınca sıfırla)
-                clearLocalSession();
-                state = createInitialState();
-              } else if (Date.now() < state.endAt) {
-                // Devam eden sınavı kaldığı yerden aç
-                launchExamUI();
-              } else {
-                // Tarayıcı kapalıyken süre dolmuş -> otomatik kaydet ve gönder
-                submitExam(true);
-              }
-            }
-          } catch (e) {}
-        }
+        // Sayfa HER ZAMAN giriş ekranıyla açılır. Yarım kalan sınav, öğrenci aynı
+        // sınıf + ad + soyadla girince kaldığı yerden sürer (bkz. startForm submit).
+        // Eski sürümün (v2) öğrenciden bağımsız kayıtlarını temizle.
+        try {
+          ["sinav_durum_v2_", "sinav_cizim_v2_", "sinav_karalama_v2_"].forEach((p) => {
+            localStorage.removeItem(p + examId);
+          });
+        } catch (e) {}
       }
     })();
   </script>

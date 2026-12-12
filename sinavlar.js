@@ -25,8 +25,19 @@ const SINAVLAR = {
     baslangicZamani: "2026-12-12T20:00:00+03:00",
     bitisZamani: "2026-12-12T21:00:00+03:00",
 
-    // Öğrenci "Sınava Başla" dedikten sonraki toplam sınav süresi (dakika)
+    // Öğrencinin toplam sınav süresi (dakika). Ara verdiği süre sayılmaz.
     sinavSuresiDakika: 120,
+
+    // Sınav kaç oturumda yapılabilir (2 = öğrenci 1 kez "Ara Ver ve Çık" diyebilir).
+    // Son oturumda ara verilemez; süre bitince cevaplar kendiliğinden gönderilir.
+    // Giriş penceresi (bitisZamani) kapanınca yarım kalan sınavlar ilk girişte gönderilir.
+    oturumSayisi: 2,
+
+    // true: ara verme kaydı Google Tablo'ya da yazılır (başka cihazdan devam,
+    // bitiren öğrencinin tekrar girememesi, öğretmenin "kim sınavda" görmesi).
+    // ÖNCE apps_script_deneme.gs'in yeni hâli Apps Script'e yapıştırılıp yeniden
+    // dağıtılmalı; yoksa false kalmalı (false iken devam yalnız aynı cihazda olur).
+    sunucuDevamKaydi: false,
 
     // Öğretmen Kontrol ve Saat Ayar Kodu:
     // Giriş kodu alanına bu kod yazıldığında randevu kilidi olmadan sınavı test edebilir
