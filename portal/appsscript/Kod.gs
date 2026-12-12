@@ -3,7 +3,9 @@ const GIRIS_SAYFA_ADI = 'Sayfa1';
 const OTURUM_SAYFA_ADI = 'OTURUMLAR';
 const OTURUM_MILISANIYE = 7 * 24 * 60 * 60 * 1000;
 
-function doGet() {
+function doGet(e) {
+  // Deneme sınavı öğretmen sonuç paneli (DenemeSinavi.gs); diğer her şey portal sayfası.
+  if (e && e.parameter && e.parameter.tur === 'deneme_sonuclari') return dnmSonuclariOku_(e);
   return HtmlService.createHtmlOutputFromFile('OgrenciGiris')
     .setTitle('4/D Öğrenci Girişi');
 }
