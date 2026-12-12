@@ -2905,30 +2905,10 @@
               loadSavedDrawings();
 
               if (state.submitted) {
-                // Öğretmen test modu: tamamlanan kayıt silinsin, giriş ekranından başlansın
-                if (state.isTeacherPreview) {
-                  clearLocalSession();
-                  state = createInitialState();
-                  // Giriş ekranında kal — aşağıya düşecek
-                } else {
-                // Daha önce tamamlanan sınavın karnesini geri yükle (sunucuya tekrar gönderme)
-                const report = evaluateExam();
-                lastSubmittedPayload = report.payload;
-                renderResultReport(report);
-
-                const statusBadge = document.getElementById("sendStatusBadge");
-                const retryBtn = document.getElementById("retrySendBtn");
-                if (state.sentToServer) {
-                  statusBadge.textContent = "✓ Sonuçlarınız öğretmeninize başarıyla gönderildi.";
-                  statusBadge.style.background = "var(--success-bg)";
-                  statusBadge.style.color = "var(--success-text)";
-                } else {
-                  statusBadge.textContent = "⚠ Önceki gönderim tamamlanamadı. Tekrar gönderebilirsiniz.";
-                  statusBadge.style.background = "var(--warning-bg)";
-                  statusBadge.style.color = "var(--warning-text)";
-                  retryBtn.classList.remove("hidden");
-                }
-                }
+                // Tamamlanan sınav: localStorage temizle, giriş ekranında başlat
+                // (Sonuç karnesini yalnız gönderim anında göster; sayfayı kapatıp açınca sıfırla)
+                clearLocalSession();
+                state = createInitialState();
               } else if (Date.now() < state.endAt) {
                 // Devam eden sınavı kaldığı yerden aç
                 launchExamUI();
