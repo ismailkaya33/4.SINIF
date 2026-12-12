@@ -2898,6 +2898,12 @@
               loadSavedDrawings();
 
               if (state.submitted) {
+                // Öğretmen test modu: tamamlanan kayıt silinsin, giriş ekranından başlansın
+                if (state.isTeacherPreview) {
+                  clearLocalSession();
+                  state = createInitialState();
+                  // Giriş ekranında kal — aşağıya düşecek
+                } else {
                 // Daha önce tamamlanan sınavın karnesini geri yükle (sunucuya tekrar gönderme)
                 const report = evaluateExam();
                 lastSubmittedPayload = report.payload;
@@ -2909,17 +2915,12 @@
                   statusBadge.textContent = "✓ Sonuçlarınız öğretmeninize başarıyla gönderildi.";
                   statusBadge.style.background = "var(--success-bg)";
                   statusBadge.style.color = "var(--success-text)";
-                } else if (state.isTeacherPreview) {
-                  statusBadge.textContent = "ℹ Öğretmen Kontrol Modu: Test sonucu Google Tablo'ya gönderilmedi.";
-                  statusBadge.style.background = "var(--warning-bg)";
-                  statusBadge.style.color = "var(--warning-text)";
-                  retryBtn.textContent = "İstersen Test Kaydı Gönder";
-                  retryBtn.classList.remove("hidden");
                 } else {
                   statusBadge.textContent = "⚠ Önceki gönderim tamamlanamadı. Tekrar gönderebilirsiniz.";
                   statusBadge.style.background = "var(--warning-bg)";
                   statusBadge.style.color = "var(--warning-text)";
                   retryBtn.classList.remove("hidden");
+                }
                 }
               } else if (Date.now() < state.endAt) {
                 // Devam eden sınavı kaldığı yerden aç
