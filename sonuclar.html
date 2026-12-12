@@ -1003,13 +1003,9 @@
           return;
         }
 
-        // İstemci tarafı hızlı kod doğrulama (sinavlar.js'te tanımlıysa)
+        // Okuma kodu yalnız sunucuda (Apps Script > Komut dosyası özellikleri > DENEME_OKUMA_KODU) kontrol edilir;
+        // herkese açık dosyada kod tutulmaz.
         const exam = hasSinavlar ? SINAVLAR[examId] : null;
-        const expectedLocal = exam && exam.ogretmenTestKodu ? exam.ogretmenTestKodu.trim().toUpperCase() : "";
-        if (expectedLocal && code.trim().toUpperCase() !== expectedLocal) {
-          showLoginError("Öğretmen okuma kodu hatalı. Lütfen kontrol edin.");
-          return;
-        }
 
         if (fromLogin) {
           loginBtn.disabled = true;
@@ -1027,7 +1023,7 @@
           try {
             data = JSON.parse(text);
           } catch (parseErr) {
-            throw new Error("Apps Script JSON yanıtı döndürmedi. Lütfen apps_script_deneme.gs kodunun Google Apps Script'e eklenip 'Herkes' erişimiyle yeni sürüm olarak dağıtıldığından emin olun.");
+            throw new Error("Apps Script JSON yanıtı döndürmedi. Portal kodundaki DenemeSinavi.gs yayında olmayabilir.");
           }
 
           if (!data || data.ok !== true) {

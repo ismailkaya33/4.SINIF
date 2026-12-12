@@ -37,9 +37,8 @@ const SINAVLAR = {
 
     // true: ara verme kaydı Google Tablo'ya da yazılır (başka cihazdan devam,
     // bitiren öğrencinin tekrar girememesi, öğretmenin "kim sınavda" görmesi).
-    // ÖNCE apps_script_deneme.gs'in yeni hâli Apps Script'e yapıştırılıp yeniden
-    // dağıtılmalı; yoksa false kalmalı (false iken devam yalnız aynı cihazda olur).
-    sunucuDevamKaydi: false,
+    // Sunucu kodu: portal dalı portal/appsscript/DenemeSinavi.gs (Actions yükler).
+    sunucuDevamKaydi: true,
 
     // Öğretmen Kontrol ve Saat Ayar Kodu:
     // Giriş kodu alanına bu kod yazıldığında randevu kilidi olmadan sınavı test edebilir
