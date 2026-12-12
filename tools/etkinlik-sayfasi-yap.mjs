@@ -14,6 +14,8 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { kurt, simge, TUR_SIMGE, DERS_SIMGE } from './gorsel-kutuphane.mjs';
 import { labirentKur, sifreKur, resimKur } from './gorsel-sorular.mjs';
+import { createRequire } from 'node:module';
+const KI = createRequire(import.meta.url)('./kareli-islem.js'); // kareli defter işlemleri (tahtayla ortak)
 
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const KLASOR = path.join(KOK, 'tools', 'etkinlik-sayfasi');
@@ -102,6 +104,11 @@ function kelimeAvi(kelimeler, n, capraz) {
 }
 
 // ---------- bloklar ----------
+// problemde q.islem: öğrenciye boş kareli alan (işlemin sığacağı kadar), anahtarda çözülmüş işlem
+function kareliYer(islem, yan) {
+  const m = KI.kur(islem, yan);
+  return `<div class="karelik" style="margin-top:1mm">${KI.ciz(ANAHTAR ? m : { hucre: [], cizgi: [], satir: m.satir, sutun: m.sutun + 3 })}</div>`;
+}
 const BLOK = {
   metin: b => `<div class="metinkutu">${(Array.isArray(b.metin) ? b.metin : [b.metin]).map(p => `<p>${satir(p)}</p>`).join('')}</div>`,
   bosluk: b => (b.kutu ? `<div class="kelimeler">${b.kutu.map(k => `<span>${kac(k)}</span>`).join('')}</div>` : '') +
@@ -116,8 +123,14 @@ const BLOK = {
   coktan: b => `<ol class="liste coktan">${b.sorular.map(q => `<li>${satir(q.s)}<div class="secenek${q.alt ? ' alt' : ''}">${q.sec.map((o, i) => `<span class="${ANAHTAR && i === q.d ? 'dogru' : ''}"><b>${'ABCD'[i]})</b> ${satir(o)}</span>`).join('')}</div></li>`).join('')}</ol>`,
   tablo: b => `<table class="tablo"${b.ortala ? ' data-o="1"' : ''}${b.satirYuk && !ANAHTAR ? ` data-y="1" style="--y:${b.satirYuk}"` : ''}>${b.basliklar ? `<tr>${b.basliklar.map((h, i) => `<th${b.genislik ? ` style="width:${b.genislik[i]}"` : ''}>${satir(h)}</th>`).join('')}</tr>` : ''}${b.satirlar.map(r => `<tr>${r.map(c => `<td>${String(c).startsWith('?') ? (ANAHTAR ? `<span class="ornek">${satir(c.slice(1))}</span>` : '') : satir(c)}</td>`).join('')}</tr>`).join('')}</table>`,
   yaz: b => `<ol class="liste${b.sorular.length === 1 ? ' nosuz' : ''}">${b.sorular.map(q => `<li>${satir(q.s)}${cizgiler(q.satir ?? 1, q.cevap)}</li>`).join('')}</ol>`,
+  // kareli defterde işlem (2026-12-12): {tur:'kareli', islemler:['852:4', {s:'Problem…', islem:'672:24'}], yanYana?, sutun?}
+  // öğrenci kâğıdında yalnız işlem yazılır (çözüm için kareler boş), cevap anahtarında bütün çözüm
+  kareli: b => `<div class="karelik" style="grid-template-columns:repeat(${b.sutun || 3},auto)">${b.islemler.map((x, i) => {
+    const q = typeof x === 'string' ? { islem: x } : x, m = KI.kur(q.islem, b.yanYana);
+    return `<div class="kkap"><i>${String.fromCharCode(97 + i)})</i>${q.s ? `<p>${satir(q.s)}</p>` : ''}${KI.ciz(m, ANAHTAR ? {} : { adim: 0, vurgula: false })}</div>`;
+  }).join('')}</div>`,
   islem: b => `<div class="islemler" style="grid-template-columns:repeat(${b.sutun || 4},1fr)">${b.islemler.map((x, i) => `<div class="iskap"><i>${String.fromCharCode(97 + i)})</i>${islemKutu(x)}</div>`).join('')}</div>`,
-  problem: b => `<ol class="liste${b.sorular.length === 1 ? ' nosuz' : ''}">${b.sorular.map(q => `<li>${satir(q.s)}<div class="cozum" style="height:${ANAHTAR ? 'auto' : (q.yer || 22) + 'mm'}">${ANAHTAR ? `<div class="ornek">${satir(q.cozum || '')}</div>` : '<span>Çözüm:</span>'}</div><div class="sonuc">Cevap: ${ANAHTAR ? `<span class="bos a">${kac(q.cevap)}</span>` : '<span class="bos" style="width:34mm"></span>'}</div></li>`).join('')}</ol>`,
+  problem: b => `<ol class="liste${b.sorular.length === 1 ? ' nosuz' : ''}">${b.sorular.map(q => `<li>${satir(q.s)}<div class="cozum" style="height:${ANAHTAR || q.islem ? 'auto' : (q.yer || 22) + 'mm'}">${ANAHTAR ? `<div class="ornek">${satir(q.cozum || '')}</div>` : '<span>Çözüm:</span>'}${q.islem ? kareliYer(q.islem, q.yanYana) : ''}</div><div class="sonuc">Cevap: ${ANAHTAR ? `<span class="bos a">${kac(q.cevap)}</span>` : '<span class="bos" style="width:34mm"></span>'}</div></li>`).join('')}</ol>`,
   siniflandir: b => {
     const tum = b.kelimeler || karistir(b.gruplar.flatMap(g => g.uyeler), JSON.stringify(b.gruplar));
     return `<div class="kelimeler">${tum.map(k => `<span>${kac(k)}</span>`).join('')}</div><div class="gruplar" style="grid-template-columns:repeat(${b.gruplar.length},1fr)">${b.gruplar.map(g => `<div class="grup"><h4>${satir(g.ad)}</h4>${ANAHTAR ? `<div class="ornek">${g.uyeler.map(kac).join(', ')}</div>` : Array.from({ length: g.satir ?? g.uyeler.length }, () => '<div class="cizgi k"></div>').join('')}</div>`).join('')}</div>`;
@@ -150,11 +163,26 @@ function blokHtml(b, no) {
   const sinif = ['blok', b.genis ? 'genis' : '', b.tur === 'metin' ? 'okuma' : ''].join(' ');
   const ik = !GORSEL ? '' : b.tur === 'metin' ? `<i class="gk">${kurt()}</i>` : `<i class="gs">${simge(TUR_SIMGE[b.tur])}</i>`;
   const bas = b.baslik === false ? '' : `<h3>${b.tur === 'metin' ? '' : `<b class="no">${no}</b>`}${ik}${satir(b.baslik || '')}${b.puan ? `<em>${b.puan}</em>` : ''}</h3>`;
-  return `<section class="${sinif}"${b.kenar === false ? ' data-k="0"' : ''}>${bas}${b.yonerge ? `<p class="yon">${satir(b.yonerge)}</p>` : ''}${ic(b)}</section>`;
+  return `<section class="${sinif}"${b.kenar === false ? ' data-k="0"' : ''}>${bas}${b.yonerge ? `<p class="yon">${satir(b.yonerge)}</p>` : ''}${gorselHtml(b)}${ic(b)}</section>`;
+}
+// gorsel: 'Baski/.../resim.png' (Codex çizimi, 2026-12-12) → bloğun sağına gömülü resim; gorselGen: genişlik (vars. 38mm)
+// Dosya yoksa kesik çizgili yer tutucu basılır ve uyarı yazılır.
+function gorselGom(yol) {
+  const tam = path.resolve(KOK, yol);
+  if (!fs.existsSync(tam)) { console.warn('  ⚠ resim yok: ' + yol); return null; }
+  return `data:image/${/\.jpe?g$/i.test(tam) ? 'jpeg' : 'png'};base64,` + fs.readFileSync(tam).toString('base64');
+}
+function gorselHtml(b) {
+  if (!b.gorsel) return '';
+  const src = gorselGom(b.gorsel), gen = b.gorselGen || '38mm';
+  return src ? `<img class="bgorsel" src="${src}" alt="" style="width:${gen}">`
+    : `<div class="bgorsel yer" style="width:${gen};height:${gen}">resim</div>`;
 }
 
-const CSS = `
-@page { size: A4; margin: 0; }
+const CSS = KI.CSS + `
+.bgorsel { float: right; margin: 0 0 1.5mm 2.5mm; height: auto; } .bgorsel.yer { border: 1px dashed #999; display: grid; place-items: center; color: #999; font-size: 8pt; }
+.karelik { display: grid; gap: 2.5mm 4mm; justify-content: space-between; --k: 5.2mm; }
+.kkap { display: flex; flex-direction: column; gap: 1mm; } .kkap i { font-style: normal; font-weight: 700; } .kkap p { margin: 0; max-width: 62mm; }@page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #ddd; }
 body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: #111; font-size: 11pt; line-height: 1.28; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

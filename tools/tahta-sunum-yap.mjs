@@ -17,8 +17,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { simge, TUR_SIMGE, DERS_SIMGE } from './gorsel-kutuphane.mjs';
+import { simge, TUR_SIMGE, DERS_SIMGE, kurt, kurtBoy } from './gorsel-kutuphane.mjs';
 import { labirentKur, sifreKur, resimKur, GORSEL_TUR_AD } from './gorsel-sorular.mjs';
+import { createRequire } from 'node:module';
+const KI = createRequire(import.meta.url)('./kareli-islem.js'); // kareli defter işlemleri (kâğıtla ortak)
 
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const KLASOR = path.join(KOK, 'tools', 'etkinlik-sayfasi');
@@ -35,7 +37,7 @@ const DERS = {
   Turkce: ['Türkçe', '#e76f51', '📖'], Matematik: ['Matematik', '#3a86ff', '🔢'], Fen: ['Fen Bilimleri', '#2a9d8f', '🔬'],
   Sosyal: ['Sosyal Bilgiler', '#9b5de5', '🗺️'], Insanhaklari: ['İnsan Hakları', '#c9871a', '⚖️'], Trafik: ['Trafik Güvenliği', '#e63946', '🚦'],
 };
-const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', coktan: '🔘', tablo: '📋', yaz: '📝', islem: '➗', problem: '🧩', siniflandir: '🗂️', kelimeavi: '🔍', html: '🧭', labirent: '🌀', sifre: '🔐', resim: '🎨' };
+const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', coktan: '🔘', tablo: '📋', yaz: '📝', islem: '➗', kareli: '➗', problem: '🧩', siniflandir: '🗂️', kelimeavi: '🔍', html: '🧭', labirent: '🌀', sifre: '🔐', resim: '🎨' };
 
 let SINIF = null;
 if (!arg.includes('--sinif-listesiz')) {
@@ -99,6 +101,12 @@ const duz = s => bicim(kac(s)); // cevap içermeyen yazı
 
 // ---------- bloklar → ekranlar (çok sorulu bloklarda her soru ayrı ekran) ----------
 const tek = h => [h];
+// Kareli defterde adım adım işlem (2026-12-12): "Sonraki" her basışta BİR basamak ilerler, maskot balonda açıklar.
+// Alt alta / yan yana düğmesiyle yazılış değişir. Ekranda en çok bir adımlı işlem olur; sırası öteki cevaplar arasında korunur.
+const att = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const islemYazi = x => String(x).replace(/\s/g, '').replace(/[:÷]/, ' : ').replace(/[x×*]/, ' × ');
+const adimli = (islem, yan) => `<div class="adimli" data-s="${ADIM++}" data-mod="${yan ? 'yan' : 'alt'}" data-m="${att(JSON.stringify({ alt: KI.kur(islem, false), yan: KI.kur(islem, true) }))}">` +
+  '<div class="kmod"><button type="button" data-mod="alt">Alt alta</button><button type="button" data-mod="yan">Yan yana</button></div><div class="kz"></div></div>';
 const BLOK = {
   metin: b => tek(`<div class="okuma">${(Array.isArray(b.metin) ? b.metin : [b.metin]).map(p => `<p>${duz(p)}</p>`).join('')}</div>`),
   bosluk: b => tek((b.kutu ? `<div class="havuz">${b.kutu.map(k => `<span>${kac(k)}</span>`).join('')}</div>` : '') +
@@ -120,8 +128,14 @@ const BLOK = {
     const sat = n => `<div>${String(n).padStart(gen, ' ').replace(/ /g, '&nbsp;')}</div>`;
     return `<div class="iskap"><i>${String.fromCharCode(97 + i)})</i><div class="islem">${sat(a)}<div><span class="op">${op}</span>${String(bb).padStart(gen, ' ').replace(/ /g, '&nbsp;')}</div><hr>${cvp(String(sonuc).padStart(gen, ' ').replace(/ /g, '&nbsp;'), 'sonuc')}</div></div>`;
   }).join('')}</div>`),
+  kareli: b => b.islemler.map(x => { const q = typeof x === 'string' ? { islem: x } : x;
+    return `<p class="soru">${q.s ? satir(q.s) : kac(islemYazi(q.islem))}</p>${adimli(q.islem, b.yanYana)}`; }),
+  // problem adım adım (2026-12-12): verilenler → istenen → çözüm satırları tek tek → (kareli işlem) → cevap
   problem: b => b.sorular.map(q => `<p class="soru">${satir(q.s)}</p>` +
-    (q.cozum ? `<div class="etiket">Çözüm</div>${cvp(q.cozum.split(/,\s+(?=\d)|\.\s+/).filter(Boolean).map(x => `<div>${satir(x.trim())}</div>`).join(''), 'blok coz')}` : '') +
+    (q.verilen ? `<div class="etiket">Verilenler</div>${cvp(satir(q.verilen), 'blok coz')}` : '') +
+    (q.istenen ? `<div class="etiket">İstenen</div>${cvp(satir(q.istenen), 'blok coz')}` : '') +
+    (q.cozum ? `<div class="etiket">Çözüm</div>${q.cozum.split(/,\s+(?=\d)|\.\s+/).filter(Boolean).map(x => cvp(satir(x.trim()), 'blok coz')).join('')}` : '') +
+    (q.islem ? `<div class="etiket">İşlem</div>${adimli(q.islem, q.yanYana)}` : '') +
     `<div class="etiket">Cevap</div>${cvp(duz(q.cevap), 'blok son')}`),
   siniflandir: b => {
     const tum = b.kelimeler || karistir(b.gruplar.flatMap(g => g.uyeler), JSON.stringify(b.gruplar));
@@ -163,6 +177,10 @@ function ekranlar(k) {
       no++;
       const f = BLOK[b.tur]; if (!f) throw new Error('Bilinmeyen blok türü: ' + b.tur);
       ADIM = 0; const parcalar = f(b); // cevaplar data-s sırasıyla açılır (ekran içinde artan sıra yeter)
+      if (b.gorsel && !b.ustHtml) { // kâğıttaki Codex resmi tahtada da (gömülü; dosya yoksa atlanır)
+        const tam = path.resolve(KOK, b.gorsel);
+        if (fs.existsSync(tam)) parcalar[0] = `<img class="tgorsel" alt="" src="data:image/${/\.jpe?g$/i.test(tam) ? 'jpeg' : 'png'};base64,${fs.readFileSync(tam).toString('base64')}">` + parcalar[0];
+      }
       if (b.ustHtml) parcalar[0] = b.ustYan // ustYan: şekil solda, soru sağda (geniş harita için)
         ? `<div class="yanyana"><div class="ustsekil">${b.ustHtml}</div><div>${parcalar[0]}</div></div>`
         : `<div class="ustsekil">${b.ustHtml}</div>` + parcalar[0];
@@ -211,7 +229,7 @@ h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.
 .yon{margin:1.4vh 0 0;font-size:2.7vh;color:#3b4560;font-style:italic;line-height:1.35}
 .kutuk{flex:1;min-height:0;margin:1.8vh 0;background:#fff;border-radius:3vh;padding:3vh 2.6vw;box-shadow:0 1.2vh 0 var(--c),0 3vh 6vh #0001;overflow:auto}
 .icerik{font-size:calc(3.6vh * var(--o));line-height:1.45}
-.alt{display:flex;gap:1vw;align-items:center}.alt .ilerleme{font-size:2.4vh;color:var(--soluk);font-weight:800;margin-right:auto}
+.alt{display:flex;gap:1vw;align-items:center}.alt .ilerleme{font-size:2.4vh;color:var(--soluk);font-weight:800}
 .buyuk{border:0;border-radius:2.2vh;padding:1.6vh 2.6vw;font-size:3vh;font-weight:900;color:#fff;background:var(--c);box-shadow:0 .7vh 0 #0003}
 .buyuk.ik2{background:#fff;color:var(--yazi)}
 /* cevaplar: gizliyken yer tutar, dokununca açılır */
@@ -252,6 +270,22 @@ h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.
 .izgara{border-collapse:collapse;font-family:Consolas,monospace;font-weight:700;margin-bottom:.6em}.izgara td{width:1.5em;height:1.5em;text-align:center;border:.04em solid #c5cde0;padding:0}
 .okuma p{margin:0 0 .6em;text-indent:1.5em;text-align:justify}.ustsekil{margin:0 0 .5em}.ustsekil svg{display:block;width:auto;max-width:100%;height:40vh;margin:0 auto}.yanyana{display:grid;grid-template-columns:1.25fr 1fr;gap:1.2em;align-items:center}.yanyana .ustsekil svg{height:auto;max-height:62vh;width:100%}
 
+.tgorsel{float:right;width:calc(30vh * var(--o));height:auto;margin:0 0 .5em 1em;border-radius:1vh}
+/* 2026-12-12: kareli adım adım işlem, maskot balonu, kalem, sürükle-bırak, işaretleme, çevrilen cevap */
+.adimli{--k:calc(min(7.5vh,4.4vw) * var(--o));display:flex;gap:1.2em;align-items:flex-start;margin:.2em 0 .6em}
+.kmod{display:flex;flex-direction:column;gap:.4em;font-size:.6em}.kmod button{border:.12em solid var(--c);background:#fff;border-radius:999px;padding:.3em .9em;font-weight:800}
+.kmod button.on{background:var(--c);color:#fff}.kz .kareli{background-color:#fff}
+.mk{width:9vh;flex:none}.bal{flex:1;display:flex;align-items:center;gap:.8vw;min-width:0}
+.balyazi{flex:1;background:#fff8e6;border:.3vh solid #f2d27a;border-radius:2vh;padding:1vh 1.2vw;font-size:2.9vh;line-height:1.3;position:relative}
+.balyazi:empty{visibility:hidden}.balyazi::before{content:"";position:absolute;left:-1.4vh;top:40%;border:.9vh solid transparent;border-right-color:#f2d27a;border-left:0}
+#kalem{position:fixed;z-index:4;touch-action:none;cursor:crosshair}#kalem.kapali{pointer-events:none}
+.dg.on{background:#ffd166}
+.havuz span{touch-action:none;cursor:grab;user-select:none}.havuz span.secili{outline:.15em solid var(--c);background:#fff}
+.havuz span.yerde{opacity:.25;cursor:default}.ucan{position:fixed;z-index:6;pointer-events:none;background:#fff;border:.06em solid var(--c);border-radius:.4em;padding:.05em .5em;font-weight:700;box-shadow:0 1vh 2vh #0003}
+.yerler{display:flex;flex-wrap:wrap;gap:.3em;margin:.2em 0}.yerler span{background:#e3f6f3;color:#0f7a6c;border-radius:.4em;padding:0 .4em;font-weight:700;font-size:.85em}
+.sec:not(.c){cursor:pointer}.sec.yok{background:#fdecea;color:#c0392b;text-decoration:line-through}
+.salla{animation:salla .4s}@keyframes salla{25%{transform:translateX(-.3em)}75%{transform:translateX(.3em)}}
+@media (prefers-reduced-motion:no-preference){.c.kutu.acik,.c.bos.acik,.c.blok.acik,.c.hucre.acik{animation:cevir .35s ease-out}@keyframes cevir{from{transform:perspective(30em) rotateX(90deg)}}}
 .perde{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:5}
 .perde>div{background:#fffdf7;border-radius:3vh;padding:3vh 3vw;width:min(90vw,1400px);max-height:88vh;overflow:auto;font-size:3.4vh;line-height:1.5;position:relative}
 .perde h3{margin:0 0 1vh;font-size:3.2vh}
@@ -272,6 +306,7 @@ function motor() { /* tarayıcıda çalışır */
   const goruldu = new Set();
   function liste() {
     i = -1; $('sunum').classList.add('gizli'); $('ana').classList.remove('gizli'); durdur();
+    if ($('kalemBtn').classList.contains('on')) $('kalemBtn').click(); kalemSil();
     let son = 0, h = '';
     E.forEach((e, k) => {
       if (e.alt && !e.alt.startsWith('Soru 1/')) return;
@@ -293,32 +328,113 @@ function motor() { /* tarayıcıda çalışır */
     const ic = $('icerik'); ic.innerHTML = e.html;
     ic.querySelectorAll('.sh').forEach(s => { const r = s.attachShadow({ mode: 'open' }); const tp = s.querySelector('template');
       r.innerHTML = '<style>' + KCSS + '</style>' + tp.innerHTML; });
-    ic.querySelectorAll('.c').forEach(c => c.onclick = () => { if (c.classList.contains('acik')) kapa(c); else goster(c); });
+    SEC = null; balon('');
+    ic.querySelectorAll('.c').forEach(c => c.onclick = () => { if (SEC) { dene(SEC, c); return; } if (c.classList.contains('acik')) kapa(c); else goster(c); });
+    ic.querySelectorAll('.sec:not(.c)').forEach(s => s.onclick = () => { s.classList.toggle('yok'); if (s.classList.contains('yok')) { salla(s); ses(220, .15); } });
+    ic.querySelectorAll('.grup').forEach(g => g.onclick = e => { if (SEC && !e.target.closest('.c')) dene(SEC, g); });
+    ic.querySelectorAll('.havuz span').forEach(tasinir);
+    adKur(); kalemSil();
     const kutu = $('kutuk'); kutu.style.animation = 'none'; void kutu.offsetWidth; kutu.style.animation = '';
     sigdir(); durum(); kutu.scrollTop = 0;
   }
   function sigdir() { // yazı ekrana sığmazsa küçült (en çok %55'e)
     const kutu = $('kutuk'), ic = $('icerik'); let o = 1; ic.style.setProperty('--o', o);
     const tum = [...ic.querySelectorAll('.c')]; const once = tum.map(c => c.classList.contains('acik')); tum.forEach(c => c.classList.add('acik'));
+    if (AD) adCiz(true);
     while (kutu.scrollHeight > kutu.clientHeight + 2 && o > 0.55) { o -= 0.05; ic.style.setProperty('--o', o.toFixed(2)); }
-    tum.forEach((c, n) => c.classList.toggle('acik', once[n]));
-    return kutu.scrollHeight <= kutu.clientHeight + 2;
+    const sigdi = kutu.scrollHeight <= kutu.clientHeight + 2;
+    tum.forEach((c, n) => c.classList.toggle('acik', once[n])); if (AD) adCiz();
+    return sigdi;
   }
   const cevaplar = () => [...$('icerik').querySelectorAll('.c')].sort((a, b) => a.dataset.s - b.dataset.s);
   function goster(c) { c.classList.add('acik'); acilan.push(c); c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); ses(760, .07); durum(); }
   function kapa(c) { c.classList.remove('acik'); acilan = acilan.filter(x => x !== c); durum(); }
+  // ---- kareli adım adım işlem: her adım bir basamak; açıklamayı maskot söyler ----
+  let AD = null;
+  function adKur() {
+    AD = null; const el = $('icerik').querySelector('.adimli'); if (!el) return;
+    AD = { el, m: JSON.parse(el.dataset.m), mod: el.dataset.mod, k: 0, s: +el.dataset.s };
+    el.querySelectorAll('.kmod button').forEach(b => b.onclick = () => { AD.mod = b.dataset.mod; AD.k = 0; acilan = acilan.filter(x => x !== 'AD'); adCiz(); durum(); });
+    adCiz();
+  }
+  const adSon = () => AD.m[AD.mod].adim.length - 1;
+  function adCiz(tam) {
+    const m = AD.m[AD.mod];
+    AD.el.querySelector('.kz').innerHTML = KareliIslem.ciz(m, tam ? {} : { adim: AD.k });
+    AD.el.querySelectorAll('.kmod button').forEach(b => b.classList.toggle('on', b.dataset.mod === AD.mod));
+    if (!tam) balon(m.adim[AD.k]);
+  }
+  function adIleri() { AD.k++; acilan.push('AD'); adCiz(); ses(700, .06); durum(); }
+  function balon(t) { $('balYazi').textContent = t || ''; }
   function durum() {
-    const t = cevaplar(), a = t.filter(c => c.classList.contains('acik')).length, son = i === E.length - 1;
-    $('ilerleme').textContent = t.length ? 'Cevap: ' + a + ' / ' + t.length : '';
-    $('hepsi').classList.toggle('gizli', !t.length || a === t.length);
-    $('ileri').textContent = t.length && a < t.length ? 'Sonraki cevap ▶' : (son ? '← Bölümlere dön' : 'Sonraki ' + (E[i + 1].no === E[i].no ? 'soru' : 'bölüm') + ' ▶');
+    const t = cevaplar(), son = i === E.length - 1, ak = AD ? AD.k : 0, an = AD ? adSon() : 0;
+    const top = t.length + an, a = t.filter(c => c.classList.contains('acik')).length + ak;
+    const kapali = t.find(c => !c.classList.contains('acik')), adSirada = AD && ak < an && (!kapali || +kapali.dataset.s > AD.s);
+    $('ilerleme').textContent = adSirada ? 'Adım ' + (ak + 1) + ' / ' + (an + 1) : top ? 'Cevap: ' + a + ' / ' + top : '';
+    $('hepsi').classList.toggle('gizli', !top || a === top);
+    $('ileri').textContent = top && a < top ? (adSirada ? 'Sonraki adım ▶' : 'Sonraki cevap ▶') : (son ? '← Bölümlere dön' : 'Sonraki ' + (E[i + 1].no === E[i].no ? 'soru' : 'bölüm') + ' ▶');
   }
   function ileri() {
     const kapali = cevaplar().find(c => !c.classList.contains('acik'));
-    if (kapali) goster(kapali); else if (i < E.length - 1) ac(i + 1); else liste();
+    if (AD && AD.k < adSon() && (!kapali || +kapali.dataset.s > AD.s)) adIleri();
+    else if (kapali) goster(kapali); else if (i < E.length - 1) ac(i + 1); else liste();
   }
-  function geri() { if (acilan.length) kapa(acilan[acilan.length - 1]); else if (i > 0) ac(i - 1); }
-  function hepsi() { cevaplar().forEach(c => { if (!c.classList.contains('acik')) { c.classList.add('acik'); acilan.push(c); } }); durum(); }
+  function geri() {
+    const x = acilan[acilan.length - 1];
+    if (x === 'AD') { acilan.pop(); AD.k--; adCiz(); durum(); } else if (x) kapa(x); else if (i > 0) ac(i - 1);
+  }
+  function hepsi() {
+    cevaplar().forEach(c => { if (!c.classList.contains('acik')) { c.classList.add('acik'); acilan.push(c); } });
+    if (AD) { while (AD.k < adSon()) { AD.k++; acilan.push('AD'); } adCiz(); }
+    durum();
+  }
+  // ---- sürükle-bırak: kelime havuzundaki kart boşluğa ya da gruba; dokun-seç-dokun da olur ----
+  let SEC = null;
+  function salla(el) { el.classList.remove('salla'); void el.offsetWidth; el.classList.add('salla'); }
+  function tasinir(ch) {
+    ch.onpointerdown = e => {
+      if (ch.classList.contains('yerde') || $('kalemBtn').classList.contains('on')) return;
+      e.preventDefault(); const r = ch.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top; let ucan = null;
+      const tas = ev => {
+        if (!ucan && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 8) return;
+        if (!ucan) { ucan = document.createElement('span'); ucan.className = 'ucan'; ucan.textContent = ch.textContent; ucan.style.fontSize = getComputedStyle(ch).fontSize; document.body.appendChild(ucan); }
+        ucan.style.left = ev.clientX - dx + 'px'; ucan.style.top = ev.clientY - dy + 'px';
+      };
+      const birak = ev => {
+        removeEventListener('pointermove', tas); removeEventListener('pointerup', birak);
+        if (!ucan) { const ayni = SEC === ch; secBirak(); if (!ayni) { SEC = ch; ch.classList.add('secili'); } return; }
+        ucan.remove(); dene(ch, document.elementFromPoint(ev.clientX, ev.clientY));
+      };
+      addEventListener('pointermove', tas); addEventListener('pointerup', birak);
+    };
+  }
+  function secBirak() { if (SEC) SEC.classList.remove('secili'); SEC = null; }
+  function dene(ch, yer) {
+    secBirak(); const h = yer && yer.closest('.grup, .c.bos'); if (!h) return;
+    const t = ch.textContent.trim();
+    if (h.classList.contains('grup')) {
+      const c = h.querySelector('.c'), uye = c.textContent.split(',').map(s => s.trim());
+      if (!uye.includes(t)) { salla(ch); salla(h); ses(220, .15); return; }
+      ch.classList.add('yerde'); ses(880, .08);
+      let y = h.querySelector('.yerler'); if (!y) { y = document.createElement('div'); y.className = 'yerler'; h.insertBefore(y, c); }
+      const k = document.createElement('span'); k.textContent = t; y.appendChild(k);
+      if (y.children.length === uye.length && !c.classList.contains('acik')) { y.remove(); goster(c); }
+    } else if (!h.classList.contains('acik') && h.textContent.trim() === t) { ch.classList.add('yerde'); goster(h); }
+    else { salla(ch); salla(h); ses(220, .15); }
+  }
+  // ---- kalem: tahtada cevap kutusunun üstüne çizim; ekran değişince silinir ----
+  const kal = $('kalem'), kx = kal.getContext('2d');
+  function kalemYer() { const r = $('kutuk').getBoundingClientRect(); Object.assign(kal.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); kal.width = r.width; kal.height = r.height; }
+  function kalemSil() { kx.clearRect(0, 0, kal.width, kal.height); }
+  $('kalemBtn').onclick = () => { const on = $('kalemBtn').classList.toggle('on'); kal.classList.toggle('kapali', !on); $('silBtn').classList.toggle('gizli', !on); if (on) kalemYer(); };
+  $('silBtn').onclick = kalemSil;
+  kal.onpointerdown = e => {
+    kal.setPointerCapture(e.pointerId); kx.strokeStyle = '#d6336c'; kx.lineWidth = 5; kx.lineCap = kx.lineJoin = 'round';
+    kx.beginPath(); kx.moveTo(e.offsetX, e.offsetY);
+    kal.onpointermove = ev => { kx.lineTo(ev.offsetX, ev.offsetY); kx.stroke(); };
+  };
+  kal.onpointerup = () => { kal.onpointermove = null; };
+  addEventListener('resize', () => { if ($('kalemBtn').classList.contains('on')) kalemYer(); });
   function durdur() { clearInterval(zam); zam = null; $('sayac').textContent = ''; $('sayac').classList.remove('az'); }
   function sure(n) {
     durdur(); let k = n; const yaz = () => { $('sayac').textContent = Math.floor(k / 60) + ':' + String(k % 60).padStart(2, '0'); $('sayac').classList.toggle('az', k <= 10); };
@@ -359,11 +475,12 @@ function motor() { /* tarayıcıda çalışır */
 
 function belge(k, ad) {
   const [dersAd, renk, ik] = DERS[k.ders] || [k.ders, '#3a86ff', '📘'];
-  // Görselli tarz (2026-12-05): kâğıttaki ders/görev simgeleri tahtada da; maskot yok (öğretmenin isteği)
+  // Görselli tarz (2026-12-05): kâğıttaki ders/görev simgeleri tahtada da. 2026-12-12: renkli maskot tahtada var
+  // (öğretmenin kararı; alttaki balonda kareli işlem adımlarını anlatır).
   const G = k.gorsel !== false;
   const E = ekranlar(k).map(e => G ? { ...e, ik: simge(TUR_SIMGE[e.tur]) } : e);
   const basIk = G ? `<span class="dsim">${simge(DERS_SIMGE[k.ders])}</span>` : ik;
-  const TUR = { bosluk: 'Boşluk doldurma', dy: 'Doğru / yanlış', eslestir: 'Eşleştirme', coktan: 'Çoktan seçmeli', tablo: 'Tablo', yaz: 'Yazma', islem: 'İşlemler', problem: 'Problem', siniflandir: 'Sınıflandırma', kelimeavi: 'Kelime avı', html: 'Şekil', ...GORSEL_TUR_AD };
+  const TUR = { bosluk: 'Boşluk doldurma', dy: 'Doğru / yanlış', eslestir: 'Eşleştirme', coktan: 'Çoktan seçmeli', tablo: 'Tablo', yaz: 'Yazma', islem: 'İşlemler', kareli: 'Kareli işlem (adım adım)', problem: 'Problem', siniflandir: 'Sınıflandırma', kelimeavi: 'Kelime avı', html: 'Şekil', ...GORSEL_TUR_AD };
   const js = s => JSON.stringify(s).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="tr">
@@ -374,24 +491,27 @@ function belge(k, ad) {
 <!-- 4/D akıllı tahta: "${ad}" kâğıdının tahta sürümü. tools/tahta-sunum-yap.mjs üretir; elle değiştirmeyin,
      konu dosyasını (tools/etkinlik-sayfasi/ ya da tools/tahta-sunum/ içinde ${ad}.mjs) değiştirip aracı yeniden çalıştırın. İnternetsiz çalışır.
      Şanslı numara için öğrenci adı ve okul numarası içerir: yalnız öğretmenin bilgisayarında/Drive'ında durur, GitHub'a gitmez. -->
-<style>${CSS}${G ? CSS_GORSEL : ''}${k.tahtaCss || ''}</style>
+<style>${KI.CSS}${CSS}${G ? CSS_GORSEL : ''}${k.tahtaCss || ''}</style>
 </head>
 <body style="--c:${renk}">
 <section class="ekran" id="ana">
-  <header><h1>${basIk} ${kac(k.baslik)}<small>${dersAd} · Etkinlik sayfası · Hangi bölümü birlikte yapalım?</small></h1></header>
+  <header><div style="width:11vh;flex:none">${kurt('100%')}</div><h1>${basIk} ${kac(k.baslik)}<small>${dersAd} · Etkinlik sayfası · Hangi bölümü birlikte yapalım?</small></h1></header>
   <div class="kartlar" id="kartlar"></div>
 </section>
 <section class="ekran gizli" id="sunum">
   <div class="ust">
     <button class="dg" id="geriBtn" type="button">← Bölümler</button><span class="rozet" id="rozet"></span><h2 id="baslik"></h2>
     <span class="sag"><button class="dg ana gizli" id="metinBtn" type="button">📄 Metin</button><span class="sans" id="sans"></span><button class="dg" id="sansBtn" type="button">🎲</button>
+    <button class="dg" id="kalemBtn" type="button" title="Kalem: tahtaya çiz">✏️</button><button class="dg gizli" id="silBtn" type="button" title="Çizimi sil">🧽</button>
     <button class="dg" id="s1" type="button">⏱ 1</button><button class="dg" id="s3" type="button">3</button><button class="dg" id="s5" type="button">5 dk</button><span class="sayac" id="sayac"></span></span>
   </div>
   <p class="yon" id="yon"></p>
   <div class="kutuk" id="kutuk"><div class="icerik" id="icerik"></div></div>
-  <div class="alt"><span class="ilerleme" id="ilerleme"></span><button class="buyuk ik2" id="geri" type="button">◀ Geri</button><button class="buyuk ik2" id="hepsi" type="button">Hepsini göster</button><button class="buyuk" id="ileri" type="button"></button></div>
+  <div class="alt"><div class="bal"><div class="mk">${kurtBoy('100%')}</div><div class="balyazi" id="balYazi" aria-live="polite"></div></div><span class="ilerleme" id="ilerleme"></span><button class="buyuk ik2" id="geri" type="button">◀ Geri</button><button class="buyuk ik2" id="hepsi" type="button">Hepsini göster</button><button class="buyuk" id="ileri" type="button"></button></div>
 </section>
 <div class="perde gizli" id="perde"><div id="perdeIc"></div></div>
+<canvas id="kalem" class="kapali"></canvas>
+<script>${fs.readFileSync(path.join(KOK, 'tools', 'kareli-islem.js'), 'utf8')}</script>
 <script>
 'use strict';
 const E = ${js(E)};

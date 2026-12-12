@@ -65,6 +65,9 @@ Son tarama: 2026-12-06 (pazar; dosya/katalog okuma + `haftalik-hatirlatma.mjs` +
 - Devir ve devam adımları: `docs/CODEX-DEVIR-2026-12-03.md`. Eski tarihli maddeler geçmiş kayıt olarak korundu; bu ek güncel dosya durumunu belirtir.
 
 ## Öğretmen kararları (ajan bunlara uyar)
+- 2026-12-12: Öğrenciye dağıtılan etkinlik sayfalarının **her sayfasında sınıf maskotu** (kurt yavrusu) olur ("çocuklar sevdi"); kes-yapıştırda yok. Maskot yeni resim tarzında (mürekkep + sulu boya) Codex'e çizdirildi, öğretmen onayladı: `tools/gorsel/maskot-bas.png`, `maskot-boy.jpg`; `kurt()` artık bunu basar (eski SVG `kurtSvg()`). "Maskotumuzu Çiziyorum" kâğıdı (adım adım çizim + tanıyalım/karşılaştır) ve tahta sürümü Codex'e yaptırılıyor (`tools/maskot-etkinlik-yap.mjs`).
+- 2026-12-12: **Defter notu tarzı: Yol A — bütün sayfayı Codex çizer.** Örnek: `Baski/ornekler/defter-notu-stili/yol-A/codex-sayfa.png` (istem `istem-5-sayfa.txt` + örnek resimler). Codex CLI resmi öğretmenin ChatGPT Plus hesabıyla arka planda çizip kaydeder; öğretmen elle üretmez. Not sayfası yalnız **ekranda/tahtada** gösterilir, baskıya gitmez; baskıya yalnız kes-yapıştır görselleri gider (`istem-5-kes.txt`, `kes-yapistir-5.html`: 1 A4 = 4 öğrenci). Claude her sayfadaki yazıyı harf harf denetler; hata varsa Codex yeniden çizer. Görsel öğretmene gösterilmeden kullanılmaz. ~~2026-12-10 D2D/SinirsizFoto~~ ve yol B (Canva) / yol C (kodla yazı) bırakıldı. Skill 6.0 güncellendi.
+- ~~2026-12-10: **Defter notu yeni standardı: D2D tarzı (HTML + CSS + SinirsizFoto).** Yeni defter notları artık `tools/defter-notu-d2d/sablon.html` şablonuyla üretilir; görsel üretimi `B:\GitHub Programlar\SinirsizFoto` (yerel Stable Diffusion). Tarz: `akis` (mavi, Adım Adım). ~~2026-12-06 Patrick Hand + sketchnote yolu~~ yalnız önceden üretilmiş notlar için tutulur; yeni konularda kullanılmaz. Skill 6.0 güncellendi.~~
 - 2026-12-09: **Etkinlik tasarımı: kalıp değil, macera.** Öğrenciler `Matematik/carpmaproblemleri.html` (Kargo Problem Atölyesi) etkinliğini sıkıcı buldu: 18 düz soru tek ekranda sırayla geliyor, tema yalnız adda kalıyor, 13. haftanın dört etkinliği aynı kalıptan çıkmış. Beğenilen örnekler `Insanhaklari/insanolmasorumlulugu.html` ve `Insanhaklari/farkliyasamlar.html` (hikâye + kahraman, her biri ayrı oyun türü olan adlı bölümler, sıcak renk geçişleri, yuvarlak yazı, sonda sertifika). Yeni etkinlik kuralı `4d-icerik-uret` 4.1a'da; `pedagojik-denetci` de denetler. Kargo bu kurala göre yenilenecek.
 - 2026-12-08 (öğretmen, seçiciden): **Sosyometri** — `SOSYOMETRI` sayfasındaki 35 eski cevap **kalıcı silinsin**; silmeyi öğretmen panelden yapar (panel → Sosyometri → "cevapları kalıcı sil").
 - 2026-12-08 (öğretmen, seçiciden): **13. hafta (14–18 Aralık)** için dört etkinliğin de brifi yazılsın: Sosyal SB.4.3.4 hava olayları (etkinlik + defter notu), Matematik M.4.1.4.6 çarpma problemleri, İnsan Hakları Y.4.2.7, Trafik TG.4.1.8 (bu ikisinde defter notu yok). Önce Codex, Claude denetler (iş bölümü kuralı).
@@ -138,6 +141,15 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - 2026-11-30: Aylık Portal Karnem'de doğruluk **yüzde + söz** birlikte gösterilir (≥85 Harika, 70–84 İyi, <70 Biraz daha tekrar).
 - 2026-11-30: Aylık Portal Karnem'de öğretmen notu sütunu **olmaz**.
 - 2026-12-04 (öğrenci şikâyetleri, öğretmen "evet, başla"): Etkinlik bitince **"Alıştırma olarak tekrar çöz"** turu açılır; o turda hiçbir cevap/sonuç portala gitmez, öğretmenin gördüğü ilk cevaplar değişmez (cevap defteri kararı aynen geçerli). Matematik etkinliklerinde **İşlem alanı** (karalama tahtası, kaydedilmez). Cevaptan sonra "Devam/Sonraki" düğmesi görünür alana kaydırılır; alttaki cevap şeridi ince. Ortak kod: `tools/sonuc-defteri.js`, rapor motoru, `tools/islem-alani.js`; etkinliklere `node tools/ortak-parcalari-yay.mjs` ile yayılır.
+- 2026-12-12: Türkçe dil bilgisi konuları (metin defter notlarına ek) **Türkçe Avcı sırasıyla** hazırlanır.
+- 2026-12-12 (yeni stil; deneme konusu **Matematik bölme**, beğenilince standart olur; **eski etkinlikler çevrilmez**, istenirse tek tek):
+  - Etkinlik/değerlendirme kâğıtları görselli: her bölümde konuya ait çizim + sayfada en az bir görsel soru; çizimlerin **hepsini Codex çizer**
+    (yazı/sayı harf harf denetlenir); kâğıt siyah-beyaz.
+  - Tahta sürümü: matematikte **adım adım çözüm, her dokunuş bir basamak** (defterde çözer gibi; ileri/geri); maskot renkli;
+    kâğıda uygun düştükçe sürükle-bırak, çevirmeli kart, görselde işaretleme, kalem.
+  - Portal HTML etkinlikleri: modern ama standart tek iskelet (maskot + görev yolu + soru kartları); test dışı soru türleri
+    (sürükle-bırak gruplama, eşleştirme, sıralama, görselde işaretleme, kartla boşluk doldurma, doğru/yanlış kartı, sayı doğrusu,
+    kısa cevap). Ortak soru türleri kütüphanesi; her tür cevap defterine soru soru kayıt gönderir, dokunmatikte çalışır.
 
 ## KVKK durumu (2026-11-27)
 - [x] Veli onayları: öğretmen bildirdi, velilerin hepsi yazılı onay verdi. `VELI_ONAYLARI` sayfası panel düğmesiyle açıldı; 39 öğrencinin Portal / Sosyometri / DavranisRaporu / AyinYildizlari sütunları EVET, Not sütununda "Yazılı onay formu (öğretmen bildirdi 27.11.2026)".
@@ -147,6 +159,17 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 
 ## Bulunan sorun (2026-11-27)
 - [x] (2026-11-28 düzeldi, canlıda bakıldı) Öğretmen panelinde "Etkinliğe göre katılım", Zorlanılanlar, Kazanımlar, Öğrenciler boş kalıyordu. Neden: cevap defterli etkinliklerde "deneme başına yanlış" boş geliyor, panel `=== null` denetiminde çöküp alttaki bölümleri çizmiyordu (`== null` yapıldı, portal dalı be547dd). "Geride kalan 36–37" hata değil: kural = sonucu gelen etkinliklerin yarısından azını bitiren. `tests/ogrenci-ozet.cjs` CRLF yüzünden başarısızdı, düzeltildi.
+
+## Sıradaki içerik (2026-12-12, öğretmen: "not al, şimdilik hazırlama"; önce etkinlik kâğıdı + HTML etkinlik stil değişiklikleri, bitince Claude yeniden sorar)
+- 2026-12-12 karar: Türkçe dil bilgisi, metin defter notlarına ek olarak **Türkçe Avcı sırasıyla** (`kaynak-kitap/kitaplar.json`) işlenir.
+  Kurallı-devrik, sebep-sonuç / amaç-sonuç sınıfta işlendi; "Cümle Kasabası" etkinliğinde küçük bölümler olarak var → ayrıca yapılmaz.
+- [ ] Türkçe — **Karşılaştırma Cümlesi** (Avcı 101–106): defter notu + portal etkinliği (etkinlik kâğıdı 12.12'de yapıldı;
+  `Baski/Türkçe/` → `Baski/Turkce/` klasörüne taşınacak). Ardından **Karşılaştırma, Benzetme ve Örneklendirme** (Avcı 107–112).
+- [ ] Matematik — **Bölme**: alt konuların **her biri için ayrı defter notu** (M.4.1.5.1 üç basamaklı ÷ en çok iki basamaklı;
+  M.4.1.5.2 en çok dört basamaklı ÷ bir basamaklı; M.4.1.5.3 10/100/1000'e zihinden bölme; M.4.1.5.4 bölmede tahmin) + etkinlik.
+- [ ] Sosyal — **Yer şekilleri ve nüfus** (SB.4.3.5): defter notu **en az 2 sayfa**. Sayfa 1: yeryüzü şekilleri (dağ, ova, tepe,
+  plato, vadi, körfez, koy, nehir, göl, ada, yarımada vb.) **tek bir açıklamalı resimde**. Sayfa 2: yeryüzü şekillerinin
+  nüfusa etkileri. + etkinlik.
 
 ## Sırada (2026-11-29, öğretmen "sıraya koyup yapalım" dedi)
 - [ ] 12 eski sonuç kodlu etkinliğe cevap defteri (soru soru kayıt + kalan yerden devam + her zaman "Bitir"): İkilemeler, Pekiştirme,
@@ -182,6 +205,9 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Kararlar tamam: doğruluk yüzde + söz; öğretmen notu yok. Yapıma hazır.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T36. (2026-12-12, yayında) Deneme sınavı `deneme.html?id=deneme-1`: giriş ekranı açılmalı (sınıf + ayrı AD/SOYAD, büyük harf) → gir, 2 soru işaretle → "Ara Ver ve Çık" → aynı adla tekrar gir: "2. oturum / 2", cevaplar ve kalan süre korunmuş, Ara Ver düğmesi yok → bitir → `DENEME_DENEME_1` sekmesinde satır görünmeli. Aynı adla tekrar girince "daha önce bitirdin" demeli. Yerel test 34/34 geçti. Sınav Pazar 13.12 16:00–21:00 (21:00 kesin bitiş). 12.12: canlı portalda doPost YOKTU (sonuçlar kaydedilmiyordu) → portal dalına `DenemeSinavi.gs` eklendi, canlı yoklama geçti; `sunucuDevamKaydi: true`. Öğretmen: Apps Script > Proje ayarları > Komut dosyası özellikleri > `DENEME_OKUMA_KODU` ekle; sonra öğretmen modunda "Tablo'ya da gönderilsin" ile bir deneme bitir → `DENEME_DENEME_1` satırı + sonuclar.html açılmalı. **12.12 öğretmen denedi ✓** (okuma kodu kurulu; ÖĞRETMEN KONTROL kaydı sunucuda "bitti" görünüyor).
+- [ ] T36. (2026-12-12, yeni ortak düzen) Üç yeni etkinlik: "Karşılaştırma Dedektifi" (Türkçe), "Bölme Ustaları: Hasat Pazarı" (Mat), "Yeryüzü Gezgini" (Sosyal), 16'şar görev. Portaldan birini aç → kartı sepete sürükle, eşleştir, kareli bölmede karelere yaz → kapat/aç → çözülen görev kilitli → "Bitir / karnemi gör"; Google tablosunda sonuç görünmeli. Akıllı tahtada parmakla sürükleme denenmedi. Sahte portal + portal sonuç testi geçti.
+- [ ] T35. (2026-12-12, yayında) Kaynak Kitap Ödevlerim kartı: sağdaki tarih mor etiket; Pazartesi 12:00'ye kadar kırmızı, yanıp sönen "⚠️ Pazartesi getir! • 14–18 Aralık". Hafta sonu TEST40 ile girince yanıp sönmeli; Pazartesi öğleden sonra mor "📅 14–18 Aralık" olmalı. Portal sonuç testi 82/94 geçti.
 - [ ] T34. (2026-12-09) Yenilenen "Kargo Problem Atölyesi" (4.1a; Codex yazdı, denetçi + 4 test geçti): portaldan aç → Yükleme Rampası'nda bir görevi çöz (kamyon dolmalı) → Hatalı Fiş Avı'nda önce yanlış satıra dokun (ipucu çıkmalı) → kapat/aç → çözülen görev kilitli olmalı → "Bitir / karnemi gör"; Google tablosunda sonuç görünmeli. Öğrencilere "eskisinden eğlenceli mi?" diye sor.
 - [ ] T33. (2026-12-09, yayında) Portal maskotu: turuncu yavru kurt (ChatGPT, kâğıtlardaki kurdun renkli sürümü; `gorseller/maskot-kurt.png`). Giriş ekranında başlığın üstünde, girişten sonra "Hoş geldin" yanında (🎓 yerine) görünmeli; telefonda da. Portal sonuç testi 82/94 geçti.
 - [ ] T26. (2026-12-08 eklendi; R4b) Sosyal "İlgi, İhtiyaç ve Yeteneklerimiz" (9 görev) ve "Kendini Onun Yerine Koy" (13): ikişer cevap → kapat/aç → eski cevaplar kilitli ve korunmuş olmalı → yeni cevap → erken bitir; Google tablosuna sonuç yazılmalı. Düşünce soruları puan almamalı ve portala gitmemeli. Yerel/sahte portal testleri geçti (`docs/R4b-ICERIK-KONTROLU-2026-12-04.md`); canlı deneme öğretmende.

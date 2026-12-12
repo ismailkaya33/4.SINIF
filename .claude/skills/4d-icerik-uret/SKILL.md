@@ -54,6 +54,13 @@ Büyük işlerde planı gösterip onay al (prototip → onay → devam).
 - Tek `state`, tek doğrulama fonksiyonu, çift tıklama kilidi; ilerleme/rekor `localStorage`'da, her erişim `try/catch` içinde.
 - Erişilebilirlik: renk + simge + metin; kontrast; `prefers-reduced-motion`; `lang="tr"`, UTF-8.
 - `alert/confirm/prompt` kullanma (portal penceresinde engellenebilir).
+- **Ortak düzen (öğretmenin kararı, 2026-12-12; yeni ders etkinlikleri):** Codex bütün HTML'i yazmaz; yalnız veri
+  dosyasını `tools/etkinlik/<ad>.mjs` yazar (sorular, cevaplar, ipuçları, SVG resimler), sayfayı
+  `node tools/etkinlik-yap.mjs tools/etkinlik/<ad>.mjs` kurar: ders renginde başlık, istasyonlu görev yolu, maskot balonu,
+  karne, sonuç defteri (`4d:answer` + `4d:activity-finished`) hazır gelir. Soru türleri: `secmeli`, `grupla` (sepete
+  sürükle), `eslestir`, `sirala`, `bosluk` (kartı boşluğa sürükle), `dogruyanlis` (dönen kart), `isaretle` (resimde
+  dokun), `sayidogrusu`, `kisa`, `kareli` (karelere yaz; iki yanlışta adım adım çözüm). Bir etkinlikte **en az 5 tür**;
+  yalnız çoktan seçmeli etkinlik yapılmaz. Örnek ve biçim: `tools/etkinlik/mat-bolme-ornek.mjs`, `tools/etkinlik/OKU-BENI.md`.
 
 ## 4.1 Görsel zenginlik ve eğlence (zorunlu)
 Öğretmenin kararı (2026-11-10): etkinlikler görsel olarak **zengin, renkli ve eğlenceli** olur. Beyaz zemin + düz metin +
@@ -264,7 +271,7 @@ tablo, alt alta işlem, problem, kelime avı; zorluk kuralı (çok adımlı, hat
 eklenince aynı konunun etkinlik dosyası da yazılır.
 **Görselli tarz (öğretmenin kararı 2026-12-05):** yeni konular kendiliğinden görselli basılır: küçük yavru kurt maskotu
 (dikkat çekmez; başlıkta ve hatırlatma kutusunda), ders ve görev simgeleri, sayfa altında "kolaydı / biraz zordu / zordu"
-yüzleri, öğrenci bilgisi **yalnız 1. sayfada**. Tahta sürümünde simgeler var, maskot yok. Görseller kodla çizilir
+yüzleri, öğrenci bilgisi **yalnız 1. sayfada**. Tahta sürümünde simgeler var; ~~maskot yok~~ renkli maskot var (2026-12-12). Görseller kodla çizilir
 (`tools/gorsel-kutuphane.mjs`); her sayfa için ChatGPT'ye gidilmez. Eski konu dosyalarında `gorsel: false` yazar, değiştirilmez.
 Her yeni konuya en az bir **görsel soru türü** konur: `labirent` (doğru kutulardan çıkışa), `sifre` (doğru seçeneklerin
 harfi gizli kelime), `resim` (doğruları boya, gizli resim çıksın). Biçim `tools/etkinlik-sayfasi/OKU-BENI.md`.
@@ -286,10 +293,78 @@ dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
   cevaplar kâğıtla birebir aynı olmalı (Claude ikisini karşılaştırır). Örnek: `sos-milli-mucadele-kahramanlari-degerlendirme.mjs`.
 - **Çok adımlı matematik problemi ödevi:** ek olarak `Baski/tahta/Matematik/Toplama ve Çıkarma Problemleri (ödev çözümü).html`
   düzeninde (Anla → Planla/şerit şema → Çöz/alt alta işlem → Kontrol et + Dikkat) çözüm sunumu; veri `SORULAR` nesnesinde.
+- **Yeni tahta stili (öğretmenin kararı, 2026-12-12; yalnız yeni içerik):** matematik işlemleri cevabı birden
+  göstermez, defterde çözer gibi **bir basamak** ilerler → bölme/çarpma için `kareli` bloğu, problemde `verilen`,
+  `istenen`, `islem` alanları (biçim `tools/etkinlik-sayfasi/OKU-BENI.md`). Tahtada renkli maskot alt balonda anlatır.
+  Tahtada kendiliğinden gelen etkileşim: havuzdaki kartlar boşluğa/gruba **sürüklenir** (ya da dokun-seç-dokun; yanlış
+  kart geri çevrilir), çoktan seçmelide yanlış seçeneğe dokununca kırmızı işaretlenir, ✏️ **kalem** ile ekrana çizilir,
+  açılan cevap kart gibi döner. Bu yüzden kâğıtta kelime havuzlu `bosluk` ve `siniflandir` blokları tercih edilir.
+- **Kâğıtta görsel (öğretmenin kararı, 2026-12-12):** etkinlik ve değerlendirme kâğıdına konuya ait resimleri **Codex
+  çizer** (siyah-beyaz, minimalist); kâğıt görselsiz kalmaz.
 - Araç sonunda "✓" görülmeden teslim edilmez; "kaydırma gerekir" uyarısı hata değildir. Tahtada öğrenci adı/şanslı
   numara yalnız `Baski/` altında (`Baski/tahta/sinif-listesi.json`), depoya girmez.
 
-### 6.0 Defter notu + kes-yapıştır görselleri — VARSAYILAN YOL (öğretmenin kararı, 2026-11-13)
+### 6.0 Defter notu — YOL A: bütün sayfayı Codex çizer (öğretmenin kararı, 2026-12-12)
+**Standart.** Örnek ve istem kalıbı: `Baski/ornekler/defter-notu-stili/yol-A/` (`codex-sayfa.png` = onaylanan örnek,
+`istem-5-sayfa.txt` = sayfa istemi, `istem-5-kes.txt` = kes-yapıştır istemi, `kes-yapistir-5.html` = 4'lü A4 dizimi;
+örnek resimler `ornek-zenginlik.png`, `ornek-resim-tarzi*.jpg`).
+- **Not sayfası yalnız ekranda/tahtada** gösterilir; baskıya gitmez. **Baskıya yalnız kes-yapıştır görselleri** gider
+  (1 A4 = 4 öğrenci; kesme çizgili). Öğrenci yazıyı, basit tablo/grafik/haritayı kendisi deftere yazar-çizer.
+- Tarz: çizgili/kareli defter sayfası, Patrick Hand benzeri yuvarlak çocuk yazısı, mürekkep + suluboya manzaralı
+  resimler, renkli kavram haritası, vurgu boyaları; dolu ama öğrencinin yazacağı kadar kısa.
+1. Claude konunun sayfa metnini (başlık, tanım, kavram haritası etiketleri, maddeler, "Sıra sende") `istem-5-sayfa.txt`
+   kalıbıyla yazar; okul/öğretmen/öğrenci adı geçmez.
+2. Codex arka planda çizer (öğretmenin ChatGPT Plus hesabı, görüntü üretimi açık); istem `-i`'den ÖNCE gelir:
+   `codex exec "<istem>" --skip-git-repo-check -C <klasör> --sandbox workspace-write -i <örnek1> <örnek2>`
+   (PowerShell `run_in_background`). Çıktıyı istenen dosyaya kaydettir.
+3. Claude yazıyı **harf harf** denetler (Türkçe karakter, sayılar, hesap). Hata varsa düzeltme istemiyle Codex yeniden
+   çizer; yazı hatalı sayfa kullanılmaz.
+4. Kes-yapıştır: `istem-5-kes.txt` kalıbıyla aynı resimler beyaz zeminde ayrı ayrı çizdirilir, 4'lü A4'e dizilir
+   (kalıp: `Baski/Turkce/defter-notu/karsilastirma-cumleleri/kes-yapistir.html`), Edge headless ile PDF basılır. Kes-yapıştırda maskot yok.
+5. Görseller öğretmene gösterilir; onaysız baskıya/portala gitmez. Portal PNG'si ve `defter-notlari.json` adımı aşağıdaki
+   gibidir (4. adım).
+
+---
+
+### 6.0-D2D (bırakıldı, 2026-12-12) Defter notu — D2D TARZI (öğretmenin kararı, 2026-12-10)
+Yalnız bu yolla üretilmiş eski notların yenilenmesi için tutulur.
+
+**D2D iş akışı — 4 adım:**
+
+1. **Görsel istemleri yaz (SinirsizFoto için):** Her illüstrasyon için İngilizce prompt yaz.
+   Temel tarz: `"Children's primary school textbook illustration of [konu]. Bold ink outlines, soft light pastel watercolor
+   washes, bright uncluttered composition, strong contrast so shapes remain sharp when photocopied in black and white."`
+   Çıktı: `B:\GitHub Programlar\SinirsizFoto\outputs\<tarih>_<konu>/image.png`
+   → `Baski/<Ders>/defter-gorseller/<konu>/` altına kopyalanır, HTML `gorseller/<ad>.jpg` şeklinde referans verir.
+
+2. **HTML dosyasını oluştur:** `tools/defter-notu-d2d/sablon.html` şablonunu temel al.
+   - CSS: `tools/defter-notu-d2d/taslak.css` (basılan dosyayla aynı klasöre kopyalanır)
+   - Tarz: `class="sheet akis"` (mavi, Adım Adım) — varsayılan. `sade` (yeşil) veya `atolye` (mor) opsiyonel.
+   - Defter sayfası `id="defter"`, kes-yapıştır sayfası `class="cut"` alır.
+   - Görselli kavramlar: `.terrain` ızgarası (genelde 3 sütun), her öğe `.piece.pasted` görselli kart.
+   - Diyagram gerekiyorsa: `.profileBox` içinde SVG (elle çizilir, `viewBox="0 0 690 125"`).
+   - Karşılaştırma: `.concept` iki sütun div.
+   - Tanım kutusu: `<aside class="note">`, hatırlatıcı: `<aside class="note cloud mt">`.
+   - Öğrenci yanıt alanı: `<div class="responseRules">`.
+   - Her kes-yapıştır kartı 54 × 35 mm; geniş kart (diyagram) 178 × 28 mm.
+   - Çıktı: `Baski/<Ders>/<konu>-defter-notu.html` (taslak.css de aynı klasörde).
+
+3. **PDF bas:** Edge headless ile yazdır.
+   ```powershell
+   & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu `
+     --print-to-pdf="Baski\<Ders>\<konu>-defter-notu.pdf" `
+     --print-to-pdf-no-header "Baski\<Ders>\<konu>-defter-notu.html"
+   ```
+   Kes-yapıştır ayrı PDF: `<konu>-kes-yapistir.pdf`.
+
+4. **Portal için PNG:** Birinci sayfa ekran görüntüsü → 1240 × 1754 px → `<Ders>/DefterNotlari/<konu>.png`.
+   `defter-notlari.json`'a satır eklenir.
+
+**Kural:** Görsel promptta okul/öğrenci/öğretmen adı geçmez.
+
+---
+
+### 6.0-eski Defter notu + kes-yapıştır görselleri — SKETCHnote YOLU (yalnız önceki notlar için; öğretmenin kararı, 2026-11-13)
 Defter notu kodla üretilir (`Sketchnote.defterNotu`, bkz. 4.3); her not iki çıktı verir:
 1. **Not sayfası** (renkli, A4, spiral defter görünümü; portala gider). Zemin: matematik ve fen **kareli**, diğer dersler
    **çizgili** (araç dosya adının başından — `mat-`/`fen-` — kendisi seçer; notta `zemin: 'kareli' | 'cizgili'` yazılırsa o geçer).

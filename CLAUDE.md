@@ -33,7 +33,8 @@ hesabı) yapar; çizim ChatGPT/Gemini web'de. Claude yalnız kısa brif yazar, �
 `html_kontrol.py`, hesap denetimi), düzeltme turunu yine Codex'e verir ve yayınlar. Çağrı yolu ve sınırlar:
 `docs/yapay-zeka-is-bolumu.md`. Codex çalışmazsa öğretmene söylenir, iş sessizce Claude'a kaymaz.
 **Dört rol (öğretmenin kararı 2026-11-27):** Claude = karar, denetim, portal kodu, yayın · Codex = uzun HTML ·
-Antigravity = Türkçe dil denetimi + küçük düzeltme dalları · ChatGPT web = resim (Gemini web yalnız yedek).
+Antigravity = Türkçe dil denetimi + küçük düzeltme dalları · ChatGPT web = resim (Gemini web yalnız yedek;
+defter notu resimlerini 2026-12-12'den beri Codex CLI arka planda çizer).
 Gemini CLI (ücretsiz Flash) emekli; kullanılmaz.
 
 **Antigravity masaüstü (2026-11-27):** kuralları `GEMINI.md`, görevleri `docs/antigravity/GOREVLER.md`; yalnız
@@ -60,8 +61,9 @@ varsayılan **siyah-beyaz** (fotokopi renksiz); renk yalnız bilgi taşıyorsa y
 tam sayfa notta zemin konuya göre **el yazısı defter** ya da **sketchnote** (Claude seçer).
 **Kavram haritası / şema / süreç** gibi yazının doğru olması gereken sketchnote'lar ChatGPT'siz, kodla çizilir:
 `node tools/sketchnote-yap.mjs tools/sketchnote/notlar/<ad>.js --png … --pdf …` (öğretmenin kararı 2026-11-13; ayrıntı `4d-icerik-uret` 4.3).
-**Defter notu** de aynı araçla: not sayfasında görsellerin yapıştırılacağı yer belli, ayrıca kes-yapıştır sayfası
-(1 A4 = 4 öğrencinin 2'şer görseli, 8,5 × 6 cm; `--kes`). Ayrıntı `4d-icerik-uret` 6.0.
+**Defter notu (Yol A, öğretmenin kararı 2026-12-12):** bütün sayfayı Codex CLI çizer (ChatGPT Plus, arka planda);
+not sayfası yalnız ekranda/tahtada, baskıya yalnız kes-yapıştır görselleri (1 A4 = 4 öğrenci). Claude yazıyı harf harf
+denetler. Ayrıntı `4d-icerik-uret` 6.0.
 
 **İyileştirme listesi:** `IYILESTIRME-LISTESI.md` (site kökü). Bekleyen işler, fikirler ve **öğretmen kararları** burada;
 haftalık takip ajanı günceller. Bulut otonom ajanı yalnız okur ve kararlara uyar, dosyayı değiştirmez.

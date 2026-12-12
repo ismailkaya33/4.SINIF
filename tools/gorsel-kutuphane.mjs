@@ -5,8 +5,22 @@
 const cizgi = (ic, boy = '100%') =>
   `<svg viewBox="0 0 24 24" width="${boy}" height="${boy}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>`;
 
-// ---------- maskot: kurt yavrusu (yalnız baş, 100×100) ----------
+// ---------- maskot: kurt yavrusu ----------
+// 2026-12-12 (öğretmen onayı): maskot yeni resim tarzında (mürekkep + sulu boya, Codex çizdi). kurt() artık bu resmi
+// gömülü verir; eski kodla çizilmiş baş kurtSvg() olarak kalır (adım adım çizim etkinliği için).
+import fs from 'node:fs';
+const MASKOT_YOL = new URL('./gorsel/', import.meta.url);
+const gom = (ad, tur) => `data:${tur};base64,${fs.readFileSync(new URL(ad, MASKOT_YOL)).toString('base64')}`;
+let _bas, _boy;
 export function kurt(boy = '100%') {
+  _bas ??= gom('maskot-bas.png', 'image/png');
+  return `<img class="kurt" src="${_bas}" width="${boy}" height="${boy}" alt="" style="display:block;object-fit:contain;mix-blend-mode:multiply">`;
+}
+export function kurtBoy(boy = '100%') {
+  _boy ??= gom('maskot-boy.jpg', 'image/jpeg');
+  return `<img class="kurt" src="${_boy}" width="${boy}" alt="" style="display:block;height:auto">`;
+}
+export function kurtSvg(boy = '100%') {
   return `<svg class="kurt" viewBox="0 0 100 100" width="${boy}" height="${boy}" aria-hidden="true" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <path d="M24 40 L15 4 L44 26 Z" fill="#9a9a9a"/><path d="M76 40 L85 4 L56 26 Z" fill="#9a9a9a"/>
 <path d="M25 31 L20 13 L35 25 Z" fill="#fff" stroke="none"/><path d="M75 31 L80 13 L65 25 Z" fill="#fff" stroke="none"/>
@@ -59,6 +73,6 @@ export const SIMGE = {
 export const simge = (ad, boy) => cizgi(SIMGE[ad] || SIMGE.yildiz, boy);
 
 // blok türü → görev simgesi
-export const TUR_SIMGE = { bosluk: 'kalem', dy: 'onay', eslestir: 'eslestir', coktan: 'secim', tablo: 'tablo', yaz: 'kalem', problem: 'ampul', islem: 'islem', siniflandir: 'sinif', kelimeavi: 'buyutec', metin: 'kitap', html: 'yildiz', labirent: 'labirent', sifre: 'kilit', resim: 'firca' };
+export const TUR_SIMGE = { bosluk: 'kalem', dy: 'onay', eslestir: 'eslestir', coktan: 'secim', tablo: 'tablo', yaz: 'kalem', problem: 'ampul', islem: 'islem', kareli: 'islem', siniflandir: 'sinif', kelimeavi: 'buyutec', metin: 'kitap', html: 'yildiz', labirent: 'labirent', sifre: 'kilit', resim: 'firca' };
 // ders → ders simgesi
 export const DERS_SIMGE = { Turkce: 'kitap', Matematik: 'islem', Fen: 'tupe', Sosyal: 'dunya', Insanhaklari: 'kalp', Trafik: 'isik' };

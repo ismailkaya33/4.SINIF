@@ -59,8 +59,10 @@ Her blok `{ tur, baslik, yonerge?, genis? }` alır (`genis: true` iki sütunu ka
 | `coktan` | `sorular: [{ s, sec: [A, B, C], d: doğruSıra, alt? }]` |
 | `tablo` | `basliklar`, `satirlar` (hücrede `[cevap]` boşluk; `?metin` öğrencide boş, anahtarda örnek), `genislik?`, `ortala?`, `satirYuk?` |
 | `yaz` | `sorular: [{ s, satir, cevap }]` (cevap anahtarda örnek olarak görünür) |
-| `problem` | `sorular: [{ s, yer (mm), cozum, cevap }]` |
-| `islem` | `islemler: ['4678+2595', '608x43']` (alt alta; sonucu araç hesaplar) |
+| `problem` | `sorular: [{ s, yer (mm), cozum, cevap, verilen?, istenen?, islem?, yanYana? }]`. Tahtada sırayla açılır: verilenler → istenen → çözüm satırları tek tek → `islem` (ör. `'1260:6'`) kareli adım adım → cevap. Kâğıtta `islem` varsa çözüm yeri boş kareli alan olur |
+| `islem` | `islemler: ['4678+2595', '608x43']` (alt alta; sonucu araç hesaplar; tahtada sonuç tek seferde açılır — eski konular) |
+| (her blokta) `gorsel` | **Yeni (2026-12-12).** `gorsel: 'Baski/<Ders>/etkinlik-sayfalari/resim/<ad>.png'`, `gorselGen?: '38mm'` — Codex'in çizdiği siyah-beyaz resim bloğun sağına gömülür (tahtada da). Dosya yoksa yer tutucu basılır |
+| `kareli` | **Yeni (2026-12-12), bölme/çarpma için bunu kullan.** `islemler: ['852:4', { s: 'Problem cümlesi', islem: '672:24' }]`, `yanYana?`, `sutun?` 3. Kâğıtta kareli defter kutusu (öğrencide yalnız işlem, anahtarda bütün çözüm); tahtada her işlem ayrı ekran, "Sonraki adım" her basışta **bir basamak** ilerler, maskot balonda açıklar, "Alt alta / Yan yana" düğmesi var. Bölen 1–2 basamak, çarpan 1–2 basamak |
 | `siniflandir` | `gruplar: [{ ad, uyeler }]`, `kelimeler?` (verilmezse karışık) |
 | `kelimeavi` | `kelimeler`, `boyut` (ızgara; en uzun kelimeden küçük olamaz) |
 | `metin` | `metin: [paragraflar]` (okuma parçası, numarasız) |
