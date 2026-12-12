@@ -1,4 +1,4 @@
-﻿// 4/D — Kareli alanda adım adım işlem motoru (öğretmenin isteği, 2026-12-12).
+﻿// Kareli alanda adım adım işlem motoru (öğretmenin isteği, 2026-12-12).
 // Matematik işlemlerini defterdeki gibi kareli zeminde, her adımda BİR BASAMAK ilerleyerek gösterir.
 // Biçimler: alt alta (bölme: Türk usulü bölme çizgisi; çarpma: elde ile) ve yan yana (basamak değerine ayırarak).
 // Hem tarayıcıda (tahta, portal) hem Node'da (kâğıt üreticisi) çalışır. Model: {hucre:[{r,c,t,s,h?,cls?}], cizgi:[...], adim:[metin]}

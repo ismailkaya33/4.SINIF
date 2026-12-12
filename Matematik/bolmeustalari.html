@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bölme Ustaları: Hasat Pazarı</title>
-<!-- 4/D standart etkinlik · soru kutusu · 2026-12-12 · üretici: tools/etkinlik-yap.mjs (elle düzenleme; veri dosyasını değiştirip yeniden üret) -->
+<!-- Standart etkinlik · soru kutusu · 2026-12-12 · üretici: tools/etkinlik-yap.mjs (elle düzenleme; veri dosyasını değiştirip yeniden üret) -->
 </head><body>
 <script>/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur.
  * v2 (2026-12-04, öğrenci şikâyetleri): alt şerit ince; cevaptan sonra "Devam/Sonraki" düğmesi görünür alana kaydırılır;
@@ -126,7 +126,7 @@ function createResultBook(activityId, questionIds) {
   return book;
 }
 </script>
-<script>﻿// 4/D — Kareli alanda adım adım işlem motoru (öğretmenin isteği, 2026-12-12).
+<script>﻿// Kareli alanda adım adım işlem motoru (öğretmenin isteği, 2026-12-12).
 // Matematik işlemlerini defterdeki gibi kareli zeminde, her adımda BİR BASAMAK ilerleyerek gösterir.
 // Biçimler: alt alta (bölme: Türk usulü bölme çizgisi; çarpma: elde ile) ve yan yana (basamak değerine ayırarak).
 // Hem tarayıcıda (tahta, portal) hem Node'da (kâğıt üreticisi) çalışır. Model: {hucre:[{r,c,t,s,h?,cls?}], cizgi:[...], adim:[metin]}
@@ -427,7 +427,7 @@ function createResultBook(activityId, questionIds) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
 })();
 </script>
-<script>/* 4/D — SORU KUTUSU: yeni standart etkinlik iskeleti ve soru türleri (öğretmenin isteği 2026-12-12).
+<script>/* SORU KUTUSU: yeni standart etkinlik iskeleti ve soru türleri (öğretmenin isteği 2026-12-12).
  * Tek dosyalı etkinliğe gömülür (internetsiz). Gerekli: tools/sonuc-defteri.js (createResultBook); isteğe bağlı:
  * tools/kareli-islem.js (kareli soru ve adım adım çözüm), tools/islem-alani.js (matematik karalama).
  * Kullanım: SoruKutusu.baslat(OYUN)  — OYUN biçimi: tools/etkinlik/OKU-BENI.md

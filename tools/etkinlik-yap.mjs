@@ -24,7 +24,7 @@ const veri = { ...OYUN, maskot: kurtBoy('100%'), maskotBas: kurt('100%') };
 const html = `<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${OYUN.ad}</title>
-<!-- 4/D standart etkinlik · soru kutusu · ${new Date().toISOString().slice(0, 10)} · üretici: tools/etkinlik-yap.mjs (elle düzenleme; veri dosyasını değiştirip yeniden üret) -->
+<!-- Standart etkinlik · soru kutusu · ${new Date().toISOString().slice(0, 10)} · üretici: tools/etkinlik-yap.mjs (elle düzenleme; veri dosyasını değiştirip yeniden üret) -->
 </head><body>
 <script>${oku('sonuc-defteri.js')}</script>
 ${kareliGerek ? `<script>${oku('kareli-islem.js')}</script>` : ''}

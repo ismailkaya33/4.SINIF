@@ -1,4 +1,4 @@
-/* 4/D — SORU KUTUSU: yeni standart etkinlik iskeleti ve soru türleri (öğretmenin isteği 2026-12-12).
+/* SORU KUTUSU: yeni standart etkinlik iskeleti ve soru türleri (öğretmenin isteği 2026-12-12).
  * Tek dosyalı etkinliğe gömülür (internetsiz). Gerekli: tools/sonuc-defteri.js (createResultBook); isteğe bağlı:
  * tools/kareli-islem.js (kareli soru ve adım adım çözüm), tools/islem-alani.js (matematik karalama).
  * Kullanım: SoruKutusu.baslat(OYUN)  — OYUN biçimi: tools/etkinlik/OKU-BENI.md
