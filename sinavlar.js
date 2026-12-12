@@ -22,8 +22,10 @@ const SINAVLAR = {
     // randevuAktif: true  -> Öğrenciler yalnızca başlangıç-bitiş aralığında giriş yapabilir.
     // randevuAktif: false -> Saat kilidi kapatılır, sınav her zaman girişe açık olur.
     randevuAktif: true,
-    baslangicZamani: "2026-12-12T20:00:00+03:00",
-    bitisZamani: "2026-12-12T21:00:00+03:00",
+    // bitisZamani sınavın KESİN bitişidir: o saatte herkesin sınavı kapanır ve
+    // cevaplar gönderilir (geç başlayan daha az süre kullanır).
+    baslangicZamani: "2026-12-13T16:00:00+03:00",
+    bitisZamani: "2026-12-13T21:00:00+03:00",
 
     // Öğrencinin toplam sınav süresi (dakika). Ara verdiği süre sayılmaz.
     sinavSuresiDakika: 120,
