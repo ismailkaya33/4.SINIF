@@ -1,114 +1,120 @@
 {
   "aciklama": "Öğrenci portalındaki 'Kaynak Kitap Ödevlerim' kartı. Her hafta tools/kaynak-odev-oner.mjs ile üretilir; 'bitis'ten sonra kart gizlenir.",
-  "baslik": "7–11 Aralık",
-  "baslangic": "2026-12-07",
-  "bitis": "2026-12-13",
+  "baslik": "14–18 Aralık",
+  "baslangic": "2026-12-14",
+  "bitis": "2026-12-20",
   "paket": [
     {
       "ders": "Türkçe",
       "kitap": "Türkçe Avcı",
-      "sayfa": "87–100",
-      "konu": "Kurallı ve Devrik Cümle / Yeni Nesil Sorular / Sebep - Sonuç Cümlesi",
-      "yesilTest": "91–92, 99–100"
+      "sayfa": "99–106",
+      "konu": "Sebep - Sonuç Cümlesi (yeşil test) / Karşılaştırma Cümlesi",
+      "yesilTest": "99–100, 105–106"
     },
     {
       "ders": "Matematik",
       "kitap": "Matematik Avcı",
-      "sayfa": "95–100",
-      "konu": "5, 25, 50 ile Kısa Yoldan Çarpma / Çarpma İşleminde Tahmini Sonuç",
-      "yesilTest": "97–98"
+      "sayfa": "101–108",
+      "konu": "Çarpma İşleminde Tahmini Sonuç / Doğal Sayılarla Çarpma İşlemi Problemleri",
+      "yesilTest": "101–102, 107–108"
     },
     {
       "ders": "Fen Bilimleri",
       "kitap": "Fen Avcı",
-      "sayfa": "31–34",
-      "konu": "Kuvvetin Cisimler Üzerindeki Etkileri",
-      "yesilTest": "34"
+      "sayfa": "35–38",
+      "konu": "Mıknatısların Uyguladığı Kuvvet",
+      "yesilTest": "38"
     },
     {
       "ders": "Sosyal Bilgiler",
       "kitap": "Sosyal Avcı",
-      "sayfa": "31–34",
-      "konu": "Kroki / Doğal ve Beşerî Unsurlar",
-      "yesilTest": "32, 34"
+      "sayfa": "35–36",
+      "konu": "Hava Olayları",
+      "yesilTest": "36"
     }
   ],
   "gunler": [
     {
       "gun": "Pazartesi",
-      "tarih": "2026-12-07",
+      "tarih": "2026-12-14",
       "odevler": [
         {
           "ders": "Türkçe",
           "kitap": "Türkçe Ödev Yaprakları",
-          "sayfa": "39–40",
-          "konu": "Cümle Bilgisi"
+          "sayfa": "41–42",
+          "konu": "Örneklendirme ve Sebep - Sonuç Cümleleri"
         }
       ]
     },
     {
       "gun": "Salı",
-      "tarih": "2026-12-08",
+      "tarih": "2026-12-15",
       "odevler": [
         {
           "ders": "Matematik",
           "kitap": "Matematik Ödev Yaprakları",
-          "sayfa": "45",
-          "konu": "Kısa Yoldan Çarpma - Çarpma İşleminin Sonucunu Tahmin Etme"
+          "sayfa": "47",
+          "konu": "Çarpma İşlemi Problemleri"
         },
         {
           "ders": "Fen Bilimleri",
           "kitap": "Fen Ödev Yaprakları",
-          "sayfa": "19–20",
-          "konu": "Kuvvetin Cisimler Üzerindeki Etkileri"
+          "sayfa": "23–24",
+          "konu": "Mıknatısların Uyguladığı Kuvvet"
         }
       ]
     },
     {
       "gun": "Çarşamba",
-      "tarih": "2026-12-09",
+      "tarih": "2026-12-16",
       "odevler": [
         {
           "ders": "Sosyal Bilgiler",
           "kitap": "Sosyal Ödev Yaprakları",
-          "sayfa": "21–22",
-          "konu": "Yön Bulma Yöntemleri"
+          "sayfa": "25–26",
+          "konu": "Doğal ve Beşerî Unsurlar"
         }
       ]
     },
     {
       "gun": "Perşembe",
-      "tarih": "2026-12-10",
+      "tarih": "2026-12-17",
       "odevler": [
         {
           "ders": "Matematik",
           "kitap": "Matematik Ödev Yaprakları",
-          "sayfa": "46",
-          "konu": "Kısa Yoldan Çarpma - Çarpma İşleminin Sonucunu Tahmin Etme"
+          "sayfa": "48",
+          "konu": "Çarpma İşlemi Problemleri"
+        },
+        {
+          "ders": "Fen Bilimleri",
+          "kitap": "Fen Ödev Yaprakları",
+          "sayfa": "25–26",
+          "konu": "Mıknatısların Uyguladığı Kuvvet"
         }
       ]
     },
     {
       "gun": "Cuma",
-      "tarih": "2026-12-11",
+      "tarih": "2026-12-18",
       "odevler": [
         {
           "ders": "Sosyal Bilgiler",
           "kitap": "Sosyal Ödev Yaprakları",
-          "sayfa": "23–24",
-          "konu": "Kroki"
+          "sayfa": "27–28",
+          "konu": "Hava Olayları"
         }
       ]
     }
   ],
   "haftaSonu": {
     "kitap": "Hafta Sonu Ödev Avcısı",
-    "sayfa": "9. Hafta",
+    "sayfa": "10. Hafta",
     "konular": {
-      "Türkçe": "Cümle Oluşturma",
-      "Matematik": "10, 100, 1000 ile çarpma",
-      "Fen Bilimleri": "Dengeli beslenme",
-      "Sosyal Bilgiler": "Çocuk oyunlarının değişimi ve sürekliliği"
+      "Türkçe": "Cümle Tamamlama",
+      "Matematik": "Üç basamaklıyla iki basamaklı çarpma; çarpanların yeri; çarpımı tahmin",
+      "Fen Bilimleri": "Alkol ve sigaranın zararları, sağlıklı yaşam",
+      "Sosyal Bilgiler": "Millî Mücadele kahramanları"
     }
   }
 }
