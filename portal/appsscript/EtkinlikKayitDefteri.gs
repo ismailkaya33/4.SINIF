@@ -87,7 +87,10 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'sos-hava-gozlem': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.4 Çevresinde meydana gelen hava olaylarını gözlemleyerek bulgularını resimli grafiklere aktarır',maxTotal:18,tur:'etkinlik',soruSayisi:18}),
   'mat-carpma-problemleri': Object.freeze({konu:'Matematik',kazanim:'M.4.1.4.6 Doğal sayılarla çarpma işlemini gerektiren problemleri çözer',maxTotal:18,tur:'etkinlik',soruSayisi:18}),
   'insan-hak-birlikte': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.2.7 Hak ve özgürlüklerin kullanılmasının birlikte yaşama kültürüne etkisini değerlendirir',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
-  'trafik-gecis-ustunlugu': Object.freeze({konu:'Trafik Güvenliği',kazanim:'TG.4.1.8 Trafikte geçiş üstünlüğü olan taşıtları tanır',maxTotal:14,tur:'etkinlik',soruSayisi:14})
+  'trafik-gecis-ustunlugu': Object.freeze({konu:'Trafik Güvenliği',kazanim:'TG.4.1.8 Trafikte geçiş üstünlüğü olan taşıtları tanır',maxTotal:14,tur:'etkinlik',soruSayisi:14}),
+  'tr-karsilastirma-cumleleri': Object.freeze({konu:'Türkçe',kazanim:'Karşılaştırma cümleleri (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'mat-bolme-ustalari': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.2 En çok dört basamaklı bir sayıyı bir basamaklı bir sayıya böler; M.4.1.5.1 Üç basamaklı doğal sayıları en çok iki basamaklı doğal sayılara böler',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'sos-yer-sekilleri-nufus': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur',maxTotal:16,tur:'etkinlik',soruSayisi:16})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

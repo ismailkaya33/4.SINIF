@@ -180,7 +180,10 @@ const paths = {
     'sos-hava-gozlem':'Sosyal/havagozlem.html',
     'mat-carpma-problemleri':'Matematik/carpmaproblemleri.html',
     'insan-hak-birlikte':'Insanhaklari/birlikteyasam.html',
-    'trafik-gecis-ustunlugu':'Trafik/gecisustunlugu.html'
+    'trafik-gecis-ustunlugu':'Trafik/gecisustunlugu.html',
+    'tr-karsilastirma-cumleleri':'Turkce/karsilastirmacumleleri.html',
+    'mat-bolme-ustalari':'Matematik/bolmeustalari.html',
+    'sos-yer-sekilleri-nufus':'Sosyal/yersekillerinufus.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

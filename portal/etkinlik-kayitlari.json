@@ -85,7 +85,10 @@
     {"id":"sos-hava-gozlem","yol":"Sosyal/havagozlem.html","ad":"Sosyal Bilgiler • Hava Gözlem İstasyonu","konu":"Sosyal Bilgiler","kazanim":"SB.4.3.4 Çevresinde meydana gelen hava olaylarını gözlemleyerek bulgularını resimli grafiklere aktarır","maxTotal":18,"dersListesinde":true,"tur":"etkinlik","soruSayisi":18},
     {"id":"mat-carpma-problemleri","yol":"Matematik/carpmaproblemleri.html","ad":"Matematik • Kargo Problem Atölyesi","konu":"Matematik","kazanim":"M.4.1.4.6 Doğal sayılarla çarpma işlemini gerektiren problemleri çözer","maxTotal":18,"dersListesinde":true,"tur":"etkinlik","soruSayisi":18},
     {"id":"insan-hak-birlikte","yol":"Insanhaklari/birlikteyasam.html","ad":"İnsan Hakları • Birlikte Yaşam Bahçesi","konu":"İnsan Hakları, Yurttaşlık ve Demokrasi","kazanim":"Y.4.2.7 Hak ve özgürlüklerin kullanılmasının birlikte yaşama kültürüne etkisini değerlendirir","maxTotal":12,"dersListesinde":true,"tur":"etkinlik","soruSayisi":12},
-    {"id":"trafik-gecis-ustunlugu","yol":"Trafik/gecisustunlugu.html","ad":"Trafik Güvenliği • Güvenli Geçiş Ekibi","konu":"Trafik Güvenliği","kazanim":"TG.4.1.8 Trafikte geçiş üstünlüğü olan taşıtları tanır","maxTotal":14,"dersListesinde":true,"tur":"etkinlik","soruSayisi":14}
+    {"id":"trafik-gecis-ustunlugu","yol":"Trafik/gecisustunlugu.html","ad":"Trafik Güvenliği • Güvenli Geçiş Ekibi","konu":"Trafik Güvenliği","kazanim":"TG.4.1.8 Trafikte geçiş üstünlüğü olan taşıtları tanır","maxTotal":14,"dersListesinde":true,"tur":"etkinlik","soruSayisi":14},
+    {"id":"tr-karsilastirma-cumleleri","yol":"Turkce/karsilastirmacumleleri.html","ad":"Türkçe • Karşılaştırma Dedektifi","konu":"Türkçe","kazanim":"Karşılaştırma cümleleri (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"mat-bolme-ustalari","yol":"Matematik/bolmeustalari.html","ad":"Matematik • Bölme Ustaları: Hasat Pazarı","konu":"Matematik","kazanim":"M.4.1.5.2 En çok dört basamaklı bir sayıyı bir basamaklı bir sayıya böler; M.4.1.5.1 Üç basamaklı doğal sayıları en çok iki basamaklı doğal sayılara böler","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"sos-yer-sekilleri-nufus","yol":"Sosyal/yersekillerinufus.html","ad":"Sosyal Bilgiler • Yeryüzü Gezgini","konu":"Sosyal Bilgiler","kazanim":"SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -172,6 +175,9 @@
     {"yol":"Sosyal/havagozlem.html","ad":"Sosyal Bilgiler • Hava Gözlem İstasyonu"},
     {"yol":"Matematik/carpmaproblemleri.html","ad":"Matematik • Kargo Problem Atölyesi"},
     {"yol":"Insanhaklari/birlikteyasam.html","ad":"İnsan Hakları • Birlikte Yaşam Bahçesi"},
-    {"yol":"Trafik/gecisustunlugu.html","ad":"Trafik Güvenliği • Güvenli Geçiş Ekibi"}
+    {"yol":"Trafik/gecisustunlugu.html","ad":"Trafik Güvenliği • Güvenli Geçiş Ekibi"},
+    {"yol":"Turkce/karsilastirmacumleleri.html","ad":"Türkçe • Karşılaştırma Dedektifi"},
+    {"yol":"Matematik/bolmeustalari.html","ad":"Matematik • Bölme Ustaları: Hasat Pazarı"},
+    {"yol":"Sosyal/yersekillerinufus.html","ad":"Sosyal Bilgiler • Yeryüzü Gezgini"}
   ]
 }
