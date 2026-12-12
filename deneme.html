@@ -1348,6 +1348,13 @@
         return String(val || "").toLocaleLowerCase("tr-TR").includes("diğer");
       }
 
+      function normalizeName(name) {
+        return name.trim().replace(/\s+/g, " ")
+          .split(" ")
+          .map((w) => w.charAt(0).toLocaleUpperCase("tr-TR") + w.slice(1).toLocaleLowerCase("tr-TR"))
+          .join(" ");
+      }
+
       function formatDateTimeTr(ms) {
         return new Date(ms).toLocaleString("tr-TR", {
           day: "2-digit",
@@ -1684,7 +1691,7 @@
 
         state = createInitialState();
         state.accessCode = code || "KODSUZ";
-        state.studentName = name;
+        state.studentName = normalizeName(name);
         state.studentClass = selectedClass;
         state.startedAt = Date.now();
         state.endAt = state.startedAt + exam.sinavSuresiDakika * 60 * 1000;

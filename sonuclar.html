@@ -452,7 +452,7 @@
         </div>
         <label class="dedupe-row" title="Aynı öğrenci sınavı birden fazla gönderdiyse yalnızca ilk kaydını sıralamaya alır">
           <input id="dedupeCheck" type="checkbox" checked />
-          <span>Tekrarlı gönderimleri gizle (İlk kayıt)</span>
+          <span>Tekrarlı gönderimleri gizle (Son kayıt; portal kodlu öğrenciler kodla eşleşir)</span>
         </label>
       </div>
 
@@ -602,11 +602,18 @@
       function getFilteredResults() {
         let list = rawResults.slice();
 
-        // Mükerrer (aynı ad + aynı sınıf) filtresi -> ilk kaydı tut
+        // Mükerrer gönderim filtresi -> en son kaydı tut
+        // Kod varsa kodu, yoksa normalize isim + sınıfı kimlik olarak kullan
         if (dedupeCheckEl.checked) {
+          const KODSUZ = ["KODSUZ", "", "-"];
+          // Önce en son kayıt öne gelsin (satirNo büyük = daha sonra gönderilmiş)
+          list.sort((a, b) => (b.satirNo || 0) - (a.satirNo || 0));
           const seen = new Set();
           list = list.filter((r) => {
-            const key = `${r.adSoyad.trim().toLocaleLowerCase("tr-TR")}__${r.sinif.trim().toLocaleLowerCase("tr-TR")}`;
+            const kod = (r.girisKodu || "").trim().toUpperCase();
+            const key = KODSUZ.includes(kod)
+              ? `ad__${r.adSoyad.trim().toLocaleLowerCase("tr-TR")}__${r.sinif.trim().toLocaleLowerCase("tr-TR")}`
+              : `kod__${kod}`;
             if (seen.has(key)) return false;
             seen.add(key);
             return true;
