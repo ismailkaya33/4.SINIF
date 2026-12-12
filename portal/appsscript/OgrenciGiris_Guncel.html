@@ -400,7 +400,10 @@ body.lessonView :is(.dashboardTitle,#oturumAlani>.hint,.progressCompact,.starsCa
 .anaKaynak{margin:0 0 12px;padding:10px 14px 12px;border-radius:18px;background:var(--yuzey);box-shadow:var(--golge)}
 .anaKaynak .anaBolumBas{margin:0 0 4px}
 .anaKaynak .anaBolumBas h3{font-size:clamp(18px,1.8vw,21px)}
-.anaKaynak .anaBolumBas small{font-size:13px}
+.anaKaynak .anaBolumBas small{font-size:17px;font-weight:900;color:#fff;background:var(--mor);padding:4px 14px;border-radius:999px;white-space:nowrap}
+.anaKaynak .anaBolumBas small.kkUyari{background:#d62828;animation:kkYanSon 1s steps(2,start) infinite}
+@keyframes kkYanSon{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.anaKaynak .anaBolumBas small.kkUyari{animation:none}}
 .kkGunler{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
 .kkGun{padding:7px 10px 8px;border:2px solid transparent;border-radius:12px;background:#f4f7fb}
 .kkGun.bugun{border-color:var(--mor);background:var(--yuzey)}
@@ -1425,7 +1428,11 @@ function anaKaynakCiz_(){
  document.getElementById("anaKaynakGunler").replaceChildren(...kartlar);
  document.getElementById("anaKaynakEvBolum").hidden=!kartlar.length;
  if(!kartlar.length&&!paket.length){kutu.hidden=true;return}
- document.getElementById("anaKaynakYazi").textContent=String(h.baslik||"").slice(0,60);
+ /* Pazartesi (baslangic) 12:00'ye kadar: "sayfaları getir" uyarısı yanıp söner */
+ const yazi=document.getElementById("anaKaynakYazi"),b0=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(h.baslangic||""));
+ const uyar=!!b0&&Date.now()<new Date(+b0[1],+b0[2]-1,+b0[3],12,0,0).getTime();
+ yazi.textContent=(uyar?"⚠️ Pazartesi getir! • ":"📅 ")+String(h.baslik||"").slice(0,60);
+ yazi.classList.toggle("kkUyari",uyar);
  kutu.hidden=false;
 }
 /* Ders Programım: sitedeki kaynak-kitap/ders-programi.json; bugünün sütunu vurgulu. Kapalı başlar, kısayoldan açılır. */
