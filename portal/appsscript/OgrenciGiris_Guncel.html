@@ -464,6 +464,7 @@ body.lessonView :is(#anaUst,#anaKose,#anaAlt){display:none!important}
 .ilerRaporlar>details[open]{flex-basis:100%;order:9;background:var(--yuzey-mavi)}
 .ilerRaporlar>details:not([open]) .progressCompactLabel,.ilerRaporlar>details:not([open]) .monthlyReportBadge{display:none}
 .yildizDug>.starsCard{margin:0;border:0;border-radius:0;box-shadow:none}
+.yildizDug.yildizUstte>summary .progressCompactName::after{content:"YENİ";margin-left:8px;padding:2px 7px;border-radius:99px;background:#e2463f;color:#fff;font-size:11px;font-weight:900;vertical-align:middle}
 /* Kısayol şeridi ve ders süzgeci kalktı: ders kartları zaten var (öğretmenin kararı 2026-12-13) */
 #anaKisayollar,#anaFiltreler{display:none!important}
 /* Ders kartları taslaktaki gibi: dersin renginde, beyaz yazı, kitap sırtı çizgisi */
@@ -743,7 +744,8 @@ function yildizTemizle_(){
 }
 /* Ayın Yıldızları yeni yayımlandıysa (sunucu 3 gün "ustte" der) İlerleme kartının hemen altına, sonra Benim Köşem'e. */
 function yildizYeriniAyarla_(ustte){
- const panel=document.getElementById("yildizPanel");panel.open=!!ustte;panel.classList.toggle("yildizUstte",!!ustte);
+ /* Kapalı başlar, yalnız tıklanınca açılır; yeni ayın ilk 3 gününde düğmede YENİ rozeti görünür (öğretmenin kararı 2026-12-13). */
+ const panel=document.getElementById("yildizPanel");panel.open=false;panel.classList.toggle("yildizUstte",!!ustte);
 }
 function yildizGoster_(i){
  const ay=yildizAylari[i];if(!ay)return;
