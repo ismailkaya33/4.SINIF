@@ -459,8 +459,22 @@ body.lessonView :is(#anaUst,#anaKose,#anaAlt){display:none!important}
 .ilerSayi small{display:block;color:var(--soluk);font-size:14px;font-weight:700}.ilerSayi strong{display:block;font-size:26px;font-weight:800;line-height:1.05}
 .ilerDurum{margin:10px 0 0;color:var(--soluk);font-size:14px}
 .ilerRaporlar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--cizgi)}
-.ilerRaporlar>#veliRaporPanel{flex:1 1 320px;margin:0}
-.ilerRaporlar>#veliRaporPanel>summary{min-height:48px;padding:8px 14px}
+.ilerRaporlar>details{flex:0 1 auto;margin:0;background:#fbf8f2}
+.ilerRaporlar>details>summary{min-height:48px;padding:8px 14px}
+.ilerRaporlar>details[open]{flex-basis:100%;order:9;background:var(--yuzey-mavi)}
+.ilerRaporlar>details:not([open]) .progressCompactLabel,.ilerRaporlar>details:not([open]) .monthlyReportBadge{display:none}
+.yildizDug>.starsCard{margin:0;border:0;border-radius:0;box-shadow:none}
+/* Kısayol şeridi ve ders süzgeci kalktı: ders kartları zaten var (öğretmenin kararı 2026-12-13) */
+#anaKisayollar,#anaFiltreler{display:none!important}
+/* Ders kartları taslaktaki gibi: dersin renginde, beyaz yazı, kitap sırtı çizgisi */
+body:not(.lessonView) #dersIzgarasi>.course{position:relative;overflow:hidden;border:0;background:var(--renk);box-shadow:0 3px 0 color-mix(in srgb,var(--renk) 70%,#000)}
+body:not(.lessonView) #dersIzgarasi>.course:hover{box-shadow:0 5px 0 color-mix(in srgb,var(--renk) 70%,#000)}
+body:not(.lessonView) #dersIzgarasi>.course>summary{padding-left:22px;color:#fff}
+body:not(.lessonView) #dersIzgarasi>.course>summary::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:4px;background:#ffffff40;box-shadow:6px 0 0 #ffffff26}
+body:not(.lessonView) #dersIzgarasi>.course>summary>.subjectIcon{border:0;background:#fff}
+body:not(.lessonView) #dersIzgarasi>.course>summary>strong{color:#fff}
+body:not(.lessonView) #dersIzgarasi>.course>summary>small{color:#ffffffe6}
+body:not(.lessonView) #dersIzgarasi>.course>summary>.newLight{background:#fff;color:#c62f28}
 .ilerRaporlar .progressCompactName{font-size:16px}
 .karnemYakinda{display:flex;align-items:center;gap:8px;width:auto;min-height:48px;padding:8px 14px;border:1px solid var(--cizgi);border-radius:var(--r-orta);background:#fbf8f2;color:var(--murekkep);font-size:16px;opacity:1;cursor:default}
 .karnemYakinda:disabled{opacity:1}
@@ -517,8 +531,8 @@ body.lessonView :is(#anaUst,#anaKose,#anaAlt){display:none!important}
 <div id="oturumAlani" hidden>
 <div class="portalTopStrip">
 <div class="welcomeBar"><div class="welcomeIdentity"><button id="maskotDug" class="maskotDug" type="button" aria-label="Kurdunu değiştir" aria-haspopup="dialog"><img id="maskotResim" src="https://ismailkaya33.github.io/4.SINIF/gorseller/maskot/erkek-kapusonlu.png" alt="" width="132" height="123"></button><div><span class="welcomeLabel">Hoş geldin,</span><strong id="welcomeName">Öğrenci</strong><small class="sessionActive">● Oturum açık</small></div></div><button id="cikis" type="button" hidden>Güvenli Çıkış Yap</button></div>
-<section id="ilerlemePanel" class="ilerlemeKart" aria-labelledby="ilerlemeBaslik"><h3 id="ilerlemeBaslik">Benim İlerlemem</h3><div class="ilerIc"><div id="ilerlemeHalka" class="ilerHalka" role="img" aria-label="Çalışma tamamlama oranı"><span><b id="ilerlemeOran">–</b><small>Tamamlandı</small></span></div><div class="ilerSag"><p class="ilerAcik">Bu yüzdede şu çalışmaların sayısı dikkate alınır:</p><div class="ilerSayilar"><div class="ilerSayi ilerEt"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h11l5 5v15H9zM13 12h8M13 16h8M13 20h5"/></svg></i><div><small>Etkinlik:</small><strong id="ilerlemeEtkinlik">–</strong></div></div><div class="ilerSayi ilerDf"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7q5-2 9 1v15q-4-3-9-1zM23 7q-5-2-9 1v15q4-3 9-1z"/></svg></i><div><small>Defter notu:</small><strong id="ilerlemeDefter">–</strong></div></div><div class="ilerSayi ilerDn"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12v20H9zM12 3h6v4h-6zM12 12l2 2 4-4M12 19h6"/></svg></i><div><small>Deneme:</small><strong id="ilerlemeDeneme">–</strong></div></div><div class="ilerSayi ilerDg"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="10"/><circle cx="15" cy="15" r="5"/><circle cx="15" cy="15" r="1.4"/></svg></i><div><small>Doğru yanıt:</small><strong id="ilerlemeDogru">–</strong></div></div></div></div></div><p id="ilerlemeDurum" class="ilerDurum" role="status">İlerleme bilgileri yükleniyor. Bu bir not değildir; yalnızca kaydedilen çalışmaları gösterir.</p><span id="ilerlemeBar" hidden></span><div class="ilerRaporlar"><details id="veliRaporPanel"class="progressCompact monthlyReport" hidden><summary><span class="progressCompactName">🌟 Aylık Davranış Raporum</span><span class="progressCompactLabel" id="veliRaporEtiket"></span><span class="monthlyReportBadge" id="veliRaporRozet"></span><span class="progressCompactChevron" aria-hidden="true">▾</span></summary><div class="progressCompactBody"><div id="veliRaporAylar" class="monthlyReportMonths" role="group" aria-label="Rapor ayı"></div><div id="veliRaporIcerik"></div></div></details><button class="karnemYakinda" type="button" disabled>📊 Aylık Portal Karnem <em>yakında</em></button></div></section>
-<div class="ustIkili"><details class="noticeTopCard ustKart" open><summary><h3 id="notice-heading">📌 Duyurular</h3></summary><p class="hint" id="duyuruDurum">Duyurular girişten sonra yüklenir.</p><div id="duyuruListe"></div></details><details id="anaKaynak" class="anaKaynak ustKart" open hidden><summary class="anaBolumBas"><h3 id="anaKaynakBaslik">📚 Kaynak Kitap Görevlerim</h3><small id="anaKaynakYazi"></small></summary><div id="anaKaynakPaketBolum" hidden><h4 class="kkAlt">📎 Okula getir (ders ders zımbala, hafta boyunca ödev dosyanda olsun)</h4><div id="anaKaynakPaket" class="kkGunler"></div></div><div id="anaKaynakEvBolum" hidden><h4 class="kkAlt">🏠 Evde (Ödev Yaprakları)</h4><div id="anaKaynakGunler" class="kkGunler"></div></div></details></div>
+<section id="ilerlemePanel" class="ilerlemeKart" aria-labelledby="ilerlemeBaslik"><h3 id="ilerlemeBaslik">Benim İlerlemem</h3><div class="ilerIc"><div id="ilerlemeHalka" class="ilerHalka" role="img" aria-label="Çalışma tamamlama oranı"><span><b id="ilerlemeOran">–</b><small>Tamamlandı</small></span></div><div class="ilerSag"><p class="ilerAcik">Bu yüzdede şu çalışmaların sayısı dikkate alınır:</p><div class="ilerSayilar"><div class="ilerSayi ilerEt"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h11l5 5v15H9zM13 12h8M13 16h8M13 20h5"/></svg></i><div><small>Etkinlik:</small><strong id="ilerlemeEtkinlik">–</strong></div></div><div class="ilerSayi ilerDf"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7q5-2 9 1v15q-4-3-9-1zM23 7q-5-2-9 1v15q4-3 9-1z"/></svg></i><div><small>Defter notu:</small><strong id="ilerlemeDefter">–</strong></div></div><div class="ilerSayi ilerDn"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12v20H9zM12 3h6v4h-6zM12 12l2 2 4-4M12 19h6"/></svg></i><div><small>Deneme:</small><strong id="ilerlemeDeneme">–</strong></div></div><div class="ilerSayi ilerDg"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="10"/><circle cx="15" cy="15" r="5"/><circle cx="15" cy="15" r="1.4"/></svg></i><div><small>Doğru yanıt:</small><strong id="ilerlemeDogru">–</strong></div></div></div></div></div><p id="ilerlemeDurum" class="ilerDurum" role="status">İlerleme bilgileri yükleniyor. Bu bir not değildir; yalnızca kaydedilen çalışmaları gösterir.</p><span id="ilerlemeBar" hidden></span><div class="ilerRaporlar"><details id="veliRaporPanel"class="progressCompact monthlyReport" hidden><summary><span class="progressCompactName">🌟 Aylık Davranış Raporum</span><span class="progressCompactLabel" id="veliRaporEtiket"></span><span class="monthlyReportBadge" id="veliRaporRozet"></span><span class="progressCompactChevron" aria-hidden="true">▾</span></summary><div class="progressCompactBody"><div id="veliRaporAylar" class="monthlyReportMonths" role="group" aria-label="Rapor ayı"></div><div id="veliRaporIcerik"></div></div></details><details id="yildizPanel" class="progressCompact yildizDug" hidden><summary><span class="progressCompactName">🏆 Ayın Yıldızları</span><span class="progressCompactChevron" aria-hidden="true">▾</span></summary><div class="starsCard" aria-labelledby="yildiz-baslik"><div class="starsHead"><h3 id="yildiz-baslik">🏆 Ayın Yıldızları</h3><div id="yildizAylar" class="starsMonths" role="group" aria-label="Ay seç"></div></div><p class="starsHint">Her ayın ilk üçü ve en çok gelişeni, istediği yemeği ısmarlama hakkı kazanır 🍽️</p><div id="yildizIcerik" class="starsGrid"></div></div></details><button class="karnemYakinda" type="button" disabled>📊 Aylık Portal Karnem <em>yakında</em></button></div></section>
+<div class="ustIkili"><details class="noticeTopCard ustKart"><summary><h3 id="notice-heading">📌 Duyurular</h3></summary><p class="hint" id="duyuruDurum">Duyurular girişten sonra yüklenir.</p><div id="duyuruListe"></div></details><details id="anaKaynak" class="anaKaynak ustKart" hidden><summary class="anaBolumBas"><h3 id="anaKaynakBaslik">📚 Kaynak Kitap Görevlerim</h3><small id="anaKaynakYazi"></small></summary><div id="anaKaynakPaketBolum" hidden><h4 class="kkAlt">📎 Okula getir (ders ders zımbala, hafta boyunca ödev dosyanda olsun)</h4><div id="anaKaynakPaket" class="kkGunler"></div></div><div id="anaKaynakEvBolum" hidden><h4 class="kkAlt">🏠 Evde (Ödev Yaprakları)</h4><div id="anaKaynakGunler" class="kkGunler"></div></div></details></div>
 <div id="anketAlani" hidden></div>
 </div>
 <dialog id="newContentDialog" class="newContentDialog" aria-labelledby="newContentHeading">
@@ -587,11 +601,9 @@ body.lessonView :is(#anaUst,#anaKose,#anaAlt){display:none!important}
 <details class="course"><summary><span class="subjectIcon subject-OYN" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 24h30q8 0 11 13l2 11q1 8-7 8-4 0-9-7H20q-5 7-9 7-8 0-7-8l2-11q3-13 11-13z" fill="#AD92EF" stroke="#6453AD" stroke-width="3"/><path d="M16 37h14m-7-7v14" stroke="#F5F6FF" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="35" r="3.5" fill="#FFE9A1"/><circle cx="51" cy="42" r="3.5" fill="#74DBCA"/></svg></span> <strong>Oyunlar</strong> <small>4 etkinlik</small></summary><p class="hint linkReturnHint">Etkinlik bu sayfada açılır. Bitirince üstteki turuncu «Portala Dön» tuşuna bas.</p><ul class="courseLinks"><li><a href="https://ismailkaya33.github.io/4.SINIF/Oyunlar/toplamaoyun.html" target="_blank" rel="noopener noreferrer">Uzaylı Toplama Macerası 2D 🚀</a></li>
 <li><a href="https://ismailkaya33.github.io/4.SINIF/Oyunlar/madenkasifi.html" target="_blank" rel="noopener noreferrer">Maden Kâşifi 💎</a></li><li><a href="https://ismailkaya33.github.io/4.SINIF/Oyunlar/carpmakahramanlari.html" target="_blank" rel="noopener noreferrer">Çarpma Kahramanları</a></li><li><a id="recent-activity-carpmaordekvurma" href="https://ismailkaya33.github.io/4.SINIF/Oyunlar/carpmaordekvurma.html" target="_blank" rel="noopener noreferrer">Ördek Avcısı – Çarpım Tablosu Macerası 🦆</a></li></ul></details></div>
 <section id="anaAlt" class="anaAlt" aria-label="Yeni eklenenler, kaynak kitap ödevleri ve ders programı">
- <section id="anaYeni" class="anaYeni" aria-labelledby="anaYeniBaslik" hidden><div class="anaBolumBas"><h3 id="anaYeniBaslik">✨ Yeni eklenenler</h3></div><div id="anaYeniSerit" class="anaSerit"></div></section>
  <details id="anaProgram" class="anaProgram" hidden><summary>🗓️ Ders Programım</summary><small id="anaProgramYazi"></small><div class="kkTabloKap"><table id="anaProgramTablo" class="kkTablo"></table></div></details>
 </section>
 <section id="anaKose" class="anaKose" aria-labelledby="anaKoseBaslik"><h3 id="anaKoseBaslik" class="anaKoseBaslik">🧭 Benim Köşem</h3>
-<section id="yildizPanel" class="starsCard" aria-labelledby="yildiz-baslik" hidden><div class="starsHead"><h3 id="yildiz-baslik">🏆 Ayın Yıldızları</h3><div id="yildizAylar" class="starsMonths" role="group" aria-label="Ay seç"></div></div><p class="starsHint">Her ayın ilk üçü ve en çok gelişeni, istediği yemeği ısmarlama hakkı kazanır 🍽️</p><div id="yildizIcerik" class="starsGrid"></div></section>
 <section id="newContentPanel" class="newContentPanel" hidden>
  <button id="newContentOpen" class="newContentSummary" type="button" aria-haspopup="dialog">✨ Yeni İçerikler <span>İçerikleri gör →</span></button>
 </section>
@@ -731,9 +743,7 @@ function yildizTemizle_(){
 }
 /* Ayın Yıldızları yeni yayımlandıysa (sunucu 3 gün "ustte" der) İlerleme kartının hemen altına, sonra Benim Köşem'e. */
 function yildizYeriniAyarla_(ustte){
- const panel=document.getElementById("yildizPanel");
- if(ustte)document.getElementById("ilerlemePanel").after(panel);else document.getElementById("anaKoseBaslik").after(panel);
- panel.classList.toggle("yildizUstte",ustte);
+ const panel=document.getElementById("yildizPanel");panel.open=!!ustte;panel.classList.toggle("yildizUstte",!!ustte);
 }
 function yildizGoster_(i){
  const ay=yildizAylari[i];if(!ay)return;
@@ -806,6 +816,10 @@ function veliRaporGoster_(i){
  document.getElementById("veliRaporRozet").textContent="%"+yuzde+" olumlu";
  document.getElementById("veliRaporEtiket").textContent=String(r.ay||"").replace(/^\d{4}-\d{1,2}\s*/,"");
 }
+function veliRaporBos_(yazi){
+ const p=document.createElement("p");p.className="mrBos";p.textContent=yazi||"Henüz yayımlanmış bir aylık raporun yok. Ay sonunda burada görünür.";
+ document.getElementById("veliRaporIcerik").replaceChildren(p);document.getElementById("veliRaporPanel").hidden=false;
+}
 function veliRaporuYukle(){
  const istek=++veliRaporIstekSirasi,token=sessionStorage.getItem(anahtarAdi);
  if(!token)return;
@@ -814,10 +828,10 @@ function veliRaporuYukle(){
   veliRaporlar=cevap&&cevap.basarili===true&&Array.isArray(cevap.raporlar)?cevap.raporlar:[];
   const panel=document.getElementById("veliRaporPanel"),aylar=document.getElementById("veliRaporAylar");
   aylar.replaceChildren();
-  if(!veliRaporlar.length){panel.hidden=true;return}
+  if(!veliRaporlar.length){veliRaporBos_();return}
   if(veliRaporlar.length>1)veliRaporlar.forEach(function(r,i){const b=document.createElement("button");b.type="button";b.textContent=String(r.ay||"").replace(/^\d{4}-\d{1,2}\s*/,"")||String(r.ay||"");b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){veliRaporGoster_(i)});aylar.appendChild(b)});
   veliRaporGoster_(0);panel.hidden=false;
- }).withFailureHandler(function(){if(istek===veliRaporIstekSirasi)document.getElementById("veliRaporPanel").hidden=true}).ogrenciAylikRaporlari(token);
+ }).withFailureHandler(function(){if(istek===veliRaporIstekSirasi)veliRaporBos_("Rapor şu an açılamadı. Sonra yeniden dene.")}).ogrenciAylikRaporlari(token);
 }
 /* Duyuru metnini paragraf + numaralı/işaretli madde gruplarına ayırır.
    "1. ... 2. ..." aynı satıra yazılmışsa da ayrı maddelere böler. */
