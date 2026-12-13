@@ -496,6 +496,17 @@ body.oyunda .portalMenu{display:none}
  .pmLogo{display:none}
  .portalMenu button{flex-direction:column;gap:2px;min-width:60px;padding:6px 4px;border-radius:12px;font-size:12px}
 }
+/* Güvenli çıkış: sağ üst köşede küçük düğme (öğretmenin kararı 2026-12-13) */
+.welcomeBar #cikis{position:absolute;top:12px;right:14px;min-height:34px;padding:4px 14px;border-width:1px;font-size:14px;box-shadow:none;z-index:2}
+/* Geniş ekranda: solda Benim İlerlemem, sağda duyuru + bugünün ödevi (örnek A) */
+@media(min-width:1100px){
+ .portalTopStrip{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+ .portalTopStrip>:is(.welcomeBar,#anketAlani,#ilerlemePanel ~ :not(.ustIkili)){grid-column:1/-1}
+ .portalTopStrip>.ustIkili{grid-template-columns:1fr!important}
+ body.sekme-odev .portalTopStrip>.ustIkili{grid-column:1/-1}
+ #ilerlemePanel .ilerSayilar{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){body.studentView .kutu>h1{padding-right:96px}body .welcomeBar #cikis{top:10px;right:10px;min-height:30px;padding:3px 10px;font-size:12px}}
 /* Belirgin açma düğmeleri: renkli kart, sağda yuvarlak ok */
 .ustKart>summary::after{content:none}
 @media(min-width:900px) and (max-width:1399px){#dersIzgarasi{grid-template-columns:repeat(4,minmax(0,1fr))!important}}

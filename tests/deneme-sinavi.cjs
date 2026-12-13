@@ -17,7 +17,7 @@ const ctx=vm.createContext({
  LockService:{getScriptLock:()=>({waitLock:()=>{},releaseLock:()=>{}})},
  PropertiesService:{getScriptProperties:()=>({getProperty:k=>k==='DENEME_OKUMA_KODU'?okumaKodu:null})},
  ContentService:{MimeType:{JSON:'json'},createTextOutput:t=>({t,setMimeType(){return this}})},
- HtmlService:{createHtmlOutputFromFile:f=>({sayfa:f,setTitle(){return this}})}
+ HtmlService:{createHtmlOutputFromFile:f=>({sayfa:f,setTitle(){return this},addMetaTag(){return this}})}
 });
 vm.runInContext(['Kod.gs','DenemeSinavi.gs'].map(p=>fs.readFileSync('portal/appsscript/'+p,'utf8')).join('\n'),ctx);
 const post=b=>JSON.parse(ctx.doPost({postData:{contents:JSON.stringify(b)}}).t);

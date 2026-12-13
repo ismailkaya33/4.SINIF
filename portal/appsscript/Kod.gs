@@ -6,8 +6,10 @@ const OTURUM_MILISANIYE = 7 * 24 * 60 * 60 * 1000;
 function doGet(e) {
   // Deneme sınavı öğretmen sonuç paneli (DenemeSinavi.gs); diğer her şey portal sayfası.
   if (e && e.parameter && e.parameter.tur === 'deneme_sonuclari') return dnmSonuclariOku_(e);
+  // Apps Script sayfanın kendi viewport etiketini yok sayar; telefonun dar ekran düzenini (alttaki menü) görmesi için burada verilir.
   return HtmlService.createHtmlOutputFromFile('OgrenciGiris')
-    .setTitle('4/D Öğrenci Girişi');
+    .setTitle('4/D Öğrenci Girişi')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 function kayitSayfasi_() {
