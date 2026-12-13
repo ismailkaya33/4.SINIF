@@ -8,17 +8,17 @@ const cizgi = (ic, boy = '100%') =>
 // ---------- maskot: kurt yavrusu ----------
 // 2026-12-12 (öğretmen onayı): maskot yeni resim tarzında (mürekkep + sulu boya, Codex çizdi). kurt() artık bu resmi
 // gömülü verir; eski kodla çizilmiş baş kurtSvg() olarak kalır (adım adım çizim etkinliği için).
+// 2026-12-13 (öğretmenin isteği): yeni kâğıtlarda da portaldaki yeni maskot (yeşil kapüşonlu kurt,
+// gorseller/maskot/erkek-kapusonlu.png) kullanılır. Eski sulu boya resimler (gorsel/maskot-bas.png, maskot-boy.jpg) yerinde durur.
 import fs from 'node:fs';
-const MASKOT_YOL = new URL('./gorsel/', import.meta.url);
-const gom = (ad, tur) => `data:${tur};base64,${fs.readFileSync(new URL(ad, MASKOT_YOL)).toString('base64')}`;
-let _bas, _boy;
+const YENI_MASKOT = new URL('../gorseller/maskot/erkek-kapusonlu.png', import.meta.url);
+let _maskot;
+const maskotVeri = () => (_maskot ??= `data:image/png;base64,${fs.readFileSync(YENI_MASKOT).toString('base64')}`);
 export function kurt(boy = '100%') {
-  _bas ??= gom('maskot-bas.png', 'image/png');
-  return `<img class="kurt" src="${_bas}" width="${boy}" height="${boy}" alt="" style="display:block;object-fit:contain;mix-blend-mode:multiply">`;
+  return `<img class="kurt" src="${maskotVeri()}" width="${boy}" height="${boy}" alt="" style="display:block;object-fit:contain">`;
 }
 export function kurtBoy(boy = '100%') {
-  _boy ??= gom('maskot-boy.jpg', 'image/jpeg');
-  return `<img class="kurt" src="${_boy}" width="${boy}" alt="" style="display:block;height:auto">`;
+  return `<img class="kurt" src="${maskotVeri()}" width="${boy}" alt="" style="display:block;height:auto">`;
 }
 export function kurtSvg(boy = '100%') {
   return `<svg class="kurt" viewBox="0 0 100 100" width="${boy}" height="${boy}" aria-hidden="true" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
