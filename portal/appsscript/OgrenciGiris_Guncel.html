@@ -464,6 +464,52 @@ body.lessonView :is(#anaUst,#anaKose,#anaAlt){display:none!important}
 .ilerRaporlar>details[open]{flex-basis:100%;order:9;background:var(--yuzey-mavi)}
 .ilerRaporlar>details:not([open]) .progressCompactLabel,.ilerRaporlar>details:not([open]) .monthlyReportBadge{display:none}
 .yildizDug>.starsCard{margin:0;border:0;border-radius:0;box-shadow:none}
+/* Sekmeler */
+body.studentView:not(.sekme-ev) :is(#ilerlemePanel,.noticeTopCard,#anaUst,.dashboardTitle,#oturumAlani>.hint,#dersIzgarasi,#anketAlani){display:none!important}
+body:not(.sekme-ev):not(.sekme-odev) #anaKaynak{display:none!important}
+body:not(.sekme-program) #anaAlt{display:none!important}
+body:not(.sekme-deneme):not(.sekme-kose) #anaKose{display:none!important}
+body.sekme-deneme :is(#newContentPanel,#anaKoseBaslik){display:none!important}
+body.sekme-kose .examHome{display:none!important}
+body.sekme-odev .ustIkili{grid-template-columns:1fr!important}
+body.sekme-ev #anaKaynak :is(#anaKaynakPaketBolum,.kkAlt,.kkGun:not(.siradaki)){display:none!important}
+body.sekme-ev #anaKaynak .kkGunler{grid-template-columns:1fr}
+body.sekme-ev #anaKaynak .odevYazi,body.sekme-odev #anaKaynak :is(.evYazi,#anaKaynakHafta){display:none}
+#anaKaynak .anaBolumBas h3 span{display:inline}
+.kkHaftaDug{margin-top:10px;padding:6px 2px;border:0;background:none;color:var(--mavi);font:inherit;font-size:18px;font-weight:900;cursor:pointer}
+.kkHaftaDug:hover{text-decoration:underline}
+/* Menü */
+.portalMenu{position:fixed;z-index:60;display:flex;background:var(--yuzey,#fff)}
+.portalMenu button{display:flex;align-items:center;border:0;background:transparent;font:inherit;font-weight:800;color:var(--soluk);cursor:pointer}
+.portalMenu button span{font-size:22px;line-height:1}
+.portalMenu button[aria-current]{background:#e6eeff;color:var(--mavi);font-weight:900}
+body.oyunda .portalMenu{display:none}
+@media(min-width:900px){
+ body.studentView:not(.oyunda){padding-left:214px}
+ .portalMenu{top:0;left:0;bottom:0;width:196px;flex-direction:column;gap:4px;padding:20px 12px;border-right:1px solid var(--cizgi)}
+ .pmLogo{font-size:21px;font-weight:900;padding:4px 10px 16px}
+ .portalMenu button{gap:12px;min-height:52px;padding:10px 12px;border-radius:12px;font-size:18px;text-align:left}
+}
+@media(max-width:899px){
+ body.studentView:not(.oyunda){padding-bottom:86px}
+ .portalMenu{left:0;right:0;bottom:0;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--cizgi);box-shadow:0 -4px 14px #0000001a}
+ .pmLogo{display:none}
+ .portalMenu button{flex-direction:column;gap:2px;min-width:60px;padding:6px 4px;border-radius:12px;font-size:12px}
+}
+/* Belirgin açma düğmeleri: renkli kart, sağda yuvarlak ok */
+.ustKart>summary::after{content:none}
+@media(min-width:900px) and (max-width:1399px){#dersIzgarasi{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.acDug,.ilerRaporlar .progressCompactChevron{display:grid;place-items:center;flex:none;width:34px;height:34px;margin-left:auto;border-radius:50%;background:var(--mavi);color:#fff;font-size:17px;line-height:1;transition:transform .2s}
+.ustKart[open] .acDug{transform:rotate(180deg)}
+.ustKartBas{display:grid;gap:2px;min-width:0}
+.ustKartBas small{color:var(--murekkep);font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.noticeTopCard.ustKart{border:1px solid #f4cfb4;border-left:7px solid var(--turuncu);background:#fff6ee}
+.noticeTopCard.ustKart .acDug{background:var(--turuncu)}
+.ilerRaporlar>#veliRaporPanel>summary{background:#fff3cf;border-radius:14px;box-shadow:inset 0 0 0 2px #f1cd5a}
+.ilerRaporlar>#veliRaporPanel .progressCompactChevron{background:#c98a00}
+.ilerRaporlar>#yildizPanel>summary{background:#efe9ff;border-radius:14px;box-shadow:inset 0 0 0 2px #c3b2f5}
+.ilerRaporlar>#yildizPanel .progressCompactChevron{background:var(--mor)}
+.ilerRaporlar>details>summary{gap:12px}
 .yildizDug.yildizUstte>summary .progressCompactName::after{content:"YENİ";margin-left:8px;padding:2px 7px;border-radius:99px;background:#e2463f;color:#fff;font-size:11px;font-weight:900;vertical-align:middle}
 /* Kısayol şeridi ve ders süzgeci kalktı: ders kartları zaten var (öğretmenin kararı 2026-12-13) */
 #anaKisayollar,#anaFiltreler{display:none!important}
@@ -493,8 +539,6 @@ body:not(.lessonView) #dersIzgarasi>.course>summary>.newLight{background:#fff;co
 .ustIkili>.anaKaynak{margin:0}
 .ustKart>summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer}
 .ustKart>summary::-webkit-details-marker{display:none}
-.ustKart>summary::after{content:"▾";margin-left:auto;color:var(--soluk);font-size:22px;line-height:1;transition:transform .2s}
-.ustKart[open]>summary::after{transform:rotate(180deg)}
 .noticeTopCard.ustKart>summary h3{margin:0;font-size:clamp(19px,1.9vw,22px)}
 .noticeTopCard.ustKart[open]>summary{margin-bottom:10px}
 .anaKaynak.ustKart>summary{flex-wrap:wrap}
@@ -524,16 +568,17 @@ body:not(.lessonView) #dersIzgarasi>.course>summary>.newLight{background:#fff;co
 @media(min-width:1000px){.anaSerit{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
 @media(min-width:1200px){#dersIzgarasi{grid-template-columns:repeat(7,minmax(0,1fr))}#dersIzgarasi>.course>summary{justify-items:center;text-align:center}}
 @media(min-width:1500px){.anaKart h4{font-size:24px}.anaSatirAd{font-size:21px}#dersIzgarasi>.course>summary>strong{font-size:23px}}
-</style></head><body class="loginView"><main class="kutu">
+</style></head><body class="loginView sekme-ev"><main class="kutu">
 <img class="maskotGiris" src="https://ismailkaya33.github.io/4.SINIF/gorseller/maskot-kurt.png" alt="" width="116" height="116">
 <h1>4/D Öğrenci Portalı</h1><h2>Akıllı Sınıf</h2>
 <p id="sonuc" role="status" aria-live="polite"></p>
 <div id="girisAlani"><p id="kod-yardim">Öğretmeninin verdiği 6 karakterli sınıf kodunu yaz.</p><input id="kod" maxlength="6" autocomplete="off" autocapitalize="characters" inputmode="text" enterkeyhint="go" spellcheck="false" aria-label="Öğrenci kodu" aria-describedby="kod-yardim"><button id="giris" type="button">Giriş Yap</button><a class="teacherAccess" href="https://script.google.com/macros/s/AKfycbzYet4urwswVKhlxobxrH6R0IC_a1e8hUzpj42d_XwqZkA7N0Gwl4epC1P5XvZBt3DcyQ/exec" target="_blank" rel="noopener">🔒 Öğretmen Paneli</a><a class="teacherAccess privacyAccess" href="https://ismailkaya33.github.io/4.SINIF/gizlilik.html" target="_blank" rel="noopener">🛡️ Gizlilik ve KVKK (veliler için)</a></div>
 <div id="oturumAlani" hidden>
+<nav id="portalMenu" class="portalMenu" aria-label="Bölümler"><div class="pmLogo">4/D Portal</div><button type="button" data-sekme="ev" aria-current="page"><span aria-hidden="true">🏠</span>Ana sayfa</button><button type="button" data-sekme="odev"><span aria-hidden="true">📚</span>Ödevlerim</button><button type="button" data-sekme="program"><span aria-hidden="true">🗓️</span>Program</button><button type="button" data-sekme="deneme"><span aria-hidden="true">📝</span>Denemeler</button><button type="button" data-sekme="kose"><span aria-hidden="true">🌟</span>Köşem</button></nav>
 <div class="portalTopStrip">
 <div class="welcomeBar"><div class="welcomeIdentity"><button id="maskotDug" class="maskotDug" type="button" aria-label="Kurdunu değiştir" aria-haspopup="dialog"><img id="maskotResim" src="https://ismailkaya33.github.io/4.SINIF/gorseller/maskot/erkek-kapusonlu.png" alt="" width="132" height="123"></button><div><span class="welcomeLabel">Hoş geldin,</span><strong id="welcomeName">Öğrenci</strong><small class="sessionActive">● Oturum açık</small></div></div><button id="cikis" type="button" hidden>Güvenli Çıkış Yap</button></div>
 <section id="ilerlemePanel" class="ilerlemeKart" aria-labelledby="ilerlemeBaslik"><h3 id="ilerlemeBaslik">Benim İlerlemem</h3><div class="ilerIc"><div id="ilerlemeHalka" class="ilerHalka" role="img" aria-label="Çalışma tamamlama oranı"><span><b id="ilerlemeOran">–</b><small>Tamamlandı</small></span></div><div class="ilerSag"><p class="ilerAcik">Bu yüzdede şu çalışmaların sayısı dikkate alınır:</p><div class="ilerSayilar"><div class="ilerSayi ilerEt"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h11l5 5v15H9zM13 12h8M13 16h8M13 20h5"/></svg></i><div><small>Etkinlik:</small><strong id="ilerlemeEtkinlik">–</strong></div></div><div class="ilerSayi ilerDf"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7q5-2 9 1v15q-4-3-9-1zM23 7q-5-2-9 1v15q4-3 9-1z"/></svg></i><div><small>Defter notu:</small><strong id="ilerlemeDefter">–</strong></div></div><div class="ilerSayi ilerDn"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12v20H9zM12 3h6v4h-6zM12 12l2 2 4-4M12 19h6"/></svg></i><div><small>Deneme:</small><strong id="ilerlemeDeneme">–</strong></div></div><div class="ilerSayi ilerDg"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="10"/><circle cx="15" cy="15" r="5"/><circle cx="15" cy="15" r="1.4"/></svg></i><div><small>Doğru yanıt:</small><strong id="ilerlemeDogru">–</strong></div></div></div></div></div><p id="ilerlemeDurum" class="ilerDurum" role="status">İlerleme bilgileri yükleniyor. Bu bir not değildir; yalnızca kaydedilen çalışmaları gösterir.</p><span id="ilerlemeBar" hidden></span><div class="ilerRaporlar"><details id="veliRaporPanel"class="progressCompact monthlyReport" hidden><summary><span class="progressCompactName">🌟 Aylık Davranış Raporum</span><span class="progressCompactLabel" id="veliRaporEtiket"></span><span class="monthlyReportBadge" id="veliRaporRozet"></span><span class="progressCompactChevron" aria-hidden="true">▾</span></summary><div class="progressCompactBody"><div id="veliRaporAylar" class="monthlyReportMonths" role="group" aria-label="Rapor ayı"></div><div id="veliRaporIcerik"></div></div></details><details id="yildizPanel" class="progressCompact yildizDug" hidden><summary><span class="progressCompactName">🏆 Ayın Yıldızları</span><span class="progressCompactChevron" aria-hidden="true">▾</span></summary><div class="starsCard" aria-labelledby="yildiz-baslik"><div class="starsHead"><h3 id="yildiz-baslik">🏆 Ayın Yıldızları</h3><div id="yildizAylar" class="starsMonths" role="group" aria-label="Ay seç"></div></div><p class="starsHint">Her ayın ilk üçü ve en çok gelişeni, istediği yemeği ısmarlama hakkı kazanır 🍽️</p><div id="yildizIcerik" class="starsGrid"></div></div></details><button class="karnemYakinda" type="button" disabled>📊 Aylık Portal Karnem <em>yakında</em></button></div></section>
-<div class="ustIkili"><details class="noticeTopCard ustKart"><summary><h3 id="notice-heading">📌 Duyurular</h3></summary><p class="hint" id="duyuruDurum">Duyurular girişten sonra yüklenir.</p><div id="duyuruListe"></div></details><details id="anaKaynak" class="anaKaynak ustKart" hidden><summary class="anaBolumBas"><h3 id="anaKaynakBaslik">📚 Kaynak Kitap Görevlerim</h3><small id="anaKaynakYazi"></small></summary><div id="anaKaynakPaketBolum" hidden><h4 class="kkAlt">📎 Okula getir (ders ders zımbala, hafta boyunca ödev dosyanda olsun)</h4><div id="anaKaynakPaket" class="kkGunler"></div></div><div id="anaKaynakEvBolum" hidden><h4 class="kkAlt">🏠 Evde (Ödev Yaprakları)</h4><div id="anaKaynakGunler" class="kkGunler"></div></div></details></div>
+<div class="ustIkili"><details class="noticeTopCard ustKart"><summary><span class="ustKartBas"><h3 id="notice-heading">📌 Öğretmeninden duyuru</h3><small id="duyuruOnizleme">Duyurular yükleniyor…</small></span><span class="acDug" aria-hidden="true">▾</span></summary><p class="hint" id="duyuruDurum">Duyurular girişten sonra yüklenir.</p><div id="duyuruListe"></div></details><section id="anaKaynak" class="anaKaynak ustKart" hidden aria-labelledby="anaKaynakBaslik"><div class="anaBolumBas"><h3 id="anaKaynakBaslik"><span class="evYazi">📚 Bugünün kaynak kitap ödevi</span><span class="odevYazi">📚 Kaynak Kitap Ödevlerim</span></h3><small id="anaKaynakYazi"></small></div><div id="anaKaynakPaketBolum" hidden><h4 class="kkAlt">📎 Okula getir (ders ders zımbala, hafta boyunca ödev dosyanda olsun)</h4><div id="anaKaynakPaket" class="kkGunler"></div></div><div id="anaKaynakEvBolum" hidden><h4 class="kkAlt">🏠 Evde (Ödev Yaprakları)</h4><div id="anaKaynakGunler" class="kkGunler"></div></div><button type="button" id="anaKaynakHafta" class="kkHaftaDug">Haftanın tümü →</button></section></div>
 <div id="anketAlani" hidden></div>
 </div>
 <dialog id="newContentDialog" class="newContentDialog" aria-labelledby="newContentHeading">
@@ -706,7 +751,23 @@ function yeniIcerikleriGoster_(){
 document.getElementById("newContentOpen").addEventListener("click",function(){document.getElementById("newContentDialog").showModal()});
 document.getElementById("newContentClose").addEventListener("click",function(){document.getElementById("newContentDialog").close()});
 document.getElementById("newContentDialog").addEventListener("click",function(e){if(e.target===this)this.close()});
-function ekranGoster(oturumVar){document.body.classList.toggle("loginView",!oturumVar);document.body.classList.toggle("studentView",oturumVar);girisAlani.hidden=oturumVar;oturumAlani.hidden=!oturumVar;cikisButonu.hidden=!oturumVar;if(!oturumVar){oyunButonu.disabled=false;oruntulerButonu.disabled=false;aktifEtkinlik=null;oyunDurum.textContent="";oyunPanel.hidden=true;document.body.classList.remove("oyunda");oyunCer.removeAttribute("src");}}
+/* Menü sekmeleri: Ana sayfa · Ödevlerim · Program · Denemeler · Köşem (öğretmenin kararı 2026-12-13, örnek C). */
+const SEKMELER_=["ev","odev","program","deneme","kose"];
+function sekmeSinif_(ad){
+ SEKMELER_.forEach(s=>document.body.classList.toggle("sekme-"+s,s===ad));
+ document.querySelectorAll("#portalMenu button").forEach(b=>{if(b.dataset.sekme===ad)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+}
+function sekmeSec_(ad){
+ if(seciliDers)menuyeDon();
+ if(document.body.classList.contains("anaAramada"))anaAramayiKapat_();
+ sekmeSinif_(ad);
+ if(ad==="program"){const p=document.getElementById("anaProgram");if(p)p.open=true;}
+ if(ad==="deneme"){const b=document.getElementById("denemeSinavlariBtn");if(b&&b.getAttribute("aria-expanded")!=="true")b.click();}
+ window.scrollTo({top:0,behavior:"instant"});
+}
+document.getElementById("portalMenu").addEventListener("click",function(e){const b=e.target.closest("button[data-sekme]");if(b)sekmeSec_(b.dataset.sekme);});
+document.getElementById("anaKaynakHafta").addEventListener("click",function(){sekmeSec_("odev");});
+function ekranGoster(oturumVar){sekmeSinif_("ev");document.body.classList.toggle("loginView",!oturumVar);document.body.classList.toggle("studentView",oturumVar);girisAlani.hidden=oturumVar;oturumAlani.hidden=!oturumVar;cikisButonu.hidden=!oturumVar;if(!oturumVar){oyunButonu.disabled=false;oruntulerButonu.disabled=false;aktifEtkinlik=null;oyunDurum.textContent="";oyunPanel.hidden=true;document.body.classList.remove("oyunda");oyunCer.removeAttribute("src");}}
 let ilerlemeIstekSirasi=0;
 function ilerlemeYukle(){
  const istek=++ilerlemeIstekSirasi;
@@ -876,11 +937,13 @@ function duyurulariYukle(){
  google.script.run.withSuccessHandler(function(r){
   if(sessionStorage.getItem(anahtarAdi)!==token)return;
   liste.replaceChildren();
-  if(!r||r.basarili!==true){durum.textContent="Duyurular alınamadı.";return}
+  if(!r||r.basarili!==true){durum.textContent="Duyurular alınamadı.";document.getElementById("duyuruOnizleme").textContent="Duyurular alınamadı.";return}
   const duyurular=Array.isArray(r.duyurular)?r.duyurular:[];
-  if(!duyurular.length){durum.textContent="Henüz yayımlanmış duyuru yok.";return}
+  const oniz=document.getElementById("duyuruOnizleme");
+  if(!duyurular.length){durum.textContent="Henüz yayımlanmış duyuru yok.";oniz.textContent="Şimdilik yeni duyuru yok.";return}
   durum.textContent="";
   const kartlar=duyurular.map(duyuruKartiYap_);
+  oniz.textContent=((kartlar[0].querySelector("h4")||{}).textContent||"Yeni duyuru").slice(0,90)+(kartlar.length>1?" · +"+(kartlar.length-1)+" duyuru daha":"");
   liste.append.apply(liste,kartlar.slice(0,3));
   if(kartlar.length>3){const eski=document.createElement("details"),ozet=document.createElement("summary"),ic=document.createElement("div");eski.className="eskiDuyurular";ozet.textContent="📂 Önceki duyurular ("+(kartlar.length-3)+")";ic.append.apply(ic,kartlar.slice(3));eski.append(ozet,ic);liste.appendChild(eski)}
  }).withFailureHandler(function(){if(sessionStorage.getItem(anahtarAdi)===token)durum.textContent="Duyurular yüklenemedi."}).ogrenciDuyurulari(token);
@@ -1642,20 +1705,20 @@ function anaKaynakCiz_(){
  document.getElementById("anaKaynakPaket").replaceChildren(...paket);
  document.getElementById("anaKaynakPaketBolum").hidden=!paket.length;
  const gunler=(Array.isArray(h.gunler)?h.gunler:[]).slice(0,7).filter(g=>g&&Array.isArray(g.odevler)&&g.odevler.length);
- /* Yalnız bugünün ödevi (bugün ödev yoksa sıradaki gün): haftanın günleri zaten Ders Programım'da, iki kez görünmesin. */
+ /* Ana sayfada yalnız bugünün ödevi (yoksa sıradaki gün, hafta sonunda hafta sonu ödevi); bütün hafta "Ödevlerim" sekmesinde. */
  const siradaki=gunler.find(g=>String(g.tarih||"")===bugun)||gunler.find(g=>String(g.tarih||"")>bugun);
- const kartlar=(siradaki?[siradaki]:[]).map(g=>{
+ const kartlar=gunler.map(g=>{
   const t=String(g.tarih||""),buGun=t===bugun;
-  const k=anaEl_("article","kkGun"+(buGun?" bugun":""));
+  const k=anaEl_("article","kkGun"+(buGun?" bugun":"")+(g===siradaki?" siradaki":"")+(t&&t<bugun?" gecti":""));
   const ul=anaEl_("ul");
   g.odevler.slice(0,8).forEach(o=>ul.append(anaKaynakOge_(String(o.ders||""),String(o.ders||"").slice(0,20),"s. "+String(o.sayfa||"").slice(0,15),"")));
-  k.append(anaEl_("h4","",(buGun?"Bugün • ":"Sıradaki • ")+String(g.gun||"").slice(0,12)),ul);
+  k.append(anaEl_("h4","",(buGun?"Bugün • ":g===siradaki?"Sıradaki • ":"")+String(g.gun||"").slice(0,12)),ul);
   return k;
  });
  const hs=h.haftaSonu;
  if(hs&&hs.kitap){
   const sonGun=String((gunler[gunler.length-1]||{}).tarih||"");
-  const k=anaEl_("article","kkGun"+(sonGun&&bugun>sonGun?" bugun":"")),ul=anaEl_("ul");
+  const k=anaEl_("article","kkGun"+(sonGun&&bugun>sonGun?" bugun":"")+(siradaki?"":" siradaki")),ul=anaEl_("ul");
   const konular=hs.konular&&typeof hs.konular==="object"?Object.values(hs.konular).map(String).filter(Boolean).join(" · ").slice(0,160):"";
   ul.append(anaKaynakOge_("",String(hs.kitap).slice(0,40),String(hs.sayfa||"").slice(0,15),konular));
   k.append(anaEl_("h4","","Hafta sonu"),ul);
