@@ -1276,6 +1276,7 @@
       let lastSubmittedPayload = null;
       let pageLoadToken = 0;
       let currentZoom = 100;
+      let lastSentAnswers = "";
 
       // Sınav durum nesnesi (cevaplar ve oturum bilgileri - çizimlerden ayrı saklanır)
       let state = createInitialState();
@@ -1969,6 +1970,14 @@
           }
           if (!saved && server && server.devam) {
             saved = stateFromServer(server.devam, fullName, selectedClass, code);
+          } else if (saved && server && server.devam) {
+            // İki kopya var (başka cihazda da çözmüş olabilir): cevapları birleştir, eksikleri sunucudan al
+            const srv = stateFromServer(server.devam, fullName, selectedClass, code);
+            const nLocal = Object.keys(saved.answers || {}).length;
+            const nSrv = Object.keys(srv.answers || {}).length;
+            saved.answers = nSrv > nLocal
+              ? Object.assign({}, saved.answers, srv.answers)
+              : Object.assign({}, srv.answers, saved.answers);
           }
 
           const scheduleInfo = getScheduleState();
@@ -2870,9 +2879,12 @@
             state.lastSaveAt = now;
             saveCoreState();
           }
-          // Sunucuya 5 dakikada bir ilerleme yedeği
-          if (now - lastServerSync >= 5 * 60 * 1000) {
+          // Sunucuya ilerleme yedeği: cevap değiştiyse 30 sn'de bir, değişmese de 5 dk'da bir
+          const ansNow = JSON.stringify(state.answers);
+          if ((ansNow !== lastSentAnswers && now - lastServerSync >= 30 * 1000) ||
+              now - lastServerSync >= 5 * 60 * 1000) {
             lastServerSync = now;
+            lastSentAnswers = ansNow;
             sendProgressToServer("SURUYOR");
           }
 
@@ -2920,12 +2932,21 @@
       }
 
       // Aktif sınavda kazara sekme kapatmayı uyar
-      window.addEventListener("pagehide", () => {
+      function flushProgress() {
         if (!examScreen.classList.contains("hidden") && !state.submitted && !state.paused && state.endAt) {
           state.kalanMs = Math.max(0, state.endAt - Date.now());
           state.lastSaveAt = Date.now();
           saveCoreState();
+          const ansNow = JSON.stringify(state.answers);
+          if (ansNow !== lastSentAnswers) {
+            lastSentAnswers = ansNow;
+            sendProgressToServer("SURUYOR");
+          }
         }
+      }
+      window.addEventListener("pagehide", flushProgress);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") flushProgress();
       });
 
       window.addEventListener("beforeunload", (e) => {
