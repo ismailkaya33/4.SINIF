@@ -31,7 +31,7 @@
 //   { gorseller: [1, 2] }                     görseller yan yana
 //   { sayfa: true }                           buradan yeni sayfaya geç
 //   herhangi bir bloğa birlikte: true         bir sonraki blokla aynı sayfada kalır (ör. problem + çözüm adımları)
-// Görsel: { ad, ciz(S, renkli) } kodla çizim  ya da  { ad, resim: 'Baski/Fen/resimler/x.png', istem: 'ChatGPT istemi',
+// Görsel: { ad, ciz(S, renkli) } kodla çizim  ya da  { ad, resim: 'Baski/Fen Bilimleri/_kaynak-resimler/x.png', istem: 'ChatGPT istemi',
 //   altyazi: 'Resmin altına yazı', etiketler: [{ x, y, t, ok }] }  (resim yoksa yer tutucu;
 //   istemler: node tools/sketchnote-yap.mjs <not> --istemler). Resim tarzı: serbest mürekkep eskizi (4d-icerik-uret 4.2).
 // Görsel çizimi 510 × 360 birimlik alanda yapılır (8,5 × 6 cm). S.r(renk) siyah-beyazda dolguyu kaldırır,

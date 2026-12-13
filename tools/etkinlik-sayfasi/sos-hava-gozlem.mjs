@@ -21,7 +21,7 @@ export function grafik(dolu=false, kendi=false) {
 }
 const yaz = (baslik,s,cevap) => ({tur:'yaz',baslik, sorular:[{s,satir:2,cevap}]});
 export default {
-  ders:'Sosyal', baslik:'Hava Gözlem Haftası', cikti:'Sosyal', tahtaKlasor:'Sosyal',
+  ders:'Sosyal', konu:'Hava Olayları ve Gözlem', baslik:'Hava Gözlem Haftası',
   css:`.ANAHTAR .kutucuk.a{border-color:#111}.ANAHTAR .blok p{margin:1mm 0}.ANAHTAR .ust.anahtar,.ANAHTAR .ust.anahtar h1{color:#111;border-color:#111}.ANAHTAR .secenek .dogru{outline-color:#111}.ANAHTAR .dogru .sh{border-color:#111}.ust h1{font-size:18pt}.blok{padding:1.1mm 1.7mm;margin-bottom:1.2mm}.blok h3{margin-bottom:1mm;font-size:11pt}.cizgi{height:5mm}.hava{width:100%;border-collapse:collapse;font-size:10pt}.hava th,.hava td{border:1px solid #555;padding:.7mm;text-align:center;background:white}.bilgi{margin:0 0 1mm;font-size:10pt}.hucre{display:inline-flex;justify-content:center;align-items:center;width:5mm;height:4.6mm;border:1px dotted #777;margin-right:1mm;vertical-align:middle}.grafik th{text-align:left}.grafik td{padding:.1mm}.grafik th:first-child{width:29mm}.grafik th:nth-child(2){width:23mm}.ANAHTAR .a,.ANAHTAR .ornek,.ANAHTAR .dogru{color:#111}.ANAHTAR .bos.a{border-color:#111}.ornek{font-size:10pt}.liste{font-size:10.5pt}.secenek{font-size:10pt}.sifrek{margin-top:1mm}.gk2 .kutucuk{height:6mm}.ust{background:white}`,
   sayfalar:[[
     {tur:'html',genis:true,baslik:'Örnek haftayı incele ve say',html:veri+'<p class="bilgi">Her hava türünün günlerini say; aşağıdaki sayım sütununa yaz.</p>',anahtarHtml:veri+'<p>Güneşli 1 · Bulutlu 3 · Yağmurlu 1 · Karlı 0 · Rüzgârlı 0.</p>'},

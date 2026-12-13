@@ -2,7 +2,7 @@
 const b = (tur, baslik, alanlar) => ({ tur, baslik, genis: true, ...alanlar });
 export default {
   ders: 'Turkce',
-  baslik: 'Dedektif Çalışma Kâğıdı — Sebep ve Amaç–Sonuç',
+  konu:'Sebep-Sonuç ve Amaç-Sonuç Cümleleri', baslik: 'Dedektif Çalışma Kâğıdı — Sebep ve Amaç–Sonuç',
   tahtaAd: 'Sebep–Sonuç ve Amaç–Sonuç — Dedektif Çalışma Kâğıdı',
   css: '.ust h1{font-size:11.5pt}.liste>li{margin-bottom:2.4mm}.tablo td{padding:1.8mm 1.4mm}',
   sayfalar: [[

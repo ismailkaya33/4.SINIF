@@ -267,7 +267,7 @@ Defter notu yapılan **her konu için 2 sayfalık basılı etkinlik sayfası** +
 A4 verimli kullanılır: iki sütun, 11 pt gövde, sıkı satır arası, sayfa altında boşluk kalmaz (araç doluluk yüzdesini
 yazar; hedef %85–100). Etkinlik çeşitli olur: boşluk doldurma, D/Y, eşleştirme, sınıflandırma, okuma parçası + sorular,
 tablo, alt alta işlem, problem, kelime avı; zorluk kuralı (çok adımlı, hata bulma) geçerlidir. Araç ve konu dosyası biçimi:
-`tools/etkinlik-sayfasi/OKU-BENI.md`. Çıktı `Baski/<Ders>/etkinlik-sayfalari/` (portala gitmez). Yeni defter notu
+`tools/etkinlik-sayfasi/OKU-BENI.md`. Çıktı `Baski/<Ders adı>/<Konu>/` (portala gitmez; konu dosyasına `konu:` yaz). Yeni defter notu
 eklenince aynı konunun etkinlik dosyası da yazılır.
 **Görselli tarz (öğretmenin kararı 2026-12-05):** yeni konular kendiliğinden görselli basılır: küçük yavru kurt maskotu
 (dikkat çekmez; başlıkta ve hatırlatma kutusunda), ders ve görev simgeleri, sayfa altında "kolaydı / biraz zordu / zordu"
@@ -280,10 +280,12 @@ harfi gizli kelime), `resim` (doğruları boya, gizli resim çıksın). Biçim `
 Basılı her etkinlik kâğıdı, sınıf içi çalışma kâğıdı, ev ödevi ve değerlendirme (sınav) **tahta sürümüyle birlikte** teslim
 edilir: kâğıt dağıtılırken / sınav birlikte kontrol edilirken tahtada bölüm bölüm ilerlenir, cevaplar tek tek (ya da
 dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
-- **Klasör düzeni (öğretmenin kararı, 2026-12-02):** `Baski/tahta/<Ders>/<Başlık> (<tür>).html` — ders klasörleri
-  `Türkçe`, `Matematik`, `Fen Bilimleri`, `Sosyal Bilgiler`, `İnsan Hakları`; tür `etkinlik` / `ödev` / `değerlendirme` /
-  `ödev çözümü` / `çıkış kartı`. Günün sorusu: `Baski/tahta/Günün Sorusu/<N>. Hafta (günün sorusu).html`. Kökte yalnız
-  `sinif-listesi.json` durur; başka dosya kökte bırakılmaz.
+- **Klasör düzeni (öğretmenin kararı, 2026-12-13; 12-02'deki `Baski/tahta/` düzeninin yerine):** konunun her şeyi
+  bir arada: `Baski/<Ders adı>/<Konu>/<Başlık> (<tür>).html|pdf`, tahta sürümü `<Başlık> (<tür> - tahta).html`,
+  cevap anahtarı `<Başlık> (<tür> - cevap anahtarı).pdf`, defter notu `defter notu/`, kâğıt resimleri `resim/`.
+  Ders adları `Türkçe`, `Matematik`, `Fen Bilimleri`, `Sosyal Bilgiler`, `İnsan Hakları`, `Trafik Güvenliği`; tür
+  `etkinlik` / `ödev` / `değerlendirme` / `ödev çözümü` / `çıkış kartı`. Günün sorusu: `Baski/Günün Sorusu/`; sınıf
+  listesi `Baski/Ayarlar/sinif-listesi.json`. Yol kuralı `tools/baski-yolu.mjs`.
 - **Varsayılan yol:** kâğıdı `tools/etkinlik-sayfasi/<ad>.mjs` konu dosyasıyla yaz (ev ödevi de; 2 sayfa şartı ödevde
   yok), sonra `node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs`. Aynı dosyadan çıktığı için sıralar ve
   harfler kâğıtla aynıdır. Ev ödevinde konu dosyasına `tahtaTur: 'ödev'` yaz (dosya adı `baslik`tan; çakışırsa `tahtaAd`).
@@ -291,7 +293,7 @@ dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
   `tools/tahta-sunum/<ad>.mjs` dosyasına yazılır (`tahtaTur: 'değerlendirme'`; orada kâğıt basılmaz), aynı araçla
   üretilir. Harita/şema bloğun `ustHtml`'ine SVG olarak konur (`ustYan: true` = şekil solda, soru sağda). Soru ve
   cevaplar kâğıtla birebir aynı olmalı (Claude ikisini karşılaştırır). Örnek: `sos-milli-mucadele-kahramanlari-degerlendirme.mjs`.
-- **Çok adımlı matematik problemi ödevi:** ek olarak `Baski/tahta/Matematik/Toplama ve Çıkarma Problemleri (ödev çözümü).html`
+- **Çok adımlı matematik problemi ödevi:** ek olarak `Baski/Matematik/Toplama ve Çıkarma Problemleri/` içindeki "(ödev çözümü)" sunumu
   düzeninde (Anla → Planla/şerit şema → Çöz/alt alta işlem → Kontrol et + Dikkat) çözüm sunumu; veri `SORULAR` nesnesinde.
 - **Yeni tahta stili (öğretmenin kararı, 2026-12-12; yalnız yeni içerik):** matematik işlemleri cevabı birden
   göstermez, defterde çözer gibi **bir basamak** ilerler → bölme/çarpma için `kareli` bloğu, problemde `verilen`,
@@ -302,14 +304,16 @@ dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
 - **Kâğıtta görsel (öğretmenin kararı, 2026-12-12):** etkinlik ve değerlendirme kâğıdına konuya ait resimleri **Codex
   çizer** (siyah-beyaz, minimalist); kâğıt görselsiz kalmaz.
 - Araç sonunda "✓" görülmeden teslim edilmez; "kaydırma gerekir" uyarısı hata değildir. Tahtada öğrenci adı/şanslı
-  numara yalnız `Baski/` altında (`Baski/tahta/sinif-listesi.json`), depoya girmez.
+  numara yalnız `Baski/` altında (`Baski/Ayarlar/sinif-listesi.json`), depoya girmez.
 
 ### 6.0 Defter notu — YOL A: bütün sayfayı Codex çizer (öğretmenin kararı, 2026-12-12)
 **Standart.** Örnek ve istem kalıbı: `Baski/ornekler/defter-notu-stili/yol-A/` (`codex-sayfa.png` = onaylanan örnek,
 `istem-5-sayfa.txt` = sayfa istemi, `istem-5-kes.txt` = kes-yapıştır istemi, `kes-yapistir-5.html` = 4'lü A4 dizimi;
 örnek resimler `ornek-zenginlik.png`, `ornek-resim-tarzi*.jpg`).
 - **Not sayfası yalnız ekranda/tahtada** gösterilir; baskıya gitmez. **Baskıya yalnız kes-yapıştır görselleri** gider
-  (kesme çizgili; çoğunlukla 1 A4 = 4 öğrenci, ama sayı resme göre: ayrıntılı/etiketli resim büyük basılır, ör. 1 A4 = 2). Öğrenci yazıyı, basit tablo/grafik/haritayı kendisi deftere yazar-çizer.
+  (kesme çizgili; sabit sayı yok, 2026-12-13: `node tools/kes-yapistir-yap.mjs tools/kes-yapistir/<ad>.json` resmi okunur
+  en küçük boyunun altına inmeden sayfaya en çok sığdırır; tek resimli ya da karışık boylu sayfa olabilir). Öğrenci yazıyı, basit tablo/grafik/haritayı kendisi deftere yazar-çizer.
+  Dosyalar `Baski/<Ders adı>/<Konu>/defter notu/` (sayfa.png, kes-*.png, istemler); kes PDF'i konu klasöründe.
 - Tarz: çizgili/kareli defter sayfası, Patrick Hand benzeri yuvarlak çocuk yazısı, mürekkep + suluboya manzaralı
   resimler, renkli kavram haritası, vurgu boyaları; dolu ama öğrencinin yazacağı kadar kısa.
 1. Claude konunun sayfa metnini (başlık, tanım, kavram haritası etiketleri, maddeler, "Sıra sende") `istem-5-sayfa.txt`

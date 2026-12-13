@@ -4,7 +4,7 @@
 const b = (tur, baslik, alanlar) => ({ tur, baslik, genis: true, ...alanlar });
 export default {
   ders: 'Turkce',
-  baslik: 'Sebep–Sonuç ve Amaç–Sonuç — Değerlendirme',
+  konu:'Sebep-Sonuç ve Amaç-Sonuç Cümleleri', baslik: 'Sebep–Sonuç ve Amaç–Sonuç — Değerlendirme',
   tahtaTur: 'değerlendirme',
   tahtaAd: 'Sebep–Sonuç ve Amaç–Sonuç Değerlendirme',
   css: '.ust h1{font-size:11.5pt}.coktan>li{margin-bottom:1.5mm}',

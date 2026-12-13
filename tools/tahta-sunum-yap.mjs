@@ -7,11 +7,11 @@
 //   node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs   → tek konu
 //   node tools/tahta-sunum-yap.mjs --hepsi                           → bütün konular (+ tools/tahta-sunum/ içindekiler)
 //   ek: --denetimsiz (Edge ile taşma denetimi yapmaz)
-// Çıktı (öğretmenin isteği 2026-12-02: ders ders düzenli): Baski/tahta/<Ders>/<Başlık> (<tür>).html
+// Çıktı (öğretmenin isteği 2026-12-13: konu konu, kâğıdın yanında): Baski/<Ders adı>/<Konu>/<Başlık> (<tür> - tahta).html
 //   tür: konu dosyasında tahtaTur: 'etkinlik' (varsayılan) | 'ödev' | 'değerlendirme'. İnternetsiz; Baski/ GitHub'a gitmez.
 // Kâğıdı elle (Codex/tek HTML) yapılmış ödev ve değerlendirmelerin tahta konu dosyaları tools/tahta-sunum/ klasöründedir
 //   (orada kâğıt basılmaz). Bloğa ustHtml: '<svg…>' yazılırsa (harita, şema) ekranın üstünde gösterilir.
-// Şanslı numara için sınıf listesi Baski/tahta/sinif-listesi.json'dan okunur (yoksa düğme çıkmaz). Liste depoya YAZILMAZ.
+// Şanslı numara için sınıf listesi Baski/Ayarlar/sinif-listesi.json'dan okunur (yoksa düğme çıkmaz). Liste depoya YAZILMAZ.
 // Tahtada: Boşluk / → sonraki cevap, ← geri al, H hepsini göster, Esc bölümler. Cevaba dokunmak onu tek başına açar/kapatır.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,12 +20,13 @@ import { pathToFileURL } from 'node:url';
 import { simge, TUR_SIMGE, DERS_SIMGE, kurt, kurtBoy } from './gorsel-kutuphane.mjs';
 import { labirentKur, sifreKur, resimKur, GORSEL_TUR_AD } from './gorsel-sorular.mjs';
 import { createRequire } from 'node:module';
+import { konuKlasoru, ciktiAdi } from './baski-yolu.mjs';
 const KI = createRequire(import.meta.url)('./kareli-islem.js'); // kareli defter işlemleri (kâğıtla ortak)
 
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const KLASOR = path.join(KOK, 'tools', 'etkinlik-sayfasi');
 const KLASOR2 = path.join(KOK, 'tools', 'tahta-sunum');
-const HEDEF = path.join(KOK, 'Baski', 'tahta');
+const HEDEF = path.join(KOK, 'Baski');
 const arg = process.argv.slice(2);
 const mjsler = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.mjs')).sort().map(f => path.join(d, f)) : [];
 const dosyalar = arg.includes('--hepsi')
@@ -41,7 +42,7 @@ const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', c
 
 let SINIF = null;
 if (!arg.includes('--sinif-listesiz')) {
-  try { SINIF = JSON.parse(fs.readFileSync(path.join(KOK, 'Baski', 'tahta', 'sinif-listesi.json'), 'utf8')); } catch { /* düğme çıkmaz */ }
+  try { SINIF = JSON.parse(fs.readFileSync(path.join(KOK, 'Baski', 'Ayarlar', 'sinif-listesi.json'), 'utf8')); } catch { /* düğme çıkmaz */ }
 }
 
 // ---------- kâğıtla AYNI kalması gerekenler (etkinlik-sayfasi-yap.mjs'den kopya; orada değişirse burada da değişmeli) ----------
@@ -542,9 +543,10 @@ for (const dosya of dosyalar) {
   const ad = path.basename(dosya, '.mjs');
   try {
     const k = (await import(pathToFileURL(dosya).href + '?t=' + Date.now())).default;
-    const klasor = path.join(HEDEF, k.tahtaKlasor || (DERS[k.ders] || [k.ders])[0]);
+    // 2026-12-13: tahta sürümü kâğıdın yanında, Baski/<Ders adı>/<Konu>/"<Başlık> (<tür> - tahta).html"
+    const klasor = k.tahtaKlasor ? path.join(KOK, 'Baski', ...k.tahtaKlasor.split('/')) : konuKlasoru(KOK, k);
     fs.mkdirSync(klasor, { recursive: true });
-    const yol = path.join(klasor, `${dosyaAdi(k.tahtaAd || k.baslik)} (${k.tahtaTur || 'etkinlik'}).html`);
+    const yol = path.join(klasor, ciktiAdi(k) + ' - tahta).html');
     if (yazilan.has(yol)) throw new Error(`aynı dosya adı: ${path.basename(yol)} (${yazilan.get(yol)} ile); konu dosyasına tahtaAd yazın`);
     yazilan.set(yol, ad);
     fs.writeFileSync(yol, belge(k, ad));

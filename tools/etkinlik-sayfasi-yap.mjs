@@ -6,7 +6,7 @@
 //   node tools/etkinlik-sayfasi-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs      → tek konu
 //   node tools/etkinlik-sayfasi-yap.mjs --hepsi                              → klasördeki bütün konular
 //   ek: --html-yalniz (PDF basmaz)  --sessiz
-// Çıktı: Baski/<Ders>/etkinlik-sayfalari/<ad>.html + <ad>.pdf (öğrenci, 2 sayfa) + <ad>-cevap.pdf (cevap anahtarı)
+// Çıktı (2026-12-13): Baski/<Ders adı>/<Konu>/"<Başlık> (etkinlik).html|.pdf" (öğrenci) + "(etkinlik - cevap anahtarı).pdf"
 // Baski/ klasörü GitHub'a gitmez (.git/info/exclude). Konu dosyası biçimi: tools/etkinlik-sayfasi/OKU-BENI.md
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { kurt, simge, TUR_SIMGE, DERS_SIMGE } from './gorsel-kutuphane.mjs';
 import { labirentKur, sifreKur, resimKur } from './gorsel-sorular.mjs';
+import { konuKlasoru, ciktiAdi } from './baski-yolu.mjs';
 import { createRequire } from 'node:module';
 const KI = createRequire(import.meta.url)('./kareli-islem.js'); // kareli defter işlemleri (tahtayla ortak)
 
@@ -359,11 +360,11 @@ for (const dosya of dosyalar) {
   };
   tara(k.sayfalar);
   if (yanlis.length) { console.error(`✗ ${ad}: hesap hatası → ${yanlis.join(' ; ')}`); hataVar = true; }
-  // k.cikti: Baski/ altında özel klasör (ör. 'ZEP/hafta-11'); verilmezse Baski/<Ders>/etkinlik-sayfalari
-  const hedefKlasor = path.join(KOK, 'Baski', ...(k.cikti ? k.cikti.split('/') : [k.ders, 'etkinlik-sayfalari']));
+  // k.cikti: Baski/ altında özel klasör (ör. 'ZEP/hafta-11'); verilmezse Baski/<Ders>/<Konu>/ (baski-yolu.mjs)
+  const hedefKlasor = k.cikti ? path.join(KOK, 'Baski', ...k.cikti.split('/')) : konuKlasoru(KOK, k);
   fs.mkdirSync(hedefKlasor, { recursive: true });
-  const htmlYol = path.join(hedefKlasor, ad + '.html');
-  const anahtarYol = path.join(hedefKlasor, ad + '-cevap.html');
+  const htmlYol = path.join(hedefKlasor, k.cikti ? ad + '.html' : ciktiAdi(k) + ').html');
+  const anahtarYol = path.join(hedefKlasor, k.cikti ? ad + '-cevap.html' : ciktiAdi(k) + ' - cevap anahtarı).html');
   try { fs.writeFileSync(htmlYol, belge(k, false)); fs.writeFileSync(anahtarYol, belge(k, true)); }
   catch (e) { console.error(`✗ ${ad}: ${e.message}`); hataVar = true; continue; }
   if (secenek.htmlYalniz || !TAR) { ozet.push(`${ad}: HTML yazıldı`); continue; }

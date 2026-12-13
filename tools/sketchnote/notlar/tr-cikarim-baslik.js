@@ -43,7 +43,7 @@ Sketchnote.defterNotu({
 
   gorseller: [
     // 1 — İpucunu resimde gör (ChatGPT)
-    { ad: 'İpucundan çıkarım', resim: 'Baski/Turkce/resimler/cikarim-semsiye.png',
+    { ad: 'İpucundan çıkarım', resim: 'Baski/Türkçe/_kaynak-resimler/cikarim-semsiye.png',
       istem: 'Bir görsel oluştur: Bir evin giriş holünde, okuldan yeni gelmiş 10 yaşında bir kız çocuğu. Sol elindeki kapalı şemsiyeden yere su damlıyor ve yerde küçük bir su birikintisi var; montunun omuzları ve saçının uçları ıslak; kapının önünde ıslak ayakkabılar duruyor. Arkadaki pencereden gri bulutlu bir gökyüzü görünüyor ama yağmur damlaları çizilmesin. Kız resmin ortasında, şemsiye sol tarafta belirgin olsun; resmin üst kısmında yazı için sade boşluk kalsın.' + ORTAK,
       etiketler: [{ x: 190, y: 44, t: 'İpucu: ıslak şemsiye', boy: 20, renk: '#d62828' }, { x: 255, y: 336, t: 'Çıkarım: Dışarıda yağmur yağıyor.', boy: 21, renk: '#1d3557' }] },
     // 2 — Başlık hunisi: çok geniş / uygun / çok dar (kodla)

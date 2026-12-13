@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import konu, { hafta, sayilar, turler } from './etkinlik-sayfasi/sos-hava-gozlem.mjs';
 import pano from './etkinlik-sayfasi/sos-hava-gozlem-pano.mjs';
 const kok = path.resolve(import.meta.dirname, '..');
-const hedef = path.join(kok, 'Baski/Sosyal');
+const hedef = path.join(kok, 'Baski/Sosyal Bilgiler/Hava Olayları ve Gözlem');
 assert.equal(hafta.length, 5);
 assert.equal(konu.sayfalar.length, 1);
 assert.equal(konu.sayfalar[0].length, 8);
@@ -18,16 +18,17 @@ for (const [,s] of turler) assert.equal((pano.sayfalar[0][0].html.match(new RegE
 const sifre = konu.sayfalar[0].find(b=>b.tur==='sifre');
 assert.equal(sifre.kelime, 'KAR');
 assert.deepEqual(sifre.sorular.map(q=>q.d),[1,2,0]);
+const dosya = { 'sos-hava-gozlem': 'Hava Gözlem Haftası (etkinlik)', 'sos-hava-gozlem-pano': 'Hava Gözlem Haftası - Sınıf Panosu (etkinlik)' };
 for (const ad of ['sos-hava-gozlem','sos-hava-gozlem-pano']) {
-  const html = fs.readFileSync(path.join(hedef,ad+'.html'),'utf8');
+  const html = fs.readFileSync(path.join(hedef,dosya[ad]+'.html'),'utf8');
   if(ad.endsWith('-pano')) assert.ok(!/<div class="kim">/.test(html));
   else { assert.match(html, /<div class="kim">/); assert.ok(!html.includes('.kim{display:none}')); }
   assert.ok(!/<(?:script|img)[^>]+src="https?:/i.test(html));
 }
-const tahtaYol = path.join(kok,'Baski/tahta/Sosyal/Hava Gözlem Haftası (etkinlik).html');
+const tahtaYol = path.join(kok,'Baski/Sosyal Bilgiler/Hava Olayları ve Gözlem/Hava Gözlem Haftası (etkinlik - tahta).html');
 const tahta = fs.readFileSync(tahtaYol,'utf8');
 assert.match(tahta,/const SINIF = null/);
-assert.ok(!tahta.includes('class="kurt"'));
+// 2026-12-12: tahtada renkli maskot var (öğretmenin kararı); eski "maskot yalnız baskıda" denetimi kaldırıldı.
 const tarayici = process.env.SKETCHNOTE_TARAYICI || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const tmp = path.join(kok,'tmp/hava-denetim');
 fs.mkdirSync(tmp,{recursive:true});
@@ -61,5 +62,5 @@ const dom = execFileSync(tarayici,['--headless','--disable-gpu','--no-sandbox',`
 const sonuc = dom.match(/data-test="([^"]*)"/)?.[1];
 assert.ok(sonuc?.startsWith('OK'),sonuc||'Tahta test betiği çalışmadı');
 console.log('✓ 8 görev (şifrede 3 alt soru), 5 gün, 25 kesme simgesi; sayımlar ve farklar doğru.');
-console.log('✓ Kâğıtta boş kimlik alanı var, pano kimliksiz; sınıf listesi gömülmemiş; maskot yalnız baskıda.');
+console.log('✓ Kâğıtta boş kimlik alanı var, pano kimliksiz; sınıf listesi gömülmemiş.');
 console.log('✓ Tahta gezinme / aç / gizle / tümünü aç / bölümlere dönüş: '+sonuc);

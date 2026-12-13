@@ -2,7 +2,7 @@
 // HASSAS KONU (öğretmenin onayıyla): bilgi + "Hayır diyebilirim". Aile işaret edilmez/suçlanmaz; korkutucu görsel,
 // uydurma sayısal istatistik, marka/logo yok. Yeşilay adı yalnız yazıyla geçer.
 // Görsel 1–2 kodla (vücut şeması: sigara → akciğer, kalp-damar, diş-ağız-ten; alkol → beyin, karaciğer),
-// 3–4 ChatGPT (resim yuvası; Baski/Fen/resimler/, GitHub'a gitmez).
+// 3–4 ChatGPT (resim yuvası; Baski/Fen Bilimleri/_kaynak-resimler/, GitHub'a gitmez).
 // Bilgi kontrolü: 18 yaş altına tütün ve alkol satışı Türkiye'de yasaktır; nargile tütün içerir; elektronik sigaraların
 // çoğu nikotin içerir; pencere açmak dumanı yok etmez (eşyaya/giysiye siner).
 const ORTAK = ' Yatay 3:2. Tarz: renkli karikatür tarzı (çocuk dergisindeki esprili karikatürler gibi); karakterlerin yüz ifadeleri abartılı ve canlı, başları ve elleri biraz büyük, pozları hareketli ve neşeli; canlı doygun renkler, yumuşak gölge, orta kalınlıkta koyu kontur, sade açık arka plan; 10–13 yaş için eğlenceli ama özenli. Boyama sayfası gibi renksiz olmasın; bilinen bir çizgi film karakterine ya da stüdyo tarzına benzemesin; kimseyle alay eden ya da korkutucu öğe olmasın. Resimde hiçbir yazı, harf, sayı, logo ya da marka olmasın. Alt kenarda yazı için sade boşluk bırak.';
@@ -88,7 +88,7 @@ Sketchnote.defterNotu({
       kutu(S, 52, 110, 'BEYİN', ['dikkat ve karar bozulur', 'denge bozulur,', 'tepkiler yavaşlar'], [172, 82], Sketchnote.MAVI);
       kutu(S, 214, 110, 'KARACİĞER', ['alkolü temizlemeye', 'çalışırken yorulur', 've zarar görür'], [178, 256], Sketchnote.SARI);
     } },
-    { ad: 'Dumanlı oda – temiz hava', resim: 'Baski/Fen/resimler/alkol-sigara-3-pasif.png',
+    { ad: 'Dumanlı oda – temiz hava', resim: 'Baski/Fen Bilimleri/_kaynak-resimler/alkol-sigara-3-pasif.png',
       istem: 'Bir görsel oluştur: İki eşit panel yan yana. Sol panelde kapalı bir oturma odasında koltukta oturan 10 yaşlarında bir çocuğun çevresini havada süzülen açık gri duman bulutları sarmış; çocuk elini burnunun önüne götürmüş, rahatsız ama sakin görünüyor. Sağ panelde aynı çocuk güneşli bir bahçede ağaçların arasında derin ve ferah nefes alıyor, gökyüzü açık mavi. Hiçbir panelde sigara, sigara içen kişi, hastane, hastalık ya da korkutucu bir öğe olmasın.' + ORTAK,
       etiketler: [{ x: 128, y: 336, t: 'Dumanlı ortam', boy: 21, renk: '#d62828' }, { x: 383, y: 336, t: 'Temiz hava', boy: 21, renk: '#2a9d8f' }] },
   ],

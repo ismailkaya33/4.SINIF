@@ -11,7 +11,10 @@ node tools/etkinlik-sayfasi-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs   # tek konu
 node tools/etkinlik-sayfasi-yap.mjs --hepsi                            # hepsi (~4 dk)
 ```
 
-Çıktı: `Baski/<Ders>/etkinlik-sayfalari/<ad>.pdf` (öğrenci, 2 sayfa) + `<ad>-cevap.pdf` + `<ad>.html`.
+Çıktı (2026-12-13'ten beri konu konu): `Baski/<Ders adı>/<Konu>/<Başlık> (etkinlik).pdf` + `.html` +
+`<Başlık> (etkinlik - cevap anahtarı).pdf`. Konu klasörünün adı konu dosyasındaki `konu:` alanından (yoksa başlığın
+"—" öncesinden) gelir; aynı konunun kâğıdı, cevap anahtarı, tahta sürümü, defter notu ve kes-yapıştırı tek klasördedir.
+Yol kuralı tek yerde: `tools/baski-yolu.mjs`.
 Araç her konu için **doluluk** yazar (`%95 / %90(78)` = 1. sayfa %95, 2. sayfa %90, kısa sütun %78).
 Hedef her sayfada %85–100; `TAŞMA` çıkarsa blok çıkarılır ya da kısaltılır. `hesap hatası` çıkarsa
 metindeki “a + b = [c]” eşitliği yanlıştır. `--onizleme=<klasör>` PNG önizleme verir.
@@ -25,13 +28,20 @@ node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs   # tek konu
 node tools/tahta-sunum-yap.mjs --hepsi                           # hepsi
 ```
 
-Çıktı (2026-12-02'den beri ders ders): `Baski/tahta/<Ders>/<Başlık> (etkinlik).html`; konu dosyasında
+Çıktı (2026-12-13'ten beri kâğıdın yanında): `Baski/<Ders adı>/<Konu>/<Başlık> (etkinlik - tahta).html`; konu dosyasında
 `tahtaTur: 'ödev'` ya da `'değerlendirme'` türü, `tahtaAd` dosya adını değiştirir. Kâğıdı elle yapılmış ödev/değerlendirmelerin
 tahta konu dosyaları `tools/tahta-sunum/` içindedir (`--hepsi` onları da üretir; kâğıt basılmaz). Bloğa `ustHtml` (SVG
 harita/şema) ve `ustYan: true` yazılabilir. Aynı konu dosyasını okur; eşleştirme harfleri, kelime avı ve
 sınıflandırma sırası kâğıttakiyle aynıdır (`karistir`/`kelimeAvi` iki araçta da aynı kalmalı). Çok sorulu bloklarda
 her soru ayrı ekrandır. `kaydırma gerekir` uyarısı hata değildir (tahtada kaydırılır). Şanslı numara listesi
-`Baski/tahta/sinif-listesi.json` (yerel; depoya girmez). Konu dosyasına `tahtaCss` yazılırsa yalnız tahtaya eklenir.
+`Baski/Ayarlar/sinif-listesi.json` (yerel; depoya girmez). Konu dosyasına `tahtaCss` yazılırsa yalnız tahtaya eklenir.
+
+## Kes-yapıştır sayfası (öğretmenin isteği 2026-12-13)
+
+Sabit "1 A4 = 4" yok: `node tools/kes-yapistir-yap.mjs tools/kes-yapistir/<ad>.json`. Her resme okunur kalacağı en
+küçük genişlik (`en`, mm) verilir; araç bu sınırın altına inmeden sayfaya en çok kopyayı dizer, boşluğu resmi büyüterek
+doldurur, beyaz kenarları kırpar. Bir sayfada birden çok resim olursa (karışık) her satır bir öğrencinin takımıdır.
+Biçim ve örnek: aracın başındaki yorum, `tools/kes-yapistir/mat-bolme.json`.
 
 ## Görselli tarz (öğretmenin kararı 2026-12-05)
 
@@ -61,7 +71,7 @@ Her blok `{ tur, baslik, yonerge?, genis? }` alır (`genis: true` iki sütunu ka
 | `yaz` | `sorular: [{ s, satir, cevap }]` (cevap anahtarda örnek olarak görünür) |
 | `problem` | `sorular: [{ s, yer (mm), cozum, cevap, verilen?, istenen?, islem?, yanYana? }]`. Tahtada sırayla açılır: verilenler → istenen → çözüm satırları tek tek → `islem` (ör. `'1260:6'`) kareli adım adım → cevap. Kâğıtta `islem` varsa çözüm yeri boş kareli alan olur |
 | `islem` | `islemler: ['4678+2595', '608x43']` (alt alta; sonucu araç hesaplar; tahtada sonuç tek seferde açılır — eski konular) |
-| (her blokta) `gorsel` | **Yeni (2026-12-12).** `gorsel: 'Baski/<Ders>/etkinlik-sayfalari/resim/<ad>.png'`, `gorselGen?: '38mm'` — Codex'in çizdiği siyah-beyaz resim bloğun sağına gömülür (tahtada da). Dosya yoksa yer tutucu basılır |
+| (her blokta) `gorsel` | **Yeni (2026-12-12).** `gorsel: 'Baski/<Ders adı>/<Konu>/resim/<ad>.png'`, `gorselGen?: '38mm'` — Codex'in çizdiği siyah-beyaz resim bloğun sağına gömülür (tahtada da). Dosya yoksa yer tutucu basılır |
 | `kareli` | **Yeni (2026-12-12), bölme/çarpma için bunu kullan.** `islemler: ['852:4', { s: 'Problem cümlesi', islem: '672:24' }]`, `yanYana?`, `sutun?` 3. Kâğıtta kareli defter kutusu (öğrencide yalnız işlem, anahtarda bütün çözüm); tahtada her işlem ayrı ekran, "Sonraki adım" her basışta **bir basamak** ilerler, maskot balonda açıklar, "Alt alta / Yan yana" düğmesi var. Bölen 1–2 basamak, çarpan 1–2 basamak |
 | `siniflandir` | `gruplar: [{ ad, uyeler }]`, `kelimeler?` (verilmezse karışık) |
 | `kelimeavi` | `kelimeler`, `boyut` (ızgara; en uzun kelimeden küçük olamaz) |

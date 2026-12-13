@@ -10,4 +10,4 @@ fs.writeFileSync('tmp/hafta13/sketchnote-yap.mjs',source);
 execFileSync(process.execPath,['tmp/hafta13/sketchnote-yap.mjs','tools/sketchnote/notlar/sos-hava-olaylari.js',
  '--html','Sosyal/DefterNotlari/sos-hava-olaylari.html',
  '--png','Sosyal/DefterNotlari/sos-hava-olaylari.png','--olcek','1.1',
- '--pdf','Baski/Sosyal/sos-hava-olaylari-defter-notu.pdf'],{stdio:'inherit',windowsHide:true});
+ '--pdf','Baski/Sosyal Bilgiler/Hava Olayları ve Gözlem/defter notu/sos-hava-olaylari-defter-notu.pdf'],{stdio:'inherit',windowsHide:true});

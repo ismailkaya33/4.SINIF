@@ -126,7 +126,10 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - 2026-11-23: Oyun = canlı aksiyon (Ördek Avcısı, Çarpma Kahramanları); soru + şık + puan oyun değildir. Yeni oyunda mekanik önce onaylanır.
 - 2026-11-26: Etkinliklerde okul/öğretmen/öğrenci adı geçmez; açık kütüphane anonim.
 - 2026-11-30: **Her etkinlik kâğıdı ve ev ödevinin tahta sürümü de hazırlanır:** kâğıt dağıtılırken tahtada bölüm bölüm, cevaplar tek tek açılır (`tools/tahta-sunum-yap.mjs`; çok adımlı matematik problemlerinde Anla → Planla → Çöz → Kontrol et düzeni). Çıktı `Baski/tahta/`.
-- 2026-12-02: **Değerlendirmelerin (sınavların) de tahta sürümü yapılır.** `Baski/tahta/` **ders ders** düzenlenir: `<Ders>/<Başlık> (<tür>).html` (tür: etkinlik, ödev, değerlendirme, ödev çözümü, çıkış kartı), günün sorusu `Günün Sorusu/` klasöründe; kökte yalnız sınıf listesi.
+- 2026-12-02: **Değerlendirmelerin (sınavların) de tahta sürümü yapılır.** ~~`Baski/tahta/` **ders ders** düzenlenir: `<Ders>/<Başlık> (<tür>).html` (tür: etkinlik, ödev, değerlendirme, ödev çözümü, çıkış kartı), günün sorusu `Günün Sorusu/` klasöründe; kökte yalnız sınıf listesi.~~ (klasör kısmı 2026-12-13'te değişti)
+- 2026-12-13: **Baski klasörü ders/konu düzeninde:** `Baski/<Ders adı>/<Konu>/` içinde o konunun her şeyi bir arada: kâğıt, cevap anahtarı, tahta sürümü (`… (etkinlik - tahta).html`), kes-yapıştır, `defter notu/` ve `resim/`. Günün sorusu `Baski/Günün Sorusu/`, sınıf listesi `Baski/Ayarlar/`. Ayrı `Baski/tahta/` klasörü yok. Yol kuralı `tools/baski-yolu.mjs`.
+- 2026-12-13: **Kes-yapıştırda sabit sayı yok:** resim okunurluğunu kaybetmeden sayfaya en çok sığan sayıda basılır; bir sayfada tek resim de olabilir, sayfanın 1/8'i kadar küçük de; büyük ve küçük resim aynı sayfada olabilir (`tools/kes-yapistir-yap.mjs`).
+- 2026-12-13: Üretilen materyallerde "4/D" yazmaz (başka sınıflarda da kullanılıyor).
 - 2026-12-02: **ZEP kâğıtlarının tahta sürümü yapılmaz** (masada çalışılıyor).
 - 2026-12-02: İnsan Hakları ve Trafik için **etkinlik kâğıdı da yapılmaz** (mevcut "Hak ihlali" kâğıdı kalır).
 - 2026-12-02: `Fen/gecegunduz3d.html` (3B canlandırma, sorusu yok) **sonuç kodu almaz**; "bitirdim" bildirimiyle kalır.
