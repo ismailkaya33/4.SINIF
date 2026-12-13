@@ -130,5 +130,38 @@ const SINAVLAR = {
         cevaplar: "DDCDAAADACAAABDBBCDD"
       }
     ]
+  },
+
+  "deneme-2": {
+    baslik: "4. Sınıf Genel Deneme Sınavı - 2",
+    aciklama: "Türkçe, Matematik, Sosyal Bilgiler ve Fen Bilimleri (Toplam 80 Soru)",
+    // Ayarların açıklaması için yukarıdaki "deneme-1" bloğuna bakın.
+    randevuAktif: true,
+    baslangicZamani: "2026-12-20T16:00:00+03:00",
+    bitisZamani: "2026-12-20T21:00:00+03:00",
+    sinavSuresiDakika: 120,
+    oturumSayisi: 2,
+    sunucuDevamKaydi: true,
+    ogretmenTestKodu: "OGRETMEN2026",
+    klasor: "denemeler/deneme-2",
+    kodZorunlu: false,
+    kodKurallari: {
+      "4D2026": "4/D",
+      "DENEME2": ""
+    },
+    sinifSecenekleri: ["4/A", "4/B", "4/C", "4/D", "4/E", "4/F", "Diğer Sınıf / Okul"],
+    dersler: [
+      { id: "turkce", ad: "Türkçe", baslangicSoru: 1, bitisSoru: 20, sayfaNo: [1, 4], cevaplar: "BDACADBCCBCDDADCBADC" },
+      { id: "matematik", ad: "Matematik", baslangicSoru: 21, bitisSoru: 40, sayfaNo: [5, 8], cevaplar: "ADCBBACCBABCCACBDADB" },
+      { id: "sosyal", ad: "Sosyal Bilgiler", baslangicSoru: 41, bitisSoru: 60, sayfaNo: [9, 12], cevaplar: "DDCBCADBDDABACDCDCDD" },
+      { id: "fen", ad: "Fen Bilimleri", baslangicSoru: 61, bitisSoru: 80, sayfaNo: [13, 16], cevaplar: "DBDBADCACADDBCBBDBBA" }
+    ].map((d) => {
+      const iki = (n) => String(n).padStart(2, "0");
+      const sayfalar = [];
+      for (let s = d.sayfaNo[0]; s <= d.sayfaNo[1]; s++) sayfalar.push(iki(s) + ".png");
+      const soruGorselleri = [];
+      for (let q = d.baslangicSoru; q <= d.bitisSoru; q++) soruGorselleri.push("sorular/" + iki(q) + ".png");
+      return { id: d.id, ad: d.ad, baslangicSoru: d.baslangicSoru, bitisSoru: d.bitisSoru, sayfalar, soruGorselleri, cevaplar: d.cevaplar };
+    })
   }
 };
