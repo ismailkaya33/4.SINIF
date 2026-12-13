@@ -1,5 +1,6 @@
 // Görsel Sanatlar baskı etkinlikleri (yalnız Baski/, portala gitmez).
-//   node tools/gorsel-sanatlar-yap.mjs            → ikisi de
+//   node tools/gorsel-sanatlar-yap.mjs            → üçü de
+//   node tools/gorsel-sanatlar-yap.mjs meslek     → Görsel Sanat Alanındaki Meslekler
 //   node tools/gorsel-sanatlar-yap.mjs maskot     → Maskotumuzu Çiziyorum (portaldaki kurt, 2026-12-13)
 //   node tools/gorsel-sanatlar-yap.mjs yer        → Yer Şekilleri Manzaram (Sosyal Bilgiler ile ortak)
 // Çıktı: Baski/Görsel Sanatlar/<Konu>/<Başlık> (etkinlik).pdf, (etkinlik - tahta).html, cevap anahtarı; HTML kaynağı ve önizleme kaynak/.
@@ -149,6 +150,63 @@ ${alt(2, 2)}</section>`;
   return {konu: 'Yer Şekilleri Manzaram', ogrenci: belge('Yer Şekilleri Manzaram', s1 + s2), cevap, tahta: tahta('Yer Şekilleri Manzaram', sl)};
 }
 
+// ---------- 3) Görsel Sanat Alanındaki Meslekler ----------
+function meslek() {
+  const konu = 'Görsel Sanat Alanındaki Meslekler';
+  const meslekler = [
+    ['ressam', 'Ressam', 'Tuval ve boyayla resim yapar.', 'Palet ve fırça'],
+    ['heykeltiras', 'Heykeltıraş', 'Taş, ahşap, kil veya metalden heykel yapar.', 'Keski ve çekiç'],
+    ['fotografci', 'Fotoğrafçı', 'Fotoğraf çeker.', 'Fotoğraf makinesi'],
+    ['mimar', 'Mimar', 'Bina tasarlar, planını çizer.', 'Cetvel, gönye ve bina planı'],
+    ['seramik', 'Seramik sanatçısı', 'Kilden çanak, vazo yapıp fırında pişirir.', 'Kil vazo ve çömlekçi çarkı'],
+    ['ebru', 'Ebru sanatçısı', 'Su üstündeki boyaları kâğıda aktarır.', 'Ebru teknesi'],
+    ['hattat', 'Hattat', 'Yazıyı sanatla, özenle yazar.', 'Kamış kalem ve hokka'],
+    ['grafik', 'Grafik tasarımcı', 'Afiş, logo ve kitap kapağı tasarlar.', 'Kalem ve çizim tableti'],
+    ['karikatur', 'Karikatürist', 'Komik, düşündüren çizimler yapar.', 'Karikatür ve boş konuşma balonu'],
+    ['cizer', 'İllüstratör / çizer', 'Kitaplara resim çizer.', 'Resimli kitap'],
+  ];
+  const harf = i => 'ABCDEFGHIJ'[i];
+  const sira = [7, 3, 9, 6, 0, 8, 4, 1, 5, 2];
+  const bilmeceler = [
+    ['Kili çarkta döndürür, vazomu fırında pişiririm. Ben', 'Seramik sanatçısı'],
+    ['Çizdiğim plana göre okul yapılır; ama tuğlayı ben dizmem. Ben', 'Mimar'],
+    ['Boyalarım suyun üstünde yüzer. Deseni kâğıda alırım; yüzme öğretmem. Ben', 'Ebru sanatçısı'],
+    ['Taşı keskiyle yontar, ona bir şekil veririm. Ben', 'Heykeltıraş'],
+    ['Kitaptaki öyküyü yazmam; çizdiğim resimlerle anlatırım. Ben', 'İllüstratör / çizer'],
+  ];
+  const farkli = [
+    ['ressam · hattat · fırıncı · heykeltıraş', 'Fırıncı', 'Ekmek yapar; diğerleri görsel sanat eserleri üretir.'],
+    ['palet · fırça · fotoğraf makinesi · stetoskop', 'Stetoskop', 'Sağlık alanında kullanılır; diğerleri görsel sanat araçlarıdır.'],
+    ['mimar · fotoğrafçı · diş hekimi · grafik tasarımcı', 'Diş hekimi', 'Diş sağlığıyla ilgilenir; diğerleri görsel sanat alanında çalışır.'],
+  ];
+  const sorular = ['Hangi araçları kullanırsınız?', 'Bir işi bitirmek ne kadar sürer?', 'Eseriniz için nasıl fikir bulursunuz?', 'İşinizin en zor yanı nedir?'];
+  const img = i => resim(konu, 'arac-' + meslekler[i][0], meslekler[i][3]);
+  const head = t => baslik('GÖRSEL SANATLAR · G.4.2.5', t, resim(MASKOT, 'maskot-adim-6'));
+  const s1 = `<section class="page meslek">${head('Görsel Sanat Alanındaki Meslekler')}${kimlik}
+<div class="block"><h2><span class="badge">1</span>Meslek – araç eşleştirme</h2><p class="not">Soldaki araçları incele. Her mesleğin yanına uygun resmin harfini yaz.</p>
+<div class="eslestir"><div class="araclar">${meslekler.map((m,i)=>`<div class="arac"><b>${harf(i)}</b><div>${img(i)}</div></div>`).join('')}</div>
+<div class="meslek-adlari">${sira.map(i=>`<div><span class="harf-kutusu"></span>${meslekler[i][1]}</div>`).join('')}</div></div></div>
+<div class="block"><h2><span class="badge">2</span>Kim olabilir?</h2><p class="not">İpuçlarından mesleği bul ve yaz.</p>${bilmeceler.map(([s],i)=>`<div class="bilmece">${i+1}. ${s} <span class="bosluk">..........................................</span></div>`).join('')}</div>
+<div class="block farkli"><h2><span class="badge">3</span>Hangisi farklı?</h2><p class="not">Farklı olanı yuvarlak içine al. Nedenini yaz.</p>${farkli.map(([s],i)=>`<div><b>${i+1}. ${s}</b><div class="line">Çünkü: <span></span></div></div>`).join('')}</div>${alt(1,2)}</section>`;
+  const s2 = `<section class="page meslek">${head('Sanatçıları Tanıyorum, Geleceğimi Çiziyorum')}
+<div class="block roportaj"><h2><span class="badge">4</span>Bir sanatçıyla röportaj</h2><p class="not">Tanıdığın bir sanatçıya sor veya bir görsel sanat mesleğini araştır. Kişi adı yazmadan cevapları doldur.</p><div class="line">Seçtiğim meslek: <span></span></div>
+${sorular.map((s,i)=>`<div class="soru"><b>${i+1}. ${s}</b><div class="line">Cevap: <span></span></div></div>`).join('')}
+<p class="not" style="margin-top:3mm"><b>Bu meslek için hangi beceriler gerekir?</b> Uygun olanları işaretle.</p><div class="beceri">☐ sabır &nbsp; ☐ dikkat &nbsp; ☐ hayal gücü<br>☐ el becerisi &nbsp; ☐ renk bilgisi &nbsp; ☐ ........................</div></div>
+<div class="block meslek-karti"><h2><span class="badge">5</span>Kendi meslek kartımı tasarlıyorum</h2><p class="not">Büyüyünce olmak istediğim görsel sanat mesleği:</p><div class="line" style="height:8mm"></div><div class="draw kart-cizim">Kendini bu meslekte çalışırken çiz. Araçlarını ve eserini de ekle.</div><div class="line">Ürettiğim eser: <span></span></div><div class="line">Kullandığım araçlar: <span></span></div></div>${alt(2,2)}</section>`;
+  const ek = `.meslek{font-size:10pt}.meslek h1{font-size:16pt}.eslestir{display:grid;grid-template-columns:1.2fr 1fr;gap:7mm}.araclar{display:grid;grid-template-columns:repeat(2,1fr);gap:1mm 3mm}.arac{height:17mm;display:flex;align-items:center;gap:2mm;border-bottom:1px solid #ddd}.arac>div{height:17mm;width:29mm}.arac>b{font-size:11pt}.meslek-adlari{display:flex;flex-direction:column;justify-content:space-around}.meslek-adlari>div{display:flex;align-items:center;gap:2mm}.harf-kutusu{display:inline-block;width:6mm;height:6mm;border:1px solid #555;flex:none}.bilmece{padding:1.4mm 0;border-bottom:1px dotted #aaa;line-height:1.5}.bosluk{white-space:nowrap}.meslek .farkli{flex:1;display:flex;flex-direction:column;justify-content:space-between}.farkli .line{height:8mm}.soru{margin-top:2.5mm}.soru .line{height:10mm}.beceri{line-height:1.8}.meslek-karti{flex:1;display:flex;flex-direction:column}.kart-cizim{margin-top:3mm;min-height:60mm;font-size:9pt;color:#555}.meslek .block{flex-shrink:0}.meslek .meslek-karti{flex-shrink:1}`;
+  const cevap = belge(konu+' · Cevap Anahtarı', `<section class="page">${head('Cevap Anahtarı')}<div class="block"><h2>1. Meslek – araç eşleştirme</h2>${sira.map(i=>`<p style="margin:1.5mm 0"><b>${meslekler[i][1]}: ${harf(i)}</b> — ${meslekler[i][3]}</p>`).join('')}</div><div class="block"><h2>2. Kim olabilir?</h2>${bilmeceler.map(([,c],i)=>`<p>${i+1}. ${c}</p>`).join('')}</div><div class="block"><h2>3. Hangisi farklı?</h2>${farkli.map(([,c,n],i)=>`<p>${i+1}. <b>${c}:</b> ${n}</p>`).join('')}</div><div class="block"><h2>4–5. Kişisel çalışmalar</h2><p>Röportaj cevapları, beceriler ve meslek kartı öğrenciye göre değişir. Seçilen mesleğin araçları, ürettiği eser ve çizimin birbiriyle ilişkisine bakılır. Anlamca uygun cevaplar kabul edilir.</p></div></section>`);
+  const sl = [
+    `<div class="cover"><div class="big">${resim(konu,'kapak-renkli','Farklı sanat araçlarının bulunduğu atölye')}</div><div><small>Görsel Sanatlar · 4. sınıf</small><h1>Görsel Sanat<br>Alanındaki<br>Meslekler</h1><p style="font-size:3vh">Araçları keşfet, sanatçıları tanı!</p></div></div>`,
+    ...meslekler.map(([,ad,t],i)=>`<h1>${ad}</h1><div class="big" style="width:42vw;height:45vh">${img(i)}</div><p>${t}</p>`),
+    ...[sira.slice(0,5),sira.slice(5)].map((grup,n)=>`<h2>Meslek – araç eşleştirme · ${n+1} / 2</h2><div class="silu">${grup.map(i=>`<figure><div style="height:20vh">${img(i)}</div><b>${harf(i)}</b></figure>`).join('')}</div><div style="display:flex;flex-direction:column;gap:1vh;font-size:2.8vh">${[...grup].reverse().map(i=>`<div>${meslekler[i][1]} ${cevapBtn(harf(i))}</div>`).join('')}</div><small>Her mesleğin karşısındaki düğmeye dokun, araç resminin harfini gör.</small>`),
+    ...bilmeceler.map(([s,c],i)=>`<h2>Kim olabilir? · ${i+1} / 5</h2><p>${s}…</p>${cevapBtn(c)}`),
+    ...farkli.map(([s,c,n],i)=>`<h2>Hangisi farklı? · ${i+1} / 3</h2><p>${s}</p>${cevapBtn(c+': '+n)}`),
+    `<h1>Bir sanatçıyla röportaj</h1><p>Bir görsel sanat mesleği seç. Bir sanatçıya sor veya mesleği araştır.</p><div style="font-size:3vh;text-align:left">${sorular.map(s=>`<p style="font-size:3vh">• ${s}</p>`).join('')}</div><small>Cevaplarını 4. bölüme yaz. Bu mesleğin gerektirdiği becerileri işaretle.</small>`,
+    `<h1>Kendi meslek kartım</h1><p>Olmak istediğin görsel sanat mesleğini seç.<br>Kendini araçlarınla ve eserinle çalışırken çiz.</p><p>Ürettiğin eseri ve kullandığın araçları yaz.</p><small>Başka meslekler: Moda tasarımcısı giysi tasarlar.<br>Animasyon sanatçısı hareketli görüntüler oluşturur.</small>`,
+  ];
+  return {konu, ogrenci:belge(konu,s1+s2,ek), cevap, tahta:tahta(konu,sl)};
+}
+
 // ---------- Basım ----------
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const calistir = args => new Promise((ok, red) => {
@@ -175,3 +233,4 @@ async function bas(e) {
 const sec = process.argv[2];
 if (!sec || sec === 'maskot') await bas(maskot());
 if (!sec || sec === 'yer') await bas(yer());
+if (!sec || sec === 'meslek') await bas(meslek());
