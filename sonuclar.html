@@ -1032,7 +1032,10 @@
 
           currentExamId = examId;
           currentCode = code.trim().toUpperCase();
-          rawResults = Array.isArray(data.results) ? data.results : [];
+          // Öğretmen denemeleri (TEST40 kodu, "KONTROL" sınıfı) analize katılmaz.
+          rawResults = (Array.isArray(data.results) ? data.results : []).filter((r) =>
+            String(r.girisKodu || "").trim().toUpperCase() !== "TEST40" &&
+            String(r.sinif || "").trim().toUpperCase() !== "KONTROL");
           try {
             sessionStorage.setItem("deneme_teacher_code", currentCode);
             sessionStorage.setItem("deneme_teacher_exam", currentExamId);
