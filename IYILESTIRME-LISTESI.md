@@ -130,6 +130,8 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - 2026-12-13: **Baski klasörü ders/konu düzeninde:** `Baski/<Ders adı>/<Konu>/` içinde o konunun her şeyi bir arada: kâğıt, cevap anahtarı, tahta sürümü (`… (etkinlik - tahta).html`), kes-yapıştır, `defter notu/` ve `resim/`. Günün sorusu `Baski/Günün Sorusu/`, sınıf listesi `Baski/Ayarlar/`. Ayrı `Baski/tahta/` klasörü yok. Yol kuralı `tools/baski-yolu.mjs`.
 - 2026-12-13: **Kes-yapıştırda sabit sayı yok:** resim okunurluğunu kaybetmeden sayfaya en çok sığan sayıda basılır; bir sayfada tek resim de olabilir, sayfanın 1/8'i kadar küçük de; büyük ve küçük resim aynı sayfada olabilir (`tools/kes-yapistir-yap.mjs`).
 - 2026-12-13: Üretilen materyallerde "4/D" yazmaz (başka sınıflarda da kullanılıyor).
+- 2026-12-13: **Konu klasörü açılınca öğretmenin kullanacağı her şey üstte görünür:** basılacak PDF'ler, tahta HTML'i, defter notu resmi, kes-yapıştır PDF'i ve portal etkinliklerinin kopyası (`… (etkileşimli etkinlik).html`, tahtada telefon bağlamadan açmak ve Drive'dan paylaşmak için). Tek resimler ve yardımcı dosyalar alt klasörlerde (`kaynak/`, `resim/`, `defter notu/`). Araç: `tools/baski-duzenle.mjs`.
+- 2026-12-13: **Kes-yapıştır resmi deftere yapıştırılınca defter notundaki boyunda olur** (öğrenci defteri A4): boyut defter notu sayfasındaki paydan hesaplanır (`defter` alanı); "en çok sayıda" kuralı bu boy korunarak uygulanır.
 - 2026-12-02: **ZEP kâğıtlarının tahta sürümü yapılmaz** (masada çalışılıyor).
 - 2026-12-02: İnsan Hakları ve Trafik için **etkinlik kâğıdı da yapılmaz** (mevcut "Hak ihlali" kâğıdı kalır).
 - 2026-12-02: `Fen/gecegunduz3d.html` (3B canlandırma, sorusu yok) **sonuç kodu almaz**; "bitirdim" bildirimiyle kalır.

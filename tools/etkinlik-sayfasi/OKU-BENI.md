@@ -11,8 +11,8 @@ node tools/etkinlik-sayfasi-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs   # tek konu
 node tools/etkinlik-sayfasi-yap.mjs --hepsi                            # hepsi (~4 dk)
 ```
 
-Çıktı (2026-12-13'ten beri konu konu): `Baski/<Ders adı>/<Konu>/<Başlık> (etkinlik).pdf` + `.html` +
-`<Başlık> (etkinlik - cevap anahtarı).pdf`. Konu klasörünün adı konu dosyasındaki `konu:` alanından (yoksa başlığın
+Çıktı (2026-12-13'ten beri konu konu): `Baski/<Ders adı>/<Konu>/<Başlık> (etkinlik).pdf` +
+`<Başlık> (etkinlik - cevap anahtarı).pdf`; PDF'in kaynağı olan HTML konu klasörünün `kaynak/` alt klasöründedir. Konu klasörünün adı konu dosyasındaki `konu:` alanından (yoksa başlığın
 "—" öncesinden) gelir; aynı konunun kâğıdı, cevap anahtarı, tahta sürümü, defter notu ve kes-yapıştırı tek klasördedir.
 Yol kuralı tek yerde: `tools/baski-yolu.mjs`.
 Araç her konu için **doluluk** yazar (`%95 / %90(78)` = 1. sayfa %95, 2. sayfa %90, kısa sütun %78).
@@ -42,6 +42,17 @@ Sabit "1 A4 = 4" yok: `node tools/kes-yapistir-yap.mjs tools/kes-yapistir/<ad>.j
 küçük genişlik (`en`, mm) verilir; araç bu sınırın altına inmeden sayfaya en çok kopyayı dizer, boşluğu resmi büyüterek
 doldurur, beyaz kenarları kırpar. Bir sayfada birden çok resim olursa (karışık) her satır bir öğrencinin takımıdır.
 Biçim ve örnek: aracın başındaki yorum, `tools/kes-yapistir/mat-bolme.json`.
+**Defter notundaki boyut (öğretmenin isteği 2026-12-13):** defter notu sayfasından gelen resimlerde `en` yerine `defter`
+(mm) yazılır: resmin defter notu sayfasında kapladığı genişlik payı × 210 mm (öğrenci defteri A4). Resim tam bu boyda
+basılır; deftere yapıştırılınca sayfadaki gibi durur. Karışık sayfada az takım sığıyorsa araç her resmi ayrı sayfaya dizer.
+
+## Baski klasörünü toparlama (öğretmenin isteği 2026-12-13)
+
+`node tools/baski-duzenle.mjs` (`--dene` ile önce bak). Konu klasörünün üstünde yalnız öğretmenin kullandığı dosyalar
+kalır: kâğıt/anahtar/kes-yapıştır PDF'leri, tahta HTML'leri, `(defter notu)` resimleri ve portal etkinliklerinin
+`(etkileşimli etkinlik).html` kopyaları (tahtada telefonsuz açılır, Drive'da paylaşılır; portal dışında sonuç kaydı
+yoktur). Yardımcı dosyalar `kaynak/` alt klasörüne gider. Yeni portal etkinliği ya da defter notu eklenince
+`tools/baski-duzen.json`'a konusu yazılır ve araç yeniden çalıştırılır (konusu yazılmamış olanı uyarır).
 
 ## Görselli tarz (öğretmenin kararı 2026-12-05)
 

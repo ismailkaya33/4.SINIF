@@ -20,7 +20,7 @@ assert.equal(sifre.kelime, 'KAR');
 assert.deepEqual(sifre.sorular.map(q=>q.d),[1,2,0]);
 const dosya = { 'sos-hava-gozlem': 'Hava Gözlem Haftası (etkinlik)', 'sos-hava-gozlem-pano': 'Hava Gözlem Haftası - Sınıf Panosu (etkinlik)' };
 for (const ad of ['sos-hava-gozlem','sos-hava-gozlem-pano']) {
-  const html = fs.readFileSync(path.join(hedef,dosya[ad]+'.html'),'utf8');
+  const html = fs.readFileSync(path.join(hedef,'kaynak',dosya[ad]+'.html'),'utf8');
   if(ad.endsWith('-pano')) assert.ok(!/<div class="kim">/.test(html));
   else { assert.match(html, /<div class="kim">/); assert.ok(!html.includes('.kim{display:none}')); }
   assert.ok(!/<(?:script|img)[^>]+src="https?:/i.test(html));

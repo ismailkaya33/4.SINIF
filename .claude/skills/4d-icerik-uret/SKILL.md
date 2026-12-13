@@ -286,6 +286,10 @@ dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
   Ders adları `Türkçe`, `Matematik`, `Fen Bilimleri`, `Sosyal Bilgiler`, `İnsan Hakları`, `Trafik Güvenliği`; tür
   `etkinlik` / `ödev` / `değerlendirme` / `ödev çözümü` / `çıkış kartı`. Günün sorusu: `Baski/Günün Sorusu/`; sınıf
   listesi `Baski/Ayarlar/sinif-listesi.json`. Yol kuralı `tools/baski-yolu.mjs`.
+  **Konu klasörünün üstü sade (2026-12-13):** yalnız PDF'ler, tahta HTML'leri, `<Konu> (defter notu).png` ve portal
+  etkinliğinin `(etkileşimli etkinlik).html` kopyası; HTML kaynakları ve tek resimler `kaynak/`, `resim/`, `defter notu/`
+  alt klasörlerinde. İş bitince `node tools/baski-duzenle.mjs` (yeni portal etkinliği/defter notunun konusu
+  `tools/baski-duzen.json`'a yazılır). Kes-yapıştırda defter notundan gelen resim `defter` (mm) ile defterdeki boyunda basılır.
 - **Varsayılan yol:** kâğıdı `tools/etkinlik-sayfasi/<ad>.mjs` konu dosyasıyla yaz (ev ödevi de; 2 sayfa şartı ödevde
   yok), sonra `node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs`. Aynı dosyadan çıktığı için sıralar ve
   harfler kâğıtla aynıdır. Ev ödevinde konu dosyasına `tahtaTur: 'ödev'` yaz (dosya adı `baslik`tan; çakışırsa `tahtaAd`).

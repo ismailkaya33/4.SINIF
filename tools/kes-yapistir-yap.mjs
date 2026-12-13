@@ -12,6 +12,9 @@
 //       [ { "resim": "a.png", "en": 120 }, { "resim": "b.png", "en": 60 } ]      karışık: takımlar (a+b) sığdığı kadar
 //     ] }
 //   `en` verilmezse 85 mm. Ayrıntılı, yazılı resimde büyük (95–190), sade resimde küçük (55–70) seçilir.
+//   `defter` (mm, öğretmenin isteği 2026-12-13): resmin deftere yapıştırılınca kaplayacağı genişlik = defter notu
+//   sayfasında kapladığı pay × 210 mm (öğrenci defteri A4). Verilirse resim TAM bu genişlikte basılır (büyütülmez,
+//   küçültülmez); sayfaya bu boyda kaç takım sığarsa o kadar dizilir. Sayfadaki bütün resimlerde `defter` olmalı.
 // Çıktı: HTML (resimler göreli değil, dosya yolu ile) + Edge ile A4 PDF. Kesme çizgisi kesik gri; kenar boşluğu 4 mm.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,16 +49,16 @@ function boyut(dosya) {
 }
 
 // Tek resim: en ≥ sınır olacak her sütun sayısını dene; en çok kopyayı veren düzeni seç, sonra büyüt.
-function tekDuzen(oran, en) {
+function tekDuzen(oran, en, sabit) {
   let iyi = null;
   for (let c = 1; c <= 6; c++) {
     const wMax = (IW - (c - 1) * ARA) / c;
-    if (wMax < en) break;
+    if (wMax < en - 0.01) break;
     // satır sayısı: genişlik en küçük haliyle (en) alınırsa kaç satır sığar
     const r = Math.floor((IH + ARA) / (en / oran + ARA));
     if (r < 1) continue;
-    // büyütme: hem genişliğe hem yüksekliğe sığan en büyük boy
-    const w = Math.min(wMax, ((IH - (r - 1) * ARA) / r) * oran);
+    // büyütme: hem genişliğe hem yüksekliğe sığan en büyük boy (sabit boyda büyütülmez)
+    const w = sabit ? en : Math.min(wMax, ((IH - (r - 1) * ARA) / r) * oran);
     const sayi = c * r;
     if (!iyi || sayi > iyi.sayi || (sayi === iyi.sayi && w > iyi.w)) iyi = { c, r, w, h: w / oran, sayi };
   }
@@ -67,7 +70,7 @@ function tekDuzen(oran, en) {
 }
 
 // Karışık: takımları (her resimden bir) raf raf diz; ölçek s ile hepsi aynı oranda büyür. Sığan en çok takımı veren en büyük s seçilir.
-function karisikDuzen(res) {
+function karisikDuzen(res, sabit) {
   const dene = s => {
     const yer = []; let x = 0, y = 0, raf = 0, takim = 0;
     for (let t = 0; t < 40; t++) {
@@ -84,7 +87,7 @@ function karisikDuzen(res) {
   };
   let iyi = dene(1);
   if (!iyi.takim) throw new Error('takım sayfaya sığmıyor; en değerlerini küçültün');
-  for (let s = 1.01; s < 3; s += 0.01) { const d = dene(s); if (d.takim < iyi.takim) break; iyi = d; }
+  if (!sabit) for (let s = 1.01; s < 3; s += 0.01) { const d = dene(s); if (d.takim < iyi.takim) break; iyi = d; }
   // her rafı yatayda, bütün rafları dikeyde ortala
   const raflar = {};
   for (const y of iyi.yer) (raflar[y.y.toFixed(2)] ||= []).push(y);
@@ -115,9 +118,21 @@ $k=$b.Clone((New-Object Drawing.Rectangle $x0,$y0,($x1-$x0+1),($y1-$y0+1)),$b.Pi
 const cikti = path.resolve(KOK, A.cikti);
 fs.mkdirSync(path.dirname(cikti), { recursive: true });
 const ozet = [];
-const sayfalarHtml = A.sayfalar.map((s, si) => {
-  const res = s.map(r => { let yol = path.resolve(KOK, r.resim); if (r.kirp !== false && A.kirp !== false) yol = kirp(yol); const b = boyut(yol); return { ...r, yol, oran: b.w / b.h, en: r.en || 85 }; });
-  const yer = res.length === 1 ? tekDuzen(res[0].oran, res[0].en) : karisikDuzen(res);
+const hazirla = r => { let yol = path.resolve(KOK, r.resim); if (r.kirp !== false && A.kirp !== false) yol = kirp(yol); const b = boyut(yol); return { ...r, yol, oran: b.w / b.h, en: r.defter ? Math.min(r.defter, IW) : (r.en || 85) }; };
+// Sabit (defter) boyda karışık sayfa: bir sayfaya az takım sığıyorsa her resim kendi sayfasına dizilir.
+// Ölçü: bir kâğıttan çıkan takım sayısı. Karışık = sayfadaki takım; ayrı = 1 / Σ(1 / o resmin sayfadaki kopya sayısı).
+const sayfaListesi = A.sayfalar.flatMap(s => {
+  if (s.length < 2 || !s.every(r => r.defter)) return [s];
+  const res = s.map(hazirla);
+  let karisik = 0;
+  try { karisik = karisikDuzen(res, true).filter(y => y.i === 0).length; } catch { /* takım sığmıyor */ }
+  const ayri = 1 / res.reduce((t, r) => t + 1 / tekDuzen(r.oran, r.en, true).length, 0);
+  return ayri > karisik ? s.map(r => [r]) : [s];
+});
+const sayfalarHtml = sayfaListesi.map((s, si) => {
+  const res = s.map(hazirla);
+  const sabit = res.every(r => r.defter);
+  const yer = res.length === 1 ? tekDuzen(res[0].oran, res[0].en, sabit) : karisikDuzen(res, sabit);
   ozet.push(`${si + 1}. sayfa: ${yer.length} resim (` + res.map((r, i) => `${path.basename(r.yol)} ×${yer.filter(y => y.i === i).length}, ${yer.find(y => y.i === i).w.toFixed(0)}×${yer.find(y => y.i === i).h.toFixed(0)} mm`).join('; ') + ')');
   return '<div class="a4">' + yer.map(y => `<img src="${pathToFileURL(res[y.i].yol).href}" style="left:${y.x.toFixed(2)}mm;top:${y.y.toFixed(2)}mm;width:${y.w.toFixed(2)}mm;height:${y.h.toFixed(2)}mm" alt="">`).join('') + '</div>';
 });
@@ -127,7 +142,9 @@ const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>
 .a4:last-child{page-break-after:auto;break-after:auto}
 .a4 img{position:absolute;object-fit:contain;outline:.3mm dashed #999;outline-offset:1.6mm}
 </style></head><body>${sayfalarHtml.join('')}</body></html>`;
-const htmlYol = cikti.replace(/\.pdf$/i, '.html');
+// PDF'in kaynağı olan HTML, PDF'in yanındaki kaynak/ alt klasörüne yazılır (konu klasörü sade kalsın).
+const htmlYol = path.join(path.dirname(cikti), 'kaynak', path.basename(cikti).replace(/\.pdf$/i, '.html'));
+fs.mkdirSync(path.dirname(htmlYol), { recursive: true });
 fs.writeFileSync(htmlYol, html);
 const TAR = ['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'].find(p => fs.existsSync(p));
 if (TAR && /\.pdf$/i.test(cikti)) {
