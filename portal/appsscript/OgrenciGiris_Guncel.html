@@ -727,6 +727,13 @@ function yildizTemizle_(){
  yildizIstekSirasi++;yildizAylari=[];
  document.getElementById("yildizPanel").hidden=true;
  document.getElementById("yildizAylar").replaceChildren();document.getElementById("yildizIcerik").replaceChildren();
+ yildizYeriniAyarla_(false);
+}
+/* Ayın Yıldızları yeni yayımlandıysa (sunucu 3 gün "ustte" der) İlerleme kartının hemen altına, sonra Benim Köşem'e. */
+function yildizYeriniAyarla_(ustte){
+ const panel=document.getElementById("yildizPanel");
+ if(ustte)document.getElementById("ilerlemePanel").after(panel);else document.getElementById("anaKoseBaslik").after(panel);
+ panel.classList.toggle("yildizUstte",ustte);
 }
 function yildizGoster_(i){
  const ay=yildizAylari[i];if(!ay)return;
@@ -761,7 +768,7 @@ function yildizlariYukle(){
   aylar.replaceChildren();
   if(!yildizAylari.length){panel.hidden=true;return}
   if(yildizAylari.length>1)yildizAylari.forEach(function(a,i){const b=document.createElement("button");b.type="button";b.textContent=ayKisaAd_(a.ay);b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){yildizGoster_(i)});aylar.appendChild(b)});
-  yildizGoster_(0);panel.hidden=false;
+  yildizGoster_(0);panel.hidden=false;yildizYeriniAyarla_(cevap.ustte===true);
  }).withFailureHandler(function(){if(istek===yildizIstekSirasi)document.getElementById("yildizPanel").hidden=true}).ogrenciAyinYildizlari(token);
 }
 /* ---------- Aylık davranış raporu (ClassDojo) ---------- */

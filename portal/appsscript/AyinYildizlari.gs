@@ -45,5 +45,17 @@ function ogrenciAyinYildizlari(token) {
   });
   const liste = Object.keys(aylar).sort((a, b) => b.localeCompare(a)).slice(0, 12)
     .map(ay => ({ay: ay.slice(0, 40), yildizlar: aylar[ay].sort((a, b) => a.sira - b.sira || a.ad.localeCompare(b.ad, 'tr')).slice(0, 20)}));
-  return {basarili: true, aylar: liste};
+  return {basarili: true, aylar: liste, ustte: yildizYeniMi_(liste)};
+}
+
+/* En yeni ay ilk kez YAYINDA görüldüğünde zamanı saklanır; 3 gün boyunca portal ana sayfasında üstte gösterilir
+ * (öğretmenin kararı 2026-12-13). Bu düzenden önce yayımlanmış aylar (2026-11 ve öncesi) üste çıkmaz. */
+const YILDIZ_USTTE_GUN_ = 3;
+function yildizYeniMi_(liste) {
+  if (!liste.length) return false;
+  const ay = liste[0].ay, anahtar = 'YILDIZ_YAYIN_' + ay.replace(/[^0-9A-Za-z-]/g, '').slice(0, 20);
+  const p = PropertiesService.getScriptProperties();
+  let t = Number(p.getProperty(anahtar));
+  if (!t) { t = ay.slice(0, 7) <= '2026-11' ? 1 : Date.now(); p.setProperty(anahtar, String(t)); }
+  return Date.now() - t < YILDIZ_USTTE_GUN_ * 864e5;
 }
