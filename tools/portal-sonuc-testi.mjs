@@ -75,10 +75,10 @@ for (const yol of Object.keys(takip)) {
   const d = var_ ? await sonucDene(yol) : 'DERS LİSTESİNDE BAĞLANTI YOK';
   n++; if (d !== 'tamam') hatalar.push('Ders listesi · ' + yol + ': ' + d);
 }
-const kartSayisi = await pg.evaluate(() => document.querySelectorAll('#anaHaftaSerit .anaBasla').length);
+const kartSayisi = await pg.evaluate(() => document.querySelectorAll('#anaYeniSerit .anaBasla, #anaHaftaSerit .anaBasla').length);
 for (let k = 0; k < kartSayisi; k++) {
   await temizle();
-  const ad = await pg.evaluate(k => { const b = document.querySelectorAll('#anaHaftaSerit .anaBasla')[k]; b.click(); return b.closest('.anaKart').querySelector('h4').textContent; }, k);
+  const ad = await pg.evaluate(k => { const b = document.querySelectorAll('#anaYeniSerit .anaBasla, #anaHaftaSerit .anaBasla')[k]; b.click(); return b.closest('.anaKart').querySelector('h4').textContent; }, k);
   await pg.waitForTimeout(400);
   const src = await pg.evaluate(() => document.getElementById('oyunCer').getAttribute('src') || '');
   const yol = decodeURIComponent(src).replace(/^.*\/4\.SINIF\//, '').replace(/\?.*$/, '');
