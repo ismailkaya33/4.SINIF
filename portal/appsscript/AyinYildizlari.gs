@@ -53,9 +53,11 @@ function ogrenciAyinYildizlari(token) {
 const YILDIZ_USTTE_GUN_ = 3;
 function yildizYeniMi_(liste) {
   if (!liste.length) return false;
-  const ay = liste[0].ay, anahtar = 'YILDIZ_YAYIN_' + ay.replace(/[^0-9A-Za-z-]/g, '').slice(0, 20);
-  const p = PropertiesService.getScriptProperties();
-  let t = Number(p.getProperty(anahtar));
-  if (!t) { t = ay.slice(0, 7) <= '2026-11' ? 1 : Date.now(); p.setProperty(anahtar, String(t)); }
-  return Date.now() - t < YILDIZ_USTTE_GUN_ * 864e5;
+  try {   // ayar deposu okunamazsa yıldızlar yine görünür, yalnız üste çıkmaz
+    const ay = liste[0].ay, anahtar = 'YILDIZ_YAYIN_' + ay.replace(/[^0-9A-Za-z-]/g, '').slice(0, 20);
+    const p = PropertiesService.getScriptProperties();
+    let t = Number(p.getProperty(anahtar));
+    if (!t) { t = ay.slice(0, 7) <= '2026-11' ? 1 : Date.now(); p.setProperty(anahtar, String(t)); }
+    return Date.now() - t < YILDIZ_USTTE_GUN_ * 864e5;
+  } catch (e) { return false; }
 }
