@@ -543,6 +543,8 @@ for (const dosya of dosyalar) {
   const ad = path.basename(dosya, '.mjs');
   try {
     const k = (await import(pathToFileURL(dosya).href + '?t=' + Date.now())).default;
+    // tahtaAyri: tahta sürümü elle kurulmuş ayrı bir sunum (ör. adım adım problem çözümü); bu araç üretmez
+    if (k.tahtaAyri) { console.log('– ' + ad + ' atlandı (ayrı tahta sunumu: ' + k.tahtaAyri + ')'); continue; }
     // 2026-12-13: tahta sürümü kâğıdın yanında, Baski/<Ders adı>/<Konu>/"<Başlık> (<tür> - tahta).html"
     const klasor = k.tahtaKlasor ? path.join(KOK, 'Baski', ...k.tahtaKlasor.split('/')) : konuKlasoru(KOK, k);
     fs.mkdirSync(klasor, { recursive: true });
