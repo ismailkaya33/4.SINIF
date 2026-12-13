@@ -1,6 +1,6 @@
 {
   "aciklama": "Portal etkinliklerinin ve defter notlarının Baski/<Ders adı>/<Konu>/ içindeki kopyalarının yeri (öğretmenin isteği 2026-12-13: tahtada telefonsuz açmak, Drive'da paylaşmak). Yeni etkinlik/defter notu eklenince buraya bir satır yazılır, sonra: node tools/baski-duzenle.mjs. Değer: <Ders adı>/<Konu> (Baski klasöründeki adla).",
-  "yolASayfasiPortalda": ["Matematik/Bölme İşlemi"],
+  "yolASayfasiPortalda": ["Matematik/Bölme İşlemi", "Fen Bilimleri/Mıknatıslar"],
   "etkinlikler": {
     "Turkce/anafikiranaduygu.html": "Türkçe/Metnin Konusu, Ana Fikri ve Ana Duygusu",
     "Turkce/dilkoruyucusu.html": "Türkçe/Yabancı Sözcüklerin Türkçe Karşılıkları",
@@ -146,9 +146,7 @@
     "Fen/dengelibeslenme.png": "Fen Bilimleri/Dengeli Beslenme",
     "Fen/fen-kuvvetin-etkileri-1.png": "Fen Bilimleri/Kuvvetin Etkileri",
     "Fen/fen-kuvvetin-etkileri-2.png": "Fen Bilimleri/Kuvvetin Etkileri",
-    "Fen/fen-miknatislar-1.png": "Fen Bilimleri/Mıknatıslar",
-    "Fen/fen-miknatislar-2.png": "Fen Bilimleri/Mıknatıslar",
-    "Fen/fen-miknatislar-3.png": "Fen Bilimleri/Mıknatıslar",
+    "Fen/fen-miknatislar.jpg": "Fen Bilimleri/Mıknatıslar",
     "Fen/fen-alkol-sigara-1.png": "Fen Bilimleri/Sigara ve Alkolün Zararları",
     "Fen/fen-alkol-sigara-2.png": "Fen Bilimleri/Sigara ve Alkolün Zararları",
     "Sosyal/ailemcocuk.jpg": "Sosyal Bilgiler/Ailem Çocukken Geçmişte ve Günümüzde Çocukluk",

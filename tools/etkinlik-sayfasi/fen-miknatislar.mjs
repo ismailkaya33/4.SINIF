@@ -1,61 +1,225 @@
-// Defter notu: tools/sketchnote/notlar/fen-miknatislar.js (4 alt konu) — kazanım kodları doğrulanmalı
-// Bilgi kontrolü: alüminyum, bakır, altın mıknatısa yapışmaz; etki kâğıt/karton/cam/su/plastikten geçer; çekim kutuplarda en güçlü.
+﻿// FB.4.? Mıknatıslar — kazanım kodu doğrulanmalı
+// RESİM miknatis-ceker-cekmez.png: Çubuk mıknatısa yapışan ataşlar ve çivi; ayrı duran tahta kalem, plastik tarak ve alüminyum kutu.
+// RESİM miknatis-kutuplar.png: Üstte uzaklaşan, altta birleşen iki çift çubuk mıknatıs ve küçük bir U mıknatıs.
 export default {
-  gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
-  ders: 'Fen', baslik: 'Mıknatıslar',
-  sayfalar: [[
-    { tur: 'bosluk', genis: true, baslik: 'Mıknatısı tanıyalım', kutu: ['mıknatıs', 'demir', 'nikel', 'kobalt', 'kutup', 'kuzey', 'güney', 'kutuplarında'], maddeler: [
-      'Bazı maddeleri kendine çeken cisimlere [mıknatıs] denir.',
-      'Mıknatıs [demir] , [nikel] ve [kobalt] içeren cisimleri çeker.',
-      'Mıknatısın iki ucuna [kutup] denir: [kuzey] kutbu (N) ve [güney] kutbu (S).',
-      'Mıknatısın çekim etkisi [kutuplarında] en güçlü, ortasında en zayıftır.',
-    ] },
-    { tur: 'siniflandir', genis: true, baslik: 'Çeker mi, çekmez mi?', yonerge: 'Cisimleri mıknatısın çektiği ve çekmediği olarak ayır.',
-      kelimeler: ['ataş', 'tahta kalem', 'demir çivi', 'alüminyum kutu', 'toplu iğne', 'plastik tarak', 'çelik vida', 'bakır tel'], gruplar: [
-      { ad: 'Mıknatıs çeker', uyeler: ['ataş', 'demir çivi', 'toplu iğne', 'çelik vida'] },
-      { ad: 'Mıknatıs çekmez', uyeler: ['tahta kalem', 'alüminyum kutu', 'plastik tarak', 'bakır tel'] },
-    ] },
-    { tur: 'tablo', baslik: 'Kutuplar: iter mi, çeker mi?', yonerge: 'Karşı karşıya gelen kutuplara göre "iter" ya da "çeker" yaz.',
-      basliklar: ['Karşılaşan kutuplar', 'Sonuç'], genislik: ['55%', '45%'], ortala: true, satirlar: [
-      ['N  ⟷  N', '[iter]'], ['N  ⟷  S', '[çeker]'], ['S  ⟷  S', '[iter]'], ['S  ⟷  N', '[çeker]'],
-    ] },
-    { tur: 'eslestir', baslik: 'Mıknatıs şekilleri', yonerge: 'Tarifi mıknatısın adıyla eşleştir.', ciftler: [
-      ['Ortası delik ve yuvarlak', 'halka mıknatıs'], ['U harfine benzer', 'at nalı mıknatıs'], ['Uzun ve dikdörtgen', 'çubuk mıknatıs'], ['Yassı, para gibi yuvarlak', 'disk mıknatıs'],
-    ], fazla: ['pusula'] },
-    { tur: 'dy', genis: true, baslik: 'Doğru mu, yanlış mı?', yonerge: 'Doğruysa D, yanlışsa Y yaz.', maddeler: [
-      ['Mıknatıs bütün metalleri çeker.', false],
-      ['Aynı kutuplar birbirini iter.', true],
-      ['Altın yüzük mıknatısa yapışır.', false],
-      ['Mıknatısın etkisi kâğıdın içinden geçer.', true],
-      ['Çubuk mıknatısın en güçlü çektiği yer tam ortasıdır.', false],
-    ] },
-    { tur: 'tablo', genis: true, baslik: 'Mıknatıs nerede kullanılır?', yonerge: 'Mıknatısın bu eşyalarda ne işe yaradığını yaz.',
-      basliklar: ['Eşya', 'Mıknatıs ne işe yarar?'], genislik: ['30%', '70%'], satirlar: [
-      ['Buzdolabı kapağı', '?Kapağın sıkıca kapalı kalmasını sağlar.'],
-      ['Pusula', '?Yön bulmamızı sağlar.'],
-      ['Hurdalıktaki vinç', '?Demir parçalarını öteki atıklardan ayırır.'],
-    ] },
-  ], [
-    { tur: 'metin', genis: true, baslik: 'Okuyalım: Ataş Labirenti', metin: [
-      'Elif kartona bir labirent çizdi ve labirentin başına bir ataş koydu. Kartonun altında küçük bir mıknatısı yavaşça gezdirdi. Ataş, kartonun üstünde mıknatısı izleyerek labirentin yollarında ilerledi ve çıkışa ulaştı.',
-      'Sonra Elif su dolu bir cam bardağın dibine bir ataş bıraktı. Mıknatısı bardağın dışından yukarı doğru kaydırınca ataş da bardağın içinde yukarı çıktı. Kardeşi Can alüminyum folyodan bir top yapıp mıknatısa yaklaştırdı ama top mıknatısa yapışmadı.',
-    ] },
-    { tur: 'yaz', genis: true, baslik: 'Metne göre cevapla', sorular: [
-      { s: 'Ataş kartonun üstünde neden hareket etti?', satir: 1, cevap: 'Mıknatısın etkisi kartonun içinden geçtiği için.' },
-      { s: 'Bardak deneyinde mıknatısın etkisi hangi maddelerin içinden geçti?', satir: 1, cevap: 'Camın ve suyun içinden.' },
-      { s: 'Folyo top neden mıknatısa yapışmadı?', satir: 1, cevap: 'Folyo alüminyumdur; alüminyum mıknatısa yapışmaz.' },
-    ] },
-    { tur: 'coktan', baslik: 'Doğru seçeneği işaretle', sorular: [
-      { s: 'Hurdalıktaki mıknatıslı vinç hangisini kaldırır?', sec: ['Plastik şişe', 'Demir parçası', 'Tahta kasa'], d: 1 },
-      { s: 'Hangisinde mıknatıs kullanılmaz?', sec: ['Pusula', 'Buzdolabı kapağı', 'Tahta cetvel'], d: 2 },
-      { s: 'Küçük mıknatıslar için hangisi doğrudur?', sec: ['Yutulursa çok tehlikelidir.', 'Banka kartına yaklaştırılabilir.', 'Bütün metalleri çeker.'], d: 0, alt: true },
-    ] },
-    { tur: 'bosluk', baslik: 'Cümleyi tamamla', kutu: ['çeker', 'iter', 'pusula', 'demir'], maddeler: [
-      'Zıt kutuplar birbirini [çeker] .',
-      'S kutbu ile S kutbu birbirini [iter] .',
-      'Yön bulmak için [pusula] kullanırız.',
-      'Mıknatıslı vinç [demir] parçalarını ayırır.',
-    ] },
-    { tur: 'kelimeavi', genis: true, baslik: 'Kelime avı', yonerge: 'Kelimeleri bul ve işaretle.', boyut: 10, kelimeler: ['mıknatıs', 'kutup', 'demir', 'nikel', 'kobalt', 'pusula', 'ataş', 'çekim'] },
-  ]],
+  "ders": "Fen",
+  "konu": "Mıknatıslar",
+  "baslik": "Mıknatıslar",
+  "sayfalar": [
+    [
+      {
+        "tur": "bosluk",
+        "genis": true,
+        "baslik": "Mıknatısın özellikleri",
+        "gorsel": "Baski/Fen Bilimleri/Mıknatıslar/resim/miknatis-ceker-cekmez.png",
+        "gorselGen": "30mm",
+        "kutu": [
+          "demir",
+          "nikel",
+          "kobalt",
+          "kuzey",
+          "güney",
+          "kutuplarında",
+          "ortasında"
+        ],
+        "maddeler": [
+          "Mıknatıs [demir], [nikel] ve [kobalt] içeren cisimleri çeker.",
+          "İki kutbu vardır: N ile gösterilen [kuzey], S ile gösterilen [güney].",
+          "Çekim [kutuplarında] en güçlü, [ortasında] en zayıftır."
+        ]
+      },
+      {
+        "tur": "siniflandir",
+        "genis": true,
+        "baslik": "Malzemeyi düşün, grubu seç",
+        "yonerge": "Cisimleri çeker / çekmez diye ayır. Metal olanların hepsi aynı gruba mı girdi?",
+        "gruplar": [
+          {
+            "ad": "Mıknatıs çeker",
+            "uyeler": [
+              "ataş",
+              "toplu iğne",
+              "demir çivi",
+              "çelik vida",
+              "makas ağzı"
+            ]
+          },
+          {
+            "ad": "Mıknatıs çekmez",
+            "uyeler": [
+              "tahta kalem",
+              "plastik tarak",
+              "alüminyum kutu",
+              "bakır tel",
+              "cam bardak"
+            ]
+          }
+        ]
+      },
+      {
+        "tur": "tablo",
+        "genis": true,
+        "baslik": "Karşılaşan kutuplar",
+        "gorsel": "Baski/Fen Bilimleri/Mıknatıslar/resim/miknatis-kutuplar.png",
+        "gorselGen": "30mm",
+        "yonerge": "Karşı karşıya gelen kutuplar için iter / çeker yaz.",
+        "basliklar": [
+          "Kutuplar",
+          "Sonuç"
+        ],
+        "genislik": [
+          "45%",
+          "55%"
+        ],
+        "ortala": true,
+        "satirlar": [
+          [
+            "N – N",
+            "[iter]"
+          ],
+          [
+            "S – S",
+            "[iter]"
+          ],
+          [
+            "N – S",
+            "[çeker]"
+          ],
+          [
+            "S – N",
+            "[çeker]"
+          ]
+        ]
+      },
+      {
+        "tur": "sifre",
+        "genis": true,
+        "baslik": "Şekillerin şifresi",
+        "kelime": "UÇ",
+        "sorular": [
+          {
+            "s": "Ortası delik halka ile disk mıknatısı ayıran özellik hangisi?",
+            "sec": [
+              "Halkanın ortası deliktir.",
+              "İkisi de U biçimindedir.",
+              "Disk uzun bir çubuktur."
+            ],
+            "d": 0
+          },
+          {
+            "s": "Resimdeki küçük mıknatıs hangi biçimdedir?",
+            "sec": [
+              "Disk",
+              "U (at nalı)",
+              "Halka"
+            ],
+            "d": 1
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "tur": "metin",
+        "genis": true,
+        "baslik": "Ada ile Umut'un deneyi",
+        "metin": [
+          "Ada kâğıdın üstüne bir ataş ve plastik düğme koydu. Mıknatısı kâğıdın altında gezdirdi. Ataş hareket etti, düğme etmedi. Umut bir cam bardağın içindeki suya demir çivi koydu. Mıknatısı bardağın dışından yaklaştırınca çivi ona doğru geldi. Çocuklar sonuçları karşılaştırdı."
+        ]
+      },
+      {
+        "tur": "yaz",
+        "genis": true,
+        "baslik": "Deney bize ne söylüyor?",
+        "sorular": [
+          {
+            "s": "İki denemede hangi cisimler çekildi? Mıknatısın etkisi hangi maddelerin içinden geçti?",
+            "satir": 2,
+            "cevap": "Ataş ve demir çivi çekildi. Etki ilkinde kâğıdın, ikincisinde cam ve suyun içinden geçti."
+          },
+          {
+            "s": "Elif: “Arada bir madde varsa çekim olmaz.” Hangi gözlem bu fikri çürütür?",
+            "satir": 2,
+            "cevap": "Arada cam ve su varken demir çivinin mıknatısa yaklaşması bu fikri çürütür."
+          }
+        ]
+      },
+      {
+        "tur": "eslestir",
+        "genis": true,
+        "baslik": "Günlük yaşamda iş başında",
+        "yonerge": "Kullanım yerini uygun işle eşleştir.",
+        "ciftler": [
+          [
+            "Hurdalık vinci",
+            "Demiri öteki atıklardan ayırma"
+          ],
+          [
+            "Buzdolabı kapağı",
+            "Kapağın kapalı kalması"
+          ],
+          [
+            "Pusula",
+            "Yönü bulmaya yardım etme"
+          ],
+          [
+            "Yazı tahtası mıknatısı",
+            "Kâğıdı tahtada tutma"
+          ]
+        ]
+      },
+      {
+        "tur": "dy",
+        "genis": true,
+        "baslik": "Bilgiyi ve güvenliği kontrol et",
+        "maddeler": [
+          [
+            "Karton, plastik ve ince tahta arada olsa da mıknatısın etkisi geçebilir.",
+            true
+          ],
+          [
+            "Kâğıt, kumaş, lastik ve altın mıknatısın çektiği maddelerdir.",
+            false
+          ],
+          [
+            "Pusula ve bazı oyuncaklar mıknatısın kullanım alanlarıdır.",
+            true
+          ],
+          [
+            "Küçük mıknatıs yutmak çok tehlikelidir.",
+            true
+          ],
+          [
+            "Mıknatıs, manyetik şeritli banka kartına yaklaştırılabilir.",
+            false
+          ]
+        ]
+      },
+      {
+        "tur": "yaz",
+        "genis": true,
+        "baslik": "Hatayı bul",
+        "sorular": [
+          {
+            "s": "Can: “Bütün metaller mıknatısa yapışır.” Çivi ile bakır teli karşılaştırarak düzelt.",
+            "satir": 2,
+            "cevap": "Demir çivi çekilir; bakır tel çekilmez. Her metal mıknatısa yapışmaz."
+          }
+        ]
+      },
+      {
+        "tur": "yaz",
+        "genis": true,
+        "baslik": "Yeni kullanım fikri",
+        "sorular": [
+          {
+            "s": "Günlük bir sorun seç. Mıknatısla nasıl çözersin? Çekilecek malzemeyi de belirt.",
+            "satir": 5,
+            "cevap": "Örnek: Dikiş kutusunda toplu iğneler dağılıyor. Kutuya mıknatıslı bir bölüm eklerim; toplu iğneleri bir arada tutar."
+          }
+        ]
+      }
+    ]
+  ],
+  "css": ".blok { margin-bottom:1.4mm; padding:1.2mm 2.2mm; } .cizgi { height:5mm; } .cizgi.k { height:5.5mm; }"
 };
