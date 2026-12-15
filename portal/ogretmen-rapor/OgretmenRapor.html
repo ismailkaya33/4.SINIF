@@ -129,6 +129,7 @@ button.secondary{background:var(--brand-bg);color:var(--brand-d)}button.secondar
 }
 
 .reportSection{display:none}.reportSection.gorunur{display:block}
+.duyuruSec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 16px}.duyuruSec button{min-height:40px;padding:7px 14px;border:1px solid #c5d5ee;background:var(--card);color:var(--brand-d);font-size:14.5px}.duyuruSec button:hover{background:var(--brand-bg)}.duyuruSec button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}.duyuruSec input{width:auto;margin:0;padding:7px 10px}.duyuruDug{display:flex;flex-wrap:wrap;gap:10px}#duyuruMesaj{display:block;min-height:24px;margin:8px 0;font-weight:700}
 .uygGrup{margin:20px 0 10px;font-size:15px;color:var(--muted);font-weight:800}
 .uygIzgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
 .uygKart{position:relative;overflow:hidden;display:grid;justify-items:start;align-content:start;gap:3px;min-height:136px;padding:14px 14px 14px 24px;border-radius:16px;background:var(--renk);box-shadow:0 3px 0 color-mix(in srgb,var(--renk) 70%,#000);color:#fff;text-align:left;font-weight:600;transition:transform .12s}
@@ -198,10 +199,12 @@ button.secondary{background:var(--brand-bg);color:var(--brand-d)}button.secondar
 <p class="muted">Öğrencinin kendi işaretlediği beyanlardır; öğretmen doğrulaması değildir. MİSAFİR kayıtları hariçtir. Dersi, sonra notu açınca yazanlar ve henüz işaretlemeyenler görünür. Sınıfta işlenmeyen notlar sayılmaz; her dersin altında ayrıca yazar.</p>
 <div id="notebookSections"></div></section>
 
-<section id='announcementPanel' class='reportSection'><h2>📢 Duyurular</h2><p class="muted">Yeni duyuru önce taslak olur; aşağıdaki listeden “Yayımla” deyince öğrenciler görür.</p>
+<section id='announcementPanel' class='reportSection'><h2>📢 Duyurular</h2><p class="muted">Yazın, “Yayımla”ya basın; öğrenciler portalı açınca görür. Hazır kalıp seçerseniz yalnız ___ olan yerleri doldurun.</p>
+<b id="kalipAd">Hazır kalıp</b><div id="duyuruKaliplar" class="duyuruSec" role="group" aria-labelledby="kalipAd"></div>
 <label for="duyuruBaslik">Başlık</label><input id="duyuruBaslik" maxlength="120">
 <label for="duyuruMetin">Duyuru metni</label><p class="muted" style="margin:2px 0 0;font-size:13.5px">İpucu: Maddeleri ayrı satırlara “1. …”, “2. …” ya da “- …” diye yaz; öğrenci ekranında her madde ayrı kutuda görünür.</p><textarea id="duyuruMetin" maxlength="1500" rows="4"></textarea>
-<button id="duyuruKaydet" type="button">Taslak olarak kaydet</button> <span id="duyuruMesaj" role="status"></span>
+<label for="duyuruBitis">Ne zaman kalksın? <span class="muted" style="font-weight:400">(seçilen günün sonuna kadar görünür)</span></label><div id="duyuruBitisSec" class="duyuruSec" role="group" aria-label="Bitiş günü"><input id="duyuruBitis" type="date"></div>
+<div class="duyuruDug"><button id="duyuruYayimla" type="button">📢 Yayımla</button><button id="duyuruKaydet" class="secondary" type="button">Taslak olarak sakla</button></div><span id="duyuruMesaj" role="status"></span>
 <h3>Mevcut duyurular</h3><p id="duyuruListeMesaj" role="status"></p><div id="duyuruListe"></div><button id="duyuruYenile" class="secondary" type="button">Duyuruları yenile</button></section>
 <section id='surveyPanel' class='reportSection'><h2>📝 Anketler</h2><p class="muted">Hazır anketi ekleyince TASLAK olur; öğrenciler siz “Yayımla” diyene kadar görmez. Her öğrenci bir kez cevaplar. Misafir (TEST) cevapları sayılmaz.</p>
 <h3>Hazır anketler</h3><div id="hazirAnketler"><p class="empty">Hazır anketler okunuyor...</p></div><span id="anketMesaj" role="status"></span>
@@ -621,12 +624,53 @@ function renderDersKatalogu(groups,birlesik){
   details.append(summary,list);root.appendChild(details);
  });
 }
-document.getElementById("duyuruKaydet").addEventListener("click",function(){
- const btn=this,baslik=document.getElementById("duyuruBaslik").value,metin=document.getElementById("duyuruMetin").value,mesaj=document.getElementById("duyuruMesaj");
- if(!baslik.trim()||!metin.trim()){mesaj.textContent="Başlık ve metin zorunlu.";return}
- btn.disabled=true;mesaj.textContent="Taslak kaydediliyor...";
- google.script.run.withSuccessHandler(function(r){btn.disabled=false;mesaj.textContent=r&&r.basarili?"Taslak kaydedildi (henüz yayımlanmadı).":"Taslak kaydedilemedi.";if(r&&r.basarili)duyuruListele();}).withFailureHandler(function(e){btn.disabled=false;mesaj.textContent="Hata: "+(e&&e.message||"Kaydedilemedi");}).duyuruEkleOgretmen(baslik,metin,"");
-});
+/* ---- Duyuru yazma: hazır kalıp, bitiş günü, tek adımda yayımlama ---- */
+function gunYaz(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function gunEkle(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d}
+function okulGunu(){let n=1;while([0,6].includes(gunEkle(n).getDay()))n++;return gunEkle(n)}   // cuma ve hafta sonu → pazartesi
+function gunAdi(d){return d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' '+d.toLocaleDateString('tr-TR',{weekday:'long'})}
+const DUYURU_KALIPLARI=[
+ ['📚 Ödev',function(g){return {b:g+' gününe ödevimiz',m:'- Türkçe: ___\n- Matematik: ___\nÖdevini bitirince çantana koymayı unutma.',bitis:true}}],
+ ['🎒 Getirilecekler',function(g){return {b:g+' günü getirilecekler',m:'- ___\n- ___\nAkşamdan çantana koy.',bitis:true}}],
+ ['📝 Sınav',function(){return {b:'Sınavımız var',m:'- Ders: ___\n- Gün ve saat: ___\n- Konular: ___\nDefter notlarını tekrar et, iyi uyu, kalemini ve silgini unutma.'}}],
+ ['🚌 Gezi',function(){return {b:'Geziye gidiyoruz',m:'- Nereye: ___\n- Gün ve saat: ___\n- Yanımıza alacaklarımız: ___\nİmzalı veli izin kâğıdını getirmeyi unutma.'}}],
+ ['👪 Veli toplantısı',function(){return {b:'Veli toplantısı',m:'- Gün ve saat: ___\n- Yer: ___\nBu duyuruyu ailene göster.'}}]];
+let sonKalip='';
+function duyuruBitisCiz(){
+ const i=document.getElementById('duyuruBitis');let bulundu=false;i.min=gunYaz(new Date());
+ document.querySelectorAll('#duyuruBitisSec button').forEach(function(b){const ayni=!bulundu&&b.dataset.gun===i.value;if(ayni)bulundu=true;b.setAttribute('aria-pressed',String(ayni))});
+}
+(function(){
+ const baslik=document.getElementById('duyuruBaslik'),metin=document.getElementById('duyuruMetin'),bitis=document.getElementById('duyuruBitis'),mesaj=document.getElementById('duyuruMesaj');
+ [['Ben kaldırınca',''],['Bugün',gunYaz(gunEkle(0))],['Yarın',gunYaz(gunEkle(1))],['Cuma',gunYaz(gunEkle((5-new Date().getDay()+7)%7))],['1 hafta sonra',gunYaz(gunEkle(7))]].forEach(function(x){
+  const b=oge('button','',x[0]);b.type='button';b.dataset.gun=x[1];b.addEventListener('click',function(){bitis.value=x[1];duyuruBitisCiz()});bitis.before(b)});
+ bitis.addEventListener('input',duyuruBitisCiz);duyuruBitisCiz();
+ DUYURU_KALIPLARI.forEach(function(k){
+  const b=oge('button','',k[0]);b.type='button';
+  b.addEventListener('click',function(){
+   const yazili=baslik.value+metin.value;
+   if(yazili.trim()&&yazili!==sonKalip&&!confirm('Yazdıklarınız silinip “'+k[0]+'” kalıbı gelsin mi?'))return;
+   const g=okulGunu(),v=k[1](gunAdi(g));baslik.value=v.b;metin.value=v.m;sonKalip=v.b+v.m;bitis.value=v.bitis?gunYaz(g):'';duyuruBitisCiz();mesaj.textContent='';boslukSec();
+  });
+  document.getElementById('duyuruKaliplar').appendChild(b);
+ });
+ function boslukSec(){const el=/_{3,}/.test(baslik.value)?baslik:metin,m=/_{3,}/.exec(el.value);el.focus();if(m)el.setSelectionRange(m.index,m.index+m[0].length);return !!m}
+ function gonder(yayimla){
+  const dug=[document.getElementById('duyuruYayimla'),document.getElementById('duyuruKaydet')];
+  if(!baslik.value.trim()||!metin.value.trim()){mesaj.textContent='⚠️ Başlık ve metin yazın.';(baslik.value.trim()?metin:baslik).focus();return}
+  if(yayimla&&/_{3,}/.test(baslik.value+metin.value)){mesaj.textContent='⚠️ Doldurulmamış ___ yer var. Doldurun ya da o satırı silin.';boslukSec();return}
+  if(bitis.validity.badInput||(bitis.value&&bitis.value<gunYaz(new Date()))){mesaj.textContent='⚠️ Bitiş günü bugün ya da sonrası olmalı.';bitis.focus();return}
+  const son=bitis.value;dug.forEach(function(b){b.disabled=true});mesaj.textContent=yayimla?'Yayımlanıyor...':'Taslak saklanıyor...';
+  google.script.run.withSuccessHandler(function(r){
+   dug.forEach(function(b){b.disabled=false});
+   if(!r||!r.basarili){mesaj.textContent='⚠️ Kaydedilemedi, tekrar deneyin.';return}
+   mesaj.textContent=r.durum==='YAYINDA'?'✅ Yayımlandı.'+(son?' '+trTarih(son)+' gününün sonunda kendiliğinden kalkar.':' Siz arşive kaldırana kadar görünür.'):'✅ Taslak saklandı; öğrenciler görmez.';
+   baslik.value='';metin.value='';bitis.value='';sonKalip='';duyuruBitisCiz();duyuruListele();
+  }).withFailureHandler(function(e){dug.forEach(function(b){b.disabled=false});mesaj.textContent='⚠️ '+(e&&e.message||'Kaydedilemedi')+' Yeniden göndermeden önce aşağıdaki listeye bakın.';duyuruListele()}).duyuruEkleOgretmen(baslik.value,metin.value,son,yayimla);
+ }
+ document.getElementById('duyuruYayimla').addEventListener('click',function(){gonder(true)});
+ document.getElementById('duyuruKaydet').addEventListener('click',function(){gonder(false)});
+})();
 function duyuruListele(){
  const el=document.getElementById('duyuruListe'),msg=document.getElementById('duyuruListeMesaj');
  msg.textContent='Duyurular okunuyor...';
@@ -637,7 +681,7 @@ function duyuruListele(){
   const aktif=[],arsiv=[];rows.forEach(function(d){d.durum=norm(d.durum);(d.durum==='ARSIV'?arsiv:aktif).push(d);});
   aktif.sort(function(a,b){return (a.durum==='YAYINDA'?0:1)-(b.durum==='YAYINDA'?0:1);});
   msg.textContent=aktif.length?'':'Aktif duyuru veya taslak yok.';
-  const yayinda=aktif.filter(function(d){return d.durum==='YAYINDA'}).length;kartBilgi('announcementPanel',yayinda+' yayında · '+(aktif.length-yayinda)+' taslak');
+  const yayinda=aktif.filter(function(d){return d.durum==='YAYINDA'&&!d.suresiDoldu}).length,taslak=aktif.filter(function(d){return d.durum==='TASLAK'}).length;kartBilgi('announcementPanel',yayinda+' yayında · '+taslak+' taslak');
   function durumButonu(d,next,label,cls){
    const btn=document.createElement('button');btn.type='button';btn.textContent=label;if(cls)btn.className=cls;
    btn.addEventListener('click',function(){
@@ -650,11 +694,12 @@ function duyuruListele(){
   }
   aktif.forEach(function(d){
    const block=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('p'),text=document.createElement('p');
-   title.textContent=d.baslik;meta.textContent='Durum: ';meta.appendChild(badge(d.durum==='YAYINDA'?'Yayında':d.durum==='TASLAK'?'Taslak':String(d.durum)));text.textContent=d.metin;text.className='annText';
-   if(d.durum==='YAYINDA')meta.lastChild.className='badge ok';
-   block.className='announcement'+(d.durum==='YAYINDA'?' live':'');block.append(title,meta,text);
-   if(d.durum==='YAYINDA')block.appendChild(durumButonu(d,'ARSIV','Arşive kaldır','secondary'));
-   else{block.appendChild(durumButonu(d,'YAYINDA','Yayımla'));block.appendChild(document.createTextNode(' '));block.appendChild(durumButonu(d,'ARSIV','Arşive kaldır','secondary'));}
+   title.textContent=d.baslik;meta.textContent='Durum: ';meta.appendChild(badge(d.durum==='YAYINDA'?(d.suresiDoldu?'Süresi doldu':'Yayında'):d.durum==='TASLAK'?'Taslak':String(d.durum)));text.textContent=d.metin;text.className='annText';
+   const canli=d.durum==='YAYINDA'&&!d.suresiDoldu;if(canli)meta.lastChild.className='badge ok';
+   if(d.bitis)meta.append(d.suresiDoldu?' '+trTarih(d.bitis)+' günü kalktı; öğrenciler görmüyor.':' '+trTarih(d.bitis)+' gününün sonuna kadar');
+   block.className='announcement'+(canli?' live':'');block.append(title,meta,text);
+   if(canli)block.appendChild(durumButonu(d,'ARSIV','Arşive kaldır','secondary'));
+   else{block.appendChild(durumButonu(d,'YAYINDA',d.suresiDoldu?'Süresiz yeniden yayımla':'Yayımla'));block.appendChild(document.createTextNode(' '));block.appendChild(durumButonu(d,'ARSIV','Arşive kaldır','secondary'));}
    el.appendChild(block);
   });
   if(arsiv.length){
