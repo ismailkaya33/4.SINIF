@@ -57,6 +57,19 @@ details>table,details>.notebookColumns,details>ul{margin:0 14px 14px;width:calc(
 .kpis div{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px;font-weight:600}
 .kpis strong{display:block;color:var(--brand-d);font-size:20px;font-variant-numeric:tabular-nums}
 .kpis strong.ok{color:var(--ok)}.kpis strong.warn{color:var(--warn)}.kpis strong.bad{color:var(--bad)}
+.islenisDersler{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.islenisDersler button,.islenisSec button{min-height:44px;margin:0;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--brand-d);font:700 14.5px/1.2 inherit;font-family:inherit;cursor:pointer}
+.islenisDersler button[aria-pressed=true]{background:var(--brand-d);border-color:var(--brand-d);color:#fff}
+.islenisSatir{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:9px 0;border-top:1px solid var(--line)}
+.islenisSatir>a{flex:1 1 260px;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.islenisSec{display:flex;flex-wrap:wrap;gap:6px}
+.islenisSec button[aria-pressed=true]{border-color:#3d4560;background:#3d4560;color:#fff}
+.islenisSec button[data-d=ISLENIYOR][aria-pressed=true]{border-color:#f0a020;background:#ffd88a;color:#3f2900}
+.islenisSec button[data-d=ISLENDI][aria-pressed=true]{border-color:var(--ok);background:var(--ok);color:#fff}
+.islenisDersler button:hover:not([aria-pressed=true]),.islenisSec button:hover:not([aria-pressed=true]){background:var(--brand-bg);color:var(--brand-d)}
+.islenisSec button:disabled{opacity:.6}
+#islenisOzet{padding:12px 16px;border-radius:12px;background:#fff4d6;color:#3f2900}
+#islenisOzet p{margin:4px 0}
 .note{margin:0 14px 12px;color:var(--muted);font-size:14px}
 details>.note+table,details>.notebookColumns+table{margin-top:0}
 .empty{margin:4px 0;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);background:var(--soft)}
@@ -146,9 +159,11 @@ button.secondary{background:var(--brand-bg);color:var(--brand-d)}button.secondar
 </style></head><body>
 <header class="reportHeader"><div><p class="eyebrow">4/D · öğretmen paneli</p><h1>Öğretmen Raporu</h1><p id="status" role="status">Yükleniyor...</p></div><span class="reportPrivacy">🔒 Öğretmene özel</span></header>
 <div class="araKutu" role="search"><span aria-hidden="true">🔎</span><input id="panelAra" type="search" placeholder="Öğrenci ya da etkinlik ara… (ör. Ayşe, çarpma)" aria-label="Öğrenci ya da etkinlik ara" autocomplete="off"><span id="araSonuc" class="muted" role="status"></span></div>
-<nav class="reportNav" aria-label="Rapor bölümleri"><a href="#summaryPanel">Takip özeti</a><a href="#recentPanel">🆕 Son 7 gün</a><a href="#activityPanel">Etkinlikler</a><a href="#outcomePanel">Kazanımlar</a><a href="#difficultyPanel">Zorlanılanlar</a><a href="#studentPanel">Öğrenciler</a><a href="#notebookPanel">Defter notları</a><a href="#declarationPanel">Diğer bildirimler</a><a href="#questionPanel">Besinler soru soru</a><a href="#announcementPanel">Duyurular</a><a href="#surveyPanel">📝 Anketler</a><a href="#sociometryPanel">👫 Sosyometri</a><a href="#consentPanel">🔐 Veli onayları</a><a href="#catalogPanel">Ders içerikleri</a></nav>
+<nav class="reportNav" aria-label="Rapor bölümleri"><a href="#summaryPanel">Takip özeti</a><a href="#lessonStatePanel">📍 İşlenen konular</a><a href="#recentPanel">🆕 Son 7 gün</a><a href="#activityPanel">Etkinlikler</a><a href="#outcomePanel">Kazanımlar</a><a href="#difficultyPanel">Zorlanılanlar</a><a href="#studentPanel">Öğrenciler</a><a href="#notebookPanel">Defter notları</a><a href="#declarationPanel">Diğer bildirimler</a><a href="#questionPanel">Besinler soru soru</a><a href="#announcementPanel">Duyurular</a><a href="#surveyPanel">📝 Anketler</a><a href="#sociometryPanel">👫 Sosyometri</a><a href="#consentPanel">🔐 Veli onayları</a><a href="#catalogPanel">Ders içerikleri</a></nav>
 <div class="stats"><p>Öğrenci <strong id="count">—</strong></p><p>Geçerli sonuç <strong id="results">—</strong></p><p>Sonucu gelen etkinlik <strong id="activeActivities">—</strong></p><p>Son 7 günde sonuç göndermeyen <strong id="noRecordStudents" class="bad">—</strong><small id="hicYok"></small></p></div>
 <section id='summaryPanel' class='reportSection'><h2>🧩 Öğrenci takip özeti</h2><p class="muted">Salt okuma özet. “Geride” = sonucu gelen etkinliklerin yarısından azını tamamlayan; “Desteğe ihtiyacı olabilir” = doğru oranı %50’nin altında olan öğrenci. Yalnız kayıtlı sonuçlara dayanır; oyuna girmeyen öğrenciyi kanıtlamaz.</p><div id="summaryKpis" class="kpis"></div><div id="summaryCards" class="ozetCards"></div></section>
+<section id='lessonStatePanel' class='reportSection'><h2>📍 İşlenen konular</h2><p class="muted">Dersi seçin, içeriğin yanındaki düğmeye dokunun; işaret hemen kaydedilir. <b>Şu an işleniyor</b> olanlar portalda en üstte durur, <b>İşlenmedi</b> olanlarda “Henüz sınıfta işlenmedi” yazar. Yeni eklenen defter notu siz işaretleyene kadar “İşlenmedi” sayılır; işaretsiz etkinlikte öğrenciye yazı çıkmaz.</p>
+<p id="islenisMesaj" role="status">İşaretler okunuyor...</p><div id="islenisOzet"></div><div id="islenisDersler" class="islenisDersler" role="group" aria-label="Ders seç"></div><div id="islenisListe"></div></section>
 <section id='recentPanel' class='reportSection'><h2>🆕 Son 7 günde yüklenen etkinlikler ve değerlendirmeler</h2><p id="recentRange" class="muted">Siteye son bir haftada eklenen içerikler. Sonuç gönderenlerde başarı, ilk denemede doğru ve desteğe ihtiyacı olabilecek öğrenciler; “Tamamladım” bildirimi alınanlarda bildirim durumu gösterilir.</p><div id="recentSections"><p class="empty">İçerik listesi okunuyor...</p></div></section>
 
 
@@ -517,6 +532,62 @@ function duyuruListele(){
 }
 document.getElementById('duyuruYenile').addEventListener('click',duyuruListele);
 duyuruListele();
+/* ---------- İşlenen konular: öğretmen işaretler, öğrenci portalı ISLENIS_DURUMU sayfasından okur ---------- */
+const ISLENIS_DERSLER=[['Turkce','Türkçe'],['Matematik','Matematik'],['Fen','Fen Bilimleri'],['Sosyal','Sosyal Bilgiler'],['Insanhaklari','İnsan Hakları'],['Trafik','Trafik Güvenliği']];
+const ISLENIS_AD={ISLENMEDI:'İşlenmedi',ISLENIYOR:'Şu an işleniyor',ISLENDI:'İşlendi','':'İşaret yok'};
+let islenisKayit=null,islenisNotlar=null,islenisIcerik=null,islenisDers='Turkce';
+function islenisOgeleri(dir){
+ const site='https://ismailkaya33.github.io/4.SINIF/';
+ const n=(islenisNotlar||[]).filter(function(x){return x.id.split('/')[0]===dir}).map(function(x){const p=x.id.split('/');return {yol:x.id,tur:'defter',ad:x.title.replace(/^.*?•\s*/,''),baslangic:x.baslangic||'ISLENMEDI',url:site+encodeURI(p[0]+'/DefterNotlari/'+p[1])}});
+ const e=(islenisIcerik||[]).filter(function(x){return x&&x.gizli!==true&&typeof x.yol==='string'&&x.yol.split('/')[0]===dir}).sort(function(a,b){return String(b.eklenme||'').localeCompare(String(a.eklenme||''))})
+  .map(function(x){return {yol:x.yol,tur:x.degerlendirme||/değerlendirme|sınavı|testi/i.test(x.ad)?'degerlendirme':'etkinlik',ad:String(x.ad||x.yol),baslangic:'',url:site+encodeURI(x.yol)}});
+ return n.concat(e);
+}
+function islenisDurum(o){return islenisKayit[o.yol]||o.baslangic}
+function islenisKaydet(o,durum,kutu){
+ const msg=document.getElementById('islenisMesaj'),dugmeler=[].slice.call(kutu.querySelectorAll('button'));
+ dugmeler.forEach(function(b){b.disabled=true});msg.textContent='“'+o.ad+'” kaydediliyor...';
+ google.script.run.withSuccessHandler(function(r){
+  if(!r||!r.basarili){dugmeler.forEach(function(b){b.disabled=false});msg.textContent='⚠️ “'+o.ad+'” kaydedilemedi, tekrar deneyin.';return}
+  if(durum)islenisKayit[o.yol]=durum;else delete islenisKayit[o.yol];
+  dugmeler.forEach(function(b){b.disabled=false;b.setAttribute('aria-pressed',String(b.dataset.d===islenisDurum(o)))});
+  msg.textContent='✅ Kaydedildi: “'+o.ad+'” → '+ISLENIS_AD[durum]+'. Öğrenci portalı bir sonraki açılışta gösterir.';islenisOzetCiz();
+ }).withFailureHandler(function(e){dugmeler.forEach(function(b){b.disabled=false});msg.textContent='⚠️ “'+o.ad+'” kaydedilemedi: '+(e&&e.message||'Bilinmiyor')}).ogretmenIslenisKaydet(o.yol,durum);
+}
+function islenisOzetCiz(){
+ const kutu=document.getElementById('islenisOzet');kutu.replaceChildren();
+ const b=document.createElement('strong');b.textContent='📍 Şu an işlenenler';kutu.appendChild(b);let var_=false;
+ ISLENIS_DERSLER.forEach(function(d){
+  const l=islenisOgeleri(d[0]).filter(function(o){return islenisDurum(o)==='ISLENIYOR'});if(!l.length)return;var_=true;
+  const p=document.createElement('p'),s=document.createElement('b');s.textContent=d[1]+': ';p.append(s,l.map(function(o){return o.ad}).join(' · '));kutu.appendChild(p);
+ });
+ if(!var_){const p=document.createElement('p');p.textContent='Henüz işaretlenen içerik yok.';kutu.appendChild(p)}
+}
+function islenisCiz(){
+ if(!islenisKayit||!islenisNotlar)return;
+ const dersler=document.getElementById('islenisDersler'),liste=document.getElementById('islenisListe');dersler.replaceChildren();liste.replaceChildren();
+ ISLENIS_DERSLER.forEach(function(d){const b=document.createElement('button');b.type='button';b.textContent=d[1];b.setAttribute('aria-pressed',String(d[0]===islenisDers));b.addEventListener('click',function(){islenisDers=d[0];islenisCiz()});dersler.appendChild(b)});
+ const ogeler=islenisOgeleri(islenisDers);
+ [['defter','📒 Defter notları'],['etkinlik','🎮 Etkinlikler'],['degerlendirme','📝 Değerlendirmeler']].forEach(function(t){
+  const l=ogeler.filter(function(o){return o.tur===t[0]});if(!l.length)return;
+  const h=document.createElement('h3');h.textContent=t[1]+' ('+l.length+')';liste.appendChild(h);
+  l.forEach(function(o){
+   const satir=document.createElement('div'),ad=document.createElement('a'),sec=document.createElement('div');
+   satir.className='islenisSatir';ad.href=o.url;ad.target='_blank';ad.rel='noopener noreferrer';ad.textContent=o.ad;
+   sec.className='islenisSec';sec.setAttribute('role','group');sec.setAttribute('aria-label',o.ad+' durumu');
+   (o.tur==='defter'?['ISLENMEDI','ISLENIYOR','ISLENDI']:['','ISLENMEDI','ISLENIYOR','ISLENDI']).forEach(function(d){
+    const b=document.createElement('button');b.type='button';b.dataset.d=d;b.textContent=ISLENIS_AD[d];b.setAttribute('aria-pressed',String(islenisDurum(o)===d));
+    b.addEventListener('click',function(){if(b.getAttribute('aria-pressed')!=='true')islenisKaydet(o,d,sec)});sec.appendChild(b);
+   });
+   satir.append(ad,sec);liste.appendChild(satir);
+  });
+ });
+ if(!islenisIcerik){const p=document.createElement('p');p.className='empty';p.textContent='Etkinlik listesi şu an okunamadı; yalnız defter notları görünüyor.';liste.appendChild(p)}
+ islenisOzetCiz();
+}
+google.script.run.withSuccessHandler(function(r){islenisKayit=r&&r.durumlar||{};document.getElementById('islenisMesaj').textContent='';islenisCiz()})
+ .withFailureHandler(function(e){document.getElementById('islenisMesaj').textContent='⚠️ İşaretler okunamadı: '+(e&&e.message||'Bilinmiyor')+'. Sayfayı yenileyin.'}).ogretmenIslenisListesi();
+katalogHazir().then(function(k){islenisIcerik=k&&Array.isArray(k.icerikler)?k.icerikler:null;islenisCiz()});
 /* ---------- Anketler ---------- */
 function hazirAnketleriGoster(){
  const el=document.getElementById('hazirAnketler'),msg=document.getElementById('anketMesaj');
@@ -760,6 +831,7 @@ google.script.run.withSuccessHandler(function(r){
  const haftaOnce=Date.now()-7*864e5;
  document.getElementById('noRecordStudents').textContent=(r.students||[]).filter(x=>!(x.lastAt>haftaOnce)).length;
  document.getElementById('hicYok').textContent='Hiç izi olmayan (sonuç, bildirim, defter): '+(r.students||[]).filter(x=>durumNo(x)===0).length;
+ islenisNotlar=r.notebooks||[];islenisCiz();
  renderDersKatalogu(r.dersIcerikleri||[]);
  katalogHazir().then(function(k){renderRecent(r,k)});
  renderOzet(r);

@@ -310,6 +310,13 @@ body.lessonView :is(.dashboardTitle,#oturumAlani>.hint,.progressCompact,.starsCa
 .noteCard strong[data-sira]::before{content:attr(data-sira) ". "}
 .noteBaslik{grid-column:1/-1;margin:6px 0 0;font-size:21px}
 .noteCard.simdi{border:3px solid var(--turuncu);background:#fff8ea}
+.noteCard.islenmedi{border-style:dashed;background:#f7f7fa}
+.islenisEtiket{justify-self:start;align-self:flex-start;display:inline-block;margin:0 8px 4px;padding:3px 10px;border-radius:99px;background:#ffe7b8;color:#5c3b00;font-size:14px;font-weight:800;line-height:1.35}
+.islenmedi .islenisEtiket{background:#e6e8f0;color:#3d4560}
+.noteCard .islenisEtiket{grid-column:1/-1;margin:0;font-size:16px}
+#dersIzgarasi .courseLinks li.simdi{border:2px solid var(--turuncu);background:#fff8ea}
+#dersIzgarasi .courseLinks li.islenmedi{border-style:dashed}
+#dersIzgarasi .courseLinks li .islenisEtiket{font-size:13px}
 .noteCheckbox.done{border-color:#9edcbc;background:var(--yesil-acik);color:var(--yesil)}
 
 /* ---------- Oyun penceresi (takipli etkinlikler) ---------- */
@@ -1166,7 +1173,7 @@ function girisYap(){
   if(istekNesli!==oturumNesli)return;
   buton.disabled=false;
   if(cevap&&cevap.basarili===true&&typeof cevap.token==="string"&&tokenFormat.test(cevap.token)){
-   sessionStorage.setItem(anahtarAdi,cevap.token);kodAlani.value="";ekranGoster(true);hosGeldinAdiGoster_(cevap.ogrenciAdi);duyurulariYukle();anketleriYukle();ilerlemeYukle();veliRaporuYukle();yildizlariYukle();defterDurumYukle();seciliEtkinlikDurumYukle();
+   sessionStorage.setItem(anahtarAdi,cevap.token);kodAlani.value="";ekranGoster(true);hosGeldinAdiGoster_(cevap.ogrenciAdi);duyurulariYukle();anketleriYukle();ilerlemeYukle();veliRaporuYukle();yildizlariYukle();defterDurumYukle();islenisYukle();seciliEtkinlikDurumYukle();
    sonuc.textContent="";
   }else{sonuc.textContent=cevap&&cevap.mesaj?cevap.mesaj:"Giriş doğrulanamadı."}
  }).withFailureHandler(function(){if(istekNesli!==oturumNesli)return;buton.disabled=false;sonuc.textContent="Giriş sırasında hata oluştu. Tekrar dene."}).ogrenciGirisiYap(kod);
@@ -1345,13 +1352,14 @@ document.getElementById("oyundanDon").addEventListener("click",function(){oyunPa
 /* Ders alt sayfasi: etkinlikler / defter notlari / degerlendirmeler. */
 /* KATALOG BASLA: portal-defter-notlari — elle değiştirmeyin, portal/etkinlik-kayitlari.json dosyasını düzenleyin */
 const defterKatalog={
-"Türkçe":{dir:"Turkce",files:[["metninbolumleri.png","Metnin Bölümleri"],["gercekmecaz.png","Gerçek, Mecaz ve Terim Anlam"],["ikilemeler.jpeg","İkilemeler"],["pekistirme.JPG","Pekiştirme"],["atasozleri.png","Atasözleri"],["deyimler.png","Deyimler"],["ozdeyisler.png","Özdeyişler"],["tr-cikarim-baslik-1.png","Çıkarım Yapma ve Başlık Bulma 1"],["tr-cikarim-baslik-2.png","Çıkarım Yapma ve Başlık Bulma 2"],["tr-gercek-hayal-1.png","Gerçek ve Hayalî Ögeler 1"],["tr-gercek-hayal-2.png","Gerçek ve Hayalî Ögeler 2"],["tr-bilgi-kaynagi-1.png","Bilgi Kaynağı Güvenilir mi? 1"],["tr-bilgi-kaynagi-2.png","Bilgi Kaynağı Güvenilir mi? 2"],["tr-cumle-bilgisi-1.png","Cümle Bilgisi 1"],["tr-cumle-bilgisi-2.png","Cümle Bilgisi 2"],["tr-cumle-bilgisi-3.png","Cümle Bilgisi 3"],["tr-cumle-bilgisi-4.png","Cümle Bilgisi 4 (İş, Hareket, Oluş, Durum)"],["tr-karsilastirma-cumleleri.jpg","Karşılaştırma Cümleleri"]]},
+"Türkçe":{dir:"Turkce",files:[["metninbolumleri.png","Metnin Bölümleri"],["gercekmecaz.png","Gerçek, Mecaz ve Terim Anlam"],["ikilemeler.jpeg","İkilemeler"],["pekistirme.JPG","Pekiştirme"],["atasozleri.png","Atasözleri"],["deyimler.png","Deyimler"],["ozdeyisler.png","Özdeyişler"],["tr-cumle-bilgisi-1.png","Cümle Bilgisi 1"],["tr-cumle-bilgisi-2.png","Cümle Bilgisi 2"],["tr-cumle-bilgisi-3.png","Cümle Bilgisi 3"],["tr-cumle-bilgisi-4.png","Cümle Bilgisi 4 (İş, Hareket, Oluş, Durum)"],["tr-karsilastirma-cumleleri.jpg","Karşılaştırma Cümleleri"],["tr-cikarim-baslik-1.png","Çıkarım Yapma ve Başlık Bulma 1"],["tr-cikarim-baslik-2.png","Çıkarım Yapma ve Başlık Bulma 2"],["tr-gercek-hayal-1.png","Gerçek ve Hayalî Ögeler 1"],["tr-gercek-hayal-2.png","Gerçek ve Hayalî Ögeler 2"],["tr-bilgi-kaynagi-1.png","Bilgi Kaynağı Güvenilir mi? 1"],["tr-bilgi-kaynagi-2.png","Bilgi Kaynağı Güvenilir mi? 2"]]},
 "Matematik":{dir:"Matematik",files:[["toplama.png","Toplama"],["cikarmadefternotu.png","Çıkarma İşlemi"],["cikarmadaverilmeyen.png","Çıkarma İşleminde Verilmeyenler"],["zihindencikarma.png","Zihinden Çıkarma"],["zihindentoplama.png","Zihinden Toplama"],["toplamacikarmaproblemleri.png","Toplama ve Çıkarma Problemleri"],["mat-carpma-1.png","Çarpma İşlemi 1"],["mat-carpma-2.png","Çarpma İşlemi 2"],["mat-carpma-3.png","Çarpma İşlemi 3"],["mat-bolme-1.jpg","Bölme İşlemi"],["mat-bolme-2.jpg","İki Basamaklı Sayıya Bölme"],["mat-bolme-3.jpg","10, 100 ve 1000'e Zihinden Bölme"],["mat-bolme-4.jpg","Bölmede Tahmin"]]},
 "Fen Bilimleri":{dir:"Fen",files:[["besinler1.png","Besinler 1"],["besinler2.png","Besinler 2"],["besinler3.png","Besinler 3"],["besinlerintazeligi.png","Besinlerin Tazeliği"],["besinlerisaklama.png","Besinleri Saklama"],["dengelibeslenme.png","Dengeli Beslenme"],["hareketliyasam.png","Hareketli Yaşıyorum, Sağlığımı Koruyorum ve Besin İsrafı"],["fen-alkol-sigara-1.png","Sigara ve Alkolün Zararları 1"],["fen-alkol-sigara-2.png","Sigara ve Alkolün Zararları 2"],["fen-kuvvetin-etkileri.jpg","Kuvvetin Etkileri"],["fen-miknatislar.jpg","Mıknatıslar"]]},
 "Sosyal Bilgiler":{dir:"Sosyal",files:[["farkliliklarimizvesaygi.png","Farklılıklara Saygı"],["ailetarihi.png","Aile Tarihi"],["millikultur.png","Millî Kültür"],["mersinkultur.png","Mersin Kültürü"],["ailemcocuk.jpg","Ailem ve Çocuk"],["cocukoyun.png","Çocuk Oyunları"],["millimucadele1.png","Millî Mücadele 1"],["millimucadele2.png","Millî Mücadele 2"],["millimucadele3.png","Millî Mücadele 3"],["millimucadele4.png","Millî Mücadele 4"],["millimucadele5.png","Millî Mücadele 5"],["millimucadele6.png","Millî Mücadele 6"],["millimucadele7.png","Millî Mücadele 7"],["sos-yonler-1.png","Yönler 1"],["sos-yonler-2.png","Yönler 2"],["sos-kroki-1.png","Kroki 1"],["sos-kroki-2.png","Kroki 2"],["sos-dogal-beseri.jpg","Doğal ve Beşerî Unsurlar"],["sos-hava-olaylari.jpg","Hava Olaylarını Gözlemliyorum"],["sos-yer-sekilleri-nufus-1.jpg","Yeryüzü Şekilleri"],["sos-yer-sekilleri-nufus-2.jpg","Yer Şekilleri ve Nüfus"]]},
 "İnsan Hakları":{dir:"Insanhaklari",files:[["ih-hak-ihlali-1.png","Haklarım Kısıtlanırsa 1"],["ih-hak-ihlali-2.png","Haklarım Kısıtlanırsa 2"]]}
 };
-const DEFTER_SURUMLERI={"Turkce/ozdeyisler.png":"20261112","Turkce/tr-cikarim-baslik-1.png":"20261121","Turkce/tr-cikarim-baslik-2.png":"20261121","Turkce/tr-gercek-hayal-1.png":"20261121","Turkce/tr-gercek-hayal-2.png":"20261121","Turkce/tr-cumle-bilgisi-1.png":"20261127","Turkce/tr-cumle-bilgisi-2.png":"20261127","Turkce/tr-cumle-bilgisi-3.png":"20261127","Turkce/tr-cumle-bilgisi-4.png":"20261127b","Fen/dengelibeslenme.png":"20261105b","Fen/hareketliyasam.png":"20261105b","Fen/fen-alkol-sigara-1.png":"20261121","Fen/fen-alkol-sigara-2.png":"20261121","Fen/fen-kuvvetin-etkileri.jpg":"20261213","Fen/fen-miknatislar.jpg":"20261213","Sosyal/sos-yonler-2.png":"20261121","Sosyal/sos-dogal-beseri.jpg":"20261213","Sosyal/sos-hava-olaylari.jpg":"20261213"};
+const DEFTER_SURUMLERI={"Turkce/ozdeyisler.png":"20261112","Turkce/tr-cumle-bilgisi-1.png":"20261127","Turkce/tr-cumle-bilgisi-2.png":"20261127","Turkce/tr-cumle-bilgisi-3.png":"20261127","Turkce/tr-cumle-bilgisi-4.png":"20261127b","Turkce/tr-cikarim-baslik-1.png":"20261121","Turkce/tr-cikarim-baslik-2.png":"20261121","Turkce/tr-gercek-hayal-1.png":"20261121","Turkce/tr-gercek-hayal-2.png":"20261121","Fen/dengelibeslenme.png":"20261105b","Fen/hareketliyasam.png":"20261105b","Fen/fen-alkol-sigara-1.png":"20261121","Fen/fen-alkol-sigara-2.png":"20261121","Fen/fen-kuvvetin-etkileri.jpg":"20261213","Fen/fen-miknatislar.jpg":"20261213","Sosyal/sos-yonler-2.png":"20261121","Sosyal/sos-dogal-beseri.jpg":"20261213","Sosyal/sos-hava-olaylari.jpg":"20261213"};
+const DEFTER_BASLANGIC={"Turkce/metninbolumleri.png":"ISLENDI","Turkce/gercekmecaz.png":"ISLENDI","Turkce/ikilemeler.jpeg":"ISLENDI","Turkce/pekistirme.JPG":"ISLENDI","Turkce/atasozleri.png":"ISLENDI","Turkce/deyimler.png":"ISLENDI","Turkce/ozdeyisler.png":"ISLENDI","Turkce/tr-cumle-bilgisi-1.png":"ISLENDI","Turkce/tr-cumle-bilgisi-2.png":"ISLENDI","Turkce/tr-cumle-bilgisi-3.png":"ISLENDI","Turkce/tr-cumle-bilgisi-4.png":"ISLENDI","Turkce/tr-karsilastirma-cumleleri.jpg":"ISLENIYOR","Matematik/toplama.png":"ISLENDI","Matematik/cikarmadefternotu.png":"ISLENDI","Matematik/cikarmadaverilmeyen.png":"ISLENDI","Matematik/zihindencikarma.png":"ISLENDI","Matematik/zihindentoplama.png":"ISLENDI","Matematik/toplamacikarmaproblemleri.png":"ISLENDI","Matematik/mat-carpma-1.png":"ISLENDI","Matematik/mat-carpma-2.png":"ISLENDI","Matematik/mat-carpma-3.png":"ISLENIYOR","Fen/besinler1.png":"ISLENDI","Fen/besinler2.png":"ISLENDI","Fen/besinler3.png":"ISLENDI","Fen/besinlerintazeligi.png":"ISLENDI","Fen/besinlerisaklama.png":"ISLENDI","Fen/dengelibeslenme.png":"ISLENDI","Fen/hareketliyasam.png":"ISLENDI","Fen/fen-alkol-sigara-1.png":"ISLENDI","Fen/fen-alkol-sigara-2.png":"ISLENDI","Fen/fen-kuvvetin-etkileri.jpg":"ISLENDI","Fen/fen-miknatislar.jpg":"ISLENIYOR","Sosyal/farkliliklarimizvesaygi.png":"ISLENDI","Sosyal/ailetarihi.png":"ISLENDI","Sosyal/millikultur.png":"ISLENDI","Sosyal/mersinkultur.png":"ISLENDI","Sosyal/ailemcocuk.jpg":"ISLENDI","Sosyal/cocukoyun.png":"ISLENDI","Sosyal/millimucadele1.png":"ISLENDI","Sosyal/millimucadele2.png":"ISLENDI","Sosyal/millimucadele3.png":"ISLENDI","Sosyal/millimucadele4.png":"ISLENDI","Sosyal/millimucadele5.png":"ISLENDI","Sosyal/millimucadele6.png":"ISLENDI","Sosyal/millimucadele7.png":"ISLENDI","Sosyal/sos-yonler-1.png":"ISLENDI","Sosyal/sos-yonler-2.png":"ISLENDI","Sosyal/sos-kroki-1.png":"ISLENDI","Sosyal/sos-kroki-2.png":"ISLENDI","Sosyal/sos-dogal-beseri.jpg":"ISLENDI","Sosyal/sos-hava-olaylari.jpg":"ISLENIYOR","Insanhaklari/ih-hak-ihlali-1.png":"ISLENDI","Insanhaklari/ih-hak-ihlali-2.png":"ISLENDI"};
 /* KATALOG BITIR: portal-defter-notlari */
 /* KATALOG BASLA: portal-secili-etkinlikler — elle değiştirmeyin, portal/etkinlik-kayitlari.json dosyasını düzenleyin */
 const seciliEtkinlikler=new Set(["Turkce/ikilemeler.html","Turkce/pekistirme.html","Turkce/sozavcıları.html","Matematik/cikarmaislemi.html","Fen/besinkasifleri.html","Fen/besinlerdegerlendirme.html","Sosyal/oyunzamani.html","Sosyal/kurtulus.html","Oyunlar/carpmaordekvurma.html","Matematik/dogalsayilardegerlendirme.html","Matematik/toplamacikarmaproblem1.html","Matematik/toplamacikarmaproblem2.html","Insanhaklari/insanolmasorumlulugu.html","Trafik/yayaolaraktrafikkurallarietkinligi.html","Insanhaklari/farkliyasamlar.html","Matematik/cikarmadatahmin.html","Matematik/mat-toplama-problemleri-sinav.html","Sosyal/konumkasifi.html","Turkce/tur-atasozu-deyim-sinav.html","Turkce/cikarimbaslik.html","Trafik/oyunaraclari.html","Turkce/kantindedektifi.html","Turkce/ozdeyisler.html","Sosyal/sos-gecmistebiz-sinav.html","Insanhaklari/haklarimizinpesinde.html","Turkce/gercekmihayalmi.html","Turkce/bilgidedektifi.html","Matematik/carpmaustalari.html","Sosyal/krokiatolyesi.html","Trafik/ulasimaraclari.html","Fen/sagligimibenkorurum.html","Turkce/cumlekasabasi.html","Insanhaklari/hakozgurluksorumluluk2.html","Matematik/kisayoldancarpma.html","Matematik/carpmaatolyesi.html","Fen/kuvvetparki.html","Fen/miknatislaboratuvari.html","Insanhaklari/cocukveyetiskinfarklar.html","Turkce/anafikiranaduygu.html","Sosyal/dogalbeseri.html","Insanhaklari/saygiyolu.html","Matematik/carpmatahmin.html","Matematik/yuvarlama.html","Matematik/yuvarlama2.html","Matematik/toplama.html","Matematik/zihindentoplama.html","Matematik/zihindencikarma.html","Matematik/toplama2.html","Matematik/oruntuler.html","Matematik/kayipsayilar.html","Matematik/sayiproblemleri.html","Matematik/sayilar.html","Matematik/sayilarikarsilastirsirala.html","Turkce/essesli.html","Turkce/essesli2.html","Turkce/eszitanlam.html","Turkce/gercekmecazterim.html","Turkce/gercekmecazterim2.html","Turkce/dogrusunuyaz.html","Turkce/dilkoruyucusu.html","Turkce/noktalamaisaretleri.html","Turkce/harfhece.html","Turkce/metninkonusu.html","Turkce/metninbolumleri.html","Turkce/metinmimarlari.html","Turkce/hikayededektifi.html","Fen/madenler.html","Fen/madenler2.html","Fen/fosiller.html","Fen/fosiller2.html","Fen/dunyaninhareketleri.html","Fen/dunyaninhareketleri2.html","Fen/dunyaninhareketleri3.html","Fen/besinakademisi.html","Fen/unitedegerlendirme1.html","Sosyal/ailetarihi.html","Sosyal/ilgiihtiyacyetenek.html","Sosyal/kendinionunyerinekoy.html","Fen/kuvvetatolyesi.html","Fen/miknatisatolyesi.html","Fen/maddeatolyesi.html","Sosyal/havagozlem.html","Matematik/carpmaproblemleri.html","Insanhaklari/birlikteyasam.html","Trafik/gecisustunlugu.html","Turkce/karsilastirmacumleleri.html","Matematik/bolmeustalari.html","Sosyal/yersekillerinufus.html"]);
@@ -1624,7 +1632,7 @@ if(mevcutToken){
  google.script.run.withSuccessHandler(function(cevap){
   if(istekNesli!==oturumNesli||sessionStorage.getItem(anahtarAdi)!==mevcutToken)return;
   buton.disabled=false;
-  if(cevap&&cevap.basarili===true){ekranGoster(true);hosGeldinAdiGoster_(cevap.ogrenciAdi);duyurulariYukle();anketleriYukle();ilerlemeYukle();veliRaporuYukle();yildizlariYukle();defterDurumYukle();seciliEtkinlikDurumYukle();sonuc.textContent=""}
+  if(cevap&&cevap.basarili===true){ekranGoster(true);hosGeldinAdiGoster_(cevap.ogrenciAdi);duyurulariYukle();anketleriYukle();ilerlemeYukle();veliRaporuYukle();yildizlariYukle();defterDurumYukle();islenisYukle();seciliEtkinlikDurumYukle();sonuc.textContent=""}
   else{tokenTemizle();sonuc.textContent="Oturum süresi dolmuş. Yeniden giriş yap."}
  }).withFailureHandler(function(){if(istekNesli!==oturumNesli)return;buton.disabled=false;sonuc.textContent="Oturum kontrol edilemedi. Sayfayı yenile."}).oturumBilgisi(mevcutToken);
 }
@@ -1958,34 +1966,60 @@ function anaTarih_(yol){
  if(!yol)return"";if(ANA_TARIH_[yol])return ANA_TARIH_[yol];
  const y=YENI_ICERIK_KATALOGU_.find(x=>x.target===yol);return y?String(y.addedAt||y.addedOn||"").slice(0,10):"";
 }
-/* Ders sayfasındaki listeler (etkinlikler, değerlendirmeler): en son eklenen en başta. Defter notları: defterSimdi_.
+/* Ders sayfasındaki listeler (etkinlikler, değerlendirmeler): şu an işlenen en üstte, sonra en son eklenen; işlenmemişler sonda. Defter notları: islenisCiz_.
  * Aynı tarihliler ve tarihsizler kendi sıralarını korur; sıra zaten doğruysa hiçbir şey taşınmaz. */
 function anaSirala_(){
  const tarihi=el=>{const a=el.matches("a[href]")?el:el.querySelector("a[href]");return a?anaTarih_(siteYolu_(a.href)):""};
  document.querySelectorAll("#dersIzgarasi .courseLinks").forEach(kap=>{
   const ogeler=[...kap.children].filter(x=>x.matches("li"));if(ogeler.length<2)return;
-  const sirali=ogeler.map((x,i)=>[x,tarihi(x),i]).sort((a,b)=>b[1].localeCompare(a[1])||a[2]-b[2]).map(x=>x[0]);
+  const once=el=>{const a=el.querySelector("a[href]"),d=a?islenisi_(siteYolu_(a.href)):"";return d==="ISLENIYOR"?0:d==="ISLENMEDI"?2:1};
+  const sirali=ogeler.map((x,i)=>[x,tarihi(x),i,once(x)]).sort((a,b)=>a[3]-b[3]||b[1].localeCompare(a[1])||a[2]-b[2]).map(x=>x[0]);
   if(sirali.some((x,i)=>x!==ogeler[i]))sirali.forEach(x=>kap.appendChild(x));
  });
 }
-/* Defter notları sınıfta işleniş sırasıyla durur (defter-notlari.json sırası) ve numaralanır. Bu hafta işlenen konunun
- * notu en üste, "Şu an işlediğimiz konu" başlığına alınır: kaynak-odev.json "defterNotlari"; 'bitis' geçince işaret kalkar. */
-function defterSimdi_(){
- const h=anaKaynak_,gecerli=h&&Array.isArray(h.defterNotlari)&&/^\d{4}-\d{2}-\d{2}$/.test(String(h.bitis||""))&&anaYerelTarih_(new Date())<=h.bitis;
- const simdi=new Set(gecerli?h.defterNotlari:[]);
+/* Öğretmenin "İşlenen konular" işaretleri (öğretmen paneli → ISLENIS_DURUMU). İşaretsiz nota listedeki başlangıç durumu,
+ * o da yoksa "işlenmedi" uygulanır: yeni eklenen not kendiliğinden "Henüz sınıfta işlenmedi" görünür. İşaretsiz etkinlikte yazı çıkmaz. */
+var islenis_={};
+function islenisi_(yol){return islenis_[yol]||DEFTER_BASLANGIC[yol]||(/\.html$/.test(yol)?"":"ISLENMEDI");}
+function islenisYukle(){
+ const token=sessionStorage.getItem(anahtarAdi);if(!token)return;
+ google.script.run.withSuccessHandler(function(r){
+  if(sessionStorage.getItem(anahtarAdi)!==token||!r||!r.basarili)return;
+  islenis_=r.durumlar||{};anaYenile_();
+ }).islenisDurumu(token);
+}
+function islenisEtiketi_(kap,once,durum){
+ const yazi=durum==="ISLENIYOR"?"📍 Şu an işlediğimiz konu":durum==="ISLENMEDI"?"⏳ Henüz sınıfta işlenmedi":"";
+ kap.classList.toggle("simdi",durum==="ISLENIYOR");kap.classList.toggle("islenmedi",durum==="ISLENMEDI");
+ let e=kap.querySelector(".islenisEtiket");
+ if(!yazi){if(e)e.remove();return}
+ if(!e){e=anaEl_("span","islenisEtiket");once.insertAdjacentElement("afterend",e);}
+ if(e.textContent!==yazi)e.textContent=yazi;
+}
+/* Defter notları sınıfta işleniş sırasıyla durur (defter-notlari.json sırası) ve numaralanır; üç başlıkta toplanır. */
+function islenisCiz_(){
+ document.querySelectorAll("#dersIzgarasi .courseLinks>li").forEach(li=>{
+  const a=li.querySelector("a[href]");if(a)islenisEtiketi_(li,a,islenisi_(siteYolu_(a.href)));
+ });
  document.querySelectorAll("#dersIzgarasi .notebookGrid").forEach(kap=>{
-  const kartlar=[...kap.querySelectorAll(".noteCard")];
+  const kartlar=[...kap.querySelectorAll(".noteCard")],grup={ISLENIYOR:[],ISLENDI:[],ISLENMEDI:[]};
   kartlar.forEach((k,i)=>{const s=k.querySelector("strong");if(!s.dataset.sira)s.dataset.sira=i+1;});
   kartlar.sort((a,b)=>a.querySelector("strong").dataset.sira-b.querySelector("strong").dataset.sira);
-  const ust=[],alt=[];
   kartlar.forEach(k=>{
-   const yol=decodeURIComponent(new URL(k.querySelector("a[href]").href).pathname).replace(/^\/4\.SINIF\//,"").replace("/DefterNotlari/","/");
-   const v=simdi.has(yol);k.classList.toggle("simdi",v);(v?ust:alt).push(k);
+   const durum=islenisi_(siteYolu_(k.querySelector("a[href]").href).replace("/DefterNotlari/","/"));
+   k.classList.toggle("simdi",durum==="ISLENIYOR");
+   if(durum==="ISLENMEDI")islenisEtiketi_(k,k.querySelector("a[href]"),durum);else{k.classList.remove("islenmedi");k.querySelector(".islenisEtiket")?.remove();}
+   grup[durum].push(k);
   });
-  const sira=ust.length?[anaEl_("h4","noteBaslik","📍 Şu an işlediğimiz konu"),...ust]:[];
-  if(alt.length)sira.push(anaEl_("h4","noteBaslik",ust.length?"📚 Diğer notlar (konu sırasıyla)":"📚 Bütün notlar (konu sırasıyla)"),...alt);
-  const imza=ust.map(k=>k.querySelector("strong").dataset.sira).join(",")+"|"+alt.length;
-  if(kap.dataset.imza!==imza){kap.dataset.imza=imza;kap.replaceChildren(...sira);}
+  const no=l=>l.map(k=>k.querySelector("strong").dataset.sira).join(",");
+  const imza=[grup.ISLENIYOR,grup.ISLENDI,grup.ISLENMEDI].map(no).join("|");
+  if(kap.dataset.imza===imza)return;
+  kap.dataset.imza=imza;
+  const sira=[];
+  [["ISLENIYOR","📍 Şu an işlediğimiz konu"],["ISLENDI","📚 İşlediğimiz notlar (konu sırasıyla)"],["ISLENMEDI","⏳ Henüz sınıfta işlenmedi"]].forEach(([d,baslik])=>{
+   if(grup[d].length)sira.push(anaEl_("h4","noteBaslik",baslik),...grup[d]);
+  });
+  kap.replaceChildren(...sira);
  });
 }
 /* Ders düğmelerinde (Türkçe, Matematik…) YENİ rozeti: o dersin kartında YENİ ışığı varsa düğmede de görünür. */
@@ -2000,12 +2034,12 @@ function anaFiltreRozet_(){
 }
 function anaYenile_(){
  if(!anaHazir_)return;
- try{anaSirala_();defterSimdi_();anaFiltreRozet_();anaKapaklar_();anaYarimCiz_();anaYeniCiz_();anaKaynakCiz_();anaProgramCiz_();if(document.body.classList.contains("anaAramada"))anaGuncelle_();}catch(e){}
+ try{anaSirala_();islenisCiz_();anaFiltreRozet_();anaKapaklar_();anaYarimCiz_();anaYeniCiz_();anaKaynakCiz_();anaProgramCiz_();if(document.body.classList.contains("anaAramada"))anaGuncelle_();}catch(e){}
 }
 (function anaKur_(){
  try{
   dersKartlari.forEach(card=>{const ad=card.querySelector("summary strong").textContent.trim();card.classList.add("ders-"+anaKisa_(ad));});
-  anaFiltreleriCiz_();anaKisayollariCiz_();anaFiltreRozet_();anaSirala_();defterSimdi_();
+  anaFiltreleriCiz_();anaKisayollariCiz_();anaFiltreRozet_();anaSirala_();islenisCiz_();
   const izle=new MutationObserver(anaKisayollariCiz_);
   ANA_KISAYOLLAR_.forEach(([,id])=>{const e=document.getElementById(id);if(e)izle.observe(e,{attributes:true,attributeFilter:["hidden"]});});
   document.getElementById("anaAra").addEventListener("input",anaGuncelle_);

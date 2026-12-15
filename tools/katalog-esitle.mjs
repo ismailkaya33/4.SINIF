@@ -65,6 +65,7 @@ export function katalogYukle() {
     if (!/^[A-Za-z0-9_.-]+\.(png|jpe?g|JPG|JPEG|PNG)$/.test(n.dosya || '')) throw Error('Defter notu: geçersiz dosya adı: ' + n.dosya);
     if (!n.ad) throw Error('Defter notu: ad eksik: ' + n.dosya);
     if (n.surum !== undefined && !/^[0-9a-z]{1,20}$/.test(n.surum)) throw Error('Defter notu: geçersiz sürüm: ' + n.dosya);
+    if (n.islenis !== undefined && !['ISLENDI', 'ISLENIYOR'].includes(n.islenis)) throw Error('Defter notu: islenis ISLENDI ya da ISLENIYOR olmalı: ' + n.dosya);
     if (notlar.has(n.ders + '/' + n.dosya)) throw Error('Defter notu iki kez yazılmış: ' + n.ders + '/' + n.dosya);
     notlar.add(n.ders + '/' + n.dosya);
   }
@@ -96,13 +97,14 @@ function bolumler(k) {
       eski: /const defterKatalog=\{[\s\S]*?\n\};/,
       yeni: 'const defterKatalog={\n' +
         dersler.map(d => js(DERS_ADLARI[d]) + ':{dir:' + js(d) + ',files:' + js(dg[d].map(n => [n.dosya, n.ad])) + '}').join(',\n') + '\n};\n' +
-        'const DEFTER_SURUMLERI=' + js(Object.fromEntries((k.defterNotlari || []).filter(n => n.surum).map(n => [n.ders + '/' + n.dosya, n.surum]))) + ';'
+        'const DEFTER_SURUMLERI=' + js(Object.fromEntries((k.defterNotlari || []).filter(n => n.surum).map(n => [n.ders + '/' + n.dosya, n.surum]))) + ';\n' +
+        'const DEFTER_BASLANGIC=' + js(Object.fromEntries((k.defterNotlari || []).filter(n => n.islenis).map(n => [n.ders + '/' + n.dosya, n.islenis]))) + ';'
     }],
     'portal/ogretmen-rapor/OgretmenRapor.gs#defter': [{
       ad: 'rapor-defter-notlari',
       eski: /const notebookCatalog=\{[\s\S]*?\n  \};\n  const notebookNames=\{.*?\};/,
       yeni: 'const notebookCatalog={\n' +
-        ic('    ', dersler.map(d => tekTirnak(d) + ':[' + dg[d].map(n => '[' + tekTirnak(n.dosya) + ',' + tekTirnak(n.ad) + ']').join(',') + ']')) + '\n  };\n' +
+        ic('    ', dersler.map(d => tekTirnak(d) + ':[' + dg[d].map(n => '[' + tekTirnak(n.dosya) + ',' + tekTirnak(n.ad) + (n.islenis ? ',' + tekTirnak(n.islenis) : '') + ']').join(',') + ']')) + '\n  };\n' +
         '  const notebookNames=' + js(Object.fromEntries(dersler.map(d => [d, DERS_ADLARI[d]]))) + ';'
     }],
     'portal/appsscript/EtkinlikKayitDefteri.gs': [{
