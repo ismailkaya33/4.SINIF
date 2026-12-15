@@ -235,6 +235,17 @@ body.loginView .kutu{min-height:min(640px,calc(100vh - 48px));display:flex;flex-
 .examHome{margin:0 0 16px}
 .examHome button{width:100%;justify-content:space-between;min-height:62px;padding:12px 20px;border-color:#efc3cb;background:var(--kirmizi-acik);color:var(--kirmizi);font-size:21px;text-align:left}
 .examHome button:hover:not(:disabled){background:#fbe1e6}
+.examHome button.examResultBtn{width:auto;min-height:48px;margin-top:8px;padding:8px 16px;font-size:17px}
+.dsSinavlar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.dsSinavlar button{min-height:48px;padding:8px 16px;background:var(--yuzey-mavi);color:var(--murekkep);font-size:16px}
+.dsSinavlar button[aria-pressed="true"]{background:var(--kirmizi);color:#fff}
+.dsNet{margin:0 0 4px;font-size:26px;font-weight:900}
+.dsOzet{margin:0 0 12px;font-size:18px}
+.dsTablo{width:100%;border-collapse:collapse;font-size:17px}
+.dsTablo th,.dsTablo td{padding:10px 6px;border-bottom:1px solid var(--cizgi);text-align:center}
+.dsTablo th:first-child,.dsTablo td:first-child{text-align:left}
+@media(max-width:480px){.dsTablo{font-size:15px}.dsTablo th,.dsTablo td{padding:9px 3px}.dsNet{font-size:22px}.dsSinavlar button{padding:8px 10px;font-size:15px}}
+.dsNot{margin:12px 0 0;color:var(--soluk);font-size:15px}
 .examHint{margin:8px 0 0;padding:12px 16px;border:1px solid #efc3cb;border-radius:var(--r-kucuk);background:#fff9fa;color:var(--kirmizi)}
 
 /* ---------- Ders kartları ---------- */
@@ -656,6 +667,10 @@ body:not(.lessonView) #dersIzgarasi>.course>summary>.newLight{background:#fff;co
  <div class="newContentDialogHead"><h3 id="newContentHeading">✨ Yeni İçerikler</h3><button id="newContentClose" class="newContentClose" type="button" aria-label="Kapat">×</button></div>
  <div id="newContentDialogBody" class="newContentDialogBody"><div id="newContentAlerts" class="newContentAlerts" aria-live="polite"></div></div>
 </dialog>
+<dialog id="denemeSonucDialog" class="newContentDialog" aria-labelledby="denemeSonucBaslik">
+ <div class="newContentDialogHead"><h3 id="denemeSonucBaslik">📊 Deneme Sonucum</h3><button id="denemeSonucKapat" class="newContentClose" type="button" aria-label="Kapat">×</button></div>
+ <div id="denemeSonucIcerik" class="newContentDialogBody" aria-live="polite"></div>
+</dialog>
 <dialog id="maskotSec" class="maskotSec" aria-labelledby="maskotSecBaslik"><h3 id="maskotSecBaslik">Kurdunu seç</h3><p class="hint">Seçtiğin kurt seni her girişte karşılar. İstediğin zaman değiştirebilirsin.</p><div id="maskotIzgara" class="maskotIzgara"></div><button id="maskotKapat" type="button">Kapat</button></dialog>
 <section id="anaUst" class="anaUst" aria-label="Ana sayfa">
  <nav id="anaKisayollar" class="anaKisayollar" aria-label="Kısayollar"></nav>
@@ -732,6 +747,7 @@ body:not(.lessonView) #dersIzgarasi>.course>summary>.newLight{background:#fff;co
   <a href="https://ismailkaya33.github.io/4.SINIF/deneme.html?id=deneme-1" target="_blank" rel="noopener noreferrer" style="display:block;font-weight:800;font-size:1.05em;margin-bottom:4px">4. Sınıf Genel Deneme Sınavı - 1 →</a>
   <small style="font-weight:600;opacity:.8">Türkçe · Matematik · Sosyal Bilgiler · Fen Bilimleri · 80 Soru</small>
  </div>
+ <button id="denemeSonucBtn" class="examResultBtn" type="button" aria-haspopup="dialog">📊 Deneme Sonucum</button>
 </section>
 </section>
 
@@ -919,6 +935,42 @@ function yildizlariYukle(){
   yildizGoster_(0);panel.hidden=false;yildizYeriniAyarla_(cevap.ustte===true);
  }).withFailureHandler(function(){if(istek===yildizIstekSirasi)document.getElementById("yildizPanel").hidden=true}).ogrenciAyinYildizlari(token);
 }
+/* ---------- Deneme Sonucum: yalnız öğrencinin kendi karnesi, düğmeye basınca yüklenir ---------- */
+let denemeSonucIstek=0;
+function denemeSonucTemizle_(){denemeSonucIstek++;const d=document.getElementById("denemeSonucDialog");if(d.open)d.close();document.getElementById("denemeSonucIcerik").replaceChildren()}
+function denemeSonucYazi_(yazi,sinif){const p=document.createElement("p");p.className=sinif||"dsOzet";p.textContent=yazi;return p}
+function denemeNet_(d,y){return Math.max(0,d-y/3).toFixed(2).replace(".",",")}
+function denemeKarnesi_(s){
+ const kutu=document.createElement("div"),tablo=document.createElement("table"),bas=document.createElement("thead"),govde=document.createElement("tbody");
+ const satir=function(hucreler,etiket){const tr=document.createElement("tr");hucreler.forEach(function(x,i){const c=document.createElement(etiket==="th"||i===0?"th":"td");c.scope=etiket==="th"?"col":"row";if(c.tagName==="TD")c.removeAttribute("scope");c.textContent=String(x);tr.appendChild(c)});return tr};
+ let d=0,y=0,b=0;
+ bas.appendChild(satir(["Ders","Doğru","Yanlış","Boş","Net"],"th"));
+ s.dersler.forEach(function(x){d+=x.d;y+=x.y;b+=x.b;govde.appendChild(satir([x.ad,x.d,x.y,x.b,denemeNet_(x.d,x.y)],"td"))});
+ tablo.className="dsTablo";tablo.append(bas,govde);
+ kutu.append(denemeSonucYazi_(s.baslik+": "+denemeNet_(d,y)+" net","dsNet"),denemeSonucYazi_(d+" doğru · "+y+" yanlış · "+b+" boş"),tablo,
+  denemeSonucYazi_("3 yanlış, 1 doğruyu götürür. Bu sonucu yalnız sen ve öğretmenin görür. Yanlış yaptığın konuları tekrar et, anlamadığını öğretmenine sor.","dsNot"));
+ return kutu;
+}
+function denemeSonucAc_(){
+ const istek=++denemeSonucIstek,token=sessionStorage.getItem(anahtarAdi),alan=document.getElementById("denemeSonucIcerik"),dialog=document.getElementById("denemeSonucDialog");
+ if(!token)return;
+ alan.replaceChildren(denemeSonucYazi_("Sonucun getiriliyor..."));
+ if(!dialog.open)dialog.showModal();
+ const gecerli=function(){return istek===denemeSonucIstek&&sessionStorage.getItem(anahtarAdi)===token};
+ google.script.run.withSuccessHandler(function(cevap){
+  if(!gecerli())return;
+  if(!cevap||cevap.basarili!==true){alan.replaceChildren(denemeSonucYazi_("Sonucun şu an açılamadı. Çıkış yapıp yeniden girmeyi dene."));return}
+  const liste=Array.isArray(cevap.sonuclar)?cevap.sonuclar:[];
+  if(!liste.length){alan.replaceChildren(denemeSonucYazi_("Adına kayıtlı bir deneme sonucu bulunamadı. Sınava girdiysen öğretmenine söyle. Sonuçlar, sınav saati bittikten sonra burada görünür."));return}
+  const sekme=document.createElement("div"),karne=document.createElement("div");sekme.className="dsSinavlar";
+  const goster=function(i){karne.replaceChildren(denemeKarnesi_(liste[i]));sekme.querySelectorAll("button").forEach(function(b,j){b.setAttribute("aria-pressed",String(i===j))})};
+  if(liste.length>1)liste.forEach(function(s,i){const b=document.createElement("button");b.type="button";b.textContent=s.baslik;b.addEventListener("click",function(){goster(i)});sekme.appendChild(b)});
+  alan.replaceChildren(...(liste.length>1?[sekme,karne]:[karne]));goster(0);
+ }).withFailureHandler(function(){if(gecerli())alan.replaceChildren(denemeSonucYazi_("Sonucun şu an açılamadı. Biraz sonra yeniden dene."))}).ogrenciDenemeSonuclari(token);
+}
+document.getElementById("denemeSonucBtn").addEventListener("click",denemeSonucAc_);
+document.getElementById("denemeSonucKapat").addEventListener("click",function(){document.getElementById("denemeSonucDialog").close()});
+document.getElementById("denemeSonucDialog").addEventListener("click",function(e){if(e.target===this)this.close()});
 /* ---------- Aylık davranış raporu (ClassDojo) ---------- */
 let veliRaporIstekSirasi=0,veliRaporlar=[];
 function veliRaporTemizle_(){
@@ -1085,7 +1137,7 @@ function anketleriYukle(){
   alan.hidden=anketler.length===0;
  }).withFailureHandler(function(){}).ogrenciAnketleri(token);
 }
-function tokenTemizle(){menuyeDon();veliRaporTemizle_();yildizTemizle_();anketIstekSirasi++;document.getElementById("anketAlani").replaceChildren();document.getElementById("anketAlani").hidden=true;yazilanNotlar.clear();bitirilenEtkinlikler.clear();kaydedilenEtkinlikler.clear();yarimEtkinlikler.clear();baslatilanEtkinlikler.clear();seciliEtkinlikButonlariYenile();hosGeldinAdiGoster_("Öğrenci");oturumNesli++;sessionStorage.removeItem(anahtarAdi);document.getElementById("duyuruListe").replaceChildren();document.getElementById("duyuruDurum").textContent="Duyurular girişten sonra yüklenir.";ekranGoster(false);kodAlani.value=""}
+function tokenTemizle(){menuyeDon();veliRaporTemizle_();denemeSonucTemizle_();yildizTemizle_();anketIstekSirasi++;document.getElementById("anketAlani").replaceChildren();document.getElementById("anketAlani").hidden=true;yazilanNotlar.clear();bitirilenEtkinlikler.clear();kaydedilenEtkinlikler.clear();yarimEtkinlikler.clear();baslatilanEtkinlikler.clear();seciliEtkinlikButonlariYenile();hosGeldinAdiGoster_("Öğrenci");oturumNesli++;sessionStorage.removeItem(anahtarAdi);document.getElementById("duyuruListe").replaceChildren();document.getElementById("duyuruDurum").textContent="Duyurular girişten sonra yüklenir.";ekranGoster(false);kodAlani.value=""}
 function girisYap(){
  if(buton.disabled)return;
  const kod=kodAlani.value.trim().toUpperCase();

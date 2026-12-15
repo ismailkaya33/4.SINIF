@@ -213,3 +213,64 @@ function dnmSonuclariOku_(e) {
     return dnmJson_({ ok: false, error: 'Okuma hatası' });
   }
 }
+
+/* ---------- Öğrenci portalı: "Deneme Sonucum" (öğretmenin isteği 2026-12-15) ----------
+ * Yalnız oturumu açık öğrencinin KENDİ sonucu döner; sıralama ve sınıf ortalaması gönderilmez.
+ * Sonuç, sınavın bitiş saatinden sonra görünür. Yeni sınav eklenince bu listeye de yazılır. */
+const DNM_SINAVLAR_ = [
+  { id: 'deneme-2', baslik: 'Deneme Sınavı 2', bitis: '2026-12-20T21:00:00+03:00' },
+  { id: 'deneme-1', baslik: 'Deneme Sınavı 1', bitis: '2026-12-13T21:00:00+03:00' }
+];
+const DNM_DERSLER_ = [['turkce', 'Türkçe'], ['matematik', 'Matematik'], ['sosyal', 'Sosyal Bilgiler'], ['fen', 'Fen Bilimleri']];
+
+/** Sınavda yazılan adın hangi öğrenciye ait olduğunu bulur; emin olunamazsa '' döner.
+ *  Önce tam ad; yoksa eksik ya da fazla yazılmış ad (ör. ikinci ad) yalnız TEK öğrenciye uyuyorsa kabul edilir. */
+function dnmOgrenciBul_(yazilan, kayitAdlari) {
+  const ad = veliRaporAdNormal_(yazilan);
+  if (!ad) return '';
+  const bitisik = (x) => x.replace(/ /g, '');   // METE HAN = METEHAN
+  const tam = kayitAdlari.filter((k) => bitisik(k) === bitisik(ad));
+  if (tam.length) return tam.length === 1 ? tam[0] : '';
+  const parca = ad.split(' ');
+  if (parca.length < 2) return '';
+  const icinde = (az, cok) => az.length >= 2 && az.every((x) => cok.indexOf(x) >= 0);
+  const uyan = kayitAdlari.filter((k) => { const p = k.split(' '); return icinde(parca, p) || icinde(p, parca); });
+  return uyan.length === 1 ? uyan[0] : '';
+}
+
+/** Tarayıcıdan çağrılır: öğrencinin bitmiş sınavlardaki kendi sonuçları (yeni sınav önce). */
+function ogrenciDenemeSonuclari(token) {
+  const oturum = oturumKaydi_(token);
+  const ogrenci = oturum ? kayitNoIle_(oturum.no) : null;
+  if (!ogrenci) return { basarili: false, sonuclar: [] };
+  const benim = veliRaporAdNormal_(ogrenci.ad);
+  const kayit = kayitSayfasi_();
+  const adlar = kayit.getLastRow() < 2 ? [] :
+    kayit.getRange(2, 2, kayit.getLastRow() - 1, 1).getDisplayValues().map((r) => veliRaporAdNormal_(r[0])).filter(Boolean);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sonuclar = [];
+  DNM_SINAVLAR_.forEach((sinav) => {
+    if (Date.now() < new Date(sinav.bitis).getTime()) return;
+    const sayfa = ss.getSheetByName(dnmSayfaAdi_(sinav.id));
+    if (!sayfa || sayfa.getLastRow() < 2) return;
+    let secilen = null;
+    sayfa.getRange(2, 1, sayfa.getLastRow() - 1, 12).getDisplayValues().forEach((r) => {
+      const test = String(r[3]).trim().toUpperCase() === 'TEST40';
+      const benimMi = ogrenci.misafir ? test
+        : !test && String(r[2]).toUpperCase().replace(/[^0-9A-Z]/g, '') === '4D' && !!benim && dnmOgrenciBul_(r[1], adlar) === benim;
+      if (!benimMi) return;
+      let ozet = {};
+      try { ozet = JSON.parse(r[10]) || {}; } catch (_) {}
+      const dersler = DNM_DERSLER_.filter((d) => ozet[d[0]]).map((d) => {
+        const o = ozet[d[0]], sayi = (v) => Math.max(0, Math.min(200, Number(v) || 0));
+        return { ad: d[1], d: sayi(o.d), y: sayi(o.y), b: sayi(o.b) };
+      });
+      if (!dersler.length) return;
+      const isaretli = dersler.reduce((t, d) => t + d.d + d.y, 0);
+      // Aynı öğrenci iki kez göndermişse en çok soru işaretlediği sınav gösterilir.
+      if (!secilen || isaretli > secilen.isaretli) secilen = { isaretli: isaretli, dersler: dersler };
+    });
+    if (secilen) sonuclar.push({ baslik: sinav.baslik, dersler: secilen.dersler });
+  });
+  return { basarili: true, sonuclar: sonuclar };
+}
