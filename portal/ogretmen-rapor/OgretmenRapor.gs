@@ -101,6 +101,13 @@ function ogretmenRaporVerisi() {
       wrongAttempts:null,firstTry:correct,at:d.at,order:results.length,defter:true,eski:true});
   });
   results.forEach(function(x,i){x.order=i;});
+  /* Panel grafiği: son 14 günde her gün kaç ayrı öğrenci çalıştı (yalnız sayı; ad gitmez). */
+  const gunKimler={},gunAdi=function(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  const gunEkle=function(no,t){if(!t)return;const k=gunAdi(t);(gunKimler[k]=gunKimler[k]||{})[no]=true;};
+  results.forEach(function(x){gunEkle(x.no,x.at)});
+  answerRows.forEach(function(r){const no=String(r[1]).trim();if(roster[no]&&CEVAP_AYARLARI_[String(r[2]).trim()]&&r[7] instanceof Date)gunEkle(no,r[7].getTime())});
+  const bugun=new Date(),gunluk=[];
+  for(let i=13;i>=0;i--){const k=gunAdi(new Date(bugun.getFullYear(),bugun.getMonth(),bugun.getDate()-i,12).getTime());gunluk.push({gun:k,ogrenci:Object.keys(gunKimler[k]||{}).length});}
   // Zorlanılan etkinlikler: ilk denemede doğru oranı en düşük olan etkinlik en üstte.
   const difficultyMap={};
   results.forEach(function(x){
@@ -223,7 +230,7 @@ const notebookCatalog={
     questionResults.push({ad:roster[no].ad,attemptId:attempt.slice(-8),question:question,choices:choices,sira:questionResults.length}); // sira: tablodaki sıra = zaman sırası (son deneme için)
   });
   questionResults.sort(function(a,b){return a.ad.localeCompare(b.ad,'tr')||a.attemptId.localeCompare(b.attemptId)||a.question-b.question;});
-  return {studentCount:Object.keys(roster).length,recordCount:results.length,
+  return {studentCount:Object.keys(roster).length,recordCount:results.length,gunluk:gunluk,
     dersIcerikleri:RAPOR_DERS_ICERIKLERI_,outcomes:outcomes,difficulty:difficulty,students:perStudent,activities:activities,
     completionActivities:completionActivities,notebooks:notebooks,questionResults:questionResults};
 }

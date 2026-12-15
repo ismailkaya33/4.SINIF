@@ -11,12 +11,6 @@ a{color:var(--brand)}
 .eyebrow{margin:0;color:#c9dbf5;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 #status{margin:0;color:#e3edfb;font-weight:600}
 .reportPrivacy{flex:none;padding:6px 12px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff33;font-size:13px;font-weight:700;white-space:nowrap}
-.reportNav{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:14px -4px 0;padding:8px 4px;overflow-x:auto;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);scrollbar-width:thin}
-.reportNav a{flex:none;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--brand-d);font-size:14px;font-weight:700;text-decoration:none}
-.reportNav a:hover,.reportNav a:focus-visible{background:var(--brand-bg);border-color:#c5d5ee}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 6px}
-.stats p{margin:0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);color:var(--muted);font-size:14px;font-weight:600}
-.stats strong{display:block;color:var(--brand-d);font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
 .reportSection{margin:16px 0;padding:clamp(16px,2.2vw,24px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);scroll-margin-top:64px}
 .reportSection h2{margin:0 0 4px;font-size:clamp(19px,2.2vw,23px)}
 .reportSection>p{margin:4px 0 16px;max-width:80ch;color:var(--muted);font-size:14.5px}
@@ -121,11 +115,9 @@ button.secondary{background:var(--brand-bg);color:var(--brand-d)}button.secondar
 .sgLegend i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:50%;vertical-align:-1px}
 .sgPairs{margin:4px 0 12px;padding-left:20px;columns:2;column-gap:24px}
 @media(max-width:650px){.sgPairs{columns:1}}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
  body{padding:12px 12px 36px}
  .reportHeader{flex-direction:column;padding:20px}
- .stats,.notebookColumns{grid-template-columns:1fr 1fr}.stats p{padding:12px 14px}.stats strong{font-size:24px}
  .notebookColumns{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr;margin:0 10px 10px}.note{margin:0 10px 10px}
  .reportSection{padding:16px;margin:12px 0}
  summary{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}summary .progress{grid-column:1/-1}
@@ -136,14 +128,44 @@ button.secondary{background:var(--brand-bg);color:var(--brand-d)}button.secondar
  details>table{margin:0 10px 10px;width:calc(100% - 20px)}
 }
 
-.secToggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.secToggle:focus-visible{outline:3px solid #2f6fda;outline-offset:3px;border-radius:8px}
-.secToggle .chev{flex:none;font-size:18px;transition:transform .15s}
-.secToggle[aria-expanded=true] .chev{transform:rotate(180deg)}
-.secBody[hidden]{display:none}
-.secToggle:hover,.secToggle:active{background:none;color:inherit}
+.reportSection{display:none}.reportSection.gorunur{display:block}
+.uygGrup{margin:20px 0 10px;font-size:15px;color:var(--muted);font-weight:800}
+.uygIzgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.uygKart{position:relative;overflow:hidden;display:grid;justify-items:start;align-content:start;gap:3px;min-height:136px;padding:14px 14px 14px 24px;border-radius:16px;background:var(--renk);box-shadow:0 3px 0 color-mix(in srgb,var(--renk) 70%,#000);color:#fff;text-align:left;font-weight:600;transition:transform .12s}
+.uygKart:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:4px;background:#ffffff40;box-shadow:6px 0 0 #ffffff26}
+.uygKart:hover{background:color-mix(in srgb,var(--renk) 88%,#000);transform:translateY(-2px)}
+.uygKart:focus-visible,.geriBar button:focus-visible,.gTus:focus-visible{outline:3px solid #2f6fda;outline-offset:3px}
+.uygKart .ikon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:5px;border-radius:13px;background:#fff;font-size:28px;line-height:1}
+.uygKart strong{font-size:18px;line-height:1.2}.uygKart small{font-size:13.5px;line-height:1.35}
+.uygKart.genis{grid-column:span 2}
+.uygKart.ince{min-height:0;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}.uygKart.ince .ikon{grid-row:span 2;width:42px;height:42px;margin:0;font-size:22px}
+.geriBar{position:sticky;top:0;z-index:5;margin:12px -4px 0;padding:8px 4px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px)}
+.geriBar[hidden],#anaEkran[hidden]{display:none}
+.grafikler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.grafik{min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.reportSection .grafik h3{margin:0;font-size:16.5px}.grafik .alt{margin:2px 0 12px;color:var(--muted);font-size:13.5px}
+.grafik .git{min-height:34px;margin-top:10px;padding:5px 12px;font-size:14px}
+.gSatir{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 52px;align-items:center;gap:10px;min-height:32px;font-size:14px}
+.gSatir .progress{height:12px;border-radius:4px;min-width:0}.gSatir .progress span{border-radius:0 4px 4px 0}
+.gSatir b{text-align:right;font-variant-numeric:tabular-nums}
+.gSutunlar{display:flex;align-items:flex-end;gap:4px;border-bottom:1px solid #c5cfdb}
+.gTus{min-height:0;padding:0;border-radius:6px;background:none;color:var(--ink);font-weight:600}.gTus:hover{background:var(--soft)}
+.gSutun{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:140px;font-size:13px;font-variant-numeric:tabular-nums;border-radius:6px 6px 0 0}
+.gSutun i{display:block;width:min(70%,44px);min-height:0;border-radius:4px 4px 0 0;background:var(--brand)}
+.gEtiket{display:flex;gap:4px;margin-top:4px;color:var(--muted);font-size:12px;text-align:center}.gEtiket span{flex:1;min-width:0;line-height:1.25;white-space:pre-line}.grafik:last-child:nth-child(odd){grid-column:1/-1}
+.gYigin{display:flex;gap:2px;height:30px;margin-bottom:10px}.gYigin button{border-radius:4px;min-width:6px}
+.gAciklama{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.gAciklama button{display:flex;align-items:center;gap:8px;min-height:34px;padding:4px 6px;text-align:left;font-size:14px}.gAciklama b{margin-left:auto}
+.gAciklama i{flex:none;width:14px;height:14px;border-radius:4px}
+.gR0{background:#2457a6!important}.gR1{background:#5f8bd0!important}.gR2{background:#92b3e3!important}.gR3{background:repeating-linear-gradient(45deg,#fff 0 4px,#aab4c0 4px 6px)!important;border:1px solid #aab4c0!important}
+.gIsim{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px}.gIsim:empty{display:none}
+#gIpucu{position:fixed;z-index:20;max-width:260px;padding:6px 10px;border-radius:8px;background:#16263a;color:#fff;font-size:13px;font-weight:600;pointer-events:none}#gIpucu[hidden]{display:none}
+.islenmeyen{margin:10px 4px 4px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:14px}
+.islenmeyen b{color:var(--brand-d)}
+@media(max-width:650px){.gEtiket{gap:1px;font-size:10px;letter-spacing:-.02em}.gSutunlar{gap:1px}}
+@media(max-width:800px){.grafikler{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.uygIzgara{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.uygKart{min-height:126px;padding:12px 10px 12px 22px}.uygKart strong{font-size:16.5px}.uygKart.ince{grid-template-columns:minmax(0,1fr)}.uygKart.ince .ikon{grid-row:auto}#summaryKpis{margin:0 0 10px}}
 .araKutu{display:flex;align-items:center;gap:10px;margin:14px 0 0}.araKutu input{margin:0;max-width:520px}.araKutu .muted{color:var(--muted);font-size:14px}
-.stats small{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;font-weight:600}.stats strong.bad{color:var(--bad)}
 .dersGrup{margin:10px 0;background:var(--card)}.dersGrup>summary{font-size:16.5px}.dersGrup>.dersIc{padding:0 10px 8px}
 .dersGrup>.dersIc>details{background:var(--card)}.dersGrup>.dersIc>details[open]{background:var(--soft)}
 .chip.yeni{background:var(--ok-bg);color:var(--ok)}.chip.ince{background:var(--none-bg);color:var(--none);font-weight:600}
@@ -156,28 +178,27 @@ button.secondary{background:var(--brand-bg);color:var(--brand-d)}button.secondar
 .ayrinti ul{margin:0;padding-left:18px}.ayrinti li{margin:3px 0;font-size:14px}.ayrinti details{grid-column:1/-1;margin:0}.ayrinti details ul{columns:2;column-gap:24px;margin:0 14px 12px}
 @media(max-width:650px){.ayrintiSatir>td{display:block!important}.ayrinti details ul{columns:1}}
 .ozetCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}.ozetCard{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.ozetCard h3{margin:0 0 6px;font-size:16px}.ozetCard p{margin:4px 0;font-size:14px}.ozetCard .why{color:var(--bad);font-weight:700}
-</style></head><body>
+</style></head><body><div id="gIpucu" role="tooltip" hidden></div>
 <header class="reportHeader"><div><p class="eyebrow">4/D · öğretmen paneli</p><h1>Öğretmen Raporu</h1><p id="status" role="status">Yükleniyor...</p></div><span class="reportPrivacy">🔒 Öğretmene özel</span></header>
 <div class="araKutu" role="search"><span aria-hidden="true">🔎</span><input id="panelAra" type="search" placeholder="Öğrenci ya da etkinlik ara… (ör. Ayşe, çarpma)" aria-label="Öğrenci ya da etkinlik ara" autocomplete="off"><span id="araSonuc" class="muted" role="status"></span></div>
-<nav class="reportNav" aria-label="Rapor bölümleri"><a href="#summaryPanel">Takip özeti</a><a href="#lessonStatePanel">📍 İşlenen konular</a><a href="#recentPanel">🆕 Son 7 gün</a><a href="#activityPanel">Etkinlikler</a><a href="#outcomePanel">Kazanımlar</a><a href="#difficultyPanel">Zorlanılanlar</a><a href="#studentPanel">Öğrenciler</a><a href="#notebookPanel">Defter notları</a><a href="#declarationPanel">Diğer bildirimler</a><a href="#questionPanel">Besinler soru soru</a><a href="#announcementPanel">Duyurular</a><a href="#surveyPanel">📝 Anketler</a><a href="#sociometryPanel">👫 Sosyometri</a><a href="#consentPanel">🔐 Veli onayları</a><a href="#catalogPanel">Ders içerikleri</a></nav>
-<div class="stats"><p>Öğrenci <strong id="count">—</strong></p><p>Geçerli sonuç <strong id="results">—</strong></p><p>Sonucu gelen etkinlik <strong id="activeActivities">—</strong></p><p>Son 7 günde sonuç göndermeyen <strong id="noRecordStudents" class="bad">—</strong><small id="hicYok"></small></p></div>
-<section id='summaryPanel' class='reportSection'><h2>🧩 Öğrenci takip özeti</h2><p class="muted">Salt okuma özet. “Geride” = sonucu gelen etkinliklerin yarısından azını tamamlayan; “Desteğe ihtiyacı olabilir” = doğru oranı %50’nin altında olan öğrenci. Yalnız kayıtlı sonuçlara dayanır; oyuna girmeyen öğrenciyi kanıtlamaz.</p><div id="summaryKpis" class="kpis"></div><div id="summaryCards" class="ozetCards"></div></section>
+<div id="geriBar" class="geriBar" hidden><button id="geriDon" class="secondary" type="button">‹ Ana ekran</button></div>
+<nav id="anaEkran" aria-label="Panel bölümleri"></nav>
+<section id='summaryPanel' class='reportSection gorunur'><h2>📈 Sınıfın durumu</h2><p class="muted">Yalnız portala kaydedilen sonuçlardan çizilir. Grafikteki bir çubuğa dokununca o gruptaki öğrencilerin adları açılır.</p><div id="summaryKpis" class="kpis" style="margin:0"></div><div id="grafikler" class="grafikler"><p class="empty">Rapor okunuyor...</p></div>
+<details id="summaryDetay" hidden><summary class="plain" id="summaryBaslik"></summary><p class="note">“Geride” = sonucu gelen etkinliklerin yarısından azını tamamlayan; “Desteğe ihtiyacı olabilir” = doğru oranı %50’nin altında olan öğrenci. Portala girmeyen öğrenciyi kanıtlamaz.</p><div id="summaryCards" class="ozetCards" style="margin:0 14px 14px"></div></details></section>
 <section id='lessonStatePanel' class='reportSection'><h2>📍 İşlenen konular</h2><p class="muted">Dersi seçin, içeriğin yanındaki düğmeye dokunun; işaret hemen kaydedilir. <b>Şu an işleniyor</b> olanlar portalda en üstte durur, <b>İşlenmedi</b> olanlarda “Henüz sınıfta işlenmedi” yazar. Yeni eklenen defter notu siz işaretleyene kadar “İşlenmedi” sayılır; işaretsiz etkinlikte öğrenciye yazı çıkmaz.</p>
 <p id="islenisMesaj" role="status">İşaretler okunuyor...</p><div id="islenisOzet"></div><div id="islenisDersler" class="islenisDersler" role="group" aria-label="Ders seç"></div><div id="islenisListe"></div></section>
 <section id='recentPanel' class='reportSection'><h2>🆕 Son 7 günde yüklenen etkinlikler ve değerlendirmeler</h2><p id="recentRange" class="muted">Siteye son bir haftada eklenen içerikler. Sonuç gönderenlerde başarı, ilk denemede doğru ve desteğe ihtiyacı olabilecek öğrenciler; “Tamamladım” bildirimi alınanlarda bildirim durumu gösterilir.</p><div id="recentSections"><p class="empty">İçerik listesi okunuyor...</p></div></section>
 
 
 
-<section id='activityPanel' class='reportSection'><h2>📊 Etkinliğe göre katılım</h2><p>Dersler kendi içinde en yeni etkinlik üstte sıralanır. Her satırda sonucu gelen öğrenci sayısı ve “Etkinliği Tamamladım” bildirimi yan yana durur. “Henüz sonuç yok”, öğrencinin oyuna hiç girmediğini kanıtlamaz.</p><div id="activitySections"></div></section><section id='outcomePanel' class='reportSection'><h2>🧭 Kazanımlar</h2><p class="muted">Derse, sonra kazanım koduna göre sıralıdır; aynı kazanımı ölçen etkinlikler alt alta durur. Başarı oranı, kaydedilmiş tüm tamamlanma denemelerindeki doğru cevapların oranıdır.</p><table><thead><tr><th>Etkinlik</th><th>Kazanım</th><th>Katılım</th><th>Deneme</th><th>Doğru oranı</th></tr></thead><tbody id="outcomes"></tbody></table></section>
+<section id='activityPanel' class='reportSection'><h2>📊 Etkinlikler</h2><p>Dersler kendi içinde en yeni etkinlik üstte sıralanır. Her satırda sonucu gelen öğrenci sayısı ve “Etkinliği Tamamladım” bildirimi yan yana durur. “Henüz sonuç yok”, öğrencinin oyuna hiç girmediğini kanıtlamaz.</p><div id="activitySections"></div><div id="besinDepo" hidden><p class="note">Bu etkinliğin eski kayıt biçimi: her öğrencinin yalnız <b>son denemesi</b> görünür. TEST kayıtları yer almaz.</p><div id="questionSections" style="margin:0 14px 12px"></div></div></section><section id='outcomePanel' class='reportSection'><h2>🧭 Kazanımlar</h2><p class="muted">Derse, sonra kazanım koduna göre sıralıdır; aynı kazanımı ölçen etkinlikler alt alta durur. Başarı oranı, kaydedilmiş tüm tamamlanma denemelerindeki doğru cevapların oranıdır.</p><table><thead><tr><th>Etkinlik</th><th>Kazanım</th><th>Katılım</th><th>Deneme</th><th>Doğru oranı</th></tr></thead><tbody id="outcomes"></tbody></table></section>
 <section id='difficultyPanel' class='reportSection'><h2>🎯 Zorlanılan etkinlikler</h2><p class="muted">En üstteki etkinlik, öğrencilerin ilk denemede en az doğru yaptığı etkinliktir. Tekrar ya da sınıf içi pekiştirme için ipucu verir; not yerine geçmez.</p><table><thead><tr><th>Etkinlik</th><th>Katılan öğrenci</th><th>Deneme</th><th>İlk denemede doğru</th><th>Deneme başına yanlış</th></tr></thead><tbody id="difficulty"></tbody></table></section>
 <section id='studentPanel' class='reportSection'><h2>👥 Öğrenciler</h2><p><b>Öğrencinin adına tıklayın:</b> yaptığı bütün etkinlikler, “Tamamladım” bildirimleri, defter notları ve henüz yapmadıkları tek yerde açılır. Sütun başlığına tıklayınca tablo o sütuna göre sıralanır (ikinci tıklama tersine çevirir). Hiç kaydı olmayan öğrenci için “Henüz kayıt yok” gösterilir; oyuna girip girmediği bu veriden anlaşılamaz.</p><table id="studentTable"><thead><tr><th>Öğrenci</th><th>Katılım durumu</th><th>Deneme</th><th>Doğru oranı</th><th>Bildirim</th><th>Defter notu</th><th>Son etkinlik</th></tr></thead><tbody id="students"></tbody></table></section>
-<section id='notebookPanel' class='reportSection'><h2>📒 Defter Notları — Yazdım Takibi</h2>
-<p class="muted">Öğrencinin kendi işaretlediği beyanlardır; öğretmen doğrulaması değildir. MİSAFİR kayıtları hariçtir. Her notu açarak yazanları ve henüz işaretlemeyenleri görebilirsin.</p>
+<section id='notebookPanel' class='reportSection'><h2>📒 Defter notları — yazdım takibi</h2>
+<p class="muted">Öğrencinin kendi işaretlediği beyanlardır; öğretmen doğrulaması değildir. MİSAFİR kayıtları hariçtir. Dersi, sonra notu açınca yazanlar ve henüz işaretlemeyenler görünür. Sınıfta işlenmeyen notlar sayılmaz; her dersin altında ayrıca yazar.</p>
 <div id="notebookSections"></div></section>
 
-<section id='declarationPanel' class='reportSection'><h2>✅ Sonuç takibi olmayan içerikler — Tamamlama bildirimleri</h2><p class="muted">Sonuç takibindeki etkinliklerin bildirimleri yukarıda, “Etkinliğe göre katılım”daki satırlarında görünür. Burada yalnız doğru-yanlış sonucu göndermeyen içerikler (ör. oyunlar) kalır. MİSAFİR hariçtir.</p><div id="declarationSections"></div></section>
-<section id="questionPanel" class="reportSection"><h2>🥗 Besinler Değerlendirmesi — soru soru ayrıntı</h2><p class="muted">Eski kayıt biçimi: Besinler Değerlendirmesi, cevap defterinden önce soruları tek tek gönderen ilk etkinlikti. Etkinliğin özeti Fen Bilimleri grubundadır. Burada her öğrencinin yalnız <b>son denemesi</b> görünür. TEST kayıtları yer almaz.</p><div id="questionSections"></div></section>
-<section id='announcementPanel' class='reportSection'><h2>📢 Duyuru taslağı oluştur</h2><p class="muted">Yeni duyurular başlangıçta TASLAK durumundadır. Bu bölüm, duyuruyu henüz öğrencilere yayımlamaz.</p>
+<section id='announcementPanel' class='reportSection'><h2>📢 Duyurular</h2><p class="muted">Yeni duyuru önce taslak olur; aşağıdaki listeden “Yayımla” deyince öğrenciler görür.</p>
 <label for="duyuruBaslik">Başlık</label><input id="duyuruBaslik" maxlength="120">
 <label for="duyuruMetin">Duyuru metni</label><p class="muted" style="margin:2px 0 0;font-size:13.5px">İpucu: Maddeleri ayrı satırlara “1. …”, “2. …” ya da “- …” diye yaz; öğrenci ekranında her madde ayrı kutuda görünür.</p><textarea id="duyuruMetin" maxlength="1500" rows="4"></textarea>
 <button id="duyuruKaydet" type="button">Taslak olarak kaydet</button> <span id="duyuruMesaj" role="status"></span>
@@ -192,7 +213,8 @@ button.secondary{background:var(--brand-bg);color:var(--brand-d)}button.secondar
 <p class="muted">Velilere: <a href="https://ismailkaya33.github.io/4.SINIF/gizlilik.html" target="_blank" rel="noopener">Aydınlatma metni</a> · <a href="https://ismailkaya33.github.io/4.SINIF/veli-onay-formu.html" target="_blank" rel="noopener">Onay formu (yazdır)</a></p>
 <p id="onayMesaj" role="status"></p><div id="onayAlan"><p class="empty">Veli onayları okunuyor...</p></div>
 <button id="onayHazirla" type="button">Onay tablosunu hazırla / eksik öğrencileri ekle</button> <button id="onayYenile" class="secondary" type="button">Yenile</button></section>
-<section id='catalogPanel' class='reportSection'><h2>📚 Ders içerikleri</h2><p class="muted">Yedi dersin portal bağlantıları burada. Bu alan içerik kataloğudur; öğrenci sonuçları ve tamamlama kayıtları aşağıdaki takip bölümlerinde gösterilir.</p><div id="dersKatalogu" class="lessonCatalog"></div></section>
+<section id='archivePanel' class='reportSection'><h2>🗄️ Arşiv</h2><p class="muted">Artık günlük kullanılmayan bölümler. Veriler silinmedi; velinin “HAYIR” cevabı portalda uygulanmaya devam eder.</p><div id="arsivKartlari" class="uygIzgara"></div></section>
+<section id='catalogPanel' class='reportSection'><h2>📚 Ders içerikleri</h2><p class="muted">Yedi dersin portal bağlantıları burada. Öğrenci sonuçları için ana ekrandaki “Etkinlikler” bölümüne bakın.</p><div id="dersKatalogu" class="lessonCatalog"></div></section>
 <script>
 "use strict";
 /* Görünüm yardımcıları: hücreye metin ya da hazır öğe (rozet, çubuk) konabilir. */
@@ -292,6 +314,7 @@ function kodParcala(s){return String(s||'').split(/(\d+)/).map(function(p,i){ret
 function dogalKarsilastir(a,b){const x=kodParcala(a),y=kodParcala(b);for(let i=0;i<Math.max(x.length,y.length);i++){if(x[i]===undefined)return -1;if(y[i]===undefined)return 1;if(x[i]<y[i])return -1;if(x[i]>y[i])return 1}return 0}
 function kazanimSirala(a,b){return dersNo(dersOf(a.activityId))-dersNo(dersOf(b.activityId))||dogalKarsilastir(a.outcome,b.outcome)||dogalKarsilastir(kisaAd(a.activityId),kisaAd(b.activityId))}
 function araMetni(s){return String(s||'').toLocaleLowerCase('tr')}
+let besinAyrinti=null;
 function renderEtkinlikGruplari(acts,bildirimById,N){
  const root=document.getElementById('activitySections');root.replaceChildren();
  const gruplar={};
@@ -309,9 +332,10 @@ function renderEtkinlikGruplari(acts,bildirimById,N){
    const s=progressSummary(kisaAd(a.id),a.completed,N,'sonuç');
    if(b){const ch=document.createElement('span');ch.className='chip ince';ch.textContent='bildirim '+b.completed+'/'+N;s.firstChild.appendChild(ch)}
    wrap.appendChild(s);
-   if(a.id==='fen-besinlerdegerlendirme'){const p=note('Soru soru ayrıntı (eski kayıt) için sayfanın altındaki “Besinler soru soru” bölümüne bakın.');wrap.appendChild(p)}
-   const bild={};if(b)b.students.forEach(function(x){bild[x.no]=/^Tamamladım/.test(x.status)});
+   if(a.id==='fen-besinlerdegerlendirme'){const d=document.createElement('details'),s=document.createElement('summary'),depo=document.getElementById('besinDepo');s.className='plain';s.textContent='🔍 Soru soru ayrıntı';depo.hidden=false;d.style.margin='0 14px 12px';d.append(s,depo);besinAyrinti=d}
+  const bild={};if(b)b.students.forEach(function(x){bild[x.no]=/^Tamamladım/.test(x.status)});
    wrap.appendChild(makeTable(['Öğrenci','Sonuç durumu','Doğru · Yanlış · Boş','Doğru oranı','Bildirim'],a.students.map(st=>[st.ad,badge(st.status),st.total?(st.correct+' · '+(st.wrong!=null?st.wrong:st.total-st.correct)+' · '+(st.blank||0)):'—',ratioMeter(st.correct,st.total),b?(bild[st.no]?'✅':'—'):'—'])));
+  if(besinAyrinti){wrap.appendChild(besinAyrinti);besinAyrinti=null}
    ic.appendChild(wrap);
   });
   root.appendChild(grup);
@@ -391,13 +415,13 @@ function ogrenciTablosu(list,r){
 function araUygula(){
  const kutu=document.getElementById('panelAra');if(!kutu)return;
  const q=araMetni(kutu.value.trim()),bilgi=document.getElementById('araSonuc');
- document.querySelectorAll('#summaryCards .ozetCard,#outcomes tr,#difficulty tr,#recentSections>details').forEach(function(el){if(!el.dataset.ara)el.dataset.ara=araMetni((el.querySelector('summary,h3')||el).textContent)});
+ document.querySelectorAll('#outcomes tr,#difficulty tr,#recentSections>details').forEach(function(el){if(!el.dataset.ara)el.dataset.ara=araMetni((el.querySelector('summary,h3')||el).textContent)});
  const adaylar=document.querySelectorAll('[data-ara]');
- if(!q){adaylar.forEach(function(el){el.classList.remove('araGizli')});document.querySelectorAll('.dersGrup').forEach(function(g){g.classList.remove('araGizli')});bilgi.textContent='';return}
+ if(!q){adaylar.forEach(function(el){el.classList.remove('araGizli')});document.querySelectorAll('.dersGrup').forEach(function(g){g.classList.remove('araGizli')});bilgi.textContent='';aramaGoster(null);return}
  let say=0;const acilacak=new Set();
  adaylar.forEach(function(el){const ok=el.dataset.ara.indexOf(q)>=0;el.classList.toggle('araGizli',!ok);if(ok){say++;const s=el.closest('.reportSection');if(s)acilacak.add(s)}});
  document.querySelectorAll('.dersGrup').forEach(function(g){const var_=g.querySelector('.dersIc>details:not(.araGizli)');g.classList.toggle('araGizli',!var_);if(var_)g.open=true});
- acilacak.forEach(function(s){const b=s.querySelector('.secToggle'),body=s.querySelector('.secBody');if(b&&body){b.setAttribute('aria-expanded','true');body.hidden=false}});
+ aramaGoster(acilacak);
  bilgi.textContent=say?say+' eşleşme':'Eşleşme yok';
 }
 document.getElementById('panelAra').addEventListener('input',araUygula);
@@ -414,20 +438,104 @@ function ogrenciOzeti(students,aktifSayi){
  out.cards.sort(function(a,b){return (a.s.activityCount||0)-(b.s.activityCount||0)||a.s.ad.localeCompare(b.s.ad,'tr')});
  return out;
 }
-function renderOzet(r){
- const acts=r.activities||[],aktif=acts.filter(a=>a.completed>0).length,o=ogrenciOzeti(r.students,aktif);
- const kp=document.getElementById('summaryKpis'),cards=document.getElementById('summaryCards');
- kp.textContent='';cards.textContent='';
- kp.append(kpiBox('Sınıf doğru oranı',o.sinifOran===null?'—':(100*o.sinifOran).toFixed(0)+'%',o.sinifOran),kpiBox('Geride kalan',String(o.geride.length)),kpiBox('Desteğe ihtiyacı olabilir',String(o.destek.length)),kpiBox('Sonucu gelen etkinlik',String(aktif)));
- if(!o.cards.length){const p=document.createElement('p');p.className='empty';p.textContent=aktif?'Şu an geride kalan ya da desteğe ihtiyacı olabilecek öğrenci görünmüyor.':'Henüz öğrenci sonucu yok.';cards.appendChild(p);return}
- o.cards.forEach(function(x){
-  const s=x.s,d=document.createElement('div'),h=document.createElement('h3'),w=document.createElement('p'),a=document.createElement('p'),b=document.createElement('p'),l=document.createElement('p');
-  d.className='ozetCard';h.textContent=s.ad;w.className='why';w.textContent=x.why.join(' · ');
-  a.textContent='Tamamladığı etkinlik: '+(s.activityCount||0)+' / '+aktif;
-  b.textContent='Doğru oranı: '+(s.total?(100*s.correct/s.total).toFixed(0)+'%':'—');
-  l.textContent=s.lastAt?'Son etkinlik: '+activityName(s.lastId)+' ('+new Date(s.lastAt).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+')':'Son etkinlik: kayıt yok';
-  d.append(h,w,a,b,l);cards.appendChild(d);
+/* ---- Grafikler (2026-12-15): tek renk = miktar; ad listesi yalnız dokununca açılır. ---- */
+function oge(ad,sinif,yazi){const e=document.createElement(ad);if(sinif)e.className=sinif;if(yazi!==undefined)e.textContent=yazi;return e}
+function yuzde(x){return '%'+(100*x).toFixed(0)}
+function ipucu(el,yazi){
+ el.setAttribute('aria-label',yazi);
+ const goster=function(){const k=document.getElementById('gIpucu'),r=el.getBoundingClientRect();k.textContent=yazi;k.hidden=false;k.style.left=Math.max(6,Math.min(innerWidth-k.offsetWidth-6,r.left+r.width/2-k.offsetWidth/2))+'px';k.style.top=(r.top-k.offsetHeight-6<4?r.bottom+6:r.top-k.offsetHeight-6)+'px'};
+ const gizle=function(){document.getElementById('gIpucu').hidden=true};
+ el.addEventListener('pointerenter',goster);el.addEventListener('focus',goster);el.addEventListener('pointerleave',gizle);el.addEventListener('blur',gizle);
+}
+function grafikKart(id,baslik,alt,icerik,hedef,hedefAd){
+ const k=oge('div','grafik');if(id)k.id=id;k.append(oge('h3','',baslik),oge('p','alt',alt));[].concat(icerik).forEach(function(x){k.appendChild(x)});
+ if(hedef){const b=oge('button','secondary git',hedefAd+' ›');b.type='button';b.addEventListener('click',function(){bolumAc(hedef)});k.appendChild(b)}
+ return k;
+}
+function isimAc(kutu,baslik,adlar){const ayni=kutu.dataset.acik===baslik;kutu.replaceChildren();kutu.dataset.acik=ayni?'':baslik;if(!ayni)kutu.append(oge('b','',baslik+': '),adlar.length?adlar.join(', '):'Kimse yok.')}
+function cubukListe(satirlar){
+ const d=oge('div');
+ if(!satirlar.length){d.appendChild(oge('p','empty','Henüz gösterilecek kayıt yok.'));return d}
+ satirlar.forEach(function(s){const r=oge('div','gSatir');r.append(oge('span','',s.ad),progressBar(s.oran,true),oge('b','',s.yazi));ipucu(r,s.ipucu);r.setAttribute('role','img');d.appendChild(r)});return d;
+}
+/* sutunlar: {etiket,sayi,ipucu,isimler?,yaz?} */
+function sutunGrafik(sutunlar,isimKutu){
+ const d=oge('div'),s=oge('div','gSutunlar'),e=oge('div','gEtiket'),tavan=Math.max(1,...sutunlar.map(function(x){return x.sayi}));
+ sutunlar.forEach(function(x){
+  const b=oge(x.isimler?'button':'div','gTus gSutun'),i=oge('i');if(x.isimler){b.type='button';b.addEventListener('click',function(){isimAc(isimKutu,x.baslik,x.isimler)})}else b.setAttribute('role','img');
+  i.style.height=(x.sayi?Math.max(3,112*x.sayi/tavan):0)+'px';if(x.yaz)b.append(String(x.sayi));b.appendChild(i);ipucu(b,x.ipucu);s.appendChild(b);e.appendChild(oge('span','',x.etiket));
  });
+ d.append(s,e);return d;
+}
+function renderOzet(r){
+ const acts=r.activities||[],N=r.studentCount,ogr=r.students||[],aktif=acts.filter(a=>a.completed>0),o=ogrenciOzeti(ogr,aktif.length);
+ const kp=document.getElementById('summaryKpis'),cards=document.getElementById('summaryCards'),g=document.getElementById('grafikler'),detay=document.getElementById('summaryDetay');
+ kp.replaceChildren();cards.replaceChildren();g.replaceChildren();
+ const gunFark=function(t){return Math.round((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5)},adlar=function(l){return l.map(function(x){return x.ad})};
+ const zaman=[['Son 7 gün',x=>x.lastAt&&gunFark(x.lastAt)<7],['8–14 gün önce',x=>x.lastAt&&gunFark(x.lastAt)>=7&&gunFark(x.lastAt)<14],['Daha eski',x=>x.activityCount>0&&(!x.lastAt||gunFark(x.lastAt)>=14)],['Hiç sonucu yok',x=>!x.activityCount]].map(function(z){return {ad:z[0],l:ogr.filter(z[1])}});
+ kp.append(kpiBox('Son 7 günde çalışan',zaman[0].l.length+' / '+N),kpiBox('Sınıfın doğru oranı',o.sinifOran===null?'—':yuzde(o.sinifOran),o.sinifOran),kpiBox('Geride kalan',String(o.geride.length)),kpiBox('Desteğe ihtiyacı olabilir',String(o.destek.length)));
+ /* 1) son 14 gün */
+ const gunler=r.gunluk||[],enCok=Math.max(0,...gunler.map(x=>x.ogrenci));let enCokYazildi=false;
+ g.appendChild(grafikKart('','📅 Her gün kaç öğrenci çalıştı?','Son 14 gün. En sağdaki sütun bugün.',gunler.length?sutunGrafik(gunler.map(function(x,i){const t=new Date(x.gun+'T00:00:00'),yaz=i===gunler.length-1||(!enCokYazildi&&x.ogrenci===enCok&&enCok>0);if(x.ogrenci===enCok)enCokYazildi=true;return {etiket:t.getDate()+'\n'+t.toLocaleDateString('tr-TR',{weekday:'short'}),sayi:x.ogrenci,yaz:yaz,ipucu:t.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+': '+x.ogrenci+' öğrenci'}})):oge('p','empty','Günlük kayıt yok.')));
+ /* 2) en son ne zaman */
+ const zk=oge('div','gIsim'),yigin=oge('div','gYigin'),acik=oge('div','gAciklama');zk.setAttribute('role','status');
+ zaman.forEach(function(z,i){
+  const tik=function(){isimAc(zk,z.ad,adlar(z.l))},yazi=z.ad+': '+z.l.length+' öğrenci';
+  if(z.l.length){const b=oge('button','gR'+i);b.type='button';b.style.cssText='flex:'+z.l.length+' 1 0;min-height:0;padding:0';ipucu(b,yazi);b.addEventListener('click',tik);yigin.appendChild(b)}
+  const a=oge('button','gTus');a.type='button';a.append(oge('i','gR'+i),z.ad,oge('b','',z.l.length));a.addEventListener('click',tik);acik.appendChild(a);
+ });
+ g.appendChild(grafikKart('','⏱️ En son ne zaman çalıştılar?','Öğrencinin son sonucuna göre. Adları görmek için dokunun.',[yigin,acik,zk],'studentPanel','Öğrenciler'));
+ /* 3) doğru oranı dağılımı */
+ const bk=oge('div','gIsim'),sonuclu=ogr.filter(x=>x.total>0);bk.setAttribute('role','status');
+ g.appendChild(grafikKart('','🎓 Doğru oranı dağılımı',sonuclu.length+' öğrencinin sonucu var. Adları görmek için sütuna dokunun.',[sutunGrafik([['%0–24',0,.25],['%25–49',.25,.5],['%50–74',.5,.75],['%75–100',.75,2]].map(function(b){const l=sonuclu.filter(function(x){const q=x.correct/x.total;return q>=b[1]&&q<b[2]});return {etiket:b[0],baslik:b[0]+' doğru',sayi:l.length,yaz:true,isimler:adlar(l),ipucu:b[0]+' doğru: '+l.length+' öğrenci'}}),bk),bk]));
+ /* 4) işlenen konuların defteri: işaretler okununca dolar */
+ g.appendChild(grafikKart('defterGrafik','📒 Şu an işlenen konu deftere yazıldı mı?','“Defterime yazdım” diyen öğrenci sayısı.',oge('div'),'notebookPanel','Defter notları'));
+ /* 5-6) dersler */
+ const ders={};aktif.forEach(function(a){const d=ders[dersOf(a.id)]=ders[dersOf(a.id)]||{n:0,bitiren:0,c:0,t:0};d.n++;d.bitiren+=a.completed;a.students.forEach(function(s){d.c+=s.correct||0;d.t+=s.total||0})});
+ const dl=Object.keys(ders).sort(function(a,b){return dersNo(a)-dersNo(b)});
+ g.appendChild(grafikKart('','🏆 Derslere göre doğru oranı','Öğrencilerin son sonuçlarındaki doğru cevaplar.',cubukListe(dl.filter(d=>ders[d].t).map(function(d){const x=ders[d];return {ad:d,oran:x.c/x.t,yazi:yuzde(x.c/x.t),ipucu:d+': '+x.t+' sorunun '+x.c+' tanesi doğru'}})),'outcomePanel','Kazanımlar'));
+ g.appendChild(grafikKart('','🙋 Derslere göre katılım','Sonucu gelen etkinlikleri ortalama kaç öğrenci yaptı?',cubukListe(dl.map(function(d){const x=ders[d],q=N?x.bitiren/(x.n*N):0;return {ad:d,oran:q,yazi:yuzde(q),ipucu:d+': '+x.n+' etkinlik, ortalama '+(x.bitiren/x.n).toFixed(0)+' / '+N+' öğrenci'}})),'activityPanel','Etkinlikler'));
+ /* 7) zorlanılanlar */
+ const zor=(r.difficulty||[]).filter(x=>x.firstTryRate!==null&&x.participantCount>=5).slice(0,5);
+ g.appendChild(grafikKart('','🎯 En çok zorlanılan 5 etkinlik','İlk denemede doğru oranı; en az 5 öğrencinin yaptığı etkinlikler.',cubukListe(zor.map(function(x){return {ad:kisaAd(x.activityId),oran:x.firstTryRate,yazi:yuzde(x.firstTryRate),ipucu:activityName(x.activityId)+': ilk denemede '+yuzde(x.firstTryRate)+' doğru, '+x.participantCount+' öğrenci'}})),'difficultyPanel','Zorlanılanlar'));
+ defterGrafikCiz();
+ detay.hidden=!o.cards.length;document.getElementById('summaryBaslik').textContent='🧩 Yakından bakılacak öğrenciler ('+o.cards.length+')';
+ o.cards.forEach(function(x){
+  const s=x.s,d=oge('div','ozetCard');
+  d.append(oge('h3','',s.ad),oge('p','why',x.why.join(' · ')),oge('p','','Tamamladığı etkinlik: '+(s.activityCount||0)+' / '+aktif.length),oge('p','','Doğru oranı: '+(s.total?yuzde(s.correct/s.total):'—')),
+   oge('p','',s.lastAt?'Son etkinlik: '+activityName(s.lastId)+' ('+new Date(s.lastAt).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+')':'Son etkinlik: kayıt yok'));
+  cards.appendChild(d);
+ });
+}
+/* ---- Defter takibi: ders ders; sınıfta işlenmeyen not "yazmadı" sayılmaz. ---- */
+function defterDurum(n){return (islenisKayit&&islenisKayit[n.id])||n.baslangic||'ISLENMEDI'}
+function defterGrafikCiz(){
+ const k=document.getElementById('defterGrafik');if(!k||!islenisNotlar||!raporVerisi)return;
+ const N=raporVerisi.studentCount,l=islenisNotlar.filter(function(n){return defterDurum(n)==='ISLENIYOR'});
+ const yeni=l.length?cubukListe(l.map(function(n){return {ad:n.title,oran:N?n.completed/N:0,yazi:n.completed+'/'+N,ipucu:n.title+': '+n.completed+' öğrenci yazdım dedi, '+n.waiting+' öğrenci işaretlemedi'}})):oge('p','empty','“İşlenen konular”da şu an işleniyor işaretli defter notu yok.');
+ k.children[2].replaceWith(yeni);
+}
+function renderDefter(){
+ if(!islenisNotlar||!raporVerisi)return;
+ const root=document.getElementById('notebookSections'),N=raporVerisi.studentCount;root.replaceChildren();
+ let islenenSayi=0;
+ ISLENIS_DERSLER.forEach(function(ders){
+  const hepsi=islenisNotlar.filter(function(n){return n.id.split('/')[0]===ders[0]});if(!hepsi.length)return;
+  const ad=function(n){return n.title.replace(/^.*?•\s*/,'')};
+  const simdi=hepsi.filter(function(n){return defterDurum(n)==='ISLENIYOR'}),bitti=hepsi.filter(function(n){return defterDurum(n)==='ISLENDI'}).reverse(),yok=hepsi.filter(function(n){return defterDurum(n)==='ISLENMEDI'}),l=simdi.concat(bitti);
+  islenenSayi+=l.length;
+  const grup=oge('details','dersGrup'),sum=oge('summary'),t=oge('span','',ders[1]),ic=oge('div','dersIc'),oran=N&&l.length?l.reduce(function(a,n){return a+n.completed},0)/(l.length*N):0;
+  t.appendChild(oge('span','chip ince',l.length+' işlenen not'));sum.append(t,oge('span','sumCount','ort. yazan '+yuzde(oran)),progressBar(oran,true));grup.append(sum,ic);
+  l.forEach(function(n){
+   const wrap=oge('details');wrap.dataset.ara=araMetni(ders[1]+' '+ad(n)+' defter');wrap.appendChild(progressSummary(ad(n),n.completed,N,'yazdım'));
+   if(defterDurum(n)==='ISLENIYOR')wrap.querySelector('summary').firstChild.appendChild(oge('span','chip yeni','📍 şu an işleniyor'));
+   wrap.appendChild(nameColumns([['✅ Yazdım',n.completedStudents],['◻ Henüz işaretlemedi',n.waitingStudents]]));ic.appendChild(wrap);
+  });
+  if(yok.length){const p=oge('p','islenmeyen');p.append(oge('b','','🔒 Henüz sınıfta işlenmedi ('+yok.length+'): '),yok.map(function(n){return ad(n)+(n.completed?' ('+n.completed+' yazdım)':'')}).join(' · '));ic.appendChild(p)}
+  root.appendChild(grup);
+ });
+ emptyNote('notebookSections','Henüz defter notu yok.');
+ kartBilgi('notebookPanel',islenenSayi+' işlenen not');defterGrafikCiz();araUygula();
 }
 function renderRecent(r,k){
  const root=document.getElementById('recentSections');root.replaceChildren();
@@ -437,7 +545,8 @@ function renderRecent(r,k){
  const items=k.icerikler.filter(function(it){if(!it||it.gizli===true||typeof it.yol!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(it.eklenme||''))return false;const g=gunOnce(it.eklenme);return g>=0&&g<=7})
   .map(function(it){const id=ETKINLIK_YOLLARI[it.yol];return {it:it,a:id?actById[id]:null,d:id?diffById[id]:null,c:declById[it.yol]||null}})
   .sort(function(x,y){return (!!y.a-!!x.a)||(!!y.c-!!x.c)||String(y.it.eklenme).localeCompare(String(x.it.eklenme))});
- if(!items.length){const p=document.createElement('p');p.className='empty';p.textContent='Son 7 günde siteye yeni içerik yüklenmedi.';root.appendChild(p);return}
+ if(!items.length){const p=document.createElement('p');p.className='empty';p.textContent='Son 7 günde siteye yeni içerik yüklenmedi.';root.appendChild(p);kartBilgi('recentPanel','Yeni içerik yok');return}
+ kartBilgi('recentPanel',items.length+' yeni içerik');
  items.forEach(function(x){
   const it=x.it,wrap=document.createElement('details'),chip=document.createElement('span'),ad=String(it.ad||it.yol);
   chip.className='chip';chip.textContent=String(it.ders||'')+' · '+trTarih(it.eklenme);
@@ -468,8 +577,36 @@ function renderRecent(r,k){
   root.appendChild(wrap);
  });
 }
-/* Menü: Google çerçevesinde #bağlantılar dış sayfaya gider; bu yüzden bölüme kendimiz kaydırırız. */
-document.querySelectorAll('.reportNav a').forEach(function(a){a.addEventListener('click',function(e){const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();const nav=document.querySelector('.reportNav');window.scrollTo(0,Math.max(0,t.getBoundingClientRect().top+window.pageYOffset-(nav?nav.offsetHeight:0)-8))})});
+/* ---- Ana ekran (2026-12-15): renkli kartlar; karta dokununca yalnız o bölüm görünür. ---- */
+const BOLUMLER=[
+ ['Günlük işler',[['announcementPanel','📢','Duyurular','Yeni duyuru yaz, yayımla','#b83a62','genis'],['lessonStatePanel','📍','İşlenen konular','Sınıfta neredeyiz?','#14846a'],['recentPanel','🆕','Son 7 gün','Yeni eklenen içerikler','#3563c9'],['surveyPanel','📝','Anketler','Hazır anket, sonuçlar','#4a58b8']]],
+ ['Öğrenci takibi',[['studentPanel','👥','Öğrenciler','Tek tek kim ne yaptı?','#6a4fc6'],['activityPanel','📊','Etkinlikler','Ders ders katılım','#3563c9'],['notebookPanel','📒','Defter notları','Ders ders yazdım takibi','#b5560f'],['difficultyPanel','🎯','Zorlanılanlar','Tekrar gereken yerler','#b83a62'],['outcomePanel','🧭','Kazanımlar','Kazanıma göre doğru oranı','#14846a']]],
+ ['Diğer',[['catalogPanel','📚','Ders içerikleri','Bütün bağlantılar','#5b6879','ince'],['archivePanel','🗄️','Arşiv','Sosyometri, veli onayları','#5b6879','ince']]]];
+const ARSIV=[['sociometryPanel','👫','Sosyometri','Anket kapalı; eski sonuçlar ve silme','#5b6879','ince'],['consentPanel','🔐','Veli onayları (KVKK)','Onay tablosu ve formlar','#5b6879','ince']];
+/* Arşivdekiler yalnız açılınca okunur; panel daha çabuk açılır. */
+const ILK_ACILIS={sociometryPanel:function(){sosyometriListele()},consentPanel:function(){veliOnaylariListele()}};
+let acikBolum=null;
+function kart(b){const k=oge('button','uygKart '+(b[5]||''));k.type='button';k.dataset.bolum=b[0];k.style.setProperty('--renk',b[4]);const i=oge('span','ikon',b[1]);i.setAttribute('aria-hidden','true');k.append(i,oge('strong','',b[2]),oge('small','',b[3]));k.addEventListener('click',function(){bolumAc(b[0])});return k}
+function kartBilgi(id,yazi){const k=document.querySelector('.uygKart[data-bolum="'+id+'"] small');if(k)k.textContent=yazi}
+BOLUMLER.forEach(function(g){const z=oge('div','uygIzgara');g[1].forEach(function(b){z.appendChild(kart(b))});document.getElementById('anaEkran').append(oge('h2','uygGrup',g[0]),z)});
+ARSIV.forEach(function(b){document.getElementById('arsivKartlari').appendChild(kart(b))});
+function gorunumCiz(arama){
+ document.getElementById('anaEkran').hidden=!!(arama||acikBolum);document.getElementById('geriBar').hidden=!(arama||acikBolum);
+ document.querySelectorAll('.reportSection').forEach(function(s){s.classList.toggle('gorunur',arama?arama.has(s):s.id===(acikBolum||'summaryPanel'))});
+ document.getElementById('geriDon').textContent=!arama&&ARSIV.some(function(b){return b[0]===acikBolum})?'‹ Arşiv':'‹ Ana ekran';
+}
+function aramaGoster(bolumler){gorunumCiz(bolumler)}
+function bolumAc(id,gecmisten){
+ acikBolum=id&&document.getElementById(id)?id:null;
+ const q=document.getElementById('panelAra');if(q.value){q.value='';araUygula()}
+ gorunumCiz(null);window.scrollTo(0,0);document.getElementById('gIpucu').hidden=true;
+ if(ILK_ACILIS[acikBolum]){const f=ILK_ACILIS[acikBolum];delete ILK_ACILIS[acikBolum];f()}
+ /* Telefonun geri tuşu panelden çıkmasın: Google'ın kendi geçmiş aracı varsa kullanılır. */
+ if(!gecmisten)try{google.script.history.push({bolum:acikBolum||''})}catch(e){}
+ if(!gecmisten){const b=acikBolum&&document.querySelector('#'+acikBolum+' h2');if(b){b.tabIndex=-1;b.style.outline='none';b.focus({preventScroll:true})}}
+}
+document.getElementById('geriDon').addEventListener('click',function(){bolumAc(this.textContent==='‹ Arşiv'?'archivePanel':null)});
+try{google.script.history.setChangeHandler(function(e){bolumAc(e&&e.state&&e.state.bolum||null,true)})}catch(e){}
 function renderDersKatalogu(groups,birlesik){
  if(!birlesik){sonDersGruplari=groups||[];setTimeout(katalogGetir,0);}
  const root=document.getElementById('dersKatalogu');root.replaceChildren();
@@ -500,6 +637,7 @@ function duyuruListele(){
   const aktif=[],arsiv=[];rows.forEach(function(d){d.durum=norm(d.durum);(d.durum==='ARSIV'?arsiv:aktif).push(d);});
   aktif.sort(function(a,b){return (a.durum==='YAYINDA'?0:1)-(b.durum==='YAYINDA'?0:1);});
   msg.textContent=aktif.length?'':'Aktif duyuru veya taslak yok.';
+  const yayinda=aktif.filter(function(d){return d.durum==='YAYINDA'}).length;kartBilgi('announcementPanel',yayinda+' yayında · '+(aktif.length-yayinda)+' taslak');
   function durumButonu(d,next,label,cls){
    const btn=document.createElement('button');btn.type='button';btn.textContent=label;if(cls)btn.className=cls;
    btn.addEventListener('click',function(){
@@ -555,6 +693,8 @@ function islenisKaydet(o,durum,kutu){
  }).withFailureHandler(function(e){dugmeler.forEach(function(b){b.disabled=false});msg.textContent='⚠️ “'+o.ad+'” kaydedilemedi: '+(e&&e.message||'Bilinmiyor')}).ogretmenIslenisKaydet(o.yol,durum);
 }
 function islenisOzetCiz(){
+ renderDefter();
+ kartBilgi('lessonStatePanel',ISLENIS_DERSLER.reduce(function(n,d){return n+islenisOgeleri(d[0]).filter(function(o){return islenisDurum(o)==='ISLENIYOR'}).length},0)+' içerik şu an işleniyor');
  const kutu=document.getElementById('islenisOzet');kutu.replaceChildren();
  const b=document.createElement('strong');b.textContent='📍 Şu an işlenenler';kutu.appendChild(b);let var_=false;
  ISLENIS_DERSLER.forEach(function(d){
@@ -802,7 +942,6 @@ function sosyometriListele(sonMesaj){
  }).withFailureHandler(function(e){el.replaceChildren();msg.textContent='Sosyometri alınamadı: '+(e&&e.message||'Bilinmiyor');}).ogretmenSosyometri();
 }
 document.getElementById('sosyoYenile').addEventListener('click',sosyometriListele);
-sosyometriListele();
 /* ---------- Veli onayları (KVKK) ---------- */
 function veliOnaylariListele(sonMesaj){
  const el=document.getElementById('onayAlan'),msg=document.getElementById('onayMesaj'),bitis=typeof sonMesaj==='string'?sonMesaj:'';
@@ -820,18 +959,11 @@ document.getElementById('onayHazirla').addEventListener('click',function(){
   .withFailureHandler(function(e){b.disabled=false;document.getElementById('onayMesaj').textContent='Hata: '+(e&&e.message||'Hazırlanamadı');}).ogretmenVeliOnayTablosuHazirla();
 });
 document.getElementById('onayYenile').addEventListener('click',veliOnaylariListele);
-veliOnaylariListele();
 google.script.run.withSuccessHandler(function(r){
  const saat=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
  document.getElementById('status').textContent='Rapor güncel ('+saat+' itibarıyla). MİSAFİR kayıtları hariç.';
- document.getElementById('count').textContent=r.studentCount;
- document.getElementById('results').textContent=r.recordCount;
  const acts=r.activities||[];
- document.getElementById('activeActivities').textContent=acts.filter(a=>a.completed>0).length+' / '+acts.length;
- const haftaOnce=Date.now()-7*864e5;
- document.getElementById('noRecordStudents').textContent=(r.students||[]).filter(x=>!(x.lastAt>haftaOnce)).length;
- document.getElementById('hicYok').textContent='Hiç izi olmayan (sonuç, bildirim, defter): '+(r.students||[]).filter(x=>durumNo(x)===0).length;
- islenisNotlar=r.notebooks||[];islenisCiz();
+ islenisNotlar=r.notebooks||[];
  renderDersKatalogu(r.dersIcerikleri||[]);
  katalogHazir().then(function(k){renderRecent(r,k)});
  renderOzet(r);
@@ -841,52 +973,13 @@ google.script.run.withSuccessHandler(function(r){
  else renderRows('difficulty',[['Henüz gerçek öğrenci sonucu yok.','—','—','—','—']]);
  if((r.outcomes||[]).length)renderRows('outcomes',r.outcomes.slice().sort(kazanimSirala).map(x=>[activityName(x.activityId),outcomeName(x.outcome)+' ('+x.outcome+')',x.participantCount+' / '+r.studentCount+' ('+ratio(x.participantCount,r.studentCount)+')',x.attempts,ratioMeter(x.correct,x.total)]));
  else renderRows('outcomes',[['Henüz kazanım kaydı yok.','—','—','—','—']]);
- (r.notebooks||[]).forEach(function(n){
-  const wrap=document.createElement('details');
-  wrap.appendChild(progressSummary(n.title,n.completed,r.studentCount,'yazdım'));
-  const cols=document.createElement('div');cols.className='notebookColumns';
-  [['✅ Yazdım',n.completedStudents],['◻ Henüz işaretlemedi',n.waitingStudents]].forEach(function(pair){
-    const panel=document.createElement('div'),heading=document.createElement('h3'),list=document.createElement('ul');
-    heading.textContent=pair[0]+' ('+pair[1].length+')';
-    if(!pair[1].length){const empty=document.createElement('p');empty.textContent='Henüz öğrenci yok.';panel.append(heading,empty);}
-    else{pair[1].forEach(function(name){const li=document.createElement('li');li.textContent=name;list.appendChild(li);});panel.append(heading,list);}
-    cols.appendChild(panel);
-  });
-  wrap.appendChild(cols);document.getElementById('notebookSections').appendChild(wrap);
- });
- const takipYollari={};Object.keys(ETKINLIK_YOLLARI).forEach(function(y){takipYollari[y]=true});
  const bildirimById={};(r.completionActivities||[]).forEach(function(c){const id=ETKINLIK_YOLLARI[c.id];if(id)bildirimById[id]=c});
- (r.completionActivities||[]).filter(function(a){return !takipYollari[a.id]}).forEach(function(a){
-  const wrap=document.createElement('details');
-  wrap.appendChild(progressSummary(completionName(a.id),a.completed,r.studentCount,'bildirim'));
-  wrap.appendChild(makeTable(['Öğrenci','Bildirim durumu'],a.students.map(st=>[st.ad,badge(st.status)])));
-  document.getElementById('declarationSections').appendChild(wrap);
- });
  renderEtkinlikGruplari(acts,bildirimById,r.studentCount);
- emptyNote('activitySections','Henüz takip edilen etkinlik yok.');emptyNote('declarationSections','Sonuç takibi olmayan içerik yok.');emptyNote('notebookSections','Henüz defter notu yok.');
+ emptyNote('activitySections','Henüz takip edilen etkinlik yok.');
  ogrenciTablosu(r.students||[],r);
+ islenisCiz();renderDefter();
+ kartBilgi('studentPanel',r.studentCount+' öğrenci');kartBilgi('activityPanel',acts.filter(function(a){return a.completed>0}).length+' / '+acts.length+' etkinlikten sonuç var');
  katalogHazir().then(function(k){yeniEtiketle(k)});
  araUygula();
-}).withFailureHandler(function(e){document.getElementById('status').textContent='Rapor hatası: '+(e&&e.message||'Bilinmiyor')}).ogretmenRaporVerisi();
-</script><script>
-"use strict";
-/* Bölümleri açılır/kapanır yapar. Yalnız görünümdür; veriye dokunmaz. İlk bölüm açık, diğerleri kapalı başlar. */
-(function(){
- var secs=[].slice.call(document.querySelectorAll('.reportSection'));
- function setOpen(sec,open){var b=sec.querySelector('.secToggle'),body=sec.querySelector('.secBody');if(!b||!body)return;b.setAttribute('aria-expanded',open?'true':'false');body.hidden=!open}
- secs.forEach(function(sec,i){
-  var h=sec.querySelector('h2');if(!h)return;
-  var body=document.createElement('div');body.className='secBody';body.id=sec.id+'Body';
-  while(h.nextSibling)body.appendChild(h.nextSibling);
-  sec.appendChild(body);
-  var btn=document.createElement('button');btn.type='button';btn.className='secToggle';btn.setAttribute('aria-controls',body.id);
-  var t=document.createElement('span');t.textContent=h.textContent;var c=document.createElement('span');c.className='chev';c.setAttribute('aria-hidden','true');c.textContent='▾';
-  btn.append(t,c);h.textContent='';h.appendChild(btn);
-  btn.addEventListener('click',function(){setOpen(sec,btn.getAttribute('aria-expanded')!=='true')});
-  setOpen(sec,i===0);
- });
- function openFromHash(){var id=(location.hash||'').slice(1);var sec=id&&document.getElementById(id);if(sec&&sec.classList.contains('reportSection')){setOpen(sec,true);sec.scrollIntoView()}}
- [].slice.call(document.querySelectorAll('.reportNav a')).forEach(function(a){a.addEventListener('click',function(){var sec=document.getElementById(a.getAttribute('href').slice(1));if(sec)setOpen(sec,true)})});
- window.addEventListener('hashchange',openFromHash);openFromHash();
-})();
+}).withFailureHandler(function(e){document.getElementById('status').textContent='Rapor hatası: '+(e&&e.message||'Bilinmiyor');document.getElementById('grafikler').replaceChildren(oge('p','empty','Rapor okunamadı. Sayfayı yenileyip tekrar deneyin.'))}).ogretmenRaporVerisi();
 </script></body></html>

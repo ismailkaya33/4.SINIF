@@ -14,4 +14,8 @@ assert(/^Yarım \(3\/16/.test(g.status),g.status);
 const k=st('fen-kuvvetin-etkileri','8');assert.deepStrictEqual([k.correct,k.wrong,k.blank,k.total],[1,0,19,20],'etkinlik: 2. denemede doğru = doğru');
 const i=st('tur-ikilemeler','8');assert(i.status==='Tamamlandı'&&i.correct===3&&i.total===4,'eski kayıt sürüyor');
 assert(!act('sos-gecmistebiz-sinav').students.some(s=>s.no==='40'),'TEST görünmez');
+// Panel grafiği: son 14 gün, gün başına ayrı öğrenci sayısı; ad ve TEST gitmez.
+assert.strictEqual(R.gunluk.length,14);assert(R.gunluk.every(x=>x.ogrenci===0&&Object.keys(x).join()==='gun,ogrenci'));
+const simdi=new Date();vals.ETKINLIK_CEVAPLARI.push(['7:sos-gecmistebiz-sinav:s4','7','sos-gecmistebiz-sinav','s4',1,1,'',simdi],['7:sos-gecmistebiz-sinav:s5','7','sos-gecmistebiz-sinav','s5',1,1,'',simdi],['40:sos-gecmistebiz-sinav:s5','40','sos-gecmistebiz-sinav','s5',1,1,'',simdi]);
+vm.runInContext('this.R2=ogretmenRaporVerisi();',ctx);assert.strictEqual(ctx.R2.gunluk[13].ogrenci,1,'aynı öğrenci bir kez, TEST sayılmaz');
 console.log('Öğretmen raporu testleri geçti:',g.status,'|',k.status);
