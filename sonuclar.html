@@ -307,6 +307,22 @@
     }
     .qa-bar > span { display: block; height: 100%; background: var(--success); }
 
+    button.qa-item { width: 100%; font-family: inherit; color: inherit; line-height: inherit; text-align: left; cursor: pointer; }
+    button.qa-item:hover { box-shadow: 0 0 0 2px var(--primary); }
+    button.qa-item:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+    /* Soruyu tahtada açma penceresi */
+    .soru-pencere { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: var(--text); }
+    .soru-pencere[open] { display: flex; flex-direction: column; }
+    .soru-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid var(--border-soft); background: #f8fafc; }
+    .soru-bar h3 { margin: 0; font-size: 1.25rem; }
+    .soru-bar .btn { min-height: 48px; font-size: 1rem; }
+    .soru-bar .bosluk { flex: 1; }
+    .soru-sira { color: var(--muted); font-weight: 700; }
+    .soru-cevap { font-size: 1.25rem; font-weight: 800; color: var(--success-text); background: var(--success-bg); border-radius: 10px; padding: 8px 14px; }
+    .soru-alan { flex: 1; overflow: auto; padding: 16px; text-align: center; }
+    .soru-alan img { width: min(100%, 1300px); height: auto; }
+
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -515,6 +531,7 @@
       <div id="viewQuestions" class="panel-card hidden">
         <p style="margin-top:0; font-size:0.88rem; color:var(--muted);">
           Seçili sınıf filtresindeki öğrencilerin her soruyu doğru yapma yüzdesi (Kırmızı: %50 altı zor soru, Sarı: %50–74, Yeşil: %75+).
+          <strong class="no-print">Soruyu tahtada açmak için üstüne tıklayın.</strong>
         </p>
         <div id="questionsAnalysisBody"></div>
       </div>
@@ -535,6 +552,21 @@
       <div id="modalAnswersContainer"></div>
     </div>
   </div>
+
+  <!-- SORUYU TAHTADA AÇMA PENCERESİ (öğrenci adı ve yüzde göstermez) -->
+  <dialog id="soruPencere" class="soru-pencere" aria-labelledby="soruBaslik">
+    <div class="soru-bar">
+      <h3 id="soruBaslik"></h3>
+      <span id="soruSira" class="soru-sira"></span>
+      <span class="bosluk"></span>
+      <span id="soruCevap" class="soru-cevap hidden" role="status"></span>
+      <button id="soruCevapBtn" type="button" class="btn btn-success">Cevabı göster</button>
+      <button id="soruOnceki" type="button" class="btn btn-outline">← Önceki</button>
+      <button id="soruSonraki" type="button" class="btn">Sonraki →</button>
+      <button id="soruKapat" type="button" class="btn btn-outline">Kapat</button>
+    </div>
+    <div id="soruAlan" class="soru-alan"><p id="soruHata" class="alert alert-err hidden">Soru resmi açılamadı. İnternet bağlantısını kontrol edin.</p><img id="soruResim" alt="" /></div>
+  </dialog>
 
   <script>
     (function () {
@@ -836,6 +868,7 @@
 
         const parsedList = filtered.map((r) => parseAnswersMap(r.cevaplar));
         const totalStudents = parsedList.length;
+        const tumSorular = [];
 
         exam.dersler.forEach((ders) => {
           const sec = document.createElement("div");
@@ -861,8 +894,17 @@
             const pct = Math.round((d / totalStudents) * 100);
             const cls = pct < 50 ? "hard" : pct < 75 ? "mid" : "easy";
 
-            const card = document.createElement("div");
+            const resim = ders.soruGorselleri && ders.soruGorselleri[i];
+            const card = document.createElement(resim ? "button" : "div");
             card.className = `qa-item ${cls}`;
+            if (resim) {
+              const soru = { ders: ders.ad, no: i + 1, cevap: correctOpt, zor: cls === "hard", src: `${exam.klasor}/${resim}` };
+              tumSorular.push(soru);
+              card.type = "button";
+              card.title = "Soruyu tahtada aç";
+              // Zor soruya tıklanınca yalnız zor sorular, ötekilerde bütün sorular sırayla gezilir.
+              card.addEventListener("click", () => soruAc(soru.zor ? tumSorular.filter((s) => s.zor) : tumSorular, soru));
+            }
             card.innerHTML =
               `<div style="display:flex;justify-content:space-between;font-weight:800;">` +
               `<span>Soru ${i + 1}</span><span>Doğru: ${correctOpt}</span></div>` +
@@ -875,6 +917,51 @@
           container.appendChild(sec);
         });
       }
+
+      const soruPencere = document.getElementById("soruPencere");
+      const soruResim = document.getElementById("soruResim");
+      let soruListe = [];
+      let soruYeri = 0;
+
+      function soruGoster(yer) {
+        if (yer < 0 || yer >= soruListe.length) return;
+        soruYeri = yer;
+        const s = soruListe[yer];
+        document.getElementById("soruBaslik").textContent = `${s.ders} — Soru ${s.no}`;
+        document.getElementById("soruSira").textContent = `${s.zor ? "Zorlanılan soru " : ""}${yer + 1} / ${soruListe.length}`;
+        document.getElementById("soruCevap").classList.add("hidden");
+        document.getElementById("soruCevapBtn").classList.remove("hidden");
+        document.getElementById("soruHata").classList.add("hidden");
+        document.getElementById("soruOnceki").disabled = yer === 0;
+        document.getElementById("soruSonraki").disabled = yer === soruListe.length - 1;
+        soruResim.classList.remove("hidden");
+        soruResim.alt = `${s.ders} ${s.no}. soru`;
+        soruResim.src = s.src;
+        document.getElementById("soruAlan").scrollTop = 0;
+      }
+      function soruAc(liste, soru) {
+        soruListe = liste;
+        soruGoster(liste.indexOf(soru));
+        soruPencere.showModal();
+      }
+      soruResim.addEventListener("error", () => {
+        soruResim.classList.add("hidden");
+        document.getElementById("soruHata").classList.remove("hidden");
+      });
+      document.getElementById("soruCevapBtn").addEventListener("click", (e) => {
+        const c = document.getElementById("soruCevap");
+        c.textContent = `Doğru cevap: ${soruListe[soruYeri].cevap}`;
+        c.classList.remove("hidden");
+        e.currentTarget.classList.add("hidden");
+      });
+      document.getElementById("soruOnceki").addEventListener("click", () => soruGoster(soruYeri - 1));
+      document.getElementById("soruSonraki").addEventListener("click", () => soruGoster(soruYeri + 1));
+      document.getElementById("soruKapat").addEventListener("click", () => soruPencere.close());
+      document.addEventListener("keydown", (e) => {
+        if (!soruPencere.open) return;
+        if (e.key === "ArrowLeft") soruGoster(soruYeri - 1);
+        if (e.key === "ArrowRight") soruGoster(soruYeri + 1);
+      });
 
       function openStudentModal(r) {
         const modal = document.getElementById("studentModal");
