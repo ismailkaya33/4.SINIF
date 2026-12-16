@@ -203,7 +203,7 @@
     },
 
     isaretle(q, alan) {
-      alan.innerHTML = `<div class="sk-sahne" style="--sutun:${q.sutun || 4}">${q.ogeler.map((o, i) => `<button class="sk-nesne" data-i="${i}" aria-pressed="false">${q.resim ? `<span class="sk-resim">${q.resim}</span>` : ''}<b>${esc(o.t)}</b></button>`).join('')}</div>`;
+      alan.innerHTML = `<div class="sk-sahne" style="--sutun:${q.sutun || 4};--dar:${Math.min(q.sutun || 4, 2)}">${q.ogeler.map((o, i) => `<button class="sk-nesne" data-i="${i}" aria-pressed="false">${q.resim ? `<span class="sk-resim">${q.resim}</span>` : ''}<b>${esc(o.t)}</b></button>`).join('')}</div>`;
       $$('.sk-nesne', alan).forEach(b => b.onclick = () => { if (S.kilit) return; b.classList.toggle('isaretli'); b.setAttribute('aria-pressed', b.classList.contains('isaretli')); kontrolHazir($$('.isaretli', alan).length > 0); });
       const isaret = () => $$('.sk-nesne', alan).map(b => b.classList.contains('isaretli'));
       return {
@@ -481,7 +481,7 @@ body{background:var(--sk-zemin,#f6f3ec);margin:0}
 @keyframes sk-konfeti{to{transform:translate(var(--x),calc(var(--y) * -1)) rotate(var(--d));opacity:0}}
 @keyframes sk-gir{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes sk-titre{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-@media (max-width:700px){.sk-secenekler,.sk-sepetler{grid-template-columns:1fr}.sk-eslestir{gap:40px}.sk-maskot{width:60px}.sk-sahne{grid-template-columns:repeat(2,1fr)}.sk-ozet{columns:1}}
+@media (max-width:700px){.sk-secenekler,.sk-sepetler{grid-template-columns:1fr}.sk-eslestir{gap:40px}.sk-maskot{width:60px}.sk-sahne{grid-template-columns:repeat(var(--dar,2),1fr)}.sk-ozet{columns:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`;
 
   window.SoruKutusu = { baslat, TURLER };
