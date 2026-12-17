@@ -91,7 +91,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'tr-karsilastirma-cumleleri': Object.freeze({konu:'Türkçe',kazanim:'Karşılaştırma cümleleri (kazanım kodu doğrulanmalı)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'mat-bolme-ustalari': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.2 En çok dört basamaklı bir sayıyı bir basamaklı bir sayıya böler; M.4.1.5.1 Üç basamaklı doğal sayıları en çok iki basamaklı doğal sayılara böler',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'sos-yer-sekilleri-nufus': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
-  'sos-afet-hazirlik': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.6 Doğal afetlere yönelik gerekli hazırlıkları yapar',maxTotal:16,tur:'etkinlik',soruSayisi:16})
+  'sos-afet-hazirlik': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.6 Doğal afetlere yönelik gerekli hazırlıkları yapar',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'sos-yeryuzu-maketi': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur',maxTotal:16,tur:'etkinlik',soruSayisi:16})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

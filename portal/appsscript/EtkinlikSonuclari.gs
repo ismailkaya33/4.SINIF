@@ -184,7 +184,8 @@ const paths = {
     'tr-karsilastirma-cumleleri':'Turkce/karsilastirmacumleleri.html',
     'mat-bolme-ustalari':'Matematik/bolmeustalari.html',
     'sos-yer-sekilleri-nufus':'Sosyal/yersekillerinufus.html',
-    'sos-afet-hazirlik':'Sosyal/afethazirlik.html'
+    'sos-afet-hazirlik':'Sosyal/afethazirlik.html',
+    'sos-yeryuzu-maketi':'Sosyal/yeryuzumaketi.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
