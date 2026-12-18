@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematik • Bölme Atölyesi</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3fd,#0b1230);--paper:light-dark(#fff,#121b40);--line:light-dark(#d5e1f6,#223163);
+--ink:light-dark(#152457,#e8eeff);--soft:light-dark(#56628c,#a6b3df);--band:light-dark(#2348c8,#2a46b8);
+--hl:light-dark(#ffe45c,#7a6300);--red:light-dark(#d32f25,#ff8c7f);--ok:light-dark(#0e7a50,#5ee0a6);
+--c:clamp(34px,7vw,54px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:600 16px/1.5 system-ui,'Segoe UI',Roboto,Arial,sans-serif;overflow-x:clip}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+header{background:var(--band);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font:900 clamp(32px,5vw,48px)/1.05 system-ui,'Segoe UI',Roboto,Arial,sans-serif;margin:0}
+header p{margin:8px 0 0;font-size:17px;opacity:.92}
+#lv{display:flex;flex-wrap:wrap;gap:8px}
+#lv button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff70;background:none;color:#fff;font-weight:900;font-size:18px}
+#lv .fin{border-color:#ffe45c;color:#ffe45c}
+#lv .on{background:#ffe45c;border-color:#ffe45c;color:#152457}
+#lv button:disabled{opacity:.35;cursor:not-allowed}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;font-size:15px}
+#dots{display:flex;gap:5px}
+#dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+#dots i.f{background:#ffe45c;border-color:#ffe45c}
+#stars{font-weight:900;color:#ffe45c}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+.sheet{background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:var(--c) var(--c);padding:var(--c) 0;border-radius:10px;box-shadow:0 2px 0 var(--line),0 12px 30px #1524571a;overflow-x:auto;display:flex;justify-content:center;border-left:5px double var(--red)}
+#g{display:grid;grid-auto-rows:var(--c);flex:none}
+.c{display:grid;place-items:center;position:relative;z-index:1;font:calc(var(--c)*.72)/1 'Segoe Print','Comic Sans MS','Chalkboard SE',cursive;color:var(--ink);border:0;background:none;padding:0;border-radius:8px}
+.hl{background:linear-gradient(transparent 14%,var(--hl) 14% 86%,transparent 86%);border-radius:0}
+.in{color:var(--band);outline:2px dashed var(--band);outline-offset:-4px}
+.in:empty::after,.car::after{content:"";position:absolute;top:22%;bottom:22%;width:3px;background:var(--band);animation:bl 1s steps(1) infinite}
+.in:empty::after{left:calc(50% - 1px)}.car::after{right:6%}
+@keyframes bl{50%{opacity:0}}
+.dig:hover,.dig:focus-visible{background:var(--hl)}
+.dig{outline:2px dashed var(--soft);outline-offset:-4px}
+.next{color:var(--red);box-shadow:inset 0 0 0 3px var(--red);border-radius:50%;animation:pu 1.2s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.1)}}
+.took::after{content:"";position:absolute;bottom:6%;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.dim{opacity:.35}.rem{color:var(--red)}
+.vl,.hz,.ul{pointer-events:none}
+.vl{border-left:3px solid var(--ink)}.hz{border-bottom:3px solid var(--ink)}.ul{border-bottom:3px solid var(--ink)}
+.drop{animation:dr .55s ease-out}
+@keyframes dr{from{transform:translateY(var(--dy));color:var(--red)}}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.panel{display:grid;gap:16px;background:var(--paper);border-radius:16px;padding:clamp(16px,2.5vw,28px);box-shadow:0 12px 30px #1524571a}
+#cyc{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
+#cyc li{padding:4px 12px;border-radius:999px;border:2px solid var(--line);font-weight:800;color:var(--soft);font-size:15px}
+#cyc li.on{background:var(--band);border-color:var(--band);color:#fff}
+#cyc li.past{color:var(--ink)}
+#say{font:900 clamp(22px,3vw,30px)/1.2 system-ui,'Segoe UI',Roboto,Arial,sans-serif;margin:0}
+#sub{margin:-8px 0 0;color:var(--soft)}
+#msg{min-height:3.2em;margin:0;font-size:17px;font-weight:800}
+#msg.bad{color:var(--red)}#msg.ok{color:var(--ok)}#msg.help{color:var(--band)}
+.st{color:#e0a800;font-size:26px;letter-spacing:2px}.st s{text-decoration:none;opacity:.25}
+#pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:340px}
+#pad button{height:58px;font-size:26px;font-weight:900;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+#pad button:active{background:var(--hl)}
+#pad .go{background:var(--band);border-color:var(--band);color:#fff;font-size:20px}
+#pad .sm{font-size:18px}
+#act{min-height:58px;padding:0 28px;font-size:20px;font-weight:900;border-radius:14px;border:0;background:var(--band);color:#fff;justify-self:start}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:none;color:var(--ink);font-weight:800;font-size:15px}
+.tools button[aria-pressed=true]{background:var(--hl);border-color:var(--hl);color:#152457}
+#katlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px 12px;margin:0;padding:12px 14px;border-radius:12px;background:var(--bg);font:20px/1.4 'Segoe Print','Comic Sans MS','Chalkboard SE',cursive}
+[hidden]{display:none!important}
+.hr{display:grid;gap:10px;justify-items:start}
+#tabs{display:flex;flex-wrap:wrap;gap:6px}
+#tabs button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #ffffff70;background:none;color:#fff;font-weight:800;font-size:15px}
+#tabs .on{background:#fff;color:#152457;border-color:#fff}#tabs button:disabled{opacity:.4;cursor:not-allowed}
+#lv .q{width:38px;height:38px;border-radius:10px;border:2px solid #ffffff70;display:grid;place-items:center;font-weight:900}
+#lv .q.ok{background:#ffe45c;border-color:#ffe45c;color:#152457}#lv .q.yd{background:#ffffff40}#lv .q.x{background:#ff8c7f;border-color:#ff8c7f;color:#152457}
+#lv .q.cur{box-shadow:0 0 0 3px #fff}
+#bitir{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#ffe45c;color:#152457;font-weight:900;font-size:15px}
+.buyuk{min-height:52px;padding:0 22px;border-radius:14px;border:0;background:var(--band);color:#fff;font-size:18px;font-weight:900;margin:4px 8px 4px 0}
+.buyuk.ikinci{background:none;color:var(--ink);border:2px solid var(--line)}
+#karne .panel{max-width:760px;margin:auto}
+footer{color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:start}
+details{max-width:640px}summary{cursor:pointer;font-weight:800;color:var(--ink)}
+#reset{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:none;color:var(--soft);font-weight:800}
+#up{position:fixed;inset:0;background:#0b1230b0;display:grid;place-items:center;padding:16px;z-index:9}
+#up div{background:var(--paper);border-radius:20px;padding:32px;max-width:420px;text-align:center;border-top:10px solid #ffe45c}
+#up h2{font:900 34px/1.1 system-ui,'Segoe UI',Arial,sans-serif;margin:0 0 8px}
+#up button{margin-top:18px;min-height:56px;padding:0 32px;border-radius:14px;border:0;background:var(--band);color:#fff;font-size:20px;font-weight:900}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Bölme atölyesi</h1>
+   <p>Adım adım bölme: seç, böl, çarp, çıkar, indir.</p>
+   <div class="meta"><span id="lvname">Seviye 1</span><span id="dots"></span><span>Yıldız: <span id="stars">0</span></span></div>
+  </div>
+  <div class="hr">
+   <div id="tabs"><button id="t-odev">Ödev: 10 soru</button><button id="t-serbest">Serbest alıştırma</button></div>
+   <nav id="lv" aria-label="Seviyeler"></nav>
+   <button id="bitir">Bitir, karnemi gör</button>
+  </div>
+ </div>
+</header>
+
+<section class="band wrap" id="karne" hidden><div class="panel"><div id="karneIc"></div><p id="karneAlt"><button id="serbeste" class="buyuk">Serbest alıştırmaya geç</button> <button id="odevDon" class="buyuk ikinci">Ödeve dön</button></p></div></section>
+
+<main class="band wrap" id="calis">
+ <section class="sheet" id="sheet" aria-label="Bölme işlemi"><div id="g"></div></section>
+ <section class="panel">
+  <ol id="cyc" aria-label="Adımlar"></ol>
+  <p id="say" aria-live="polite"></p>
+  <p id="sub"></p>
+  <p id="msg" aria-live="polite"></p>
+  <div id="pad">
+   <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+   <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+   <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+   <button data-k="del" class="sm" aria-label="Sil">Sil</button><button data-k="0">0</button><button data-k="ok" class="go" aria-label="Kontrol et">Tamam</button>
+  </div>
+  <button id="act" hidden></button>
+  <div class="tools">
+   <button id="kat" aria-pressed="false">Bölenin katları</button>
+   <button id="skip">Başka soru</button>
+  </div>
+  <div id="katlar" hidden></div>
+ </section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <details>
+   <summary>Öğretmen notu</summary>
+   <p><b>Ödev:</b> bütün sınıfa aynı 10 soru, kolaydan zora. Her soru bitince sonucu öğretmen paneline gider (ilk denemede doğru / yardımla doğru / çözümü gösterildi). Çözülen soru kilitlenir; öğrenci sonra açınca kaldığı yerden devam eder. 10 soru bitince ya da "Bitir, karnemi gör" düğmesine basınca karne gelir ve sonuç gönderilir. Ödev bitince <b>serbest alıştırma</b> açılır; oradaki sorular kaydedilmez.</p>
+   <p><b>Serbest alıştırma:</b> her seviyede 5 soruyu en az 2 yıldızla (en fazla 2 hata, hazır cevap almadan) çözen öğrencinin sıradaki seviyesi açılır. Seviyeler: 1) iki basamaklı ÷ tek basamaklı, kalansız · 2) kalanlı · 3) üç basamaklı ÷ tek basamaklı · 4) bölümde sıfır olanlar · 5) üç basamaklı ÷ 11–29 · 6) üç basamaklı ÷ iki basamaklı · 7) dört basamaklı ÷ iki basamaklı · 8) dört basamaklı, bölümde sıfır.</p>
+   <p>Serbest alıştırmada bağlantının sonuna <b>#seviye-5</b> gibi bir ek koyarsanız o seviyeye kadar açılır. 4 basamaklı ÷ 2 basamaklı sorular (ödevin 10. sorusu, serbestte 7–8. seviye) 4. sınıf programının biraz üstündedir. İlerleme her öğrencinin kendi tarayıcısında saklanır; aynı cihazı paylaşan öğrenciler aynı ilerlemeyi görür.</p>
+  </details>
+  <button id="reset">İlerlemeyi sıfırla</button>
+ </div>
+</footer>
+
+<div id="up" hidden><div><h2 id="uph"></h2><p id="upp"></p><button id="upgo">Devam</button></div></div>
+
+<script>
+/* RaporMotoru v2 — 4/D portalına bağlı (her etkinliğin içine gömülür; tek dosya, çevrimdışı).
+ *
+ * Akış:
+ *   RaporMotoru.init({oyunId, oyunAdi, kazanimlar:[{kod, ad}]})   oyun başında (ve "yeniden oyna"da)
+ *   RaporMotoru.kaydet({...})                                       her maddeden sonra
+ *   RaporMotoru.ekranCiz(el)                                        oyun sonunda: öğrenciye "Kazanım Karnem"
+ *
+ * Portal bağlantısı (öğrenci kodla giriş yaptıysa etkinlik portalın içinde açılır):
+ *   - Her madde: {type:'4d:item-result'} mesajı (madde bazlı kazanım/yanılgı verisi)
+ *   - Oyun sonu: {type:'4d:activity-finished'} mesajı, oyun başına BİR kez (mevcut sonuç kaydı)
+ *   Sayfa portal dışında (kodsuz) açıldıysa mesajlar gitmez; karne yine gösterilir.
+ *   Mesajı yalnızca portal kayıt listesinde (portal/etkinlik-kayitlari.json) olan etkinlikler için
+ *   sunucu kaydeder; oyunId bu listedeki "id" ile aynı olmalı.
+ *
+ * Seviye eşikleri öğretmen panelindekiyle AYNI olmalı (ESIK, seviye).
+ */
+const RaporMotoru = (() => {
+  const SURUM = 3;
+  const ESIK = { ustalik: 0.85, gelisiyor: 0.6, ipucuUst: 0.25, minMadde: 3 };
+  let meta = null, kayit = [], t0 = Date.now(), denemeKimligi = '', bitisGonderildi = false;
+  /* Alıştırma turu (2026-12-04, öğrenci şikâyeti "tekrar yapamıyoruz"): adres #alistirma ise portala HİÇBİR mesaj
+   * gitmez, kayıtlı cevap gelmez → kilit yok, sonuç değişmez. Karnedeki düğme bu turu başlatır. */
+  const ALISTIRMA = /(^|[#&])alistirma(&|$)/.test(location.hash);
+  const CERCEVE = window.parent !== window;
+
+  function yeniKimlik() {
+    let r = '';
+    try { const a = new Uint8Array(12); crypto.getRandomValues(a); a.forEach(b => { r += b.toString(16).padStart(2, '0'); }); }
+    catch (e) { r = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+    return 'rm_' + r;
+  }
+  function portalaGonder(mesaj) {
+    if (ALISTIRMA) return;
+    try { if (window.parent && window.parent !== window) window.parent.postMessage(mesaj, '*'); } catch (e) { /* portal yok */ }
+  }
+  /* Cevaptan sonra açılan açıklama "Devam" düğmesini ekranın altına iterse düğmeyi görünür alana getir. */
+  function devamGoster() {
+    const re = /devam|sonraki|sıradaki|ileri|next/;
+    const bak = () => {
+      const b = Array.prototype.find.call(document.querySelectorAll('button,a,[role="button"]'), x => {
+        if (x.disabled || x.hidden || x.getAttribute('aria-disabled') === 'true') return false;
+        const r = x.getBoundingClientRect(), s = getComputedStyle(x);
+        return r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && re.test((x.textContent || '').toLocaleLowerCase('tr'));
+      });
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 8 || r.top < 0) b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+    setTimeout(bak, 350); setTimeout(bak, 1300);
+  }
+  function alistirmaBaslat() { location.hash = 'alistirma'; location.reload(); }
+  if (ALISTIRMA && CERCEVE) {
+    const rozet = () => {
+      if (document.getElementById('rm-alistirma')) return;
+      const d = document.createElement('div'); d.id = 'rm-alistirma'; d.setAttribute('role', 'status');
+      d.textContent = '🔁 Alıştırma turu: cevapların kaydedilmez, öğretmenine giden puanın değişmez.';
+      d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2000;background:#fff4d6;color:#4a3300;border:2px solid #c98a00;border-radius:10px;padding:4px 10px;font:700 13px Arial;max-width:calc(100% - 16px);pointer-events:none';
+      document.body.appendChild(d);
+    };
+    if (document.body) rozet(); else document.addEventListener('DOMContentLoaded', rozet);
+  }
+
+
+  /* --- Cevap defteri (v3, öğretmenin kararı 2026-11-27) ---
+   * Her ilk kez çözülen madde portala tek tek gider (4d:answer); portal Google tablosuna yazar, İLK kayıt kilitlidir.
+   * Etkinlik açılınca (init) portal kayıtlı cevapları geri verir (4d:saved-answers) → RaporMotoru.kayitli(id).
+   * Etkinlik isterse RaporMotoru.onKayitli(fn) ile kayıtlı maddeleri atlar/kilitler. Onay (4d:answer-ack) gelene
+   * kadar cevap 5 saniyede bir yeniden gönderilir; portal yoksa hiçbir şey gitmez. */
+  let kayitliCevaplar = {}, kayitliDinleyiciler = [], bekleyenCevaplar = {}, cevapZamanlayici = null;
+  function hazirGonder() { if (meta) portalaGonder({ type: '4d:ready', schemaVersion: 1, activityId: meta.oyunId }); }
+  function bekleyenleriGonder() {
+    const k = Object.keys(bekleyenCevaplar);
+    k.forEach(q => portalaGonder(bekleyenCevaplar[q]));
+    if (!k.length && cevapZamanlayici) { clearInterval(cevapZamanlayici); cevapZamanlayici = null; }
+  }
+  function cevapGonder(x) {
+    if (ALISTIRMA || !meta || x.r || !x.m || kayitliCevaplar[x.m] || bekleyenCevaplar[x.m]) return;
+    bekleyenCevaplar[x.m] = { type: '4d:answer', schemaVersion: 1, activityId: meta.oyunId, questionId: x.m,
+      correct: !x.c, firstTry: !!x.i && !x.c };
+    portalaGonder(bekleyenCevaplar[x.m]);
+    if (!cevapZamanlayici && window.parent !== window) cevapZamanlayici = setInterval(bekleyenleriGonder, 5000);
+  }
+  try {
+    window.addEventListener('message', ev => {
+      const d = ev.data;
+      if (ev.source !== window.parent || !d || typeof d !== 'object' || !meta || d.activityId !== meta.oyunId) return;
+      if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+        d.answers.forEach(a => { if (a && typeof a.questionId === 'string') kayitliCevaplar[a.questionId] = { correct: !!a.correct, firstTry: !!a.firstTry, answer: String(a.answer || '') }; });
+        Object.keys(kayitliCevaplar).forEach(q => { delete bekleyenCevaplar[q]; });
+        kayitliDinleyiciler.forEach(fn => { try { fn(Object.assign({}, kayitliCevaplar)); } catch (e) { /* etkinlik hatası */ } });
+      } else if (d.type === '4d:answer-ack' && typeof d.questionId === 'string') {
+        delete bekleyenCevaplar[d.questionId];
+        if (d.saved && typeof d.saved === 'object') kayitliCevaplar[d.questionId] = { correct: !!d.saved.correct, firstTry: !!d.saved.firstTry, answer: String(d.saved.answer || '') };
+      }
+    });
+  } catch (e) { /* tarayıcı mesaj dinleyemiyor */ }
+  /** Daha önce kaydedilmiş madde: {correct, firstTry, answer} ya da null. */
+  function kayitli(madde) { return kayitliCevaplar[String(madde)] || null; }
+  /** Portal kayıtlı cevapları verdiğinde çağrılır: fn({maddeId: {correct, firstTry, answer}}). */
+  function onKayitli(fn) { if (typeof fn === 'function') kayitliDinleyiciler.push(fn); }
+
+  /** m = {oyunId, oyunAdi, kazanimlar:[{kod, ad}]}  (kod = MEB kazanım kodu, ör. "M.4.1.2.3") */
+  function init(m) {
+    meta = { oyunId: String(m.oyunId), oyunAdi: String(m.oyunAdi), kazanimlar: m.kazanimlar.map(k => ({ kod: String(k.kod), ad: String(k.ad) })) };
+    kayit = []; t0 = Date.now(); denemeKimligi = yeniKimlik(); bitisGonderildi = false;
+    bekleyenCevaplar = {}; hazirGonder();
+  }
+
+  /** r = {kazanim:kod, madde:id, yanilgi:'etiket'|'', ilkDenemeDogru:bool, deneme:n, ipucu:0-3,
+   *       cozumGoruldu:bool, sureMs:n, tekrar:bool}   tekrar=true → seviye hesabına katılmaz */
+  function kaydet(r) {
+    const i = meta ? meta.kazanimlar.findIndex(k => k.kod === r.kazanim) : -1;
+    if (i < 0) { console.warn('RaporMotoru: bilinmeyen kazanım', r.kazanim); return false; }
+    const x = {
+      k: i, m: String(r.madde || '').slice(0, 40), y: String(r.yanilgi || '').slice(0, 40),
+      i: r.ilkDenemeDogru ? 1 : 0, d: Math.max(1, r.deneme | 0), h: Math.max(0, Math.min(3, r.ipucu | 0)),
+      c: r.cozumGoruldu ? 1 : 0, s: Math.max(0, Math.round((r.sureMs || 0) / 1000)), r: r.tekrar ? 1 : 0
+    };
+    kayit.push(x);
+    portalaGonder({ type: '4d:item-result', schemaVersion: 1, activityId: meta.oyunId, attemptId: denemeKimligi,
+      kazanim: meta.kazanimlar[i].kod, madde: x.m, yanilgi: x.y, ilkDogru: x.i, deneme: x.d, ipucu: x.h,
+      cozum: x.c, sureSn: x.s, tekrar: x.r });
+    cevapGonder(x);
+    devamGoster();
+    return true;
+  }
+
+  function seviye(a) {            // a: ilk kez sorulan madde kayıtları
+    const n = a.length;
+    if (n < ESIK.minMadde) return 'veri-az';
+    const p = a.filter(x => x.i).length / n, h = a.filter(x => x.h > 0).length / n;
+    if (p >= ESIK.ustalik && h <= ESIK.ipucuUst) return 'ustalasti';
+    if (p >= ESIK.gelisiyor) return 'gelisiyor';
+    return 'destek';
+  }
+
+  /** Önceki açılışlarda kaydedilmiş, bu açılışta yeniden çözülmeyen maddeler: karnede ve bitişte sayılır (2026-12-02). */
+  function oncekiKayitlar() {
+    if (!meta) return [];
+    const bu = new Set(kayit.map(x => x.m)), harita = {};
+    try {
+      const ms = (typeof OYUN !== 'undefined' && OYUN && Array.isArray(OYUN.maddeler)) ? OYUN.maddeler : [];
+      ms.forEach(m => { if (m && m.id != null) harita[String(m.id)] = String(m.kaz || m.kazanim || ''); });
+    } catch (e) { /* OYUN yok */ }
+    return Object.keys(kayitliCevaplar).filter(q => !bu.has(q)).map(q => {
+      const a = kayitliCevaplar[q];
+      let k = meta.kazanimlar.findIndex(z => z.kod === harita[q]);
+      if (k < 0 && meta.kazanimlar.length === 1) k = 0;
+      return { k, m: q, y: '', i: a.firstTry ? 1 : 0, d: a.firstTry ? 1 : 2, h: 0, c: a.correct ? 0 : 1, s: 0, r: 0, once: 1 };
+    });
+  }
+
+  function ozet() {
+    const tum = kayit.concat(oncekiKayitlar());
+    return meta.kazanimlar.map((k, idx) => {
+      const hepsi = tum.filter(x => x.k === idx), a = hepsi.filter(x => !x.r);
+      const yan = {};
+      hepsi.forEach(x => { if (x.y) yan[x.y] = (yan[x.y] || 0) + 1; });
+      return {
+        kod: k.kod, ad: k.ad, n: a.length, dogru: a.filter(x => x.i).length,
+        p: a.length ? a.filter(x => x.i).length / a.length : null,
+        ipucuOran: a.length ? a.filter(x => x.h > 0).length / a.length : 0,
+        seviye: seviye(a), yanilgilar: yan
+      };
+    });
+  }
+
+  /** Oyun sonu: portaldaki mevcut sonuç kaydı için tek mesaj (çift gönderim yok). */
+  function bitir() {
+    if (!meta || bitisGonderildi) return;
+    const a = kayit.filter(x => !x.r).concat(oncekiKayitlar());
+    if (!a.length) return;
+    bitisGonderildi = true;
+    const toplam = a.length, ilk = a.filter(x => x.i).length, cozulen = a.filter(x => !x.c).length;
+    portalaGonder({ type: '4d:activity-finished', schemaVersion: 1, activityId: meta.oyunId, attemptId: denemeKimligi,
+      correct: cozulen, wrong: toplam - cozulen, total: toplam,
+      wrongAttempts: a.reduce((t, x) => t + (x.d - 1), 0), firstTry: Math.min(ilk, cozulen),
+      durationSeconds: Math.min(86400, Math.round((Date.now() - t0) / 1000)) });
+  }
+
+  const ETIKET = {
+    ustalasti: ['Harika! Bu konuyu iyi biliyorsun.', '#1b7f4b'],
+    gelisiyor: ['Gelişiyorsun. Biraz daha tekrar iyi gelir.', '#b26a00'],
+    destek: ['Bu konuyu birlikte tekrar edelim.', '#b3261e'],
+    'veri-az': ['Bu konuda daha fazla soru çözmen gerek.', '#5b6470']
+  };
+
+  /** Öğrenciye olumlu dilli "Kazanım Karnem" ekranı; sonucu portala da gönderir. */
+  function ekranCiz(el) {
+    bitir();
+    if (!document.getElementById('rm-css')) {
+      const st = document.createElement('style'); st.id = 'rm-css';
+      st.textContent = '.rm{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:inherit}' +
+        '.rm h2{margin:0 0 4px;font-size:1.5rem}.rm p{margin:4px 0 12px;opacity:.85}' +
+        '.rm-k{border:1px solid #c9d1dc;border-radius:14px;padding:12px 14px;margin:10px 0}' +
+        '.rm-k b{display:block;font-size:1.05rem}.rm-bar{height:14px;background:#e8ebf0;border-radius:8px;overflow:hidden;margin:8px 0}' +
+        '.rm-tekrar{padding:10px 16px;font:700 16px system-ui,Arial;border-radius:12px;border:2px solid #c98a00;background:#fff4d6;color:#4a3300;cursor:pointer}' +
+        '.rm-bar i{display:block;height:100%;border-radius:8px}.rm-m{font-size:.95rem;font-weight:700}.rm-d{font-size:.9rem;opacity:.8}';
+      document.head.appendChild(st);
+    }
+    const o = ozet();
+    const guclu = o.filter(x => x.seviye === 'ustalasti').length, tekrar = o.filter(x => x.seviye === 'destek' || x.seviye === 'gelisiyor').length;
+    let h = '<div class="rm"><h2>Kazanım Karnem</h2><p>' + esc(meta.oyunAdi) + '</p><p>' + guclu + ' konuda güçlüsün' +
+      (tekrar ? ', ' + tekrar + ' konuyu tekrar edeceksin.' : '.') + '</p>';
+    o.forEach(x => {
+      const e = ETIKET[x.seviye], yuzde = x.p === null ? 0 : Math.round(x.p * 100);
+      h += '<div class="rm-k"><b>' + esc(x.ad) + '</b><div class="rm-bar" role="img" aria-label="ilk denemede doğru: %' + yuzde + '"><i style="width:' + yuzde + '%;background:' + e[1] + '"></i></div>' +
+        '<span class="rm-m" style="color:' + e[1] + '">' + e[0] + '</span> <span class="rm-d">(' + x.dogru + '/' + x.n + ' ilk denemede doğru)</span></div>';
+    });
+    const once = oncekiKayitlar();
+    if (once.length) h += '<p class="rm-d">Bu karnede daha önce cevaplayıp kilitlenen ' + once.length + ' soru da sayıldı (' +
+      once.filter(x => x.i).length + ' tanesi ilk denemede doğru).</p>';
+    if (ALISTIRMA && CERCEVE) h += '<p class="rm-d">Bu bir alıştırma turuydu; öğretmenine giden ilk sonucun değişmedi.</p>';
+    else h += '<p class="rm-d">' + (CERCEVE ? 'Sonucun öğretmenine gönderildi.' : 'Sonucunun öğretmenine gitmesi için etkinliği öğrenci portalından aç.') + '</p>';
+    if (CERCEVE) h += '<p><button type="button" class="rm-tekrar">🔁 Alıştırma olarak tekrar çöz</button></p><p class="rm-d">Alıştırmada bütün sorular baştan gelir; cevapların kaydedilmez.</p>';
+    el.innerHTML = h + '</div>';
+    const tb = el.querySelector('.rm-tekrar'); if (tb) tb.onclick = alistirmaBaslat;
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+
+  return { init, kaydet, ozet, bitir, ekranCiz, seviye, kayitli, onKayitli, alistirmaBaslat, ALISTIRMA, ESIK, SURUM };
+})();
+
+</script>
+<script>
+{
+/* ===== İÇERİK (öğretmen değiştirebilir) =====
+ * ODEV: bütün sınıfa aynı 10 soru, kolaydan zora. id SABİTTİR (öğretmen panelindeki soru kimliği); değiştirmeyin.
+ * Soruyu değiştirirseniz D (bölünen) ve b (bölen) yazmanız yeter; kalan ve bölüm kendiliğinden hesaplanır. */
+const OYUN={id:'mat-bolme-atolyesi',ad:'Matematik • Bölme Atölyesi: Adım Adım Bölme',
+ kazanimlar:[{kod:'M.4.1.5.2',ad:'En çok dört basamaklı bir sayıyı bir basamaklı bir sayıya böler.'},
+  {kod:'M.4.1.5.1',ad:'Üç basamaklı doğal sayıları en çok iki basamaklı doğal sayılara böler.'}],
+ maddeler:[
+  {id:'b1',D:'84',b:4,kaz:'M.4.1.5.2'},
+  {id:'b2',D:'75',b:6,kaz:'M.4.1.5.2'},
+  {id:'b3',D:'936',b:3,kaz:'M.4.1.5.2'},
+  {id:'b4',D:'857',b:7,kaz:'M.4.1.5.2'},
+  {id:'b5',D:'624',b:6,kaz:'M.4.1.5.2'},
+  {id:'b6',D:'4372',b:5,kaz:'M.4.1.5.2'},
+  {id:'b7',D:'576',b:18,kaz:'M.4.1.5.1'},
+  {id:'b8',D:'925',b:23,kaz:'M.4.1.5.1'},
+  {id:'b9',D:'841',b:37,kaz:'M.4.1.5.1'},
+  {id:'b10',D:'7854',b:26,kaz:'M.4.1.5.1'}]};
+const LV=['İki basamaklı ÷ tek basamaklı, kalansız','İki basamaklı ÷ tek basamaklı, kalanlı','Üç basamaklı ÷ tek basamaklı','Bölümde sıfır var','Üç basamaklı ÷ 11–29 arası','Üç basamaklı ÷ iki basamaklı','Dört basamaklı ÷ iki basamaklı','Usta: dört basamaklı, bölümde sıfır'];
+/* ===== MOTOR ===== */
+const NEED=5,KEY='bolme-atolyesi-1',STEPS=['Seç','Böl','Çarp','Çıkar','İndir','Sağla'],PH={pick:0,q:1,p:2,r:3,bring:4,done:5};
+const PRAISE=['Doğru!','Harika!','Süper!','Aynen öyle!','Çok iyi!'];
+const $=i=>document.getElementById(i);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick1=a=>a[Math.floor(Math.random()*a.length)];
+const W1=['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],W10=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
+const lastWord=n=>n===0?'sıfır':n%10?W1[n%10]:n%100?W10[Math.floor(n/10)%10]:n%1000?'yüz':'bin';
+function ek(n,t){
+ const w=lastWord(+n),V='aeıioöuü',v=[...w].reverse().find(c=>V.includes(c)),z=w.at(-1),vow=V.includes(z),hard='fstkçşhp'.includes(z),back='aıou'.includes(v),i4={a:'ı',ı:'ı',o:'u',u:'u',e:'i',i:'i',ö:'ü',ü:'ü'}[v];
+ const s=t==='den'?(hard?'t':'d')+(back?'a':'e')+'n':t==='in'?(vow?'n':'')+i4+'n':t==='i'?(vow?'y':'')+i4:(vow?'y':'')+(back?'a':'e');
+ return n+"'"+s;
+}
+let S,od={};               // od: bu cihazda bu açılışta çözülen ödev soruları {id:{correct,firstTry}}
+const odKayit=id=>RaporMotoru.kayitli(id)||od[id]||null;
+const odKalan=()=>OYUN.maddeler.filter(m=>!odKayit(m.id));
+const serbestAcik=()=>RaporMotoru.ALISTIRMA||!odKalan().length||S.karneGoruldu;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({level:S.level,unlocked:S.unlocked,done:S.done,stars:S.stars,karneGoruldu:S.karneGoruldu}))}catch(e){}}
+
+function gen(L){
+ const nz=()=>{let x;do x=rnd(11,99);while(x%10===0);return x};
+ const zero=(b,dig)=>{for(let t=0;t<3000;t++){const D=rnd(10**(dig-1),10**dig-1),q=String(Math.floor(D/b));if(D>=b&&q.length>1&&q.slice(1).includes('0'))return D}return rnd(10**(dig-1),10**dig-1)};
+ let b,D;
+ if(L===1){b=rnd(2,9);D=b*rnd(10,Math.floor(99/b))}
+ else if(L===2){b=rnd(2,9);do D=rnd(Math.max(10,2*b),99);while(D%b===0&&Math.random()<.8)}
+ else if(L===3){b=rnd(2,9);D=rnd(100,999)}
+ else if(L===4){b=rnd(2,9);D=zero(b,Math.random()<.5?3:4)}
+ else if(L===5){do b=rnd(11,29);while(b===20);D=rnd(Math.max(100,3*b),999)}
+ else if(L===6){b=nz();D=rnd(Math.max(100,2*b),999)}
+ else if(L===7){b=nz();D=rnd(1000,9999)}
+ else{b=nz();D=zero(b,4)}
+ return{D:String(D),b};
+}
+function newProb(){
+ let g,old=S.p,id='',kaz='';
+ if(S.mode==='odev'){
+  const m=odKalan()[0];
+  if(!m){S.p=null;return karneGoster()}
+  g={D:m.D,b:m.b};id=m.id;kaz=m.kaz;
+ }else do g=gen(S.level);while(old&&g.D===old.D&&g.b===old.b);
+ S.p={D:g.D,b:g.b,id,kaz,ph:'pick',q:'',rows:[],cur:0,end:-1,row:-1,inp:'',tries:0,mis:0,help:0,hint:0,msg:'',mk:'',st:0,drop:null,t0:Date.now()};
+}
+const first=p=>{let i=0;while(+p.D.slice(0,i+1)<p.b)i++;return i};
+const rstart=r=>r.e-r.t.length+1;
+const minStart=p=>p.row===-1?0:rstart(p.rows[p.row]);
+
+function sheet(){
+ const p=S.p,D=p.D,n=D.length,bs=String(p.b),f=first(p),R=Math.max(bs.length,n-f),C=1+n+R,ph=p.ph,rows=p.rows;
+ const g=$('g'),o=[];
+ g.style.gridTemplateColumns=`repeat(${C},var(--c))`;
+ g.style.gridTemplateRows=`repeat(${1+2*(n-f)},var(--c))`;
+ $('sheet').style.backgroundPosition=(C%2?'50%':'calc(50% + var(--c) / 2)')+' 0';
+ const cell=(r,c,t,k='',st='')=>o.push(`<div class="c ${k}" style="grid-area:${r}/${c};${st}">${t}</div>`);
+ for(let i=0;i<n;i++){
+  if(ph==='pick'){o.push(`<button class="c dig" data-i="${i}" style="grid-area:1/${2+i}" aria-label="Soldan ${i+1} basamak: ${D.slice(0,i+1)}">${D[i]}</button>`);continue}
+  if(ph==='bring'&&i===p.end+1){o.push(`<button class="c next" id="nx" style="grid-area:1/${2+i}" aria-label="${D[i]} rakamını indir">${D[i]}</button>`);continue}
+  let k='';
+  if(p.row===-1&&(ph==='q'||ph==='r')&&i<=p.end)k+=' hl';
+  if(i>f&&i<=p.end)k+=' took';
+  cell(1,2+i,D[i],k);
+ }
+ for(let j=0;j<bs.length;j++)cell(1,2+n+j,bs[j],ph==='q'||ph==='p'?'hl':'');
+ o.push(`<div class="vl" style="grid-area:1/${2+n}/3/${3+n}"></div><div class="hz" style="grid-area:1/${2+n}/2/${2+n+R}"></div>`);
+ for(let j=0;j<p.q.length;j++)cell(2,2+n+j,p.q[j],ph==='p'&&j===p.q.length-1?'hl':'');
+ if(ph==='q')cell(2,2+n+p.q.length,p.inp,'in');
+ rows.forEach((r,k)=>{
+  const s=rstart(r),gr=2+k,isP=r.k==='p';
+  for(let i=0;i<r.t.length;i++){
+   let cls='',st='';
+   if(!isP&&k===p.row&&(ph==='q'||ph==='r'))cls+=' hl';
+   if(isP&&ph==='r'&&k===rows.length-1)cls+=' hl';
+   if(!isP&&i===0&&r.t[0]==='0'&&r.t.length>1)cls+=' dim';
+   if(ph==='done'&&k===rows.length-1)cls+=' rem';
+   if(p.drop&&p.drop.r===k&&p.drop.c===s+i){cls+=' drop';st=`--dy:calc(var(--c) * -${k+1})`}
+   cell(gr,2+s+i,r.t[i],cls,st);
+  }
+  if(isP){const ms=k?rstart(rows[k-1]):0;cell(gr,1+ms,'−');o.push(`<div class="ul" style="grid-area:${gr}/${2+Math.min(ms,s)}/${gr+1}/${3+r.e}"></div>`)}
+ });
+ if(ph==='p'||ph==='r'){
+  const gr=2+rows.length,t=p.inp,e=p.end;
+  if(ph==='p')cell(gr,1+minStart(p),'−');
+  if(!t)cell(gr,2+e,'','in');
+  else for(let i=0;i<t.length;i++)cell(gr,3+e-t.length+i,t[i],'in'+(i===t.length-1?' car':''));
+ }
+ g.innerHTML=o.join('');
+ p.drop=null;
+}
+
+function panel(){
+ const p=S.p,ph=p.ph,b=p.b,c=p.cur,lq=+p.q.slice(-1),idx=PH[ph];
+ $('cyc').innerHTML=STEPS.map((t,i)=>`<li class="${i===idx?'on':''}">${t}</li>`).join('');
+ let say='',sub='';
+ if(ph==='pick'){say=`Soldan kaç basamak alalım?`;sub=`${ek(b,'den')} küçük olmayan ilk sayının son basamağına dokun.`}
+ else if(ph==='q'){say=`${ek(c,'in')} içinde kaç tane ${b} var?`;sub='Bölüme yazacağın rakamı seç.'}
+ else if(ph==='p'){say=`Çarp: ${b} × ${lq} = ?`;sub=`Sonucu ${ek(c,'in')} altına yaz.`}
+ else if(ph==='r'){say=`Çıkar: ${c} − ${b*lq} = ?`;sub='Sonucu çizginin altına yaz.'}
+ else if(ph==='bring'){const d=p.D[p.end+1];say=`Sıradaki basamak: ${d}`;sub=`${ek(d,'i')} aşağı indir; kalanın yanına yazılacak.`}
+ else{const Q=+p.q;say=`${p.D} ÷ ${b} = ${Q}`+(c?`, kalan ${c}`:'');sub=c?`Kalan (${c}), bölenden (${b}) küçük. Tamam!`:'Kalan yok, tam bölündü.'}
+ $('say').textContent=say;$('sub').textContent=sub;
+ const m=$('msg');m.className=p.mk;
+ if(ph==='done'){const Q=+p.q;m.className='ok';m.innerHTML=`<span class="st">${'★'.repeat(p.st)}<s>${'★'.repeat(3-p.st)}</s></span><br>Sağlama: ${b} × ${Q} + ${c} = ${b*Q} + ${c} = ${p.D} ✓`}
+ else m.textContent=p.msg;
+ $('pad').hidden=!(ph==='q'||ph==='p'||ph==='r');
+ const a=$('act');a.hidden=!(ph==='bring'||ph==='done');
+ a.textContent=ph==='bring'?`${ek(p.D[p.end+1],'i')} indir ↓`:S.mode==='odev'&&!odKalan().length?'Karnemi gör →':'Sonraki soru →';
+ $('kat').setAttribute('aria-pressed',S.kat);
+ $('skip').hidden=S.mode==='odev';
+ const kl=$('katlar');kl.hidden=!S.kat;
+ if(S.kat)kl.innerHTML=Array.from({length:9},(_,i)=>`<span>${b} × ${i+1} = ${b*(i+1)}</span>`).join('');
+}
+
+function header(){
+ const od2=S.mode==='odev',L=S.level,d=S.done[L]||0;
+ $('t-odev').className=od2?'on':'';$('t-serbest').className=od2?'':'on';
+ $('t-serbest').disabled=!serbestAcik();$('t-serbest').title=serbestAcik()?'':'Önce 10 soruluk ödevi bitir';
+ $('bitir').hidden=!od2;$('dots').hidden=od2;
+ if(od2){
+  const cur=S.p&&S.p.id;
+  $('lv').innerHTML=OYUN.maddeler.map((m,i)=>{const k=odKayit(m.id);return `<span class="q ${k?(k.correct?(k.firstTry?'ok':'ok yd'):'x'):''} ${m.id===cur?'cur':''}" aria-label="Soru ${i+1}${k?(k.correct?' doğru':' çözümü gösterildi'):''}">${i+1}</span>`}).join('');
+  const n=OYUN.maddeler.length-odKalan().length;
+  $('lvname').textContent=`Ödev: ${n}/${OYUN.maddeler.length} soru bitti`;
+ }else{
+  $('lv').innerHTML=LV.map((_,i)=>{const k=i+1,lock=k>S.unlocked;return `<button class="${k===L?'on':''} ${(S.done[k]||0)>=NEED?'fin':''}" data-l="${k}" ${lock?'disabled':''} aria-label="Seviye ${k}${lock?' (kilitli)':''}" title="${LV[i]}">${k}</button>`}).join('');
+  $('lvname').textContent=`Seviye ${L}: ${LV[L-1]}`+(d>=NEED?' (tamamlandı)':'');
+  $('dots').innerHTML=Array.from({length:NEED},(_,i)=>`<i class="${i<d?'f':''}"></i>`).join('');
+ }
+ $('stars').textContent=S.stars;
+}
+function draw(){
+ header();
+ const k=S.view==='karne';$('karne').hidden=!k;$('calis').hidden=k;
+ if(!k&&S.p){sheet();panel()}
+ const up=$('up');up.hidden=!S.up;
+ if(S.up){$('uph').textContent=S.up>8?'Bölme ustası oldun!':`Seviye ${S.up} açıldı!`;$('upp').textContent=S.up>8?'Bütün seviyeleri bitirdin. İstediğin seviyede alıştırmaya devam edebilirsin.':LV[S.up-1]}
+}
+
+function karneGoster(){
+ S.view='karne';S.karneGoruldu=true;save();
+ RaporMotoru.ekranCiz($('karneIc'));
+ $('odevDon').hidden=!odKalan().length;
+ draw();scrollTo(0,0);
+}
+
+function shake(){document.querySelectorAll('#g .in').forEach(e=>e.classList.add('shake'))}
+function after(){const p=S.p;if(p.end<p.D.length-1)p.ph='bring';else finish()}
+function finish(){
+ const p=S.p,L=S.level;p.ph='done';
+ p.st=p.mis===0?3:p.mis<=2&&!p.help?2:1;S.stars+=p.st;
+ if(S.mode==='odev'){
+  if(!odKayit(p.id)){
+   od[p.id]={correct:!p.help,firstTry:!p.mis};
+   RaporMotoru.kaydet({kazanim:p.kaz,madde:p.id,yanilgi:'',ilkDenemeDogru:!p.mis,deneme:p.mis+1,ipucu:Math.min(3,p.hint),cozumGoruldu:p.help>0,sureMs:Date.now()-p.t0,tekrar:false});
+  }
+ }else if(p.st>=2){S.done[L]=(S.done[L]||0)+1;if(S.done[L]===NEED&&L===S.unlocked)S.up=L+1,S.unlocked=Math.min(8,L+1)}
+ save();
+}
+function accept(v,msg,mk='ok'){
+ const p=S.p;p.tries=0;p.inp='';p.msg=msg;p.mk=mk;
+ if(p.ph==='q'){p.q+=v;if(v===0)after();else p.ph='p'}
+ else if(p.ph==='p'){p.rows.push({e:p.end,t:String(v),k:'p'});p.ph='r'}
+ else{p.rows.push({e:p.end,t:String(v),k:'r'});p.row=p.rows.length-1;p.cur=v;after()}
+ draw();
+}
+function miss(w,msg){
+ const p=S.p;p.tries++;p.mis++;if(p.tries===2)p.hint++;
+ if(p.tries>=3){p.help++;return accept(w,`Doğru cevap ${w}. Sıradaki adımı sen dene!`,'help')}
+ p.msg=msg;p.mk='bad';p.inp='';draw();shake();
+}
+function submit(){
+ const p=S.p;if(!p||p.inp==='')return;
+ const v=+p.inp,b=p.b,c=p.cur,lq=+p.q.slice(-1);
+ if(p.ph==='q'){
+  const w=Math.floor(c/b);
+  if(v===w)return accept(v,v===0?`${pick1(PRAISE)} ${ek(c,'in')} içinde hiç ${b} yok, bölüme 0 yazdık.`:pick1(PRAISE));
+  miss(w,v>w?`${b} × ${v} = ${b*v}. Bu, ${ek(c,'den')} büyük. Daha küçük bir rakam dene.`:`${b} × ${v} = ${b*v}. Geriye ${c-b*v} kalır; bu, ${ek(b,'den')} küçük değil. Daha büyük bir rakam dene.`);
+ }else if(p.ph==='p'){
+  const w=b*lq;if(v===w)return accept(v,pick1(PRAISE));
+  const T=Math.floor(b/10)*10,U=b%10;
+  miss(w,p.tries===0?`Olmadı. ${b} × ${lq} işlemini yeniden hesapla.`:b<10?`İpucu: ${Array(lq).fill(b).join(' + ')} = ?`:`İpucu: ${T} × ${lq} = ${T*lq} ve ${U} × ${lq} = ${U*lq}. Şimdi bu ikisini topla.`);
+ }else{
+  const w=c-b*lq;if(v===w)return accept(v,pick1(PRAISE));
+  miss(w,p.tries===0?`Olmadı. ${c} − ${b*lq} işlemini yeniden yap.`:`İpucu: Birler basamağından başla; üstteki rakam küçükse soldaki basamaktan 1 onluk al. Kontrol: ${b*lq} + cevabın = ${c} olmalı.`);
+ }
+}
+function type(d){
+ const p=S.p;if(!p||!['q','p','r'].includes(p.ph))return;
+ const max=p.ph==='q'?1:p.end-minStart(p)+1;
+ if(p.inp.length>=max)return;
+ p.inp+=d;p.msg='';p.mk='';
+ if(p.ph==='q')return submit();
+ draw();
+}
+function del(){const p=S.p;if(p&&p.inp){p.inp=p.inp.slice(0,-1);draw()}}
+function pickDigit(i){
+ const p=S.p,f=first(p),x=+p.D.slice(0,i+1),b=p.b;
+ if(i<f){p.mis++;p.msg=`${x}, ${ek(b,'den')} küçük; içinde hiç ${b} yok. Bir basamak daha al.`;p.mk='bad';return draw()}
+ if(i>f){p.mis++;const y=+p.D.slice(0,f+1);p.msg=`Bu kadar çok basamak gerekmez: ${y} zaten ${y>b?ek(b,'den')+' büyük':ek(b,'e')+' eşit'}.`;p.mk='bad';return draw()}
+ p.end=i;p.cur=x;p.row=-1;p.ph='q';p.msg=`Güzel! ${x} ile başlıyoruz.`;p.mk='ok';draw();
+}
+function bring(){
+ const p=S.p;if(!p||p.ph!=='bring')return;
+ const d=p.D[p.end+1],r=p.rows[p.row];
+ r.t+=d;r.e++;p.end++;p.cur=p.cur*10+ +d;p.drop={r:p.row,c:p.end};p.ph='q';p.msg='';p.mk='';draw();
+}
+function next(){newProb();if(S.view!=='karne')draw()}
+function modeSec(m){if(m==='serbest'&&!serbestAcik())return;S.mode=m;S.view='calis';S.p=null;newProb();if(S.view!=='karne')draw()}
+
+$('g').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.i!=null)pickDigit(+t.dataset.i);else if(t.id==='nx')bring()});
+$('pad').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;k==='del'?del():k==='ok'?submit():type(k)});
+$('act').addEventListener('click',()=>S.p.ph==='bring'?bring():next());
+$('kat').addEventListener('click',()=>{S.kat=!S.kat;draw()});
+$('skip').addEventListener('click',next);
+$('t-odev').addEventListener('click',()=>modeSec('odev'));
+$('t-serbest').addEventListener('click',()=>modeSec('serbest'));
+$('serbeste').addEventListener('click',()=>modeSec('serbest'));
+$('odevDon').addEventListener('click',()=>modeSec('odev'));
+$('bitir').addEventListener('click',karneGoster);
+$('lv').addEventListener('click',e=>{const k=+e.target.closest('button')?.dataset.l;if(!k||k>S.unlocked||S.mode!=='serbest')return;S.level=k;save();next()});
+$('upgo').addEventListener('click',()=>{const k=Math.min(8,S.up);S.up=0;S.level=k;save();next()});
+let armed=0;
+$('reset').addEventListener('click',e=>{
+ if(!armed){armed=1;e.target.textContent='Emin misin? Tekrar dokun';setTimeout(()=>{armed=0;e.target.textContent='İlerlemeyi sıfırla'},4000);return}
+ armed=0;e.target.textContent='İlerlemeyi sıfırla';Object.assign(S,{level:1,unlocked:1,done:{},stars:0,up:0});save();if(S.mode==='serbest')next();else draw();
+});
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||!S||S.view==='karne'||!S.p)return;
+ const ph=S.p.ph;
+ if(S.up){if(e.key==='Enter'&&e.target.tagName!=='BUTTON')$('upgo').click();return}
+ if(/^[0-9]$/.test(e.key)){type(e.key);e.preventDefault()}
+ else if(e.key==='Backspace'){del();e.preventDefault()}
+ else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){ph==='bring'?bring():ph==='done'?next():submit()}
+});
+
+/* Portal kayıtlı cevapları geri verince: çözülmüş soruyu atla, kutuları güncelle. */
+RaporMotoru.onKayitli(()=>{
+ if(!S)return;
+ if(S.mode==='odev'&&S.view!=='karne'&&S.p&&S.p.ph!=='done'&&RaporMotoru.kayitli(S.p.id))newProb();
+ if(S.view!=='karne')draw();
+});
+
+{
+ let v={};try{v=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ S={mode:'odev',view:'calis',level:v.level||1,unlocked:v.unlocked||1,done:v.done||{},stars:v.stars||0,karneGoruldu:!!v.karneGoruldu,kat:false,up:0,p:null};
+ const m=/^#seviye-([1-8])$/.exec(location.hash);
+ if(m){const k=+m[1];if(k>S.unlocked)S.unlocked=k;if(k>S.level)S.level=k;save()}
+ RaporMotoru.init({oyunId:OYUN.id,oyunAdi:OYUN.ad,kazanimlar:OYUN.kazanimlar});
+ newProb();
+ draw();
+}
+
+}
+</script>
+</body>
+</html>
