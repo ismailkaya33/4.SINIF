@@ -183,6 +183,7 @@ const paths = {
     'trafik-gecis-ustunlugu':'Trafik/gecisustunlugu.html',
     'tr-karsilastirma-cumleleri':'Turkce/karsilastirmacumleleri.html',
     'mat-bolme-ustalari':'Matematik/bolmeustalari.html',
+    'mat-bolme-atolyesi':'Matematik/bolmeatolyesi.html',
     'sos-yer-sekilleri-nufus':'Sosyal/yersekillerinufus.html',
     'sos-afet-hazirlik':'Sosyal/afethazirlik.html',
     'sos-yeryuzu-maketi':'Sosyal/yeryuzumaketi.html'

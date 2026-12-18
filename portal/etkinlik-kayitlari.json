@@ -88,6 +88,7 @@
     {"id":"trafik-gecis-ustunlugu","yol":"Trafik/gecisustunlugu.html","ad":"Trafik Güvenliği • Güvenli Geçiş Ekibi","konu":"Trafik Güvenliği","kazanim":"TG.4.1.8 Trafikte geçiş üstünlüğü olan taşıtları tanır","maxTotal":14,"dersListesinde":true,"tur":"etkinlik","soruSayisi":14},
     {"id":"tr-karsilastirma-cumleleri","yol":"Turkce/karsilastirmacumleleri.html","ad":"Türkçe • Karşılaştırma Dedektifi","konu":"Türkçe","kazanim":"Karşılaştırma cümleleri (kazanım kodu doğrulanmalı)","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"mat-bolme-ustalari","yol":"Matematik/bolmeustalari.html","ad":"Matematik • Bölme Ustaları: Hasat Pazarı","konu":"Matematik","kazanim":"M.4.1.5.2 En çok dört basamaklı bir sayıyı bir basamaklı bir sayıya böler; M.4.1.5.1 Üç basamaklı doğal sayıları en çok iki basamaklı doğal sayılara böler","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"mat-bolme-atolyesi","yol":"Matematik/bolmeatolyesi.html","ad":"Matematik • Bölme Atölyesi: Adım Adım Bölme","konu":"Matematik","kazanim":"M.4.1.5.2 En çok dört basamaklı bir sayıyı bir basamaklı bir sayıya böler; M.4.1.5.1 Üç basamaklı doğal sayıları en çok iki basamaklı doğal sayılara böler","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
     {"id":"sos-yer-sekilleri-nufus","yol":"Sosyal/yersekillerinufus.html","ad":"Sosyal Bilgiler • Yeryüzü Gezgini","konu":"Sosyal Bilgiler","kazanim":"SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
       {"id":"sos-afet-hazirlik","yol":"Sosyal/afethazirlik.html","ad":"Sosyal Bilgiler • Hazır Ekip: Afetlere Hazırlık","konu":"Sosyal Bilgiler","kazanim":"SB.4.3.6 Doğal afetlere yönelik gerekli hazırlıkları yapar","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"sos-yeryuzu-maketi","yol":"Sosyal/yeryuzumaketi.html","ad":"Sosyal Bilgiler • Yeryüzü Şekilleri Maketi (3B)","konu":"Sosyal Bilgiler","kazanim":"SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
@@ -180,6 +181,7 @@
     {"yol":"Trafik/gecisustunlugu.html","ad":"Trafik Güvenliği • Güvenli Geçiş Ekibi"},
     {"yol":"Turkce/karsilastirmacumleleri.html","ad":"Türkçe • Karşılaştırma Dedektifi"},
     {"yol":"Matematik/bolmeustalari.html","ad":"Matematik • Bölme Ustaları: Hasat Pazarı"},
+    {"yol":"Matematik/bolmeatolyesi.html","ad":"Matematik • Bölme Atölyesi: Adım Adım Bölme"},
     {"yol":"Sosyal/yersekillerinufus.html","ad":"Sosyal Bilgiler • Yeryüzü Gezgini"},
       {"yol":"Sosyal/afethazirlik.html","ad":"Sosyal Bilgiler • Hazır Ekip: Afetlere Hazırlık"},
     {"yol":"Sosyal/yeryuzumaketi.html","ad":"Sosyal Bilgiler • Yeryüzü Şekilleri Maketi (3B)"}
