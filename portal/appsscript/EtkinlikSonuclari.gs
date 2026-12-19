@@ -189,7 +189,8 @@ const paths = {
     'sos-yeryuzu-maketi':'Sosyal/yeryuzumaketi.html',
     'trafik-meslek-kurum':'Trafik/trafikmeslekleri.html',
     'insan-hak-farklilik-saygi':'Insanhaklari/farkliliklarasaygi.html',
-    'tr-benzetme-orneklendirme':'Turkce/benzetmeorneklendirme.html'
+    'tr-benzetme-orneklendirme':'Turkce/benzetmeorneklendirme.html',
+    'sos-kurtulus':'Sosyal/kurtulus.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
