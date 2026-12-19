@@ -192,7 +192,8 @@ const paths = {
     'tr-benzetme-orneklendirme':'Turkce/benzetmeorneklendirme.html',
     'sos-kurtulus':'Sosyal/kurtulus.html',
     'sos-milli-kultur':'Sosyal/millikultur.html',
-    'sos-milli-mucadele':'Sosyal/millimucadele.html'
+    'sos-milli-mucadele':'Sosyal/millimucadele.html',
+    'insan-hak-cocuk-yetiskin':'Insanhaklari/cocukveyetiskinfarklar.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

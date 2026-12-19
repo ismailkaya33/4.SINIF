@@ -100,7 +100,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-unite3-degerlendirme': Object.freeze({konu:'Matematik',kazanim:'M.4.1.4.1–M.4.1.4.6, M.4.1.5.1–M.4.1.5.6 Çarpma ve bölme ünite değerlendirmesi',maxTotal:24,tur:'degerlendirme',soruSayisi:24}),
   'sos-kurtulus': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.2.4 Millî Mücadele kahramanlarının hayatlarından hareketle Millî Mücadele’nin önemini kavrar.',maxTotal:150,tur:'etkinlik',soruSayisi:150}),
   'sos-milli-kultur': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.2.2 Ailesi ve çevresindeki millî kültürü yansıtan ögeleri araştırarak örnekler verir.',maxTotal:140,tur:'etkinlik',soruSayisi:140}),
-  'sos-milli-mucadele': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.2.4 Millî Mücadele kahramanlarının hayatlarından hareketle Millî Mücadele’nin önemini kavrar.',maxTotal:40,tur:'etkinlik',soruSayisi:40})
+  'sos-milli-mucadele': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.2.4 Millî Mücadele kahramanlarının hayatlarından hareketle Millî Mücadele’nin önemini kavrar.',maxTotal:40,tur:'etkinlik',soruSayisi:40}),
+  'insan-hak-cocuk-yetiskin': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.1.4 Çocuk ile yetişkin arasındaki farkları açıklar.',maxTotal:16,tur:'etkinlik',soruSayisi:16})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
