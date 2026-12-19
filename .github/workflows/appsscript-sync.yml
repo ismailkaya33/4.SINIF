@@ -42,6 +42,22 @@ jobs:
       - name: Ogrenci sonuc entegrasyonunu dogrula
         if: ${{ github.event_name == 'push' || inputs.target == 'student' }}
         run: node .github/scripts/verify-appsscript-integration.mjs
+      # 2026-12-19 (IYILESTIRME A12, ogretmen onayli): her takipli etkinlik portal icinde aciliyor ve sonucu
+      # kaydediliyor mu? Kalirsa yayin durur. Etkinlik dosyalari main'den okunur; dosyasi main'e henuz gelmemis
+      # yeni etkinlik (once portal gonderilir) --yeni-atla ile atlanir.
+      - name: Etkinlik sitesini (main) al
+        if: ${{ github.event_name == 'push' || inputs.target == 'student' }}
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Portal sonuc testi (her takipli etkinlik acilip sonucu kaydediliyor mu)
+        if: ${{ github.event_name == 'push' || inputs.target == 'student' }}
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/pw"
+          (cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.62.1 >/dev/null && npx playwright install --with-deps chromium)
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node site/tools/portal-sonuc-testi.mjs --dosya portal/appsscript/OgrenciGiris_Guncel.html --yeni-atla
       - name: Yerel testleri calistir (biri bile kalirsa yayin durur)
         run: |
           set -eu
