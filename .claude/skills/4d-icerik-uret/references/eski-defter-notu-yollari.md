@@ -129,3 +129,23 @@ filigranı ve metni kopyalanmaz — yalnız düzen ve tarz örneğidir). Her def
 - Filigran, kullanıcı adı, sosyal medya etiketi, logo **eklenmez**. Gerçek kurum logosu (Yeşilay vb.) çizdirilmez; adı yazıyla geçer.
 - Hazır istem: `Baski/istemler/defter-notu-iki-parca.md`. Eski tek sayfalık defter notu tarzı (`defter-notlari-10-hafta.md`)
   bu kuraldan önce yapıldı; yeni notlar bu kurala göre yapılır.
+
+## Eski çizim tarzları: minimalist ve karikatür (eski 4.2 parçası, 2026-12-19'da taşındı)
+
+~~**Çizim tarzı = MİNİMALİST ÇİZİM** (öğretmenin kararı, 2026-12-03)~~ — 2026-12-06'da serbest eskizle değişti.
+Eski kural (yalnız geçmiş çizimler için):
+**~~Çizim tarzı = KARİKATÜR~~ (öğretmenin kararı, 2026-11-21; 2026-11-12'deki "olgun, karakter yok" kuralının yerine):**
+ChatGPT'ye çizdirilen her sahne/nesne resmi (kes-yapıştır görseli, poster, resimli kâğıt) **renkli karikatür** tarzında
+olur. İstemdeki tarz cümlesi (not dosyalarında `ORTAK`): "Tarz: renkli karikatür tarzı (çocuk dergisindeki esprili
+karikatürler gibi); karakterlerin yüz ifadeleri abartılı ve canlı, başları ve elleri biraz büyük, pozları hareketli ve
+neşeli; canlı doygun renkler, yumuşak gölge, orta kalınlıkta koyu kontur, sade açık arka plan; 10–13 yaş için eğlenceli
+ama özenli. Boyama sayfası gibi renksiz olmasın; bilinen bir çizgi film karakterine ya da stüdyo tarzına benzemesin;
+kimseyle alay eden ya da korkutucu öğe olmasın." Sonuç gerçekçi/ciddi gelirse aynı sohbette "daha karikatürvari,
+ifadeler daha abartılı olsun" diye bir tur düzeltme istenir.
+**Renk kuralı (öğretmenin kararı, 2026-11-21; yalnız yeni çizimler, mevcutlar kalır):** öğretmen her çıktıyı renkli
+basamıyor. Kes-yapıştır görselleri **varsayılan siyah-beyaz karikatür** çizdirilir; istemdeki tarz cümlesinde "renkli…canlı
+doygun renkler, yumuşak gölge" yerine: "siyah-beyaz karikatür: beyaz zemin, net siyah kontur, renk ve gri dolgu yok
+(gerekirse çok az ince tarama), fotokopide temiz çıkacak; boyama sayfası kadar kalın çizgili değil". **Renkli** yalnız
+rengin bilgi taşıdığı görsellerde: renk değişimi (bozulan besin, mevsim), bayrak, harita/bölge renkleri, mıknatısın
+kırmızı-mavi uçları, trafik ışığı gibi. Claude her görsel için karar verir, not dosyasında görselin yanına
+`// renkli: neden` yazar ve öğretmene hangilerinin renkli basılması gerektiğini tek satırla söyler.

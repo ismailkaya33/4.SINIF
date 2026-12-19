@@ -148,26 +148,12 @@ elle çizilmiş gibi, yer yer üst üste geçilmiş canlı çizgiler, az ve gev�
 sıcak; gri dolgu ve renk yok. Beyaz zemin, arka plan yok ya da çok az; az sayıda büyük öğe; yatay 3:2; resimde hiçbir
 yazı, harf ya da sayı olmasın." Örnekler: `Baski/ornekler/defter-notu-stili/resimler/` (yalnız bu bilgisayarda).
 Resmin altına kısa yazı gerekirse görselde `altyazi: '…'` (resim küçülür, bütünü görünür).
-~~**Çizim tarzı = MİNİMALİST ÇİZİM** (öğretmenin kararı, 2026-12-03)~~ — 2026-12-06'da serbest eskizle değişti.
-Eski kural (yalnız geçmiş çizimler için):
-**~~Çizim tarzı = KARİKATÜR~~ (öğretmenin kararı, 2026-11-21; 2026-11-12'deki "olgun, karakter yok" kuralının yerine):**
-ChatGPT'ye çizdirilen her sahne/nesne resmi (kes-yapıştır görseli, poster, resimli kâğıt) **renkli karikatür** tarzında
-olur. İstemdeki tarz cümlesi (not dosyalarında `ORTAK`): "Tarz: renkli karikatür tarzı (çocuk dergisindeki esprili
-karikatürler gibi); karakterlerin yüz ifadeleri abartılı ve canlı, başları ve elleri biraz büyük, pozları hareketli ve
-neşeli; canlı doygun renkler, yumuşak gölge, orta kalınlıkta koyu kontur, sade açık arka plan; 10–13 yaş için eğlenceli
-ama özenli. Boyama sayfası gibi renksiz olmasın; bilinen bir çizgi film karakterine ya da stüdyo tarzına benzemesin;
-kimseyle alay eden ya da korkutucu öğe olmasın." Sonuç gerçekçi/ciddi gelirse aynı sohbette "daha karikatürvari,
-ifadeler daha abartılı olsun" diye bir tur düzeltme istenir.
-**Renk kuralı (öğretmenin kararı, 2026-11-21; yalnız yeni çizimler, mevcutlar kalır):** öğretmen her çıktıyı renkli
-basamıyor. Kes-yapıştır görselleri **varsayılan siyah-beyaz karikatür** çizdirilir; istemdeki tarz cümlesinde "renkli…canlı
-doygun renkler, yumuşak gölge" yerine: "siyah-beyaz karikatür: beyaz zemin, net siyah kontur, renk ve gri dolgu yok
-(gerekirse çok az ince tarama), fotokopide temiz çıkacak; boyama sayfası kadar kalın çizgili değil". **Renkli** yalnız
-rengin bilgi taşıdığı görsellerde: renk değişimi (bozulan besin, mevsim), bayrak, harita/bölge renkleri, mıknatısın
-kırmızı-mavi uçları, trafik ışığı gibi. Claude her görsel için karar verir, not dosyasında görselin yanına
-`// renkli: neden` yazar ve öğretmene hangilerinin renkli basılması gerektiğini tek satırla söyler.
+**Renk:** kes-yapıştır ve basılı görseller varsayılan siyah-beyaz (öğretmen her çıktıyı renkli basamıyor). Renk yalnız bilgi
+taşıyorsa (bozulan besin, mevsim, bayrak, harita renkleri, mıknatıs uçları, trafik ışığı); Claude not dosyasında görselin yanına
+`// renkli: neden` yazar ve öğretmene hangilerinin renkli basılacağını tek satırla söyler.
+Eski tarzlar (minimalist, karikatür) yalnız geçmiş çizimler için: `references/eski-defter-notu-yollari.md`.
 Eski tam sayfa ChatGPT defter notu düzenleri (el yazısı defter / sketchnote): `references/eski-defter-notu-yollari.md`.
-- Her istemde ayrıca: "Hedef kitle 10–13 yaş: düzenli ve okunaklı olsun; çizimler esprili renkli karikatür tarzında,
-  boyama sayfası gibi renksiz değil."
+- Her istemde ayrıca: "Hedef kitle 10–13 yaş: düzenli ve okunaklı olsun." Tarz cümlesi yukarıdaki `TARZ` (serbest eskiz).
 - Öğretmen açıkça **boyama sayfası** isterse yalnız o iş için aşağıdaki boyama tarifi kullanılır.
 
 Tarayıcı yolu:
