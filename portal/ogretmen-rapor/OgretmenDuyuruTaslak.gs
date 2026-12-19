@@ -40,6 +40,38 @@ function duyuruEkleOgretmen(baslik,metin,bitisTarihi,yayimla) {
   }
   finally{lock.releaseLock();}
 }
+/** Yayımlanmış ya da taslak duyurunun başlığını, metnini ve bitiş gününü yerinde düzeltir.
+ *  Kimlik (eklenme anı) ve durum değişmez; öğrenci portalı bir sonraki açılışta düzeltilmiş hâli görür. */
+function ogretmenDuyuruDuzenle(kimlik,baslik,metin,bitisTarihi) {
+  const hedef=String(kimlik||''),title=String(baslik||'').trim(),body=String(metin||'').trim();
+  if(!/^[0-9]{13}$/.test(hedef))throw Error('Duyuru geçersiz.');
+  if(!title||title.length>120||!body||body.length>1500)throw Error('Başlık veya metin geçersiz.');
+  let expiry='';
+  if(bitisTarihi){
+    const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(bitisTarihi));
+    if(!match)throw Error('Tarih geçersiz.');
+    const y=Number(match[1]),m=Number(match[2]),day=Number(match[3]);
+    const d=new Date(Date.UTC(y,m-1,day,20,59,59));   // 23:59:59 Türkiye (UTC+3)
+    if(d.getUTCFullYear()!==y||d.getUTCMonth()!==m-1||d.getUTCDate()!==day)throw Error('Tarih geçersiz.');
+    if(d.getTime()<Date.now())throw Error('Bitiş tarihi geçmişte kalmış.');
+    expiry=d;
+  }
+  const id=PropertiesService.getScriptProperties().getProperty('OZEL_TABLO_ID');
+  if(!id)throw Error('OZEL_TABLO_ID yok.');
+  const sh=SpreadsheetApp.openById(id).getSheetByName('DUYURULAR');
+  if(!sh)throw Error('DUYURULAR sayfası bulunamadı.');
+  const lock=LockService.getScriptLock();lock.waitLock(10000);
+  try {
+    const n=sh.getLastRow()-1;if(n<1)throw Error('Duyuru bulunamadı.');
+    const keys=sh.getRange(2,1,n,1).getDisplayValues();
+    const i=keys.findIndex(r=>String(r[0]).trim()===hedef);
+    if(i<0)throw Error('Duyuru bulunamadı.');
+    const safeText=v=>/^[=+@\-\t\r]/.test(v)?"'"+v:v;
+    sh.getRange(i+2,2,1,2).setValues([[safeText(title),safeText(body)]]);
+    sh.getRange(i+2,5).setValue(expiry);
+    return {basarili:true};
+  } finally {lock.releaseLock();}
+}
 // Güvenlik: yalnız YAYINDA olan ve bitiş günü geçmemiş duyuruyu öğrenciler okur.
 
 /** "Arşiv", "ARŞİV", "Yayında " gibi elle yazılmış durumları tek biçime getirir. */

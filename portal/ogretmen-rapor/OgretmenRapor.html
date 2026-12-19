@@ -77,6 +77,7 @@ button.secondary{background:var(--brand-bg);color:var(--brand-d)}button.secondar
 .announcement p{margin:6px 0}
 .announcement .annText{white-space:pre-line;overflow-wrap:anywhere}
 .announcement.live{border-left:5px solid var(--ok);background:#fff}
+.annEdit{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.annEdit label{display:block;font-weight:700}
 .annArchive{margin-top:18px;border-style:dashed}
 .annArchive>summary{display:block}
 .annArchive .announcement{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 14px;padding:10px 14px;background:#fff}
@@ -692,12 +693,37 @@ function duyuruListele(){
    });
    return btn;
   }
+  /* Düzelt: duyurunun yerinde açılan küçük düzenleme formu; durum ve tarih rozeti değişmez. */
+  function duzeltButonu(d,block){
+   const btn=document.createElement('button');btn.type='button';btn.textContent='✏️ Düzelt';btn.className='secondary';
+   btn.addEventListener('click',function(){
+    if(block.querySelector('.annEdit'))return;
+    const f=document.createElement('div'),b=document.createElement('input'),m=document.createElement('textarea'),t=document.createElement('input'),kaydet=document.createElement('button'),vazgec=document.createElement('button'),durum=document.createElement('span'),lb=function(x){const l=document.createElement('label');l.textContent=x;return l};
+    f.className='annEdit';b.maxLength=120;b.value=d.baslik;b.setAttribute('aria-label','Başlık');m.maxLength=1500;m.rows=Math.min(10,Math.max(4,String(d.metin).split('\n').length+1));m.value=d.metin;m.setAttribute('aria-label','Duyuru metni');
+    t.type='date';t.min=gunYaz(new Date());t.value=d.suresiDoldu?'':(d.bitis||'');t.setAttribute('aria-label','Bitiş günü');
+    kaydet.type='button';kaydet.textContent='💾 Düzeltmeyi kaydet';vazgec.type='button';vazgec.className='secondary';vazgec.textContent='Vazgeç';durum.setAttribute('role','status');
+    f.append(lb('Başlık'),b,lb('Duyuru metni'),m,lb('Ne zaman kalksın? (boş = ben kaldırınca)'),t,document.createElement('br'),kaydet,document.createTextNode(' '),vazgec,document.createTextNode(' '),durum);
+    vazgec.addEventListener('click',function(){f.remove();btn.hidden=false});
+    kaydet.addEventListener('click',function(){
+     if(!b.value.trim()||!m.value.trim()){durum.textContent='⚠️ Başlık ve metin boş olamaz.';return}
+     if(/_{3,}/.test(b.value+m.value)){durum.textContent='⚠️ Doldurulmamış ___ yer var.';return}
+     if(t.validity.badInput||(t.value&&t.value<gunYaz(new Date()))){durum.textContent='⚠️ Bitiş günü bugün ya da sonrası olmalı.';return}
+     kaydet.disabled=vazgec.disabled=true;durum.textContent='Kaydediliyor...';
+     google.script.run.withSuccessHandler(function(){duyuruListele();document.getElementById('duyuruMesaj').textContent='✅ “'+b.value.trim()+'” düzeltildi; öğrenciler portalı yeniden açınca yeni hâlini görür.';})
+      .withFailureHandler(function(e){kaydet.disabled=vazgec.disabled=false;durum.textContent='⚠️ '+(e&&e.message||'Kaydedilemedi');})
+      .ogretmenDuyuruDuzenle(d.kimlik,b.value,m.value,t.value);
+    });
+    btn.hidden=true;btn.after(f);b.focus();
+   });
+   return btn;
+  }
   aktif.forEach(function(d){
    const block=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('p'),text=document.createElement('p');
    title.textContent=d.baslik;meta.textContent='Durum: ';meta.appendChild(badge(d.durum==='YAYINDA'?(d.suresiDoldu?'Süresi doldu':'Yayında'):d.durum==='TASLAK'?'Taslak':String(d.durum)));text.textContent=d.metin;text.className='annText';
    const canli=d.durum==='YAYINDA'&&!d.suresiDoldu;if(canli)meta.lastChild.className='badge ok';
    if(d.bitis)meta.append(d.suresiDoldu?' '+trTarih(d.bitis)+' günü kalktı; öğrenciler görmüyor.':' '+trTarih(d.bitis)+' gününün sonuna kadar');
    block.className='announcement'+(canli?' live':'');block.append(title,meta,text);
+   block.append(duzeltButonu(d,block),document.createTextNode(' '));
    if(canli)block.appendChild(durumButonu(d,'ARSIV','Arşive kaldır','secondary'));
    else{block.appendChild(durumButonu(d,'YAYINDA',d.suresiDoldu?'Süresiz yeniden yayımla':'Yayımla'));block.appendChild(document.createTextNode(' '));block.appendChild(durumButonu(d,'ARSIV','Arşive kaldır','secondary'));}
    el.appendChild(block);
