@@ -96,7 +96,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'sos-yeryuzu-maketi': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'trafik-meslek-kurum': Object.freeze({konu:'Trafik Güvenliği',kazanim:'TG.4.1.9 Trafikle ilgili meslekleri ve kurumları araştırır.',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'insan-hak-farklilik-saygi': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.3.1 İnsanların farklılıklarına saygı gösterir.',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
-  'tr-benzetme-orneklendirme': Object.freeze({konu:'Türkçe',kazanim:'Metni anlamlandırma, ifadeler arası ilişki kurma, yazılı anlatımda düşünceyi geliştirme (kodsuz, öğretmen kararı 2026-12-19)',maxTotal:16,tur:'etkinlik',soruSayisi:16})
+  'tr-benzetme-orneklendirme': Object.freeze({konu:'Türkçe',kazanim:'Metni anlamlandırma, ifadeler arası ilişki kurma, yazılı anlatımda düşünceyi geliştirme (kodsuz, öğretmen kararı 2026-12-19)',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'mat-unite3-degerlendirme': Object.freeze({konu:'Matematik',kazanim:'M.4.1.4.1–M.4.1.4.6, M.4.1.5.1–M.4.1.5.6 Çarpma ve bölme ünite değerlendirmesi',maxTotal:24,tur:'degerlendirme',soruSayisi:24})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
