@@ -186,7 +186,8 @@ const paths = {
     'mat-bolme-atolyesi':'Matematik/bolmeatolyesi.html',
     'sos-yer-sekilleri-nufus':'Sosyal/yersekillerinufus.html',
     'sos-afet-hazirlik':'Sosyal/afethazirlik.html',
-    'sos-yeryuzu-maketi':'Sosyal/yeryuzumaketi.html'
+    'sos-yeryuzu-maketi':'Sosyal/yeryuzumaketi.html',
+    'trafik-meslek-kurum':'Trafik/trafikmeslekleri.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
