@@ -44,7 +44,7 @@ burada ve `.claude/skills/` altında durur; başka kopya tutma.
   Bu dala `portal/appsscript/**` veya `portal/ogretmen-rapor/**` gönderimi **anında canlıya** çıkar → önce öğretmenin onayı.
 - **Takipli etkinlik listesi:** `portal/etkinlik-kayitlari.json` (portal dalı) → `node tools/katalog-esitle.mjs`.
 - **Oyunlar** ve **Atolye** ("Sanat ve Müzik", görsel sanatlar + müzik atölyesi) klasörleri: sonuç kaydı, defter notu,
-  değerlendirme yok. Atolye öğrenci portalında henüz yok (portal dalı ayrı onay).
+  değerlendirme yok. Atolye portalda "Sanat ve Müzik" kartı; takip politikasında `ogrenci_beyani`.
 - Yıllık plan: `node tools/yillik-plan-oku.mjs` → `YillikPlan/yillik-plan.json`.
 - `IYILESTIRME-LISTESI.md`: bekleyenler, TEST40 deneme listesi ve **öğretmen kararlarının tek yeri** (yeni karar tarihle
   yazılır, eskisi `~~üstü çizilir~~`). Bulut otonom ajanı yalnız okur.
