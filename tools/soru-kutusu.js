@@ -21,7 +21,7 @@
     dogruyanlis: 'Her kart için Doğru ya da Yanlış seç.',
     isaretle: 'Doğru olanların hepsine dokunarak işaretle.',
     sayidogrusu: 'Okun ucunu sürükleyerek sayı doğrusunda doğru yere getir.',
-    kareli: 'Bölümü ve kalanı kareli alandaki boş karelere yaz.'
+    kareli: 'İstenen sonucu kareli alandaki boş karelere yaz.'
   };
 
   // ---------------- küçük yardımcılar ----------------
@@ -250,14 +250,17 @@
 
     // Kareli alanda bölme: işlem yazılı gelir; öğrenci bölümü ve kalanı karelere yazar. Yanlışta adım adım çözüm açılır.
     kareli(q, alan) {
-      const K = window.KareliIslem, m = K.bolme(q.a, q.b), Q = String(Math.floor(q.a / q.b)), R = q.a % q.b;
-      const bas = m.hucre.find(h => h.cls === 'bolen').c;
-      const bos = { ...m, hucre: m.hucre.filter(h => h.s === 0), satir: 2, sutun: Math.max(m.sutun, bas + Q.length) };
-      alan.innerHTML = `<div class="sk-kareli" style="--k:56px">${K.ciz(bos, { adim: 0, vurgula: false })}
-        <div class="sk-kalan">Kalan: <input class="sk-kare" maxlength="2" inputmode="numeric" data-kalan aria-label="Kalan"></div></div>
+      const K = window.KareliIslem, carpma = q.islem === 'carpma';
+      const m = carpma ? K.carpma(q.a, q.b) : K.bolme(q.a, q.b);
+      const Q = String(carpma ? q.a * q.b : Math.floor(q.a / q.b)), R = q.a % q.b;
+      const satir = carpma ? m.satir - 1 : 1;
+      const bas = carpma ? Math.min(...m.hucre.filter(h => h.r === satir && /^\d$/.test(h.t)).map(h => h.c)) : m.hucre.find(h => h.cls === 'bolen').c;
+      const bos = { ...m, hucre: m.hucre.filter(h => h.s === 0), satir: carpma ? m.satir : 2, sutun: Math.max(m.sutun, bas + Q.length) };
+      alan.innerHTML = `<div class="sk-kareli" style="--k:clamp(24px,6vw,44px)">${K.ciz(bos, { adim: 0, vurgula: false })}
+        ${carpma ? '' : '<div class="sk-kalan">Kalan: <input class="sk-kare" maxlength="2" inputmode="numeric" data-kalan aria-label="Kalan"></div>'}</div>
         <div class="sk-cozum" hidden></div>`;
       const kareli = $('.kareli', alan);
-      for (let i = 0; i < Q.length; i++) kareli.insertAdjacentHTML('beforeend', `<input class="sk-kare" maxlength="1" inputmode="numeric" aria-label="Bölümün ${i + 1}. basamağı" style="top:calc(var(--k)*1);left:calc(var(--k)*${bas + i})">`);
+      for (let i = 0; i < Q.length; i++) kareli.insertAdjacentHTML('beforeend', `<input class="sk-kare" maxlength="1" inputmode="numeric" aria-label="${carpma ? 'Çarpımın' : 'Bölümün'} ${i + 1}. basamağı" style="top:calc(var(--k)*${satir});left:calc(var(--k)*${bas + i})">`);
       const kutular = $$('input.sk-kare', alan);
       kutular.forEach((inp, i) => inp.oninput = () => {
         inp.value = inp.value.replace(/\D/g, '');
@@ -267,12 +270,12 @@
       setTimeout(() => kutular[0].focus(), 50);
       const bolum = () => kutular.filter(x => !x.hasAttribute('data-kalan')).map(x => x.value).join('');
       return {
-        kontrol: () => ({ dogru: bolum() === Q && +$('[data-kalan]', alan).value === R, cevap: `bölüm ${bolum()}, kalan ${$('[data-kalan]', alan).value}` }),
+        kontrol: () => ({ dogru: bolum() === Q && (carpma || +$('[data-kalan]', alan).value === R), cevap: carpma ? `çarpım ${bolum()}` : `bölüm ${bolum()}, kalan ${$('[data-kalan]', alan).value}` }),
         geriAl: () => kutular.forEach(x => { x.classList.add('yanlis'); setTimeout(() => x.classList.remove('yanlis'), 800); }),
         coz: () => {
           kutular.forEach(x => { x.disabled = true; });
           const c = $('.sk-cozum', alan); c.hidden = false; let a = 0;
-          c.innerHTML = `<div class="sk-cozum-ust"><b>Adım adım çözüm</b><button data-a="-1">◀</button><span></span><button data-a="1" class="ana">İleri ▶</button><button data-a="99">Hepsi</button></div><div class="sk-cozum-alan" style="--k:44px"></div><p class="sk-cozum-metin"></p>`;
+          c.innerHTML = `<div class="sk-cozum-ust"><b>Adım adım çözüm</b><button data-a="-1">◀</button><span></span><button data-a="1" class="ana">İleri ▶</button><button data-a="99">Hepsi</button></div><div class="sk-cozum-alan" style="--k:clamp(24px,6vw,44px)"></div><p class="sk-cozum-metin"></p>`;
           const goster = () => { $('.sk-cozum-alan', c).innerHTML = K.ciz(m, { adim: a }); $('.sk-cozum-metin', c).textContent = m.adim[a]; $('span', c).textContent = a + ' / ' + (m.adim.length - 1); };
           $$('[data-a]', c).forEach(b => b.onclick = () => { a = Math.max(0, Math.min(m.adim.length - 1, a + +b.dataset.a)); goster(); });
           goster();

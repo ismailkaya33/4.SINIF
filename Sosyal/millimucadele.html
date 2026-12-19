@@ -42,6 +42,131 @@ input{font:inherit;padding:8px;border:2px solid #9cc7f0;border-radius:10px}
 <main id="mn"></main><div id="ozet"></div>
 <dialog id="dg"><div id="dgb"></div><button class="btn" onclick="$('dg').close()">Kapat</button></dialog>
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur.
+ * v2 (2026-12-04, öğrenci şikâyetleri): alt şerit ince; cevaptan sonra "Devam/Sonraki" düğmesi görünür alana kaydırılır;
+ * etkinlik bitince "Alıştırma olarak tekrar çöz" (adres #alistirma): o turda hiçbir şey portala gitmez, kilit yoktur. */
+function createResultBook(activityId, questionIds) {
+  const practice = /(^|[#&])alistirma(&|$)/.test(location.hash);
+  const inFrame = window.parent !== window, portal = inFrame && !practice;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  /* Cevaptan sonra açılan açıklama "Devam" düğmesini aşağı iterse düğmeyi görünür alana getir. */
+  function showNext() {
+    const re = /devam|sonraki|sıradaki|ileri|next/;
+    const look = () => {
+      const bar = panel ? panel.getBoundingClientRect().height : 0;
+      const btn = [...document.querySelectorAll('button,a,[role="button"]')].find(b => {
+        if (panel && panel.contains(b)) return false;
+        if (b.disabled || b.hidden || b.getAttribute('aria-disabled') === 'true') return false;
+        const r = b.getBoundingClientRect(), s = getComputedStyle(b);
+        return r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && re.test((b.textContent || '').toLocaleLowerCase('tr'));
+      });
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - bar - 8 || r.top < 0) btn.scrollIntoView({block: 'center', behavior: 'smooth'});
+    };
+    setTimeout(look, 350); setTimeout(look, 1300);
+  }
+  function startPractice() {
+    location.hash = 'alistirma';
+    location.reload();
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    if (practice && inFrame) status.textContent = '🔁 Alıştırma turu: cevapların kaydedilmez, öğretmenine giden puanın değişmez.';
+    else status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi (değiştirilemez).' : '';
+    status.hidden = !status.textContent;
+    panel.querySelector('[data-finish]').disabled = !ready || finished;
+    panel.querySelector('[data-practice]').hidden = !(portal && ready && (finished || rows.size >= questionIds.length));
+    panel.querySelector('details').hidden = !rows.size || practice;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+    document.body.style.setProperty('padding-bottom', (panel.getBoundingClientRect().height + 16) + 'px', 'important');
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; }, get practice() { return practice; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); showNext(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    },
+    practiceAgain: startPractice
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = '#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:4px 10px;max-height:40vh;overflow:auto;font:14px Arial;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#answer-book button{padding:6px 12px;min-height:38px;font:700 15px Arial;cursor:pointer;border-radius:8px}#answer-book [data-practice]{background:#fff4d6;border:2px solid #c98a00}#answer-book p{margin:2px 0}#answer-book [data-status]{flex:1 1 220px;margin:0}#answer-book details{flex:1 1 100%}#answer-book summary{cursor:pointer}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button" data-finish>Bitir / karnemi gör</button><button type="button" data-practice hidden>🔁 Alıştırma olarak tekrar çöz</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('[data-finish]').onclick = () => finishAction();
+    panel.querySelector('[data-practice]').onclick = startPractice;
+    document.body.append(panel);
+    if (window.ResizeObserver) new ResizeObserver(refresh).observe(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
+</script>
+<script>
 const $=i=>document.getElementById(i),H=(e,h)=>{e.innerHTML=h},sc={},seen=new Set();
 const sh=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
 const nm=s=>s.trim().toLocaleLowerCase('tr').replace(/ı/g,'i');
@@ -135,26 +260,27 @@ const rg=(f,l)=>Object.keys(FR).map(k=>({k,lo:FR[k].lo,la:FR[k].la,rx:FR[k].rx,r
 /* ---------- OYUN MOTORLARI ---------- */
 function quiz(id,el,L){L=sh(L);let i=0,ok=0;const go=()=>{
 if(i>=L.length){sc[id]=Math.max(sc[id]||0,ok);upd();H(el,`<div class="card"><h3>🎉 ${ok}/${L.length} doğru</h3><button class="btn">Tekrar Oyna</button></div>`);el.querySelector('button').onclick=()=>quiz(id,el,L);return}
+while(r4portal&&i<L.length&&r4book.has(L[i].r4id))i++;if(i>=L.length)return;
 const q=L[i];H(el,`<div class="card"><b>Soru ${i+1}/${L.length}</b><p>${q.q}</p>${q.o?sh(q.o).map(x=>`<button class="btn a">${x}</button>`).join(''):'<input id="fi" size="14" aria-label="Cevap"> <button class="btn a" id="fk">Kontrol Et</button>'}<p id="fb"></p></div>`);
-const fin=(v,b)=>{const e=v.trim()==='',c=!e&&nm(v)==nm(q.a);if(c)ok++;
+const fin=(v,b)=>{if(!r4book.ready||r4book.finished||(r4portal&&r4book.has(q.r4id)))return;const e=v.trim()==='',c=!e&&nm(v)==nm(q.a);r4book.save(q.r4id,!!c,!!c,v);if(c)ok++;
 el.querySelectorAll('.a,input').forEach(x=>{x.disabled=true;if(q.o&&nm(x.textContent)==nm(q.a))x.classList.add('good')});if(b&&!c)b.classList.add('bad');
 H($('fb'),(c?'✅ Doğru! ':e?'💡 Boş bıraktın. Doğru cevap: <b>'+q.a+'</b>. ':'❌ Doğru cevap: <b>'+q.a+'</b>. ')+q.e+'<br><button class="btn" id="nx">Devam</button>');$('nx').onclick=()=>{i++;go()}};
 if(q.o)el.querySelectorAll('.a').forEach(b=>b.onclick=()=>fin(b.textContent,b));else $('fk').onclick=()=>fin($('fi').value)};go()}
 function order(id,el,A,pr){const S=sh(A);let q=[];const dr=(m='')=>{H(el,`<div class="card"><p>${pr}</p>${S.map(x=>`<button class="btn it${q.includes(x)?' sel':''}">${q.includes(x)?(q.indexOf(x)+1)+'. ':''}${x}</button>`).join('')}<p><button class="btn" id="${id}k">Kontrol Et</button> <button class="btn" id="${id}r">Sıfırla</button></p><p>${m}</p></div>`);
 el.querySelectorAll('.it').forEach((b,i)=>b.onclick=()=>{if(!q.includes(S[i])){q.push(S[i]);dr()}});
 $(id+'r').onclick=()=>{q=[];dr()};
-$(id+'k').onclick=()=>{const n=q.filter((x,i)=>x==A[i]).length;sc[id]=Math.max(sc[id]||0,n);upd();dr(n==A.length?`🎉 Harika! ${n}/${A.length} doğru.`:`${q.length?'❌':'💡 Boş bıraktın.'} ${n}/${A.length} doğru. Doğru sıra: <b>${A.join(' → ')}</b>`)}};dr()}
+$(id+'k').onclick=()=>{if(!r4book.ready||r4book.finished||(r4portal&&r4book.has(id)))return;const n=q.filter((x,i)=>x==A[i]).length;r4book.save(id,n===A.length,n===A.length,q.join(' → '));sc[id]=Math.max(sc[id]||0,n);upd();dr(n==A.length?`🎉 Harika! ${n}/${A.length} doğru.`:`${q.length?'❌':'💡 Boş bıraktın.'} ${n}/${A.length} doğru. Doğru sıra: <b>${A.join(' → ')}</b>`);if(r4portal&&r4book.has(id))el.querySelectorAll('button').forEach(b=>b.disabled=true)}};dr()}
 function match(id,el,Pr){const M=new Map(Pr),L=sh(Pr.map(p=>p[0])),R=sh(Pr.map(p=>p[1]));let s=null,ok=0,dn=0;
 H(el,`<div class="card"><p>Soldan birini, sonra sağdan eşini seç.</p><div class="two"><div>${L.map(x=>`<button class="btn l">${x}</button>`).join('')}</div><div>${R.map(x=>`<button class="btn r">${x}</button>`).join('')}</div></div><p><button class="btn" id="${id}a">Cevapları Göster</button> <button class="btn" id="${id}n">Yeniden Oyna</button></p><p id="${id}f"></p></div>`);
 const ls=[...el.querySelectorAll('.l')],rs=[...el.querySelectorAll('.r')],f=m=>H($(id+'f'),m);
-const fix=(l,r,g)=>{l.disabled=r.disabled=true;l.classList.remove('sel');l.classList.add(g?'good':'bad');r.classList.add('good');dn++;if(g)ok++;sc[id]=Math.max(sc[id]||0,ok);upd();if(dn==Pr.length)f(`🎉 İlk denemede ${ok}/${Pr.length} doğru.`)};
+const fix=(l,r,g)=>{if(!r4book.ready||r4book.finished)return; r4book.save(id+'-'+Pr.findIndex(p=>p[0]===l.textContent),!!g,!!g,r.textContent);l.disabled=r.disabled=true;l.classList.remove('sel');l.classList.add(g?'good':'bad');r.classList.add('good');dn++;if(g)ok++;sc[id]=Math.max(sc[id]||0,ok);upd();if(dn==Pr.length)f(`🎉 İlk denemede ${ok}/${Pr.length} doğru.`)};
 ls.forEach(b=>b.onclick=()=>{ls.forEach(x=>x.classList.remove('sel'));s=b;b.classList.add('sel')});
-rs.forEach(b=>b.onclick=()=>{if(!s)return f('Önce soldan bir seçim yap.');const l=s,a=M.get(l.textContent);s=null;if(a==b.textContent)fix(l,b,1);else{f(`❌ ${l.textContent} → <b>${a}</b>`);fix(l,rs.find(x=>x.textContent==a),0)}});
-$(id+'a').onclick=()=>f(Pr.map(p=>p.join(' → ')).join('<br>'));$(id+'n').onclick=()=>match(id,el,Pr)}
+rs.forEach(b=>b.onclick=()=>{if(!r4book.ready||r4book.finished)return;if(!s)return f('Önce soldan bir seçim yap.');const l=s,a=M.get(l.textContent);s=null;if(a==b.textContent)fix(l,b,1);else{f(`❌ ${l.textContent} → <b>${a}</b>`);fix(l,rs.find(x=>x.textContent==a),0)}});
+$(id+'a').onclick=()=>{if(!r4book.ready||r4book.finished)return;Pr.forEach((p,i)=>r4book.save(id+'-'+i,false,false,'Çözüm gösterildi'));f(Pr.map(p=>p.join(' → ')).join('<br>'));r4lockMatch(id,el,Pr)};$(id+'n').onclick=()=>match(id,el,Pr);r4lockMatch(id,el,Pr)}
 function ff(el){const Q=sh(Object.keys(FR));let i=0,ok=0;const go=()=>{
-if(i>=3){sc.ff=Math.max(sc.ff||0,ok);upd();H(el,`<div class="card"><h3>🎉 ${ok}/3 doğru</h3><button class="btn">Tekrar Oyna</button></div>`);el.querySelector('button').onclick=()=>ff(el);return}
+while(r4portal&&i<3&&r4book.has('ff-'+Q[i]))i++;if(i>=3){sc.ff=Math.max(sc.ff||0,ok);upd();H(el,`<div class="card"><h3>🎉 ${ok}/3 doğru</h3><button class="btn">Tekrar Oyna</button></div>`);el.querySelector('button').onclick=()=>ff(el);return}
 H(el,`<div class="card"><p class="tag">Şematik harita</p><p><b>${FR[Q[i]].n} Cephesi</b>'ni haritada bul!</p><div id="fm">${svgMap(rg(()=>'#8aa'),[])}</div><p><button class="btn" id="fq">Bilmiyorum</button></p><p id="ffb"></p></div>`);
-const end=(c,k)=>{if(c)ok++;$('fm').onclick=null;$('fq').remove();H($('fm'),svgMap(rg(x=>x==Q[i]?'#2e9e5b':'#8aa',1),[]));H($('ffb'),(c?'✅ Doğru! ':k?`❌ Burası ${FR[k].n} Cephesi değil. `:'💡 Boş bıraktın. ')+`${FR[Q[i]].n} Cephesi yeşil bölgedir.<br><button class="btn" id="fn">Devam</button>`);$('fn').onclick=()=>{i++;go()}};
+const end=(c,k)=>{if(!r4book.ready||r4book.finished)return;r4book.save('ff-'+Q[i],!!c,!!c,k||'Geçildi');if(c)ok++;$('fm').onclick=null;$('fq').remove();H($('fm'),svgMap(rg(x=>x==Q[i]?'#2e9e5b':'#8aa',1),[]));H($('ffb'),(c?'✅ Doğru! ':k?`❌ Burası ${FR[k].n} Cephesi değil. `:'💡 Boş bıraktın. ')+`${FR[Q[i]].n} Cephesi yeşil bölgedir.<br><button class="btn" id="fn">Devam</button>`);$('fn').onclick=()=>{i++;go()}};
 $('fm').onclick=e=>{const t=e.target.closest('[data-k]');if(t)end(t.dataset.k==Q[i],t.dataset.k)};$('fq').onclick=()=>end(0,0)};go()}
 const GM=[["Tarihleri Sırala",e=>order('od1',e,["Mondros Ateşkesi","Samsun'a çıkış","Amasya Genelgesi","TBMM'nin açılışı","Sakarya Meydan Muharebesi","Büyük Taarruz","Cumhuriyet'in ilanı"],"Olayları eskiden yeniye doğru sırala.")],
 ["Kahraman–Şehir",e=>match('mt1',e,KS)],["Cepheyi Bul",ff],["Doğru / Yanlış",e=>quiz('tf',e,TF)],["Boşluk Doldur",e=>quiz('fl',e,FL)],["Çoktan Seçmeli",e=>quiz('mc',e,MC)],["Neden–Sonuç",e=>match('mt2',e,NS)],["Eksik Bilgi",e=>quiz('ek',e,EK)]];
@@ -190,6 +316,30 @@ d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pl(+b.dataset.i));pl(0)}
 function r7(){let i=0,r=0;const d=$('c7'),dr=()=>{const t=TS[i];
 H(d,`<div class="card" style="font-size:1.15em"><p><b>Konu ${i+1}/${TS.length}</b></p><p>🎯 <b>Öğrenme hedefi:</b> ${t.h}</p><p>📖 ${t.t}</p><p><button class="btn" id="tg">Haritayı / bölümü aç</button></p><p>❓ <b>Soru:</b> ${t.q}</p><p><button class="btn" id="ta">Cevabı göster</button></p><p id="tr">${r?'✅ '+t.a:''}</p><p>🎮 <b>Etkinlik:</b> ${t.e}</p><p>➡️ <b>Geçiş sorusu:</b> ${t.g}</p><button class="btn" id="tp">← Önceki</button><button class="btn" id="tn">Sonraki →</button></div>`);
 $('tg').onclick=()=>show(t.s);$('ta').onclick=()=>{r=1;dr()};$('tp').onclick=()=>{i=Math.max(0,i-1);r=0;dr()};$('tn').onclick=()=>{i=Math.min(TS.length-1,i+1);r=0;dr()}};dr()}
+
+
+const r4portal = window.parent !== window && !/(^|[#&])alistirma(&|$)/.test(location.hash);
+
+function r4wire(book){
+ const configure=book.configure.bind(book),save=book.save.bind(book);let finish=()=>{};
+ book.configure=(restore,end)=>{finish=end;configure(restore,end)};
+ book.save=(...args)=>{const ok=save(...args);if(ok&&book.summary().blank===0)setTimeout(()=>{if(!book.finished)finish()},0);return ok};
+ if(!r4portal)window.addEventListener('load',()=>{const s=document.createElement('style');s.textContent='#answer-book [data-status],#answer-book details{display:none!important}';document.head.append(s)});
+}
+
+const r4text = a => typeof a === 'string' ? a : JSON.stringify(a);
+
+[TF,FL,MC,EK].forEach((L,k)=>L.forEach((q,i)=>q.r4id=['tf','fl','mc','ek'][k]+'-'+i));
+const r4ids=[...TF,...FL,...MC,...EK].map(q=>q.r4id).concat(['od1','od2','od3'],KS.map((_,i)=>'mt1-'+i),NS.map((_,i)=>'mt2-'+i),Array.from({length:6},(_,i)=>'mt3-'+i),Object.keys(FR).map(k=>'ff-'+k));
+const r4book=createResultBook('sos-milli-mucadele',r4ids);
+function r4lockMatch(id,el,Pr){if(!r4portal)return;Pr.forEach((p,i)=>{const a=r4book.get(id+'-'+i);if(!a)return;
+ el.querySelectorAll('.l,.r').forEach(b=>{if(b.textContent===p[0]||b.textContent===p[1]){b.disabled=true;b.classList.add(a.correct?'good':'bad')}});
+});}
+const r4order=order;order=function(id,el,A,pr){r4order(id,el,A,pr);if(r4portal&&r4book.has(id)){
+ el.querySelectorAll('button').forEach(b=>b.disabled=true);const p=document.createElement('p');p.textContent='Kilitli · '+r4book.get(id).answer;el.append(p);
+}};
+r4wire(r4book);
+r4book.configure(()=>{Object.keys(sc).forEach(k=>delete sc[k]);r4book.rows.forEach(a=>{if(a.correct)sc[a.questionId]=1});upd();r1();r3();r6();},()=>{if(!r4book.ready)return;r4book.end();upd()});
 
 /* ---------- BAŞLAT ---------- */
 H($('nv'),SEC.map(s=>`<button>${s[0]} ${s[1]}</button>`).join('')+'<button onclick="print()">🖨️ Yazdır</button>');

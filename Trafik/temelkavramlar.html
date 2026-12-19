@@ -94,6 +94,131 @@ header p{margin:0;color:#eaf3f7}
 </div>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur.
+ * v2 (2026-12-04, öğrenci şikâyetleri): alt şerit ince; cevaptan sonra "Devam/Sonraki" düğmesi görünür alana kaydırılır;
+ * etkinlik bitince "Alıştırma olarak tekrar çöz" (adres #alistirma): o turda hiçbir şey portala gitmez, kilit yoktur. */
+function createResultBook(activityId, questionIds) {
+  const practice = /(^|[#&])alistirma(&|$)/.test(location.hash);
+  const inFrame = window.parent !== window, portal = inFrame && !practice;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  /* Cevaptan sonra açılan açıklama "Devam" düğmesini aşağı iterse düğmeyi görünür alana getir. */
+  function showNext() {
+    const re = /devam|sonraki|sıradaki|ileri|next/;
+    const look = () => {
+      const bar = panel ? panel.getBoundingClientRect().height : 0;
+      const btn = [...document.querySelectorAll('button,a,[role="button"]')].find(b => {
+        if (panel && panel.contains(b)) return false;
+        if (b.disabled || b.hidden || b.getAttribute('aria-disabled') === 'true') return false;
+        const r = b.getBoundingClientRect(), s = getComputedStyle(b);
+        return r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && re.test((b.textContent || '').toLocaleLowerCase('tr'));
+      });
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - bar - 8 || r.top < 0) btn.scrollIntoView({block: 'center', behavior: 'smooth'});
+    };
+    setTimeout(look, 350); setTimeout(look, 1300);
+  }
+  function startPractice() {
+    location.hash = 'alistirma';
+    location.reload();
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    if (practice && inFrame) status.textContent = '🔁 Alıştırma turu: cevapların kaydedilmez, öğretmenine giden puanın değişmez.';
+    else status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi (değiştirilemez).' : '';
+    status.hidden = !status.textContent;
+    panel.querySelector('[data-finish]').disabled = !ready || finished;
+    panel.querySelector('[data-practice]').hidden = !(portal && ready && (finished || rows.size >= questionIds.length));
+    panel.querySelector('details').hidden = !rows.size || practice;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+    document.body.style.setProperty('padding-bottom', (panel.getBoundingClientRect().height + 16) + 'px', 'important');
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; }, get practice() { return practice; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); showNext(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    },
+    practiceAgain: startPractice
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = '#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:4px 10px;max-height:40vh;overflow:auto;font:14px Arial;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#answer-book button{padding:6px 12px;min-height:38px;font:700 15px Arial;cursor:pointer;border-radius:8px}#answer-book [data-practice]{background:#fff4d6;border:2px solid #c98a00}#answer-book p{margin:2px 0}#answer-book [data-status]{flex:1 1 220px;margin:0}#answer-book details{flex:1 1 100%}#answer-book summary{cursor:pointer}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button" data-finish>Bitir / karnemi gör</button><button type="button" data-practice hidden>🔁 Alıştırma olarak tekrar çöz</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('[data-finish]').onclick = () => finishAction();
+    panel.querySelector('[data-practice]').onclick = startPractice;
+    document.body.append(panel);
+    if (window.ResizeObserver) new ResizeObserver(refresh).observe(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
+</script>
+<script>
 const TASKS = [{"id": "t01", "stage": 1, "type": "mc", "prompt": "Yol üzerinde araçların ve yayaların hareket ettiği düzenin adı hangisidir?", "instruction": "Doğru kavramı seç.", "data": {"options": [{"id": "a", "text": "Trafik"}, {"id": "b", "text": "Okul geçidi"}, {"id": "c", "text": "Üst geçit"}, {"id": "d", "text": "Yaya geçidi"}]}, "correctAnswer": "a", "acceptedAnswers": ["a"], "explanation": "Araçların, yayaların ve yolun oluşturduğu hareket ve düzen trafik kavramıyla ifade edilir.", "hint": "Bu kavram yalnızca yayaları değil, trafikteki genel hareketi anlatır."}, {"id": "t02", "stage": 1, "type": "mc", "prompt": "Yayaların güvenli biçimde karşıya geçmesi için trafik işaretleriyle belirlenmiş alan hangisidir?", "instruction": "Doğru kavramı seç.", "data": {"options": [{"id": "a", "text": "Yaya geçidi"}, {"id": "b", "text": "Alt geçit"}, {"id": "c", "text": "Kavşak"}, {"id": "d", "text": "Şerit"}]}, "correctAnswer": "a", "acceptedAnswers": ["a"], "explanation": "Yaya geçidi, yayaların güvenli geçebilmesi için trafik işaretleriyle belirlenen alandır.", "hint": "Adında 'yaya' geçen kavrama dikkat et."}, {"id": "t03", "stage": 1, "type": "tf", "prompt": "Okul çevresinde özellikle öğrencilerin geçmesi için ayrılan ve trafik işaretiyle belirlenen alan 'okul geçidi'dir.", "instruction": "Doğruysa ✓, yanlışsa ✗ seç.", "data": {"options": [{"id": "true", "text": "✓ Doğru"}, {"id": "false", "text": "✗ Yanlış"}]}, "correctAnswer": "true", "acceptedAnswers": ["true"], "explanation": "Okul geçidi, özellikle öğrencilerin geçmesi için belirlenmiş alandır.", "hint": "Kavramın adındaki 'okul' sana ipucu verir."}, {"id": "t04", "stage": 1, "type": "mc", "prompt": "Karayolunun başka bir karayolunu veya demiryolunu ALTTAN geçmesini sağlayan yapı hangisidir?", "instruction": "Doğru kavramı seç.", "data": {"options": [{"id": "a", "text": "Alt geçit"}, {"id": "b", "text": "Üst geçit"}, {"id": "c", "text": "Okul geçidi"}, {"id": "d", "text": "Yaya geçidi"}]}, "correctAnswer": "a", "acceptedAnswers": ["a"], "explanation": "Alt geçit, yolun başka bir yolu veya demiryolunu alttan geçmesini sağlayan yapıdır.", "hint": "'Alt' kelimesi yönü söylüyor."}, {"id": "t05", "stage": 2, "type": "matching", "prompt": "Kavramları doğru açıklamalarıyla eşleştir.", "instruction": "Önce soldaki kavrama, sonra doğru açıklamaya dokun.", "data": {"pairs": [{"id": "yaya", "left": "Yaya geçidi", "right": "Yayaların güvenli geçmesi için belirlenmiş alan"}, {"id": "okul", "left": "Okul geçidi", "right": "Özellikle öğrencilerin geçmesi için belirlenmiş alan"}, {"id": "alt", "left": "Alt geçit", "right": "Yolun başka bir yolu veya demiryolunu alttan geçmesini sağlayan yapı"}, {"id": "ust", "left": "Üst geçit", "right": "Yolun başka bir yolu veya demiryolunu üstten geçmesini sağlayan yapı"}]}, "correctAnswer": "all", "acceptedAnswers": ["all"], "explanation": "Her kavram, görevini veya yapısını anlatan açıklamayla eşleşir.", "hint": "Alt = alttan, üst = üstten. Yaya ve okul geçitlerinde kimin geçişi öne çıkıyor?"}, {"id": "t06", "stage": 2, "type": "sorting", "prompt": "Geçitleri 'yapı olanlar' ve 'geçiş alanı olanlar' şeklinde ayır.", "instruction": "Kartları uygun kutuya taşı. Dokunmatik cihazda karta, sonra hedef kutuya dokunabilirsin.", "data": {"cards": [{"id": "alt", "text": "Alt geçit"}, {"id": "ust", "text": "Üst geçit"}, {"id": "yaya", "text": "Yaya geçidi"}, {"id": "okul", "text": "Okul geçidi"}], "targets": [{"id": "yapi", "text": "Yapı"}, {"id": "alan", "text": "Geçiş alanı"}]}, "correctAnswer": {"alt": "yapi", "ust": "yapi", "yaya": "alan", "okul": "alan"}, "acceptedAnswers": ["exact"], "explanation": "Alt ve üst geçit birer yapıdır; yaya ve okul geçidi ise geçiş için belirlenmiş alanlardır.", "hint": "'Geçit' kelimesine bakmak yetmez; yolun nasıl geçtiğini düşün."}, {"id": "t07", "stage": 2, "type": "mc", "prompt": "Bir çocuk okulun yakınında, öğrencilerin karşıya geçmesi için özel olarak belirlenmiş bir geçit görüyor. Bu hangi kavramdır?", "instruction": "Kavramı seç.", "data": {"options": [{"id": "a", "text": "Okul geçidi"}, {"id": "b", "text": "Üst geçit"}, {"id": "c", "text": "Alt geçit"}, {"id": "d", "text": "Şerit"}]}, "correctAnswer": "a", "acceptedAnswers": ["a"], "explanation": "Okul geçidi, özellikle öğrencilerin geçmesi için belirlenmiş alandır.", "hint": "Yer: okul çevresi. Kullanıcı: özellikle öğrenciler."}, {"id": "t08", "stage": 2, "type": "odd", "prompt": "Hangisi diğerlerinden farklıdır?", "instruction": "Üçü geçitle, biri ise başka bir trafik kavramıyla ilgilidir. Farklı olanı bul.", "data": {"options": [{"id": "a", "text": "Yaya geçidi"}, {"id": "b", "text": "Okul geçidi"}, {"id": "c", "text": "Üst geçit"}, {"id": "d", "text": "Trafik"}]}, "correctAnswer": "d", "acceptedAnswers": ["d"], "explanation": "Yaya geçidi, okul geçidi ve üst geçit 'geçit' kavramlarıdır; trafik daha genel bir kavramdır.", "hint": "Üç seçenekte 'geçit' sözcüğünü görüyorsun."}, {"id": "t09", "stage": 3, "type": "mc", "prompt": "Bir yolun başka bir yolun ÜSTÜNDEN geçtiği yapıyı tanıyorsun. Bu hangisidir?", "instruction": "Doğru kavramı seç.", "data": {"options": [{"id": "a", "text": "Üst geçit"}, {"id": "b", "text": "Alt geçit"}, {"id": "c", "text": "Yaya geçidi"}, {"id": "d", "text": "Okul geçidi"}]}, "correctAnswer": "a", "acceptedAnswers": ["a"], "explanation": "Üst geçit, yolun başka bir yolu veya demiryolunu üstten geçmesini sağlayan yapıdır.", "hint": "ÜST + geçit."}, {"id": "t10", "stage": 3, "type": "classification", "prompt": "Kavramları 'yolun üstünden/alttan geçen yapı' ve 'yayaların geçişi için alan' olarak sınıflandır.", "instruction": "Kartı seçip hedefe dokun.", "data": {"cards": [{"id": "ust", "text": "Üst geçit"}, {"id": "alt", "text": "Alt geçit"}, {"id": "yaya", "text": "Yaya geçidi"}, {"id": "okul", "text": "Okul geçidi"}], "targets": [{"id": "yapi", "text": "Yolun üstünden/alttan geçen yapı"}, {"id": "alan", "text": "Yayaların geçişi için alan"}]}, "correctAnswer": {"ust": "yapi", "alt": "yapi", "yaya": "alan", "okul": "alan"}, "acceptedAnswers": ["exact"], "explanation": "Üst ve alt geçitler yolun seviyesini değiştiren yapılardır. Yaya ve okul geçitleri yayaların geçişi için belirlenmiş alanlardır.", "hint": "'Üst' ve 'alt' kelimeleri yapıların yol seviyesine göre konumunu gösterir."}, {"id": "t11", "stage": 3, "type": "mc", "prompt": "Aşağıdakilerden hangisi trafikle ilgili temel kavramlardan biridir?", "instruction": "MEB programında yer alan kavramlardan birini seç.", "data": {"options": [{"id": "a", "text": "Yaya geçidi"}, {"id": "b", "text": "Hikâye kahramanı"}, {"id": "c", "text": "Bitki kökü"}, {"id": "d", "text": "Mevsim"}]}, "correctAnswer": "a", "acceptedAnswers": ["a"], "explanation": "Yaya geçidi, trafikle ilgili temel kavramlar arasında yer alır.", "hint": "Trafikte yayaların güvenli geçişiyle ilgili olanı ara."}, {"id": "t12", "stage": 3, "type": "mc", "prompt": "Bir kavramı tanırken 'ALTTAN' sözcüğünü görüyorsan hangi kavrama ulaşırsın?", "instruction": "Kavramı seç.", "data": {"options": [{"id": "a", "text": "Alt geçit"}, {"id": "b", "text": "Üst geçit"}, {"id": "c", "text": "Okul geçidi"}, {"id": "d", "text": "Yaya geçidi"}]}, "correctAnswer": "a", "acceptedAnswers": ["a"], "explanation": "Alt geçit, karayolunun başka bir yolu veya demiryolunu alttan geçmesini sağlar.", "hint": "Yön kelimesi doğrudan kavramın içinde."}, {"id": "t13", "stage": 4, "type": "boss", "prompt": "Trafik Dedektifi Finali: Deniz okul yolunda bir alan görüyor. Bu alan özellikle öğrencilerin karşıya geçmesi için ayrılmış ve trafik işaretiyle belirlenmiş. Deniz bu kavramı tanımak istiyor. Hangisini seçmelidir?", "instruction": "Dedektif gibi ipuçlarını birleştir ve doğru kavramı seç.", "data": {"options": [{"id": "a", "text": "Okul geçidi"}, {"id": "b", "text": "Alt geçit"}, {"id": "c", "text": "Üst geçit"}, {"id": "d", "text": "Trafik"}]}, "correctAnswer": "a", "acceptedAnswers": ["a"], "explanation": "İki ipucu birlikte düşünülür: okul çevresi/öğrenciler ve geçiş için belirlenmiş alan. Bu, okul geçididir.", "hint": "İpuçları: öğrenciler + geçiş için ayrılmış alan."}, {"id": "t14", "stage": 4, "type": "boss", "prompt": "Son görev: Bir kavram kartında 'Yayaların güvenli geçebilmesi için trafik işaretleriyle belirlenmiş alan' yazıyor. Kartın başlığı ne olmalı?", "instruction": "Tanımı okuyup kavramı seç.", "data": {"options": [{"id": "a", "text": "Yaya geçidi"}, {"id": "b", "text": "Okul geçidi"}, {"id": "c", "text": "Alt geçit"}, {"id": "d", "text": "Üst geçit"}]}, "correctAnswer": "a", "acceptedAnswers": ["a"], "explanation": "Bu tanım yaya geçidini ifade eder.", "hint": "Tanımda 'yayaların güvenli geçmesi' ifadesi var."}];
 const clone = x => JSON.parse(JSON.stringify(x));
 const shuffle = arr => {
@@ -227,7 +352,7 @@ function selectRight(t,id,btn){
      btn.classList.add("locked");
      document.querySelectorAll(".match-item").forEach(x=>{if(x.textContent===t.data.pairs.find(p=>p.id===leftId).left)x.classList.add("locked")});
    }else{
-     t.result.attempts++; if(!t.result.firstWrong)t.result.firstWrong(`${leftId} → ${id}`);
+     t.result.attempts++; if(!t.result.firstWrong)t.result.firstWrong=`${leftId} → ${id}`;
      state.wrongCount++;state.energy=Math.max(0,state.energy-1);t.result.lastResult="wrong";
      delete t.result.answer[leftId];render();
    }
@@ -300,7 +425,7 @@ function showFinal(){
 }
 function review(){
  const box=document.getElementById("review");box.innerHTML="<h3>İnceleme</h3>";
- state.tasks.filter(t=>t.result.status!=="success"||t.result.firstWrong).forEach(t=>{
+ state.tasks.filter(t=>r4book.has(t.id)&&(t.result.status!=="success"||t.result.firstWrong)).forEach(t=>{
    let answer="Geçildi";
    if(t.result.status==="success" && t.result.answer) answer=typeof t.result.answer==="string"?t.result.answer:"Cevap verildi";
    if(t.result.status==="pending") answer="Cevaplanmadı";
@@ -319,6 +444,54 @@ function correctText(t){
 function htmlEscape(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function replay(){document.getElementById("taskView").style.display="block";document.getElementById("final").className="card final";init()}
 init();
+
+/* R4c — cevap defteri bağlantısı */
+
+const r4portal = window.parent !== window && !/(^|[#&])alistirma(&|$)/.test(location.hash);
+
+function r4wire(book){
+ const configure=book.configure.bind(book),save=book.save.bind(book);let finish=()=>{};
+ book.configure=(restore,end)=>{finish=end;configure(restore,end)};
+ book.save=(...args)=>{const ok=save(...args);if(ok&&book.summary().blank===0)setTimeout(()=>{if(!book.finished)finish()},0);return ok};
+ if(!r4portal)window.addEventListener('load',()=>{const s=document.createElement('style');s.textContent='#answer-book [data-status],#answer-book details{display:none!important}';document.head.append(s)});
+}
+
+const r4text = a => typeof a === 'string' ? a : JSON.stringify(a);
+
+const r4book=createResultBook('trafik-temel-kavramlar',TASKS.map(t=>t.id));
+function r4restore(){if(!r4portal)return;
+ state.tasks.forEach(t=>{const a=r4book.get(t.id);if(a)Object.assign(t.result,{status:a.correct?'success':'skipped',answer:a.answer,firstTry:a.firstTry,lastResult:a.correct?'success':'skipped',rewardGranted:true,locked:true});});
+ state.score=[...r4book.rows.values()].reduce((n,a)=>n+(a.correct?(a.firstTry?10:6):0),0);render();
+}
+const r4render=render;render=function(){r4render();if(r4portal&&r4book.has(current().id)){
+ document.querySelectorAll('#taskView .option,#taskView .match-item,#taskView .class-card,#taskView .actions button').forEach(b=>b.disabled=true);
+ const p=document.createElement('p');p.textContent='Kilitli · '+r4book.get(current().id).answer;document.querySelector('#taskView .card').append(p);
+}};
+
+let r4selected=null;
+const r4place=placeCard;placeCard=function(t,id){if(!r4portal)return r4place(t,id);
+ if(!r4book.ready||r4book.finished||r4book.has(t.id))return;r4selected=id;
+ document.querySelectorAll('[data-card]').forEach(b=>b.classList.toggle('selected',b.dataset.card===id));
+};
+document.getElementById('taskView').addEventListener('click',e=>{
+ const box=e.target.closest('[data-target]');if(!r4portal||!box||!r4selected)return;
+ const t=current(),r=t.result,id=r4selected;r4selected=null;
+ if(!r4book.ready||r4book.finished||r4book.has(t.id))return;
+ r.answer=r.answer||{};r.answer[id]=box.dataset.target;
+ if(t.correctAnswer[id]!==box.dataset.target){r.firstWrong=r.firstWrong||id+' → '+box.dataset.target;r.lastResult='wrong';state.wrongCount++;delete r.answer[id];}
+ if(t.data.cards.every(c=>r.answer[c.id]===t.correctAnswer[c.id])){r.attempts++;markSuccess(t,'exact');}else render();
+});
+const r4success=markSuccess;markSuccess=function(t,answer){if(!r4book.ready||r4book.finished||(r4portal&&r4book.has(t.id)))return;
+ r4book.save(t.id,true,!t.result.firstWrong,r4text(answer));r4success(t,answer);};
+for(const name of ['submitSimple','selectLeft','selectRight','placeCard','wrong']){
+ const fn=window[name];window[name]=function(t,...args){if(!r4book.ready||r4book.finished||(r4portal&&r4book.has(t.id)))return;return fn(t,...args)};
+}
+const r4skip=skipTask;skipTask=function(){if(!r4book.ready||r4book.finished||(r4portal&&r4book.has(current().id)))return;
+ r4book.save(current().id,false,false,'Geçildi');r4skip();};
+const r4final=showFinal;showFinal=function(){if(!r4book.ready)return;r4book.end();r4final()};
+const r4init=init;init=function(){if(r4book.finished)r4book.restart();r4init();r4restore()};
+r4wire(r4book);
+r4book.configure(r4restore,showFinal);render();
 </script>
 </body>
 </html>

@@ -41,7 +41,7 @@ Tam örnek: `mat-bolme-ornek.mjs` (bütün türler).
 | `isaretle` | `ogeler: [{ t, dogru? }]`, `resim?` (SVG), `sutun?` — resimlere dokunarak seç |
 | `sayidogrusu` | `min`, `max`, `adim`, `etiket`, `dogru`, `tolerans` |
 | `kisa` | `dogru` (sayı ya da metin), `birim?` |
-| `kareli` | `a`, `b` (bölme `a : b`) — bölüm ve kalanı karelere yazar; yanlışta adım adım çözüm açılır |
+| `kareli` | `a`, `b` — varsayılan bölme (`a : b`): bölüm ve kalan; `islem: 'carpma'` verilirse çarpım karelere yazılır. Yanlışta adım adım çözüm açılır |
 
 Bir etkinlikte **en az 5 farklı tür** olur; yalnız çoktan seçmeli etkinlik yapılmaz. Resimler SVG olarak veri dosyasına
 yazılır (siyah çizgi + az renk). Üretimden sonra: `node tools/sonuc-takip-kontrol.mjs`, sahte portal denemesi

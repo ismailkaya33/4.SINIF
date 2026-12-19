@@ -399,6 +399,131 @@ input:focus,textarea:focus{border-color:var(--turkuaz);outline:none}
 <div class="kilim-kenar"></div>
 
 <script>
+/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur.
+ * v2 (2026-12-04, öğrenci şikâyetleri): alt şerit ince; cevaptan sonra "Devam/Sonraki" düğmesi görünür alana kaydırılır;
+ * etkinlik bitince "Alıştırma olarak tekrar çöz" (adres #alistirma): o turda hiçbir şey portala gitmez, kilit yoktur. */
+function createResultBook(activityId, questionIds) {
+  const practice = /(^|[#&])alistirma(&|$)/.test(location.hash);
+  const inFrame = window.parent !== window, portal = inFrame && !practice;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  /* Cevaptan sonra açılan açıklama "Devam" düğmesini aşağı iterse düğmeyi görünür alana getir. */
+  function showNext() {
+    const re = /devam|sonraki|sıradaki|ileri|next/;
+    const look = () => {
+      const bar = panel ? panel.getBoundingClientRect().height : 0;
+      const btn = [...document.querySelectorAll('button,a,[role="button"]')].find(b => {
+        if (panel && panel.contains(b)) return false;
+        if (b.disabled || b.hidden || b.getAttribute('aria-disabled') === 'true') return false;
+        const r = b.getBoundingClientRect(), s = getComputedStyle(b);
+        return r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && re.test((b.textContent || '').toLocaleLowerCase('tr'));
+      });
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - bar - 8 || r.top < 0) btn.scrollIntoView({block: 'center', behavior: 'smooth'});
+    };
+    setTimeout(look, 350); setTimeout(look, 1300);
+  }
+  function startPractice() {
+    location.hash = 'alistirma';
+    location.reload();
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    if (practice && inFrame) status.textContent = '🔁 Alıştırma turu: cevapların kaydedilmez, öğretmenine giden puanın değişmez.';
+    else status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi (değiştirilemez).' : '';
+    status.hidden = !status.textContent;
+    panel.querySelector('[data-finish]').disabled = !ready || finished;
+    panel.querySelector('[data-practice]').hidden = !(portal && ready && (finished || rows.size >= questionIds.length));
+    panel.querySelector('details').hidden = !rows.size || practice;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+    document.body.style.setProperty('padding-bottom', (panel.getBoundingClientRect().height + 16) + 'px', 'important');
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; }, get practice() { return practice; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); showNext(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    },
+    practiceAgain: startPractice
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = '#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:4px 10px;max-height:40vh;overflow:auto;font:14px Arial;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#answer-book button{padding:6px 12px;min-height:38px;font:700 15px Arial;cursor:pointer;border-radius:8px}#answer-book [data-practice]{background:#fff4d6;border:2px solid #c98a00}#answer-book p{margin:2px 0}#answer-book [data-status]{flex:1 1 220px;margin:0}#answer-book details{flex:1 1 100%}#answer-book summary{cursor:pointer}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button" data-finish>Bitir / karnemi gör</button><button type="button" data-practice hidden>🔁 Alıştırma olarak tekrar çöz</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('[data-finish]').onclick = () => finishAction();
+    panel.querySelector('[data-practice]').onclick = startPractice;
+    document.body.append(panel);
+    if (window.ResizeObserver) new ResizeObserver(refresh).observe(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+
+</script>
+<script>
 /* ================= VERİLER ================= */
 const CATS = ["Yemekler ve içecekler","Giyim ve el sanatları","Halk oyunları ve müzik","Gelenek ve görenekler","Geleneksel sporlar ve oyunlar","Tarihî eserler ve mimari","Sözlü kültür ve edebiyat","Millî bayramlar ve ortak değerler"];
 const IMG = n => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(n).replace(/'/g, "%27") + "?width=600";
@@ -595,8 +720,8 @@ function guvenliJSONOku(anahtar, varsayilan){
  try { const ham = localStorage.getItem(anahtar); return ham ? JSON.parse(ham) : varsayilan; }
  catch(e) { return varsayilan; }
 }
-let durum = guvenliJSONOku("tkk", varsayilanDurum);
-function kaydet(){ localStorage.setItem("tkk", JSON.stringify(durum)); guncellePuan(); }
+let durum = window.parent !== window ? structuredClone(varsayilanDurum) : guvenliJSONOku("tkk", varsayilanDurum);
+function kaydet(){ if(window.parent === window)localStorage.setItem("tkk", JSON.stringify(durum)); guncellePuan(); }
 const norm = s => s.toLocaleLowerCase("tr").replace(/â/g,"a").replace(/î/g,"i").trim().replace(/\s+/g," ");
 const karistir = a => { const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
 
@@ -708,7 +833,7 @@ document.getElementById("esBaslat").onclick = ()=>{ esTur=0; esYeni(); document.
 document.getElementById("esYeniTur").onclick = ()=>esYeni();
 function esYeni(){
  esSecilen=null; esDogru=0;
- const sec = karistir(ESLES.map((x,i)=>i)).slice(0,8);
+ const sec = karistir(ESLES.map((x,i)=>i));
  esSorular = sec;
  const solEl=document.getElementById("esSol"), sagEl=document.getElementById("esSag");
  solEl.innerHTML = karistir(sec).map(i=>`<button data-i="${i}">${ESLES[i][0]}</button>`).join("");
@@ -750,13 +875,14 @@ document.getElementById("esSag").addEventListener("click",e=>{const b=e.target.c
 /* ================= DOĞRU - YANLIŞ ================= */
 let dyListe=[], dyIx=0, dySkor=0;
 document.getElementById("dyBaslat").onclick = ()=>{
- dyListe = karistir(DY.map((x,i)=>i)); dyIx=0; dySkor=0;
+ dyListe = karistir(DY.map((x,i)=>i).filter(i=>!r4portal||!r4book.has("dy-"+i))); dyIx=0; dySkor=0;
  document.getElementById("dyBaslat").style.display="none";
  document.getElementById("dyKart").style.display="block";
  document.getElementById("dySonuc").innerHTML="";
  dySoruGoster();
 };
 function dySoruGoster(){
+ if(!dyListe.length)return;
  const [s,c,a] = DY[dyListe[dyIx]];
  document.getElementById("dySoru").textContent = (dyIx+1)+". "+s;
  document.getElementById("dyGeri").innerHTML="";
@@ -797,13 +923,14 @@ document.getElementById("dyY").onclick = e=>dyCevap(false, e.target);
 /* ================= BOŞLUK DOLDURMA ================= */
 let bfListe=[], bfIx=0, bfSkor=0, bfHak={};
 document.getElementById("bfBaslat").onclick = ()=>{
- bfListe = karistir(BF.map((x,i)=>i)); bfIx=0; bfSkor=0; bfHak={};
+ bfListe = karistir(BF.map((x,i)=>i).filter(i=>!r4portal||!r4book.has("bf-"+i))); bfIx=0; bfSkor=0; bfHak={};
  document.getElementById("bfBaslat").style.display="none";
  document.getElementById("bfKart").style.display="block";
  document.getElementById("bfSonuc").innerHTML="";
  bfSoruGoster();
 };
 function bfSoruGoster(){
+ if(!bfListe.length)return;
  const q = BF[bfListe[bfIx]];
  document.getElementById("bfSoru").textContent = (bfIx+1)+". "+q.s;
  document.getElementById("bfCevap").value=""; document.getElementById("bfCevap").disabled=false;
@@ -814,12 +941,14 @@ function bfSoruGoster(){
 
 }
 document.getElementById("bfKontrol").onclick = ()=>{
+ if(!r4book.ready||r4book.finished)return;
  const q = BF[bfListe[bfIx]];
  const cevap = norm(document.getElementById("bfCevap").value);
  if(!cevap){ document.getElementById("bfGeri").innerHTML=`<div class="gercek-bildirim geri-bildirim yanlis">Önce bir cevap yazmalısın.</div>`; return; }
  if(q.a.some(x=>norm(x)===cevap)){
   const i = bfListe[bfIx];
   const ilk = !bfHak[i];
+  r4book.save("bf-"+i,true,ilk,cevap);
   if(ilk){ bfSkor++; durum.dogru++; puanEkle(8,"bf"+i); }
   document.getElementById("bfGeri").innerHTML=`<div class="gercek-bildirim geri-bildirim dogru">✅ Doğru! "${q.a[0]}" ${ilk?"(+8 puan)":"(ilk denemede bilemezdin ama öğrendin!)"}</div>`;
   document.getElementById("bfCevap").disabled=true; document.getElementById("bfKontrol").disabled=true;
@@ -831,6 +960,8 @@ document.getElementById("bfKontrol").onclick = ()=>{
  }
 };
 document.getElementById("bfGoster").onclick = ()=>{
+ if(!r4book.ready||r4book.finished)return;
+ r4book.save("bf-"+bfListe[bfIx],false,false,"Çözüm gösterildi");
  const q = BF[bfListe[bfIx]];
  document.getElementById("bfGeri").innerHTML=`<div class="gercek-bildirim geri-bildirim bilgi">📖 Cevap: <strong>${q.a[0]}</strong>. Güzel ilerliyorsun, öğrenmek de kazançtır!</div>`;
  document.getElementById("bfCevap").disabled=true; document.getElementById("bfKontrol").disabled=true;
@@ -859,7 +990,7 @@ function testBaslat(ixler){
   const sirali = karistir(q.o.map((o,j)=>({o,d:j===q.a})));
   return {qi:i, sec:sirali};
  });
- tIx=0; tCevap = Array(tSorular.length).fill(null); tYanlis=[];
+ tIx=0; tCevap = tSorular.map(s=>{const a=r4portal&&r4book.get("test-"+s.qi);return a?s.sec.findIndex(o=>o.o.slice(0,80)===a.answer):null;}); tYanlis=[];
  document.getElementById("testBaslat").style.display="none";
  document.getElementById("testSonuc").innerHTML="";
  tGoster();
@@ -887,7 +1018,8 @@ function tGoster(){
  document.getElementById("testAna").innerHTML = html;
  document.getElementById("testDurum").textContent = "Test çözülüyor... (Tur "+tTur+")";
  document.getElementById("testAna").querySelectorAll("[data-j]").forEach(b=>{
-  b.onclick = ()=>{ tCevap[tIx]=+b.dataset.j; tGoster(); };
+  b.disabled=r4portal&&r4book.has('test-'+s.qi);
+  b.onclick = ()=>{if(!r4book.ready||r4book.finished)return; r4book.save('test-'+s.qi,s.sec[+b.dataset.j].d,true,s.sec[+b.dataset.j].o);tCevap[tIx]=+b.dataset.j;tGoster();};
  });
  document.getElementById("testAna").querySelectorAll("[data-nav]").forEach(b=>{
   b.onclick = ()=>{ tIx=+b.dataset.nav; tGoster(); };
@@ -898,8 +1030,8 @@ function tGoster(){
 }
 function tBitir(){
  let dogru=0;
- tSorular.forEach((s,j)=>{ if(s.sec[tCevap[j]].d){dogru++; puanEkle(4,"t"+tTur+"_"+s.qi);} else tYanlis.push(s.qi); });
- durum.dogru += dogru; kaydet();
+ tSorular.forEach((s,j)=>{ if(s.sec[tCevap[j]]?.d){dogru++; if(!r4portal)puanEkle(4,"t"+tTur+"_"+s.qi);} else tYanlis.push(s.qi); });
+ if(!r4portal)durum.dogru += dogru; kaydet();
  const yanlis = tSorular.length-dogru, yuzde = Math.round(dogru/tSorular.length*100);
  bolumTamamla("test",{dogru,toplam:tSorular.length,yuzde});
  let html = `<div class="gercek-bildirim geri-bildirim ${yuzde>=70?'dogru':'bilgi'}">🎉 Test bitti!<br>Doğru: <strong>${dogru}</strong> • Yanlış: <strong>${yanlis}</strong> • Boş: <strong>0</strong><br>Başarı yüzdesi: <strong>%${yuzde}</strong>${yuzde>=70?" • Harika iş!":yuzde>=50?" • Güzel ilerliyorsun!":" • Bir kez daha dene, olacak!"}</div>`;
@@ -925,7 +1057,7 @@ function tBitir(){
 let thListe=[], thIx=0, thSkor=0, thTur=0, thHak={};
 document.getElementById("thBaslat").onclick = ()=>{
  thTur++;
- thListe = karistir(CARDS.map((c,i)=>i)).slice(0,20);
+ thListe = karistir(CARDS.map((c,i)=>i).filter(i=>!r4portal||!r4book.has("th-"+i)));
  thIx=0; thSkor=0; thHak={};
  document.getElementById("thBaslat").style.display="none";
  document.getElementById("thKart").style.display="block";
@@ -933,6 +1065,7 @@ document.getElementById("thBaslat").onclick = ()=>{
  thGoster();
 };
 function thGoster(){
+ if(!thListe.length)return;
  const ci = thListe[thIx], c = CARDS[ci];
  document.getElementById("thGorsel").innerHTML = imgHTML(c.n, c.i, 220);
  document.getElementById("thGeri").innerHTML="";
@@ -1017,6 +1150,47 @@ function ogretmenGoster(){
 }
 
 guncellePuan();
+
+/* R4c — cevap defteri bağlantısı */
+
+const r4portal = window.parent !== window && !/(^|[#&])alistirma(&|$)/.test(location.hash);
+
+function r4wire(book){
+ const configure=book.configure.bind(book),save=book.save.bind(book);let finish=()=>{};
+ book.configure=(restore,end)=>{finish=end;configure(restore,end)};
+ book.save=(...args)=>{const ok=save(...args);if(ok&&book.summary().blank===0)setTimeout(()=>{if(!book.finished)finish()},0);return ok};
+ if(!r4portal)window.addEventListener('load',()=>{const s=document.createElement('style');s.textContent='#answer-book [data-status],#answer-book details{display:none!important}';document.head.append(s)});
+}
+
+const r4text = a => typeof a === 'string' ? a : JSON.stringify(a);
+
+const r4ids=[...ESLES.map((_,i)=>'es-'+i),...DY.map((_,i)=>'dy-'+i),...BF.map((_,i)=>'bf-'+i),...TEST.map((_,i)=>'test-'+i),...CARDS.map((_,i)=>'th-'+i)];
+const r4book=createResultBook('sos-milli-kultur',r4ids),r4miss=new Set();
+function r4restore(){if(!r4portal)return;
+ durum.dogru=[...r4book.rows.values()].filter(a=>a.correct).length;
+ durum.puan=[...r4book.rows.values()].reduce((n,a)=>n+(a.correct?({'es':10,'dy':5,'bf':8,'test':4,'th':6}[a.questionId.split('-')[0]]||0):0),0);
+ guncellePuan();
+ document.querySelectorAll('#esSol button,#esSag button').forEach(b=>{if(r4book.has('es-'+b.dataset.i)){b.disabled=true;b.classList.add('eslesen');}});
+}
+const r4es=esYeni;esYeni=function(){r4es();r4restore();esDogru=esSorular.filter(i=>r4portal&&r4book.has('es-'+i)).length;};
+const r4tik=esTik;esTik=function(btn){
+ if(!r4book.ready||r4book.finished||(r4portal&&r4book.has('es-'+btn.dataset.i)))return;
+ if(esSecilen&&esSecilen.kolon!==(btn.closest('#esSol')?'sol':'sag')){
+ const i=esSecilen.btn.dataset.i;
+ if(i===btn.dataset.i)r4book.save('es-'+i,true,!r4miss.has(i),ESLES[+i][1]);else r4miss.add(i);
+ }r4tik(btn);
+};
+const r4dy=dyCevap;dyCevap=function(v,b){if(!r4book.ready||r4book.finished)return;
+ r4book.save('dy-'+dyListe[dyIx],v===DY[dyListe[dyIx]][1],true,String(v));r4dy(v,b);};
+const r4th=thCevap;thCevap=function(ci,j,b){if(!r4book.ready||r4book.finished)return;
+ if(TH_MAP[CARDS[ci].c]===j)r4book.save('th-'+ci,true,!thHak[ci],TH_CATS[j]);r4th(ci,j,b);};
+function r4finish(){if(!r4book.ready)return;r4book.end();gosterSec('panel');panelGoster();}
+r4wire(r4book);
+r4book.configure(r4restore,r4finish);
+// Yeni tur başlatma yanıtlar gelene kadar veri üretmez.
+for(const id of ['esBaslat','esYeniTur','dyBaslat','bfBaslat','thBaslat','testBaslat']){
+ const b=document.getElementById(id),fn=b.onclick;b.onclick=function(e){if(!r4book.ready||r4book.finished)return;return fn.call(this,e)};
+}
 </script>
 </body>
 </html>

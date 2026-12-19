@@ -1,7 +1,9 @@
 {
+  "yerelKonular": ["Türkçe/Karşılaştırma, Benzetme ve Örneklendirme"],
   "aciklama": "Portal etkinliklerinin ve defter notlarının Baski/<Ders adı>/<Konu>/ içindeki kopyalarının yeri (öğretmenin isteği 2026-12-13: tahtada telefonsuz açmak, Drive'da paylaşmak). Yeni etkinlik/defter notu eklenince buraya bir satır yazılır, sonra: node tools/baski-duzenle.mjs. Değer: <Ders adı>/<Konu> (Baski klasöründeki adla).",
   "yolASayfasiPortalda": ["Matematik/Bölme İşlemi", "Fen Bilimleri/Mıknatıslar", "Fen Bilimleri/Kuvvetin Etkileri", "Sosyal Bilgiler/Doğal ve Beşerî Unsurlar", "Sosyal Bilgiler/Hava Olayları ve Gözlem"],
   "etkinlikler": {
+    "Matematik/mat-carpma-bolme-sinav.html": "Matematik/Çarpma ve Bölme Ünite Değerlendirmesi",
     "Turkce/anafikiranaduygu.html": "Türkçe/Metnin Konusu, Ana Fikri ve Ana Duygusu",
     "Turkce/dilkoruyucusu.html": "Türkçe/Yabancı Sözcüklerin Türkçe Karşılıkları",
     "Turkce/dogrusunuyaz.html": "Türkçe/Sözcüklerin Doğru Yazımı",

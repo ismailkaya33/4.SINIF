@@ -5,6 +5,8 @@
 //   node tools/etkinlik-yayina-hazirla.mjs Sosyal/afethazirlik.html --soru 16 --kazanim "SB.4.3.6 Doğal afetlere ..."
 //   Seçenekler: --ad "Sosyal Bilgiler • ..." (yoksa dosyadan okunur)  --tur degerlendirme (varsayılan etkinlik)
 //               --ders-listesinde-degil (yalnız haftalık listede)   --test40-yok (TEST40 maddesi yazma)
+//               Birden çok etkinlik: sonuncusu dışındakilere --ara (genel denetim + portal testi sonda bir kez),
+//               ilki dışındakilere --devam (önceki yerel hazırlığın üstüne ekler)
 //
 // Ne yapar?
 //   1. Etkinlik dosyasını denetler: Oyunlar değil, '4d:activity-finished' gönderiyor, kimliği (OYUN.id / activityId) okunuyor.
@@ -71,8 +73,14 @@ if (!existsSync(KOPYA)) git(['worktree', 'add', '--detach', KOPYA, `origin/${DAL
 else {
   if (git(['status', '--porcelain'], KOPYA)) dur('Yerel/portal-yayin içinde kaydedilmemiş değişiklik var; önce Claude incelesin.');
   const ileride = git(['rev-list', '--count', `origin/${DAL}..HEAD`], KOPYA);
-  if (ileride !== '0') dur(`Yerel/portal-yayin içinde gönderilmemiş ${ileride} commit var (önceki hazırlık). Önce onu gönderin ya da atın.`);
-  git(['checkout', '-q', '--detach', `origin/${DAL}`], KOPYA);
+  // --devam: aynı turda birden çok etkinlik; önceki hazırlığın (gönderilmemiş yerel commit) üstüne ekler.
+  if (var_('--devam')) {
+    try { git(['merge-base', '--is-ancestor', `origin/${DAL}`, 'HEAD'], KOPYA); } catch { dur('Yerel/portal-yayin portal dalının gerisinde; --devam olmadan baştan başlayın.'); }
+    console.log(`  --devam: önceki ${ileride} hazırlık commit'inin üstüne ekleniyor`);
+  } else {
+    if (ileride !== '0') dur(`Yerel/portal-yayin içinde gönderilmemiş ${ileride} commit var (önceki hazırlık). Aynı turdaysa --devam ekleyin; değilse önce gönderin ya da atın.`);
+    git(['checkout', '-q', '--detach', `origin/${DAL}`], KOPYA);
+  }
 }
 const listeYolu = join(KOPYA, 'portal', 'etkinlik-kayitlari.json');
 const ham = readFileSync(listeYolu, 'utf8');
@@ -91,7 +99,9 @@ function ekle(dizi, metin) { // dizinin kapanış satırından önce, aynı biç
   satirlar.splice(son, 0, '    ' + metin);
 }
 ekle('otomatikSonuc', JSON.stringify(kayit));
-if (derste) ekle('seciliEtkinlikler', JSON.stringify({yol, ad}));
+// Eski ("bitirdim" ile izlenen) etkinlik ders listesinde zaten olabilir: ikinci kez eklenmez.
+const zatenDerste = (liste.seciliEtkinlikler || []).some(s => s.yol === yol);
+if (derste && !zatenDerste) ekle('seciliEtkinlikler', JSON.stringify({yol, ad}));
 const yeni = satirlar.join(nl);
 JSON.parse(yeni); // bozulmadı mı?
 writeFileSync(listeYolu, yeni);
@@ -106,12 +116,17 @@ try {
   // ---- 3. İçerik listesi + portal sonuç testi
   adim('İçerik listesi (icerik-katalogu.json) yerelde güncelleniyor (GitHub da aynısını yapar)');
   calis('node', ['tools/icerik-katalogu-guncelle.mjs'], KOK);
-  adim('Sonuç takip denetimi (sonuc-takip-kontrol, hazırlanan listeyle)');
-  calis('node', ['tools/sonuc-takip-kontrol.mjs', '--portal-list', listeYolu], KOK);
-  adim('Portal sonuç testi (her takipli etkinlik portal içinde açılıp sonucu kaydediliyor mu?)');
-  const codexNM = join(homedir(), '.cache', 'codex-runtimes', 'codex-primary-runtime', 'dependencies', 'node', 'node_modules');
-  calis('node', ['tools/portal-sonuc-testi.mjs', '--dosya', join(KOPYA, 'portal', 'appsscript', 'OgrenciGiris_Guncel.html')], KOK,
-    existsSync(codexNM) && !process.env.NODE_PATH ? {NODE_PATH: codexNM} : {});
+  if (var_('--ara')) {
+    // Aynı turda başka etkinlik de eklenecek: genel denetim ve portal testi son etkinlikte (--ara olmadan) bir kez çalışır.
+    console.log('  --ara: sonuç takip denetimi ve portal testi turun son etkinliğine bırakıldı');
+  } else {
+    adim('Sonuç takip denetimi (sonuc-takip-kontrol, hazırlanan listeyle)');
+    calis('node', ['tools/sonuc-takip-kontrol.mjs', '--portal-list', listeYolu], KOK);
+    adim('Portal sonuç testi (her takipli etkinlik portal içinde açılıp sonucu kaydediliyor mu?)');
+    const codexNM = join(homedir(), '.cache', 'codex-runtimes', 'codex-primary-runtime', 'dependencies', 'node', 'node_modules');
+    calis('node', ['tools/portal-sonuc-testi.mjs', '--dosya', join(KOPYA, 'portal', 'appsscript', 'OgrenciGiris_Guncel.html')], KOK,
+      existsSync(codexNM) && !process.env.NODE_PATH ? {NODE_PATH: codexNM} : {});
+  }
 } catch (e) {
   git(['reset', '--hard', '-q'], KOPYA); // yalnız bu araca ait kopya; yarım kalan değişiklik silinir
   dur('Bir denetim geçmedi (ayrıntı yukarıda). Portal kopyası temizlendi; düzeltip komutu yeniden çalıştırın.');
