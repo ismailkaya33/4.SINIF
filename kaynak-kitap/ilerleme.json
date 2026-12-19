@@ -1,15 +1,15 @@
 {
   "aciklama": "Kaynak kitaplarda ödev olarak verilen son sayfa (kaldığımız yer). Haftalık plan onaylanınca 'node tools/kaynak-odev-oner.mjs --ilerle' günceller.",
-  "guncelleme": "2026-12-12",
+  "guncelleme": "2026-12-19",
   "sonSayfa": {
     "tr-avci": 106,
-    "tr-oy": 42,
-    "mat-avci": 108,
-    "mat-oy": 48,
-    "fen-avci": 38,
+    "tr-oy": 44,
+    "mat-avci": 116,
+    "mat-oy": 52,
+    "fen-avci": 42,
     "fen-oy": 26,
-    "sos-avci": 36,
-    "sos-oy": 28
+    "sos-avci": 38,
+    "sos-oy": 30
   },
-  "haftaSonuSon": 10
+  "haftaSonuSon": 11
 }

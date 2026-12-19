@@ -1,119 +1,125 @@
 {
   "aciklama": "Öğrenci portalındaki 'Kaynak Kitap Ödevlerim' kartı. Her hafta tools/kaynak-odev-oner.mjs ile üretilir; 'bitis'ten sonra kart gizlenir.",
-  "baslik": "14–18 Aralık",
-  "baslangic": "2026-12-14",
-  "bitis": "2026-12-20",
+  "baslik": "21–25 Aralık",
+  "baslangic": "2026-12-21",
+  "bitis": "2026-12-27",
   "paket": [
     {
       "ders": "Türkçe",
       "kitap": "Türkçe Avcı",
-      "sayfa": "99–106",
-      "konu": "Sebep - Sonuç Cümlesi (yeşil test) / Karşılaştırma Cümlesi",
-      "yesilTest": "99–100, 105–106"
+      "sayfa": "101–106",
+      "konu": "Karşılaştırma Cümlesi",
+      "yesilTest": "105–106"
     },
     {
       "ders": "Matematik",
       "kitap": "Matematik Avcı",
-      "sayfa": "101–108",
-      "konu": "Çarpma İşleminde Tahmini Sonuç / Doğal Sayılarla Çarpma İşlemi Problemleri",
-      "yesilTest": "101–102, 107–108"
+      "sayfa": "109–116",
+      "konu": "Bölme İşlemi / Bölme İşleminde Bölümün Basamak Sayısı",
+      "yesilTest": "115–116"
     },
     {
       "ders": "Fen Bilimleri",
       "kitap": "Fen Avcı",
-      "sayfa": "35–38",
-      "konu": "Mıknatısların Uyguladığı Kuvvet",
+      "sayfa": "35–42",
+      "konu": "Mıknatısların Uyguladığı Kuvvet / Ünite Değerlendirme",
       "yesilTest": "38"
     },
     {
       "ders": "Sosyal Bilgiler",
       "kitap": "Sosyal Avcı",
-      "sayfa": "35–36",
-      "konu": "Hava Olayları",
-      "yesilTest": "36"
+      "sayfa": "37–38",
+      "konu": "Türkiye'nin Coğrafi Özellikleri",
+      "yesilTest": "38"
     }
   ],
   "gunler": [
     {
       "gun": "Pazartesi",
-      "tarih": "2026-12-14",
+      "tarih": "2026-12-21",
       "odevler": [
         {
           "ders": "Türkçe",
           "kitap": "Türkçe Ödev Yaprakları",
-          "sayfa": "41–42",
-          "konu": "Örneklendirme ve Sebep - Sonuç Cümleleri"
+          "sayfa": "43",
+          "konu": "Benzetme ve Karşılaştırma Cümleleri"
+        },
+        {
+          "ders": "Matematik",
+          "kitap": "Matematik Ödev Yaprakları",
+          "sayfa": "49",
+          "konu": "Bölme İşlemi"
         }
       ]
     },
     {
       "gun": "Salı",
-      "tarih": "2026-12-15",
+      "tarih": "2026-12-22",
       "odevler": [
+        {
+          "ders": "Türkçe",
+          "kitap": "Türkçe Ödev Yaprakları",
+          "sayfa": "44",
+          "konu": "Benzetme ve Karşılaştırma Cümleleri"
+        },
         {
           "ders": "Matematik",
           "kitap": "Matematik Ödev Yaprakları",
-          "sayfa": "47",
-          "konu": "Çarpma İşlemi Problemleri"
-        },
-        {
-          "ders": "Fen Bilimleri",
-          "kitap": "Fen Ödev Yaprakları",
-          "sayfa": "23–24",
-          "konu": "Mıknatısların Uyguladığı Kuvvet"
+          "sayfa": "50",
+          "konu": "Bölme İşlemi"
         }
       ]
     },
     {
       "gun": "Çarşamba",
-      "tarih": "2026-12-16",
+      "tarih": "2026-12-23",
       "odevler": [
+        {
+          "ders": "Matematik",
+          "kitap": "Matematik Ödev Yaprakları",
+          "sayfa": "51",
+          "konu": "Kısa Yoldan Bölme İşlemi"
+        },
         {
           "ders": "Sosyal Bilgiler",
           "kitap": "Sosyal Ödev Yaprakları",
-          "sayfa": "25–26",
-          "konu": "Doğal ve Beşerî Unsurlar"
+          "sayfa": "29",
+          "konu": "Türkiye'nin Coğrafi Özellikleri"
         }
       ]
     },
     {
       "gun": "Perşembe",
-      "tarih": "2026-12-17",
+      "tarih": "2026-12-24",
       "odevler": [
         {
           "ders": "Matematik",
           "kitap": "Matematik Ödev Yaprakları",
-          "sayfa": "48",
-          "konu": "Çarpma İşlemi Problemleri"
-        },
-        {
-          "ders": "Fen Bilimleri",
-          "kitap": "Fen Ödev Yaprakları",
-          "sayfa": "25–26",
-          "konu": "Mıknatısların Uyguladığı Kuvvet"
+          "sayfa": "52",
+          "konu": "Kısa Yoldan Bölme İşlemi"
         }
       ]
     },
     {
       "gun": "Cuma",
-      "tarih": "2026-12-18",
+      "tarih": "2026-12-25",
       "odevler": [
         {
           "ders": "Sosyal Bilgiler",
           "kitap": "Sosyal Ödev Yaprakları",
-          "sayfa": "27–28",
-          "konu": "Hava Olayları"
+          "sayfa": "30",
+          "konu": "Türkiye'nin Coğrafi Özellikleri"
         }
       ]
     }
   ],
   "haftaSonu": {
     "kitap": "Hafta Sonu Ödev Avcısı",
-    "sayfa": "10. Hafta",
+    "sayfa": "11. Hafta",
     "konular": {
-      "Türkçe": "Cümle Tamamlama",
-      "Matematik": "Üç basamaklıyla iki basamaklı çarpma; çarpanların yeri; çarpımı tahmin",
-      "Fen Bilimleri": "Alkol ve sigaranın zararları, sağlıklı yaşam",
+      "Türkçe": "Neden - Sonuç Cümleleri",
+      "Matematik": "Üç basamaklıyla iki basamaklı çarpma; üç doğal sayıyı çarpma",
+      "Fen Bilimleri": "Kuvvetin hızlandırma, yavaşlatma, yön ve şekil değiştirme etkileri",
       "Sosyal Bilgiler": "Millî Mücadele kahramanları"
     }
   }
