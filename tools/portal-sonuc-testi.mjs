@@ -5,6 +5,7 @@
 // Kullanım (depo klasöründe, main dalında):
 //   node tools/portal-sonuc-testi.mjs                    -> portal dalındaki (origin) güncel portalı dener
 //   node tools/portal-sonuc-testi.mjs --dosya <yol>      -> yereldeki bir OgrenciGiris_Guncel.html kopyasını dener
+//   ... --yeni-atla                                       -> dosyası main'de henüz olmayan takipli etkinliği atlar (GitHub denetimi)
 // Gerçek Google sunucusu ve öğrenci verisi KULLANILMAZ: sunucu çağrıları sahte (stub), giriş sahte koddur.
 // Etkinlik sayfaları yerine boş sayfa yüklenir ve oradan geçerli bir sonuç mesajı gönderilir; yani bu test
 // portalın "açma + sonucu alma" tarafını sınar. Etkinliğin mesajı doğru üretmesi tools/sonuc-takip-kontrol.mjs'te.
@@ -67,8 +68,13 @@ async function sonucDene(yol) {
 }
 const temizle = () => pg.evaluate(() => { window.__calls = []; const d = document.getElementById('oyundanDon'); if (d) d.click(); });
 const hatalar = [];
+// --yeni-atla: GitHub'daki otomatik denetim için. Yeni etkinlikte önce portal kaydı gönderilir, etkinlik dosyası main'e
+// birkaç dakika sonra gelir; dosyası main'de henüz olmayan takipli etkinlik hata sayılmaz, yalnız adı yazılır.
+const yeniAtla = process.argv.includes('--yeni-atla');
+const atlanan = [];
 let n = 0;
 for (const yol of Object.keys(takip)) {
+  if (yeniAtla && !existsSync(join(KOK, yol))) { atlanan.push(yol); continue; }
   await temizle();
   const var_ = await pg.evaluate(y => { const a = [...document.querySelectorAll('#dersIzgarasi a[href]')].find(a => { try { return decodeURIComponent(new URL(a.href).pathname) === '/4.SINIF/' + y; } catch (e) { return false; } }); if (!a) return false; a.click(); return true; }, yol);
   await pg.waitForTimeout(400);
@@ -88,6 +94,7 @@ for (let k = 0; k < kartSayisi; k++) {
 }
 await tarayici.close();
 console.log(`${Object.keys(takip).length} takipli etkinlik, ${kartSayisi} "Bu Hafta" kartı; ${n} açılış denendi.`);
+if (atlanan.length) console.log(`Dosyası main'de henüz olmadığı için atlanan ${atlanan.length} etkinlik: ${atlanan.join(', ')}`);
 if (sayfaHatalari.length) console.log('Portal sayfasında JavaScript hatası: ' + sayfaHatalari[0]);
 if (hatalar.length || sayfaHatalari.length) { console.log('BAŞARISIZ:\n - ' + hatalar.join('\n - ')); process.exit(1); }
 console.log('TAMAM: her takipli etkinlik portal içinde açılıyor ve sonucu öğretmene kaydediliyor.');
