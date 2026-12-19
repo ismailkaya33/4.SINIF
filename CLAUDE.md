@@ -53,7 +53,8 @@ Oyunlar hariç her ders etkinliği için:
 1. **Sonuç kodu şart:** oyun sonunda tek `4d:activity-finished` (rapor motoru); `OYUN.id` takip listesindekiyle aynı.
 2. **Sonuç her bitişte gider:** görev geçilse ya da "bugünlük bitir" dense de (geçilen = yanlış). Çok bölümlüde
    "Bitir / karnemi gör" düğmesi her zaman görünür.
-3. **Aynı gün takip:** etkinlik main'e giderken portal takip listesine de alınır (`4d-etkinlik-takibe-al`).
+3. **Aynı gün takip:** etkinlik main'e giderken portal takip listesine de alınır. Tek komut:
+   `node tools/etkinlik-yayina-hazirla.mjs <yol> --soru N --kazanim "..."` (takip + denetimler + TEST40 maddesi; göndermez).
 4. **Yayından önce iki araç geçmeli:** `node tools/sonuc-takip-kontrol.mjs` (her yeni etkinlikte) ve portal öğrenci sayfasına
    dokunan her değişiklikte `node tools/portal-sonuc-testi.mjs --dosya <portal-dalı>/portal/appsscript/OgrenciGiris_Guncel.html`.
 5. **Soru soru kayıt (cevap defteri):** `4d:answer` (rapor motoru v3); cevaplanan soru anında kaydedilir ve kilitlenir,

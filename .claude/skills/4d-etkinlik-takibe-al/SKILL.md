@@ -17,6 +17,13 @@ Kullanıcı öğretmendir ve kod bilmez. Her adımı sade Türkçe ile, teknik t
    `4d-icerik-uret` ile üretilen etkinliklerde `rapor_motoru.js` v2 bu mesajı zaten gönderir; yalnızca `OYUN.id` portal
    kimliğiyle aynı olmalı. Oyunlar klasörü takibe alınmaz (öğretmenin kararı).
 
+## Kısa yol: tek komut (2026-12-19)
+Yeni etkinlik için aşağıdaki kayıt adımlarının hepsini (takip satırı, katalog-esitle, portal denetimi, içerik listesi,
+sonuç takip denetimi, portal sonuç testi, yerel commit, TEST40 maddesi) tek komut yapar; **göndermez**:
+`node tools/etkinlik-yayina-hazirla.mjs <Ders>/<dosya>.html --soru <N> --kazanim "<kod açıklama>" [--tur degerlendirme] [--ad "..."]`
+Portal kopyası `Yerel/portal-yayin` (GitHub'a gitmez). Sonunda yazdığı sırayla, öğretmenin "evet"inden sonra gönderilir.
+Ad değişikliği, takipten çıkarma gibi diğer işlerde aşağıdaki elle adımlar geçerli.
+
 ## Kayıt (hazirlik/kazanim-takibi-20261101 dalı)
 1. `portal/etkinlik-kayitlari.json` → `otomatikSonuc` listesine ekle: `id`, `yol`, `ad`, `konu`, `kazanim`, `maxTotal`, `dersListesinde`,
    `tur` (`etkinlik` | `degerlendirme`: değerlendirmede ilk cevap kesin) ve `soruSayisi` (boşları hesaplamak için; bilinmiyorsa yazma).
