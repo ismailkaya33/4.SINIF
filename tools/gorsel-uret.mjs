@@ -54,7 +54,7 @@ const mimeOf = f => MIME[path.extname(f).toLowerCase()] || dur('Desteklenmeyen r
 
 // ---------------- Gemini ----------------
 async function gemini({ istem, model, oran, boyut, ornekler }) {
-  const key = anahtar('GEMINI_API_KEY') || dur('GEMINI_API_KEY bulunamadı (kurulum: CLAUDE.md → "Görsel üretimi").');
+  const key = anahtar('GEMINI_API_KEY') || dur('GEMINI_API_KEY bulunamadı (kurulum: 4d-icerik-uret skill 4.2).');
   const parts = ornekler.map(f => ({ inlineData: { mimeType: mimeOf(f), data: fs.readFileSync(f).toString('base64') } }));
   parts.push({ text: istem });
   const imageConfig = { aspectRatio: oran };

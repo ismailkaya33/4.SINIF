@@ -10,141 +10,71 @@
 
 # 4/D Sınıf Portalı — Claude için sistem özeti
 
-> Bu depo kendi kurallarıyla yürür; burada üretilen araç ve kodlar `B:\Claude Program` altına kurulmaz, depo içinde kalır (kişisel CLAUDE.md istisnası).
-
 Sahibi: İsmail Kaya (ismailkaya33), 4/D sınıf öğretmeni. **Kod bilmiyor:** sade Türkçe konuş, teknik terimi benzetmeyle
 açıkla, kullanıcıdan bir adım istenecekse tıklanacak yeri tek tek yaz. Müfredat: MEB 4. sınıf.
+Bu depo kendi kurallarıyla yürür: üretilen her şey bu klasörde kalır (`B:\Claude Program`'a kurulmaz). Kurallar yalnız
+burada ve `.claude/skills/` altında durur; başka kopya tutma.
 
-## Tek çalışma yeri
-Her şey bu klasörden (`C:\Users\ismai\Projeler\4.SINIF`) ve Claude Code'dan üretilir: içerik, etkinlik, portal, panel.
-Ayrı bir sohbet projesi kullanılmaz. Kurallar burada ve `.claude/skills/` altında durur; başka kopya tutma.
-
-| Skill | Ne zaman |
+| Skill / ajan | Ne zaman |
 |---|---|
-| `4d-icerik-uret` | Etkinlik, oyun, değerlendirme, defter notu, çalışma kâğıdı, sunum üretmek (kalite kuralları burada) |
+| `4d-icerik-uret` | Etkinlik, oyun, değerlendirme, defter notu, çalışma kâğıdı, sunum, görsel (kalite kuralları burada) |
 | `4d-etkinlik-takibe-al` | Bir etkinliğin sonucu öğretmen paneline düşsün |
 | `4d-canli-kontrol` | Gönderilen değişikliğin canlıda çalıştığını kontrol etmek |
-| `4d-haftalik-hatirlatma` | Yıllık plana göre bu/sıradaki haftanın konuları ve portalda eksik etkinlik/defter notu |
-| `4d-kaynak-kitap-odev` | Kaynak kitaplardan (Avcı seti) haftalık ödev planı; portaldaki "Kaynak Kitap Ödevlerim" kartı |
+| `4d-haftalik-hatirlatma` | Yıllık plana göre haftanın konuları ve eksik etkinlik/defter notu |
+| `4d-kaynak-kitap-odev` | Kaynak kitaplardan (Avcı seti) haftalık ödev planı |
+| ajan `pedagojik-denetci` | Yeni/yenilenen etkinlik veya değerlendirme, **yayın onayı istenmeden önce** |
+| ajan `repo-kasifi` | Yalnız öğretmen isterse (haftalık görevi duraklatıldı) |
 
-**Önce diğer yapay zekâlar (öğretmenin kararı 2026-11-21):** Claude kotası çabuk bitiyor. Uzun üretim işini (etkinlik/oyun
-HTML'i, etkinlik sayfası konu dosyaları, çok sayıda soru/metin, toplu düzeltme) **önce Codex CLI** (öğretmenin ChatGPT Plus
-hesabı) yapar; çizim ChatGPT/Gemini web'de. Claude yalnız kısa brif yazar, çıktıyı araçla denetler (`etkinlik-sayfasi-yap.mjs`,
-`html_kontrol.py`, hesap denetimi), düzeltme turunu yine Codex'e verir ve yayınlar. Çağrı yolu ve sınırlar:
-`docs/yapay-zeka-is-bolumu.md`. Codex çalışmazsa öğretmene söylenir, iş sessizce Claude'a kaymaz.
-**Dört rol (öğretmenin kararı 2026-11-27):** Claude = karar, denetim, portal kodu, yayın · Codex = uzun HTML ·
-Antigravity = Türkçe dil denetimi + küçük düzeltme dalları · ChatGPT web = resim (Gemini web yalnız yedek;
-defter notu resimlerini 2026-12-12'den beri Codex CLI arka planda çizer).
-Gemini CLI (ücretsiz Flash) emekli; kullanılmaz.
-
-**Antigravity masaüstü (2026-11-27):** kuralları `GEMINI.md`, görevleri `docs/antigravity/GOREVLER.md`; yalnız
-`antigravity/` dallarına gönderir. **Portal yetkisi (2026-12-10):** `portal/` klasörünü okuyabilir ve `antigravity/`
-dalında portal dosyaları düzenleyebilir/ekleyebilir; portal dalına doğrudan push yasak, Claude denetleyip birleştirir. Denetim **yalnız öğretmen sohbette "yayınla" deyince**, tek sefer, `docs/antigravity/DENETIM-TALIMATI.md`'ye
-göre yapılır (amaç Claude kotasını rahatlatmak; öğretmenin kararı 2026-11-27). Bulut otonom görevi Antigravity dallarını denetlemez, dokunmaz.
-
-**Kota bitince başka yapay zekâ:** her iş türü için hazır prompt `Promptlar/` klasöründe (`00-OKU-BENI.txt`). Öğretmen dışarıda
-yaptırdığı işi getirince `4d-icerik-uret` bölüm 9'a göre kontrol edilip sisteme alınır; portal kodu için dış prompt yoktur (bilerek).
-
-Ajan: `pedagojik-denetci` (`.claude/agents/`) — yeni/yenilenen etkinlik veya değerlendirmeyi **yayın onayı istenmeden önce**
-salt okunur denetler (kazanım, cevap doğruluğu, dil, erişilebilirlik, sonuç mesajı). Dosya değiştirmez; son karar öğretmenin.
-Ajan: `repo-kasifi` — GitHub'da projeye ve öğretmene yarayacak **tamamen ücretsiz** açık kaynak depo/araç arar, inceler
-(lisans, bakım, KVKK, çevrimdışı). Salt okunur; depo indirmez/çalıştırmaz. Haftalık yerel görev `4d-repo-kesfi` (Cumartesi 10:00; **2026-11-28'den beri duraklatıldı**, 11 Aralık sonrası öğretmen isterse ayda bir)
-raporu `docs/repo-kesif/<tarih>.md`'ye, hafızasını `docs/repo-kesif/incelenenler.md`'ye yazar (commit/push yok). Öğretmen
-istemediği öneriyi orada "reddedildi" yapar; bir daha önerilmez.
-
-**Görsel üretimi** (boyama, poster, resimli not): Claude in Chrome ile öğretmenin ChatGPT Plus (yedek: Gemini Pro) hesabında çizdirilir,
-tam boyutlu resmi Claude indirir (öğretmenin kararı 2026-11-14), Claude A4 PDF yapar (`node tools/gorsel-uret.mjs --pdf-yap`). API anahtarı
-(`GEMİNİ_API_KEY`) kurulu ama faturalandırma yok → araçla doğrudan çizim kapalı. Ayrıntı: `4d-icerik-uret` 4.2.
-Tarz: çizimler **minimalist ama etkileyici** (sade çizgi, az öğe, beyaz zemin; öğretmenin kararı 2026-12-03, karikatürün yerine);
-şema/nesne görselleri önce kodla (sketchnote), boyama sayfası değil. Kes-yapıştır görseli
-varsayılan **siyah-beyaz** (fotokopi renksiz); renk yalnız bilgi taşıyorsa ya da tam sayfa notta. Ayrıntı `4d-icerik-uret` 4.2;
-tam sayfa notta zemin konuya göre **el yazısı defter** ya da **sketchnote** (Claude seçer).
-**Kavram haritası / şema / süreç** gibi yazının doğru olması gereken sketchnote'lar ChatGPT'siz, kodla çizilir:
-`node tools/sketchnote-yap.mjs tools/sketchnote/notlar/<ad>.js --png … --pdf …` (öğretmenin kararı 2026-11-13; ayrıntı `4d-icerik-uret` 4.3).
-**Defter notu (Yol A, öğretmenin kararı 2026-12-12):** bütün sayfayı Codex CLI çizer (ChatGPT Plus, arka planda);
-not sayfası yalnız ekranda/tahtada, baskıya yalnız kes-yapıştır görselleri (sabit sayı yok: okunur kalacak en çok sayı, `tools/kes-yapistir-yap.mjs`). Claude yazıyı harf harf
-denetler. Ayrıntı `4d-icerik-uret` 6.0.
-
-**İyileştirme listesi:** `IYILESTIRME-LISTESI.md` (site kökü). Bekleyen işler, fikirler ve **öğretmen kararları** burada;
-haftalık takip ajanı günceller. Bulut otonom ajanı yalnız okur ve kararlara uyar, dosyayı değiştirmez.
-
-Yıllık plan: `YillikPlan/*.docx` (yerel, GitHub'a gitmez) → `node tools/yillik-plan-oku.mjs` → `YillikPlan/yillik-plan.json`.
+## İş bölümü (ayrıntı: `docs/yapay-zeka-is-bolumu.md`)
+- **Claude** = karar, denetim, portal kodu, yayın. **Codex CLI** = uzun üretim (etkinlik HTML'i, etkinlik sayfaları, çok
+  soru/metin, toplu düzeltme) ve defter notu çizimi. **Antigravity** = Türkçe dil denetimi + küçük düzeltme dalları
+  (kurallar `GEMINI.md`). **ChatGPT web** = resim (Gemini web yedek).
+- Claude uzun üretimi kendisi yazmaz: kısa brif verir, çıktıyı araçla denetler, düzeltmeyi yine Codex'e verir. Codex
+  çalışmazsa öğretmene söylenir; iş sessizce Claude'a kaymaz.
+- Antigravity dalları yalnız öğretmen sohbette "yayınla" deyince, `docs/antigravity/DENETIM-TALIMATI.md`'ye göre denetlenir.
+- Kota bitince öğretmen `Promptlar/` klasöründeki hazır promptları kullanır; getirdiği iş `4d-icerik-uret` bölüm 9'a göre alınır.
 
 ## Parçalar (ayrıntı: `MIMARI.md`)
-- **Etkinlik sitesi:** `main` dalı → GitHub Pages `https://ismailkaya33.github.io/4.SINIF/`. Ders klasörleri:
-  `Turkce, Matematik, Fen, Sosyal, Insanhaklari, Trafik, Oyunlar`. Kodsuz katalog: `materyaller.html`.
-- **İçerik listesi:** `icerik-katalogu.json`. Ders klasörüne `.html` gelince GitHub Actions (`icerik-katalogu.yml`) listeye
-  ekler; portal, öğretmen raporu ve katalog bu listeden okur. Gizlemek: `"gizli": true`.
-- **Açık kütüphane:** `kutuphane.html` (site kökü) — başka öğretmen/öğrenciler için **anonim**, girişsiz, sonuçsuz liste;
-  aynı katalogdan okur, ders → `"unite"` alanına göre gruplar (Türkçe'de beceri alanı). Yeni etkinliğin `"unite"`'ı yoksa
-  "Yeni eklenenler"de görünür → Claude yıllık plana göre ekler. Etkinliklerde okul/öğretmen/öğrenci adı geçmez (öğretmenin kararı 2026-11-26).
-- **Öğrenci portalı + öğretmen raporu:** Google Apps Script. Kaynağı `hazirlik/kazanim-takibi-20261101` dalında `portal/`.
+- **Etkinlik sitesi:** `main` → GitHub Pages `https://ismailkaya33.github.io/4.SINIF/`. Ders klasörleri:
+  `Turkce, Matematik, Fen, Sosyal, Insanhaklari, Trafik, Oyunlar`.
+- **İçerik listesi:** `icerik-katalogu.json`; ders klasörüne `.html` gelince GitHub Actions ekler. Gizlemek: `"gizli": true`.
+  Açık kütüphane `kutuphane.html` aynı listeden `"unite"`'a göre gruplar; yeni etkinliğin `"unite"`'ını Claude yıllık plana
+  göre ekler. Etkinliklerde okul/öğretmen/öğrenci adı geçmez.
+- **Öğrenci portalı + öğretmen raporu:** Google Apps Script; kaynak `hazirlik/kazanim-takibi-20261101` dalında `portal/`.
   Bu dala `portal/appsscript/**` veya `portal/ogretmen-rapor/**` gönderimi **anında canlıya** çıkar → önce öğretmenin onayı.
-- **Sonuç akışı:** öğrenci 6 haneli kodla girer → takipli etkinlik portal içinde açılır → etkinlik `postMessage`
-  (`4d:activity-finished`) gönderir → portal oturumla `ETKINLIK_SONUCLARI` sayfasına yazar. Soru bazlı `4d:item-result`
-  (rapor motoru gönderir) portalda **henüz kaydedilmiyor**; yalnız Fen Besinler ayrı mesajla (`4d:question-answer`) kaydedilir.
-  Etkinlik doğrudan sunucuya POST etmez; öğrenci kodu etkinlik sayfasına taşınmaz.
 - **Takipli etkinlik listesi:** `portal/etkinlik-kayitlari.json` (portal dalı) → `node tools/katalog-esitle.mjs`.
-- **Oyunlar** klasörü için sonuç kaydı yapılmaz; defter notu ve değerlendirme de hazırlanmaz/önerilmez (öğretmenin kararı).
+- **Oyunlar** klasörü: sonuç kaydı, defter notu, değerlendirme yok.
+- Yıllık plan: `node tools/yillik-plan-oku.mjs` → `YillikPlan/yillik-plan.json`.
+- `IYILESTIRME-LISTESI.md`: bekleyenler, TEST40 deneme listesi ve **öğretmen kararlarının tek yeri** (yeni karar tarihle
+  yazılır, eskisi `~~üstü çizilir~~`). Bulut otonom ajanı yalnız okur.
 
-## Sonuç kuralı — "öğrenci yaptıysa öğretmen panelinde görünür" (öğretmenin kararı 2026-11-27)
-Neden: 27 Kasım'da portaldaki bir tıklama değişikliği bütün takipli etkinliklerin sonucunu yarım gün kaybettirdi; ayrıca
-"görev geçilince sonuç gitmiyor" ve "takip listesine alınmamış yeni etkinlik" hataları vardı. Oyunlar hariç her ders etkinliği için:
-1. **Sonuç kodu şart.** Yeni etkinlik oyun sonunda tek `4d:activity-finished` mesajı gönderir (rapor motoru); kimliği (`OYUN.id`)
-   portal takip listesindekiyle aynıdır. Sonuç kodu olmayan etkinlik ders klasörüne konmaz.
-2. **Sonuç her bitişte gider.** "Her görev doğru olursa gönder" şartı yasak: görev geçilse ya da öğrenci "bugünlük bitir" dese de
-   sonuç gider (geçilen = yanlış). Yarıda bırakılan çok bölümlü etkinlikte "Bitir / karnemi gör" düğmesi her zaman görünür.
-3. **Aynı gün takip.** Etkinlik main'e giderken portal takip listesine de alınır (`4d-etkinlik-takibe-al`); ikisi birlikte yayınlanır.
-4. **Yayından önce iki araç** (ikisi de geçmeden "yayınla" denmez):
-   - `node tools/sonuc-takip-kontrol.mjs` — her etkinliğin sonuç kodu var mı, takipte mi, kimlik uyuşuyor mu (main'e her yeni etkinlikte).
-   - `node tools/portal-sonuc-testi.mjs --dosya <portal-dalı>/portal/appsscript/OgrenciGiris_Guncel.html` — portal koduna (öğrenci
-     sayfası) dokunan HER değişiklikte: her takipli etkinlik ders listesinden ve "Bu Haftanın Etkinlikleri"nden portal içinde açılıp
-     sonucu kaydediliyor mu (sahte sunucu, gerçek veri yok; Playwright gerekir).
-5. **Yayından sonra** öğretmen TEST40 ile bir takipli etkinliği bitirir, `ETKINLIK_SONUCLARI` sekmesinde satırı görür (`4d-canli-kontrol`).
-6. **Soru soru kayıt (cevap defteri, öğretmenin kararı 2026-11-27).** Öğrenci kaç soru cevapladıysa o kadar sonuç gider:
-   cevapladığı doğru/yanlış, cevaplamadığı boş sayılır. Bitirdiği her soru anında kaydedilir ve **değiştirilemez**; etkinliği
-   sonra açınca kayıtlı cevaplar geri gelir, yalnız kalanları çözer. Değerlendirmede ilk cevap kesin; etkinlikte ikinci şans
-   geçerli, çözümü gösterilen yanlış. Yeni etkinlik `4d:answer` gönderir (rapor motoru v3) ve kayıtlı maddeleri kilitler;
-   soru kimlikleri sabittir. Takip listesinde `tur` ve `soruSayisi` yazılır. Ayrıntı: `MIMARI.md` "Cevap defteri".
-7. Kural öncesi ~45 eski etkinlikte sonuç kodu yok; bunlar "bitirdim" bildirimiyle izlenir. Öğretmen istedikçe Codex ile koda kavuşturulur.
+## Sonuç kuralı — "öğrenci yaptıysa öğretmen panelinde görünür"
+Oyunlar hariç her ders etkinliği için:
+1. **Sonuç kodu şart:** oyun sonunda tek `4d:activity-finished` (rapor motoru); `OYUN.id` takip listesindekiyle aynı.
+2. **Sonuç her bitişte gider:** görev geçilse ya da "bugünlük bitir" dense de (geçilen = yanlış). Çok bölümlüde
+   "Bitir / karnemi gör" düğmesi her zaman görünür.
+3. **Aynı gün takip:** etkinlik main'e giderken portal takip listesine de alınır (`4d-etkinlik-takibe-al`).
+4. **Yayından önce iki araç geçmeli:** `node tools/sonuc-takip-kontrol.mjs` (her yeni etkinlikte) ve portal öğrenci sayfasına
+   dokunan her değişiklikte `node tools/portal-sonuc-testi.mjs --dosya <portal-dalı>/portal/appsscript/OgrenciGiris_Guncel.html`.
+5. **Soru soru kayıt (cevap defteri):** `4d:answer` (rapor motoru v3); cevaplanan soru anında kaydedilir ve kilitlenir,
+   cevaplanmayan boş sayılır; soru kimlikleri sabit; takip listesinde `tur` ve `soruSayisi`. Ayrıntı `MIMARI.md`.
+6. Kural öncesi ~45 eski etkinlik "bitirdim" bildirimiyle izlenir; öğretmen istedikçe Codex ile koda kavuşur.
 
 ## Kurallar
-- Göndermeden (push) önce ne yayınlanacağını söyle ve onay al; portal dalında iki kez dikkat et.
-  İstisna (öğretmenin kararı 2026-11-17): zamanlanmış "4. SINIF — OTONOM PROJE GELİŞTİRME" görevi yalnız `claude/` ile başlayan
-  dallara (canlıya çıkmazlar) onaysız push edebilir; `main` ve portal dalı için kural aynen geçerlidir.
+- Göndermeden (push) önce ne yayınlanacağını söyle ve onay al; portal dalında iki kez dikkat et. İstisna: zamanlanmış
+  otonom görev yalnız `claude/` dallarına onaysız push edebilir.
 - İşe başlarken `git pull`; iş bitince klasörü **main** dalında bırak.
 - Sır (anahtar, tablo kimliği, öğrenci adı/kodu) depoya yazılmaz; öğrenci verisi herkese açık sayfaya gömülmez.
-- TEST40 öğretmen raporunda bilerek görünmez; Claude canlı Google sitesine kod girmez, girişi öğretmen yapar.
-- Test etmediğin şeyi "çalışıyor" deme. Önizleme: Edge headless + sahte veri.
-- **"Bitti" = canlıda TEST40 ile bir kez denendi** (öğretmenin kararı 2026-11-27). Denenmeyen iş "hazır, denenmedi" diye
-  söylenir ve iyileştirme listesindeki **"TEST40 deneme listesi"**ne yazılır; öğretmen her cuma ~10 dakikada dener.
-- **Yeni özellik molası 11 Aralık 2026'ya kadar** (öğretmenin kararı 2026-11-27): yalnız takip boşluğu, canlı deneme, KVKK
-  kapanışı, temizlik ve haftalık içerik üretimi. Yeni portal özelliği/modülü önerilmez, başlanmaz.
-- **KVKK 3 soru:** kişisel veri işleyen her yeni fikirde önce: gizlilik metninde var mı? veli onay formunda var mı?
-  ne zaman silinecek? Biri "hayır"sa yapılmaz (öğretmenin kararı 2026-11-27).
-- **Öğretmen kararlarının tek yeri** `IYILESTIRME-LISTESI.md` → "Öğretmen kararları". Yeni karar oraya tarihle yazılır;
-  değişen kararın eskisi silinmez, `~~üstü çizilir~~`. CLAUDE.md ve skill'ler yalnız kuralın kendisini taşır.
+- Claude canlı Google sitesine kod girmez, girişi öğretmen yapar. TEST40 öğretmen raporunda bilerek görünmez.
+- **"Bitti" = canlıda TEST40 ile bir kez denendi.** Denenmeyen iş "hazır, denenmedi" denir ve iyileştirme listesindeki
+  "TEST40 deneme listesi"ne yazılır (öğretmen cuma dener). Önizleme: Edge headless + sahte veri.
+- **KVKK:** kişisel veri işleyen her fikirde 3 soru: gizlilik metninde (`gizlilik.html`) var mı? veli onay formunda
+  (`veli-onay-formu.html`) var mı? ne zaman silinecek? Biri "hayır"sa yapılmaz. Velinin "HAYIR"ı `VELI_ONAYLARI` sayfasında,
+  portal `VeliOnaylari.gs` ile uygular.
 - Kazanım kodunu uydurma; emin değilsen "doğrulanmalı" yaz ve sor.
-- **KVKK:** aydınlatma metni `gizlilik.html`, veli onay formu `veli-onay-formu.html` (site kökü; yazdırmalık PDF'ler yerelde
-  `KVKK/`, GitHub'a gitmez). Velinin "HAYIR" cevabı özel tablodaki `VELI_ONAYLARI` sayfasına yazılır; portal sosyometri,
-  davranış raporu ve Ayın Yıldızları'nda uygular (`VeliOnaylari.gs`). Portalda yeni bir veri türü işlenirse önce bu metni ve formu güncelle.
-  Bekleyen: metnin okul idaresince onaylanması, formların toplanıp tabloya işlenmesi.
-- **Token tasarrufu:** tarayıcıda ekran görüntüsü yerine önce metin okuma (`get_page_text`/`read_page`/`find`) kullan;
-  görüntü gerekirse küçük ölçek (`scale` 0.5) ya da `zoom`. `portal/appsscript/OgrenciGiris_Guncel.html` (~100 KB)
-  bütün okunmaz: önce `Grep` ile yeri bul, sadece o aralığı oku. Aynı dosyayı tekrar tekrar okuma.
+- **Token tasarrufu:** tarayıcıda önce metin okuma (`get_page_text`/`read_page`/`find`), görüntü gerekirse `scale` 0.5
+  ya da `zoom`. `OgrenciGiris_Guncel.html` (~100 KB) ve `IYILESTIRME-LISTESI.md` bütün okunmaz: `Grep` ile yeri bul, o aralığı oku.
 
-## Aylık ClassDojo raporu
-Öğretmen ClassDojo PDF'ini klasöre bırakır → `python -I tools/classdojo-rapor.py "<pdf>"` → `VeliRaporlari/<ay>/tabloya-yapistir.tsv`
-(klasör ve PDF `.gitignore`'da, GitHub'a gitmez). Rapor portalda olduğu için WhatsApp'a öğrenci başına PDF bölünmez
-(öğretmenin kararı; istenirse `--bol`). TSV'yi Claude panoya kopyalar (`Set-Clipboard`), öğretmen portal tablosundaki
-`VELI_RAPORLARI` sayfasına yapıştırılır (en alttaki boş satıra; başlık satırı zararsız). Portal `VeliRaporu.gs` ile
-öğrenciye yalnız kendi adındaki `YAYINDA` satırları gösterir. Ad eşleşmesi için öğretmen Apps Script'te
-`veliRaporuEslesmeKontrolu` çalıştırır. Claude ClassDojo'ya giriş yapmaz.
-
-## Aylık raporlar (ClassDojo, portal raporu, Ayın Yıldızları)
-Bu işler **yalnız ay sonunda** yapılır. Başlamadan önce `@docs/aylik-raporlar.md` dosyasını **baştan sona** oku:
-ClassDojo PDF işleme, portal .xlsx raporu, `VELI_RAPORLARI` / `AYIN_YILDIZLARI` sayfalarına yapıştırma, ad eşleştirme
-(`veliRaporuEslesmeKontrolu`) ve ClassDojo beceri düzeni kuralları orada. Bu bölümdeki hiçbir iş portal kodunu değiştirmez.
-
-## İlgili proje
-SınıfAsistanı → `B:\Projeler\SinifAsistani` (ayrı depo, Electron masaüstü programı). Bu bölüm yalnız bilgi amaçlıdır; bu oturumda oraya dosya yazılmaz, oradan kod alınmaz.
+## Aylık raporlar
+Yalnız ay sonunda: ClassDojo, portal .xlsx raporu, Ayın Yıldızları. Başlamadan önce `docs/aylik-raporlar.md`'yi baştan
+sona oku. Claude ClassDojo'ya giriş yapmaz; bu işler portal kodunu değiştirmez.
