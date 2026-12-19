@@ -31,8 +31,8 @@ Yalnız bu yolla üretilmiş eski notların yenilenmesi için tutulur.
    Çıktı: `B:\GitHub Programlar\SinirsizFoto\outputs\<tarih>_<konu>/image.png`
    → `Baski/<Ders>/defter-gorseller/<konu>/` altına kopyalanır, HTML `gorseller/<ad>.jpg` şeklinde referans verir.
 
-2. **HTML dosyasını oluştur:** `tools/defter-notu-d2d/sablon.html` şablonunu temel al.
-   - CSS: `tools/defter-notu-d2d/taslak.css` (basılan dosyayla aynı klasöre kopyalanır)
+2. **HTML dosyasını oluştur:** `Yerel/taslaklar/2026-12-19-temizlik/tools/defter-notu-d2d/sablon.html` şablonunu temel al.
+   - CSS: `Yerel/taslaklar/2026-12-19-temizlik/tools/defter-notu-d2d/taslak.css` (basılan dosyayla aynı klasöre kopyalanır)
    - Tarz: `class="sheet akis"` (mavi, Adım Adım) — varsayılan. `sade` (yeşil) veya `atolye` (mor) opsiyonel.
    - Defter sayfası `id="defter"`, kes-yapıştır sayfası `class="cut"` alır.
    - Görselli kavramlar: `.terrain` ızgarası (genelde 3 sütun), her öğe `.piece.pasted` görselli kart.
