@@ -193,7 +193,8 @@ const paths = {
     'sos-kurtulus':'Sosyal/kurtulus.html',
     'sos-milli-kultur':'Sosyal/millikultur.html',
     'sos-milli-mucadele':'Sosyal/millimucadele.html',
-    'insan-hak-cocuk-yetiskin':'Insanhaklari/cocukveyetiskinfarklar.html'
+    'insan-hak-cocuk-yetiskin':'Insanhaklari/cocukveyetiskinfarklar.html',
+    'insan-hak-ozgurluk-sorumluluk':'Insanhaklari/hakozgurluksorumluluk.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

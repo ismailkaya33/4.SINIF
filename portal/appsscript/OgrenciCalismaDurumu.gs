@@ -185,7 +185,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Insanhaklari/farkliliklarasaygi.html',
  'Turkce/benzetmeorneklendirme.html',
  'Sosyal/millikultur.html',
- 'Sosyal/millimucadele.html'
+ 'Sosyal/millimucadele.html',
+ 'Insanhaklari/hakozgurluksorumluluk.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

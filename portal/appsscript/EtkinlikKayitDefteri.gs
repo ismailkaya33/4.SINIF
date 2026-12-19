@@ -101,7 +101,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'sos-kurtulus': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.2.4 Millî Mücadele kahramanlarının hayatlarından hareketle Millî Mücadele’nin önemini kavrar.',maxTotal:150,tur:'etkinlik',soruSayisi:150}),
   'sos-milli-kultur': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.2.2 Ailesi ve çevresindeki millî kültürü yansıtan ögeleri araştırarak örnekler verir.',maxTotal:140,tur:'etkinlik',soruSayisi:140}),
   'sos-milli-mucadele': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.2.4 Millî Mücadele kahramanlarının hayatlarından hareketle Millî Mücadele’nin önemini kavrar.',maxTotal:40,tur:'etkinlik',soruSayisi:40}),
-  'insan-hak-cocuk-yetiskin': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.1.4 Çocuk ile yetişkin arasındaki farkları açıklar.',maxTotal:16,tur:'etkinlik',soruSayisi:16})
+  'insan-hak-cocuk-yetiskin': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.1.4 Çocuk ile yetişkin arasındaki farkları açıklar.',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'insan-hak-ozgurluk-sorumluluk': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.2.1 Hak, özgürlük ve sorumluluk arasındaki ilişkiyi fark eder.',maxTotal:15,tur:'etkinlik',soruSayisi:15})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
