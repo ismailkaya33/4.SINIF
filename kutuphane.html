@@ -73,6 +73,7 @@
     [data-color="4"] { --paint:#e45c95; --tone:#b93470; --edge:#8f2857; --wash:#ffe9f2; }
     [data-color="5"] { --paint:#1f4fa0; --tone:#1f4fa0; --edge:#15366d; --wash:#e8efff; }
     [data-color="6"] { --paint:#1fb5b0; --tone:#087c78; --edge:#05605d; --wash:#dcf7f4; }
+    [data-color="7"] { --paint:#9a5fc4; --tone:#7442a0; --edge:#56307a; --wash:#f3eafb; }
     .subject-button { display:flex; align-items:center; gap:16px; min-width:0; min-height:76px; padding:13px 20px; color:var(--on); background:linear-gradient(105deg,var(--paint) 0%,var(--tone) 18%); border:0; border-radius:22px; box-shadow:0 6px 0 var(--edge); text-decoration:none; transition:transform .15s,box-shadow .15s; }
     .subject-button:hover { transform:translateY(-2px); box-shadow:0 8px 0 var(--edge); }
     .subject-button:active { transform:translateY(5px); box-shadow:0 1px 0 var(--edge); }
@@ -183,6 +184,7 @@
       [data-color="4"] { --wash:#432d40; }
       [data-color="5"] { --wash:#253957; }
       [data-color="6"] { --wash:#203e43; }
+      [data-color="7"] { --wash:#382a47; }
       .badge.new { color:#b5ebc7; background:#264738; }
       .speech { color:#eaf0fa; background:#1b293e; border-color:#52637b; }
     }
@@ -265,7 +267,7 @@
   <script>
     'use strict';
     // Yalnızca herkese açık içerik alanları kullanılır; katalog üst bilgileri okunmaz.
-    const SUBJECT_ORDER = ['Türkçe','Matematik','Fen Bilimleri','Sosyal Bilgiler','İnsan Hakları','Trafik Güvenliği','Oyunlar'];
+    const SUBJECT_ORDER = ['Türkçe','Matematik','Fen Bilimleri','Sosyal Bilgiler','İnsan Hakları','Trafik Güvenliği','Oyunlar','Sanat ve Müzik'];
     const $ = id => document.getElementById(id);
     const state = { items:[], subjects:[], selected:'', view:'home', ready:false };
     const collapsedUnits = new Set();
@@ -370,7 +372,7 @@
     }
     function emojiFor(subject) {
       const index = SUBJECT_ORDER.indexOf(subject);
-      return ['📖','🔢','🔬','🌍','🤝','🚦','🎮'][index] || '📚';
+      return ['📖','🔢','🔬','🌍','🤝','🚦','🎮','🎨'][index] || '📚';
     }
     function routeTo(hash) {
       $('search').value = '';

@@ -12,6 +12,7 @@ on:
       - 'Insanhaklari/*.html'
       - 'Trafik/*.html'
       - 'Oyunlar/*.html'
+      - 'Atolye/*.html'
   workflow_dispatch:
 concurrency:
   group: icerik-katalogu

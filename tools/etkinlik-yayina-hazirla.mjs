@@ -40,6 +40,7 @@ const yol = (arg[0] || '').replace(/\\/g, '/');
 if (!yol || yol.startsWith('--')) dur('Etkinlik yolunu verin. Örnek: node tools/etkinlik-yayina-hazirla.mjs Sosyal/x.html --soru 16 --kazanim "SB.4.3.6 ..."');
 const klasor = yol.split('/')[0];
 if (klasor === 'Oyunlar') dur('Oyunlar klasörü takibe alınmaz (öğretmenin kararı).');
+if (klasor === 'Atolye') dur('Atolye (Sanat ve Müzik) klasörü puansızdır, takibe alınmaz (öğretmenin kararı 2026-12-19).');
 if (!KONULAR[klasor]) dur(`Ders klasörü tanınmadı: ${klasor} (beklenen: ${Object.keys(KONULAR).join(', ')})`);
 if (!existsSync(join(KOK, yol))) dur('Dosya yok: ' + yol);
 const soru = Number(al('--soru'));

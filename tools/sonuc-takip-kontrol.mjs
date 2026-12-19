@@ -57,7 +57,7 @@ function tamDogruSarti(s) {
 const satirlar = [], hatalar = [], eskiler = [];
 for (const it of katalog.icerikler) {
   const yol = it.yol;
-  if (!yol || yol.startsWith('Oyunlar/') || it.gizli === true || !yol.endsWith('.html')) continue;
+  if (!yol || yol.startsWith('Oyunlar/') || yol.startsWith('Atolye/') || it.gizli === true || !yol.endsWith('.html')) continue;
   const yeni = String(it.eklenme || '') >= KURAL_TARIHI;
   if (!existsSync(join(KOK, yol))) { satirlar.push([yol, 'DOSYA YOK']); if (yeni) hatalar.push(yol); continue; }
   const s = readFileSync(join(KOK, yol), 'utf8');

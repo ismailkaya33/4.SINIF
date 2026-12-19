@@ -14,7 +14,8 @@ const KOK = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DOSYA = join(KOK, 'icerik-katalogu.json');
 export const DERSLER = {
   Turkce: 'Türkçe', Matematik: 'Matematik', Fen: 'Fen Bilimleri', Sosyal: 'Sosyal Bilgiler',
-  Insanhaklari: 'İnsan Hakları', Trafik: 'Trafik Güvenliği', Oyunlar: 'Oyunlar'
+  Insanhaklari: 'İnsan Hakları', Trafik: 'Trafik Güvenliği', Oyunlar: 'Oyunlar',
+  Atolye: 'Sanat ve Müzik' // puansız atölye: sonuç kaydı, defter notu, değerlendirme yok (öğretmen kararı 2026-12-19)
 };
 
 function bugun() {

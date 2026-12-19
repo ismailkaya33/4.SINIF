@@ -1,7 +1,7 @@
 // KUTUPHANE_TASARIMI §7.1: paket ve etkinlik adresleri aynı yol kuralını kullanır.
 export const PORTAL_SITE = 'https://ismailkaya33.github.io/4.SINIF/';
 export const DERS_KLASORLERI = Object.freeze([
-  'Turkce', 'Matematik', 'Fen', 'Sosyal', 'Insanhaklari', 'Trafik', 'Oyunlar'
+  'Turkce', 'Matematik', 'Fen', 'Sosyal', 'Insanhaklari', 'Trafik', 'Oyunlar', 'Atolye'
 ]);
 
 export function etkinlikYolu(yol) {

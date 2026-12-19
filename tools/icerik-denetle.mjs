@@ -16,7 +16,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const KOK = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DERSLER = { Turkce: 'Türkçe', Matematik: 'Matematik', Fen: 'Fen Bilimleri', Sosyal: 'Sosyal Bilgiler', Insanhaklari: 'İnsan Hakları', Trafik: 'Trafik Güvenliği', Oyunlar: 'Oyunlar' };
+const DERSLER = { Turkce: 'Türkçe', Matematik: 'Matematik', Fen: 'Fen Bilimleri', Sosyal: 'Sosyal Bilgiler', Insanhaklari: 'İnsan Hakları', Trafik: 'Trafik Güvenliği', Oyunlar: 'Oyunlar', Atolye: 'Sanat ve Müzik' };
+const PUANSIZ = new Set(['Oyunlar', 'Atolye']); // takip, defter notu, değerlendirme yok (öğretmen kararı)
 const KOD_ONEKI = { Turkce: 'T', Matematik: 'M', Fen: 'F', Sosyal: 'SB', Insanhaklari: 'Y', Trafik: 'TG' };
 const bulgular = [];
 const ekle = (duzey, konu, ileti) => bulgular.push({ duzey, konu, ileti });
@@ -36,7 +37,7 @@ for (const klasor of Object.keys(DERSLER)) {
       for (const f of fs.readdirSync(path.join(KOK, klasor, d.name))) if (/\.(png|jpe?g|webp)$/i.test(f)) defterler.push(`${klasor}/DefterNotlari/${f}`);
   }
 }
-if (var_('Oyunlar/DefterNotlari')) ekle('UYARI', 'Oyunlar/DefterNotlari', 'Oyunlar için defter notu klasörü açılmaz (öğretmenin kararı).');
+for (const k of PUANSIZ) if (var_(`${k}/DefterNotlari`)) ekle('UYARI', `${k}/DefterNotlari`, `${k} için defter notu klasörü açılmaz (öğretmenin kararı).`);
 
 // ---- 2) İçerik listesi ↔ dosyalar ----
 const katalog = jsonOku('icerik-katalogu.json');
@@ -55,7 +56,7 @@ for (const k of kayitlar) {
   if (typeof k.gizli !== 'boolean') ekle('UYARI', k.yol, '"gizli" alanı true/false değil.');
   if (k.degerlendirme !== undefined && !['konu', 'unite'].includes(k.degerlendirme)) ekle('UYARI', k.yol, `"degerlendirme" yalnız "konu" ya da "unite" olabilir: ${k.degerlendirme}`);
   if (/sinav|degerlendirme/i.test(k.yol) && !k.degerlendirme) ekle('UYARI', k.yol, 'Dosya adı değerlendirme/sınav gibi ama listede "degerlendirme" alanı yok → portalda Değerlendirmeler bölümüne düşmez.');
-  if (klasor === 'Oyunlar' && k.degerlendirme) ekle('UYARI', k.yol, 'Oyunlar klasöründe değerlendirme olmaz (öğretmenin kararı).');
+  if (PUANSIZ.has(klasor) && k.degerlendirme) ekle('UYARI', k.yol, `${klasor} klasöründe değerlendirme olmaz (öğretmenin kararı).`);
   if (/\(?\b(?:T|M|F|SB|Y|TG)\.4(?:\.\d+)+\)?/.test(String(k.ad))) ekle('BİLGİ', k.yol, `Öğrencinin gördüğü adda kazanım kodu geçiyor: "${k.ad}"`);
 }
 for (const d of dosyalar) if (!kayit.has(d.yol)) ekle('UYARI', d.yol, 'Dosya var ama içerik listesinde yok → portalda görünmez (GitHub\'a gönderilince kendiliğinden eklenir).');
@@ -65,7 +66,7 @@ const satirlar = [];
 for (const d of dosyalar) {
   const ham = oku(d.yol), boyutKB = Math.round(Buffer.byteLength(ham) / 1024);
   const s = ham.replace(/data:[a-z0-9/+.\-]+;base64,[A-Za-z0-9+/=]+/gi, 'DATA'); // gömülü resimler denetimi şaşırtmasın
-  const oyun = d.klasor === 'Oyunlar', k = kayit.get(d.yol);
+  const oyun = PUANSIZ.has(d.klasor), k = kayit.get(d.yol);
   if (/[^\x20-\x7E]/.test(d.ad) || /[A-Z ]/.test(d.ad)) ekle('UYARI', d.yol, 'Dosya adı kurala uymuyor (ASCII, küçük harf, boşluksuz olmalı). Adı değiştirmek portaldaki bağlantıları bozar; yeni dosyalarda dikkat edilmeli.');
   if (!/<html[^>]*\blang=["']tr["']/i.test(s)) ekle('UYARI', d.yol, '<html lang="tr"> yok (ekran okuyucu ve Türkçe büyük/küçük harf için gerekli).');
   if (!/<meta[^>]*charset=["']?utf-8/i.test(s)) ekle('UYARI', d.yol, 'UTF-8 karakter kümesi belirtilmemiş (Türkçe harfler bozuk görünebilir).');
@@ -81,7 +82,7 @@ for (const d of dosyalar) {
   const bitis = /4d:activity-finished/.test(s);
   const kimlik = (/activityId\s*:\s*['"]([\w-]+)['"]/.exec(s) || /\bid\s*:\s*['"]([\w-]+)['"],\s*\n?\s*ad\s*:/.exec(s) || /"id"\s*:\s*"([\w-]+)",\s*"ad"/.exec(s) || [])[1] || '';
   if (bitis && !/schemaVersion\s*:\s*1\b/.test(s)) ekle('UYARI', d.yol, 'Sonuç mesajı gönderiyor ama schemaVersion: 1 bulunamadı.');
-  if (oyun && bitis) ekle('BİLGİ', d.yol, 'Oyunlar klasöründe sonuç mesajı var (oyunlar takip edilmez).');
+  if (oyun && bitis) ekle('BİLGİ', d.yol, `${d.klasor} klasöründe sonuç mesajı var (bu klasör takip edilmez).`);
   const kodlar = [...new Set((s.replace(/ör\.\s*"(?:T|M|F|SB|Y|TG)\.4(?:\.\d+){2,3}"/g, '').match(/\b(?:T|M|F|SB|Y|TG)\.4(?:\.\d+){2,3}\b/g) || []))].filter(c => !KOD_ONEKI[d.klasor] || c.startsWith(KOD_ONEKI[d.klasor] + '.'));
   if (boyutKB > 3000) ekle('BİLGİ', d.yol, `Dosya çok büyük (${(boyutKB / 1024).toFixed(1)} MB) → telefonda yavaş açılır, kota tüketir.`);
   // dosyanın içindeki site içi bağlantılar
@@ -103,7 +104,7 @@ if (var_('bu-hafta.json')) {
         if (!var_(y)) ekle('HATA', 'bu-hafta.json', `Listedeki etkinliğin dosyası yok: ${y}`);
         else if (!kayit.has(y)) ekle('UYARI', 'bu-hafta.json', `İçerik listesinde olmayan etkinlik: ${y}`);
         else if (kayit.get(y).gizli) ekle('UYARI', 'bu-hafta.json', `Gizli etkinlik haftalık şeritte: ${y}`);
-        if (String(y).startsWith('Oyunlar/')) ekle('UYARI', 'bu-hafta.json', `Oyunlar klasörü haftalık şeride girmez: ${y}`);
+        if (PUANSIZ.has(String(y).split('/')[0])) ekle('UYARI', 'bu-hafta.json', `Oyunlar/Atolye klasörü haftalık şeride girmez: ${y}`);
       }
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(h.bitis || ''))) ekle('UYARI', 'bu-hafta.json', '"bitis" tarihi YYYY-AA-GG biçiminde değil.');
