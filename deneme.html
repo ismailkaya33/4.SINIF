@@ -904,6 +904,23 @@
     .key-ok { background: var(--success-bg); border-color: #86efac; color: var(--success-text); }
     .key-bad { background: var(--danger-bg); border-color: #fca5a5; color: var(--danger-text); }
     .key-empty { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    button.key-item { font: inherit; cursor: pointer; width: 100%; }
+    button.key-item:hover, button.key-item:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
+    .key-hint { display: block; font-size: 0.72rem; font-weight: 700; margin-top: 2px; text-decoration: underline; }
+    .review-note {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      font-weight: 600;
+      margin: 8px 0 12px;
+    }
+    .review-card { max-width: 860px; max-height: 94vh; overflow-y: auto; padding: 18px; }
+    .review-answer { font-size: 1.05rem; margin: 6px 0 12px; }
+    .review-answer .ra-bad { color: var(--danger-text); font-weight: 800; }
+    .review-answer .ra-ok { color: var(--success-text); font-weight: 800; }
+    .review-img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .review-count { align-self: center; font-weight: 700; color: var(--muted); margin-right: auto; }
 
     .report-actions {
       display: flex;
@@ -1192,11 +1209,28 @@
     </div>
 
     <h3 style="margin-bottom:4px;">Soru Bazlı Yanıt Anahtarı Karşılaştırması</h3>
+    <p id="reviewNote" class="review-note hidden"></p>
+    <button type="button" id="reviewStartBtn" class="btn no-print hidden" style="margin:8px 0;">🔍 Yanlışlarımı ve boşlarımı sırayla gör</button>
     <div id="answerComparisonContainer"></div>
 
     <div class="report-actions no-print">
       <button type="button" id="printReportBtn" class="btn">Sonuç Karnesini Yazdır / PDF Kaydet</button>
       <button type="button" id="newStudentBtn" class="btn btn-outline">Çıkış (Giriş Ekranına Dön)</button>
+    </div>
+  </div>
+
+  <!-- YANLIŞ SORUYA BAKMA PENCERESİ -->
+  <div id="reviewModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal-card review-card">
+      <h3 id="reviewTitle" style="margin:0;"></h3>
+      <p id="reviewAnswer" class="review-answer"></p>
+      <img id="reviewImg" class="review-img" alt="">
+      <div class="modal-actions">
+        <span id="reviewCount" class="review-count"></span>
+        <button type="button" id="reviewPrevBtn" class="btn btn-outline">◀ Önceki</button>
+        <button type="button" id="reviewNextBtn" class="btn btn-outline">Sonraki ▶</button>
+        <button type="button" id="reviewCloseBtn" class="btn">Kapat</button>
+      </div>
     </div>
   </div>
 
@@ -1800,7 +1834,8 @@
           scheduleBox.innerHTML =
             `<strong>🔒 Sınav giriş süresi sona erdi.</strong>` +
             `<div class="schedule-meta">Giriş Penceresi: ${formatDateTimeTr(info.startMs)} – ${formatDateTimeTr(info.endMs)}</div>` +
-            (MAX_SESSIONS > 1 ? `<div class="schedule-meta">Ara verip bitiremeyen öğrenci adıyla girerse işaretlediği cevaplar öğretmene gönderilir.</div>` : ``);
+            (MAX_SESSIONS > 1 ? `<div class="schedule-meta">Ara verip bitiremeyen öğrenci adıyla girerse işaretlediği cevaplar öğretmene gönderilir.</div>` : ``) +
+            `<div class="schedule-meta">Sınavı bu cihazda bitirdiysen aynı ad, soyad ve sınıfla gir: karnen ve yanlış yaptığın sorular açılır.</div>`;
           // Düğme açık kalır: ara vermiş öğrenci girip yarım cevaplarını gönderebilsin (yeni giriş engellenir)
           startBtn.disabled = false;
         } else {
@@ -1958,9 +1993,12 @@
               await sendPayloadToGAS(report.payload);
               return;
             }
-            setStudentKeys("");
-            state = createInitialState();
-            showFormError("Bu sınavı daha önce bitirdin. Sonuçların öğretmenine gönderildi; sınava tekrar giremezsin.");
+            // Daha önce bitirip göndermiş: sınava tekrar giremez, yalnız karnesine bakar
+            renderResultReport(evaluateExam());
+            const statusBadge = document.getElementById("sendStatusBadge");
+            statusBadge.textContent = "✓ Bu sınavı daha önce bitirdin; sonuçların öğretmenine gönderildi. Sınava tekrar giremezsin, yalnız karnene bakabilirsin.";
+            statusBadge.style.background = "var(--success-bg)";
+            statusBadge.style.color = "var(--success-text)";
             return;
           }
           if (server && server.bitti) {
@@ -3046,7 +3084,9 @@
               globalNo: qNo,
               studentOpt,
               correctOpt,
-              status
+              status,
+              dersAd: ders.ad,
+              gorsel: Array.isArray(ders.soruGorselleri) ? ders.soruGorselleri[i] || "" : ""
             });
           }
 
@@ -3094,6 +3134,71 @@
 
         return { totalQuestions, sumD, sumY, sumB, totalNet, usedMinutes, subjectRows, payload };
       }
+
+      // -----------------------------------------------------------------------
+      // YANLIŞLARIMA BAK: yanlış/boş soruların görseli + öğrencinin ve doğru cevap
+      // -----------------------------------------------------------------------
+      let reviewList = [];
+      let reviewIndex = 0;
+      const reviewModal = document.getElementById("reviewModal");
+
+      function reviewOpenTime() {
+        if (state.isTeacherPreview || !exam.randevuAktif) return 0;
+        const endMs = new Date(exam.bitisZamani).getTime();
+        return Number.isFinite(endMs) ? endMs : 0;
+      }
+
+      function showReviewItem() {
+        const item = reviewList[reviewIndex];
+        if (!item) return;
+        document.getElementById("reviewTitle").textContent = `${item.dersAd} • ${item.localNo}. Soru`;
+        const ans = document.getElementById("reviewAnswer");
+        ans.innerHTML = "";
+        const mine = document.createElement("span");
+        mine.className = "ra-bad";
+        mine.textContent = item.studentOpt ? `Senin cevabın: ${item.studentOpt}` : "Bu soruyu boş bıraktın";
+        const right = document.createElement("span");
+        right.className = "ra-ok";
+        right.textContent = `Doğru cevap: ${item.correctOpt}`;
+        ans.append(mine, document.createTextNode("  •  "), right);
+        const img = document.getElementById("reviewImg");
+        img.src = `${exam.klasor}/${item.gorsel}`;
+        img.alt = `${item.dersAd} ${item.localNo}. soru`;
+        document.getElementById("reviewCount").textContent = `${reviewIndex + 1} / ${reviewList.length}`;
+        document.getElementById("reviewPrevBtn").disabled = reviewIndex === 0;
+        document.getElementById("reviewNextBtn").disabled = reviewIndex === reviewList.length - 1;
+        reviewModal.querySelector(".review-card").scrollTop = 0;
+      }
+
+      function openReview(idx) {
+        if (!reviewList.length) return;
+        reviewIndex = Math.max(0, Math.min(idx, reviewList.length - 1));
+        showReviewItem();
+        reviewModal.classList.remove("hidden");
+        document.getElementById("reviewCloseBtn").focus();
+      }
+
+      function closeReview() {
+        reviewModal.classList.add("hidden");
+      }
+
+      document.getElementById("reviewStartBtn").addEventListener("click", () => openReview(0));
+      document.getElementById("reviewCloseBtn").addEventListener("click", closeReview);
+      document.getElementById("reviewPrevBtn").addEventListener("click", () => {
+        if (reviewIndex > 0) { reviewIndex--; showReviewItem(); }
+      });
+      document.getElementById("reviewNextBtn").addEventListener("click", () => {
+        if (reviewIndex < reviewList.length - 1) { reviewIndex++; showReviewItem(); }
+      });
+      reviewModal.addEventListener("click", (e) => {
+        if (e.target === reviewModal) closeReview();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (reviewModal.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeReview();
+        else if (e.key === "ArrowLeft") document.getElementById("reviewPrevBtn").click();
+        else if (e.key === "ArrowRight") document.getElementById("reviewNextBtn").click();
+      });
 
       function renderResultReport(report) {
         clearInterval(scheduleInterval);
@@ -3174,6 +3279,30 @@
         // Ders Bazlı Soru Karşılaştırması
         const container = document.getElementById("answerComparisonContainer");
         container.innerHTML = "";
+        const reviewNote = document.getElementById("reviewNote");
+        const reviewStartBtn = document.getElementById("reviewStartBtn");
+        reviewList = [];
+
+        // Doğru cevaplar ve soru görselleri, sınav herkes için kapanınca açılır
+        // (erken bitiren öğrenci cevapları sınavdaki arkadaşına iletemesin).
+        const reviewOpenAt = reviewOpenTime();
+        if (Date.now() < reviewOpenAt) {
+          reviewNote.textContent =
+            `Hangi soruları yanlış yaptığını ve doğru cevapları sınav herkes için kapanınca görebilirsin: ` +
+            `${formatDateTimeTr(reviewOpenAt)}. O saatten sonra bu sayfayı aç, aynı ad, soyad ve sınıfla gir; ` +
+            `karnen ve yanlışların açılır.`;
+          reviewNote.classList.remove("hidden");
+          reviewStartBtn.classList.add("hidden");
+          return;
+        }
+        reviewNote.classList.add("hidden");
+
+        report.subjectRows.forEach((row) => {
+          row.items.forEach((item) => {
+            if (item.status !== "ok" && item.gorsel) reviewList.push(item);
+          });
+        });
+        reviewStartBtn.classList.toggle("hidden", reviewList.length === 0);
 
         report.subjectRows.forEach((row) => {
           const sec = document.createElement("div");
@@ -3188,7 +3317,8 @@
           grid.className = "key-grid";
 
           row.items.forEach((item) => {
-            const cell = document.createElement("div");
+            const reviewIdx = reviewList.indexOf(item);
+            const cell = document.createElement(reviewIdx >= 0 ? "button" : "div");
             if (item.status === "empty") {
               cell.className = "key-item key-empty";
               cell.innerHTML = `<strong>Soru ${item.localNo}</strong><br>Boş (Doğru: ${item.correctOpt})`;
@@ -3198,6 +3328,12 @@
             } else {
               cell.className = "key-item key-bad";
               cell.innerHTML = `<strong>Soru ${item.localNo}</strong><br>✗ ${item.studentOpt} (D: ${item.correctOpt})`;
+            }
+            if (reviewIdx >= 0) {
+              cell.type = "button";
+              cell.innerHTML += `<span class="key-hint no-print">Soruya bak</span>`;
+              cell.setAttribute("aria-label", `${row.ad} ${item.localNo}. soruya bak`);
+              cell.addEventListener("click", () => openReview(reviewIdx));
             }
             grid.appendChild(cell);
           });
