@@ -1,9 +1,10 @@
+// Hafta 14–15: PNG çizgi resimler; yerel baskı, commit/push yok.
 export default {
   "ders": "Turkce",
   "konu": "Karşılaştırma, Benzetme ve Örneklendirme",
   "baslik": "Karşılaştırma, Benzetme ve Örneklendirme",
   "gorsel": true,
-  "css": ".blok{padding:1.5mm 2mm;margin-bottom:2mm} .cizgi{height:6mm} h1{font-size:15pt} .sayfa:nth-child(2) .blok:nth-child(5){break-before:column} .sayfa:first-child .blok:nth-child(5){break-before:column} .ANAHTAR .sayfa:first-child .blok:nth-child(5){break-before:auto} .ANAHTAR .blok{padding:.8mm 1.5mm;margin-bottom:1.2mm} .ANAHTAR .ornek{font-size:9pt}",
+  "css": ".blok{padding:1.5mm 2mm;margin-bottom:2mm} .cizgi{height:6mm} h1{font-size:15pt} .sayfa:nth-child(2) .blok:nth-child(5){break-before:column} .sayfa:first-child .blok:nth-child(5){break-before:column} .ANAHTAR .sayfa:first-child .blok:nth-child(5){break-before:auto} .ANAHTAR .blok{padding:.8mm 1.5mm;margin-bottom:1.2mm} .ANAHTAR .ornek{font-size:9pt} .blok:has(.bgorsel){display:flow-root}",
   "sayfalar": [
     [
       {
@@ -114,12 +115,6 @@ export default {
         ]
       },
       {
-        "tur": "html",
-        "baslik": "Resimden cümle üret",
-        "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 105\" role=\"img\" aria-label=\"Yan yana bir salyangoz ve kaplumbağa\"><g fill=\"white\" stroke=\"black\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M20 85h112q12-5 5-15l-10-3-8-23m10 25 7-27\"/><circle cx=\"70\" cy=\"59\" r=\"28\"/><path d=\"M69 75q-26-8-10-29 20-16 29 5 6 20-14 17-13-4-4-12\"/><circle cx=\"118\" cy=\"43\" r=\"2\"/><circle cx=\"136\" cy=\"41\" r=\"2\"/><path d=\"M177 73q1-56 59-44 29 7 25 44ZM188 74l-5 13h15l7-13m30 0 8 13h14l-7-13\"/><ellipse cx=\"270\" cy=\"65\" rx=\"15\" ry=\"10\"/><circle cx=\"276\" cy=\"62\" r=\"1\"/><path d=\"m201 38 13 19-12 16m12-16h27l10-15m-10 15 7 16M176 69l-12-6\"/></g></svg>",
-        "anahtarHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 105\" role=\"img\" aria-label=\"Yan yana bir salyangoz ve kaplumbağa\"><g fill=\"white\" stroke=\"black\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M20 85h112q12-5 5-15l-10-3-8-23m10 25 7-27\"/><circle cx=\"70\" cy=\"59\" r=\"28\"/><path d=\"M69 75q-26-8-10-29 20-16 29 5 6 20-14 17-13-4-4-12\"/><circle cx=\"118\" cy=\"43\" r=\"2\"/><circle cx=\"136\" cy=\"41\" r=\"2\"/><path d=\"M177 73q1-56 59-44 29 7 25 44ZM188 74l-5 13h15l7-13m30 0 8 13h14l-7-13\"/><ellipse cx=\"270\" cy=\"65\" rx=\"15\" ry=\"10\"/><circle cx=\"276\" cy=\"62\" r=\"1\"/><path d=\"m201 38 13 19-12 16m12-16h27l10-15m-10 15 7 16M176 69l-12-6\"/></g></svg>"
-      },
-      {
         "tur": "yaz",
         "baslik": "Aynı resim, iki anlatım",
         "sorular": [
@@ -128,7 +123,9 @@ export default {
             "satir": 4,
             "cevap": "Örnek: İkisi de yavaş ilerler. Salyangozun kabuğu sarmal bir merdiven gibidir. İkinci cümlede biçim benzerliği kurulmuştur."
           }
-        ]
+        ],
+        "gorsel": "Baski/Türkçe/Karşılaştırma, Benzetme ve Örneklendirme/resim/tr-hayvan.png",
+        "gorselGen": "36mm"
       },
       {
         "tur": "bosluk",

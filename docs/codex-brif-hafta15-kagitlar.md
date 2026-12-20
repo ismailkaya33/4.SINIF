@@ -8,7 +8,9 @@ yakın örnek konu dosyaları `tools/etkinlik-sayfasi/sos-dogal-beseri.mjs`, `to
 ## Ortak kurallar (iki kâğıt için)
 - 2 sayfa A4 etkinlik + ayrı cevap anahtarı; iki sütun, sıkı; araç doluluk %85–100 yazmalı.
 - Görselli tarz (`gorsel` açık): küçük yavru kurt maskotu, ders ve görev simgeleri, sayfa altında "kolaydı / biraz zordu /
-  zordu" yüzleri, "Ad Soyad / No" yalnız 1. sayfada. Konuya ait resimleri sen çiz (siyah-beyaz, minimalist SVG).
+  zordu" yüzleri, "Ad Soyad / No" yalnız 1. sayfada. Konuya ait resimleri sen çiz: **resim olarak** (siyah-beyaz çizgi
+  resim, PNG), `Baski/<Ders>/<Konu>/resim/<ad>.png`, blokta `gorsel:` + `gorselGen:` ile. **Elle kodlanmış SVG
+  sahne/harita YASAK** (2026-12-19 öğretmen kararı).
 - En az bir görsel soru türü: `labirent`, `sifre` ya da `resim`. Çeşit: boşluk doldurma (kelime havuzlu), D/Y, eşleştirme,
   sınıflandırma, kısa okuma parçası + sorular. Tahtada sürüklenebildiği için kelime havuzlu `bosluk` ve `siniflandir` tercih.
 - **Sorular kolay olmasın:** her kâğıtta hata bulma ve gerekçe isteyen en az 3 soru.
@@ -34,7 +36,9 @@ Kaynak kitap: Türkçe Avcı 107–112. Kazanım kodu **doğrulanmalı** → kâ
 ### 2a. Defter notu (Yol A)
 1. Sayfa: `defter notu/istem-sayfa.txt` istemini **aynen** kullan, örnek resimleri `-i` ile ver; çıktı
    `defter notu/sayfa.png`. Komut kalıbı (istem `-i`'den önce):
-   `codex exec "<istem>" --skip-git-repo-check -C "<klasör>" --sandbox workspace-write -i ornek-zenginlik.png ornek-resim-tarzi.jpg ornek-resim-tarzi-2.jpg`
+   örnek resimler konu klasörüne **kopyalanmaz**; tam yolla ver
+   (`$y="C:\Users\ismai\Projeler\4.SINIF\Baski\ornekler\defter-notu-stili\yol-A"`):
+   `codex exec "<istem>" --skip-git-repo-check -C "<klasör>" --sandbox workspace-write -i "$y\ornek-zenginlik.png" "$y\ornek-resim-tarzi.jpg" "$y\ornek-resim-tarzi-2.jpg"`
 2. Kes-yapıştır: `defter notu/istem-kes.txt` → `defter notu/kes-harita.png`, `defter notu/kes-at.png`. Dizim için
    `tools/kes-yapistir/` altında yeni JSON yaz (örnek: aynı klasördeki eski konuların JSON'ları) ve
    `node tools/kes-yapistir-yap.mjs tools/kes-yapistir/tr-benzetme-orneklendirme.json`; PDF konu klasörüne.

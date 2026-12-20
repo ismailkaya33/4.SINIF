@@ -282,14 +282,17 @@ dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
   kart geri çevrilir), çoktan seçmelide yanlış seçeneğe dokununca kırmızı işaretlenir, ✏️ **kalem** ile ekrana çizilir,
   açılan cevap kart gibi döner. Bu yüzden kâğıtta kelime havuzlu `bosluk` ve `siniflandir` blokları tercih edilir.
 - **Kâğıtta görsel (öğretmenin kararı, 2026-12-12):** etkinlik ve değerlendirme kâğıdına konuya ait resimleri **Codex
-  çizer** (siyah-beyaz, minimalist); kâğıt görselsiz kalmaz.
+  çizer** (siyah-beyaz, minimalist); kâğıt görselsiz kalmaz. Resim **PNG çizgi resim** olur (`resim/<ad>.png`, blokta
+  `gorsel:`); **elle kodlanmış SVG sahne/harita yasak** (2026-12-19 öğretmen: "felaket"). Harita gerekiyorsa onaylı
+  kes-yapıştır resminin siyah-beyaz sürümü kullanılır. Brifte "SVG çiz" yazılmaz.
 - Araç sonunda "✓" görülmeden teslim edilmez; "kaydırma gerekir" uyarısı hata değildir. Tahtada öğrenci adı/şanslı
   numara yalnız `Baski/` altında (`Baski/Ayarlar/sinif-listesi.json`), depoya girmez.
 
 ### 6.0 Defter notu — YOL A: bütün sayfayı Codex çizer (öğretmenin kararı, 2026-12-12)
 **Standart.** Örnek ve istem kalıbı: `Baski/ornekler/defter-notu-stili/yol-A/` (`codex-sayfa.png` = onaylanan örnek,
 `istem-5-sayfa.txt` = sayfa istemi, `istem-5-kes.txt` = kes-yapıştır istemi, `kes-yapistir-5.html` = 4'lü A4 dizimi;
-örnek resimler `ornek-zenginlik.png`, `ornek-resim-tarzi*.jpg`).
+örnek resimler `ornek-zenginlik.png`, `ornek-resim-tarzi*.jpg`). Örnek resimler **konu klasörüne kopyalanmaz**:
+Codex'e `-i` ile bu klasördeki tam yollarıyla verilir.
 - **Not sayfası yalnız ekranda/tahtada** gösterilir; baskıya gitmez. **Baskıya yalnız kes-yapıştır görselleri** gider
   (kesme çizgili; sabit sayı yok, 2026-12-13: `node tools/kes-yapistir-yap.mjs tools/kes-yapistir/<ad>.json` resmi okunur
   en küçük boyunun altına inmeden sayfaya en çok sığdırır; tek resimli ya da karışık boylu sayfa olabilir). Öğrenci yazıyı, basit tablo/grafik/haritayı kendisi deftere yazar-çizer.

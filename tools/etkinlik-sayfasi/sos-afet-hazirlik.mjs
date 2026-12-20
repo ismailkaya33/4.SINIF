@@ -1,10 +1,10 @@
-// Yerel baskı içeriği; portal gönderimi ve commit yok.
+// Hafta 14–15: PNG çizgi resimler; yerel baskı, commit/push yok.
 export default {
   "ders": "Sosyal",
   "konu": "Afetlere Hazırlık",
   "baslik": "Afetlere Hazırlık · SB.4.3.6",
   "gorsel": true,
-  "css": ".blok{padding:1.5mm 2mm;margin-bottom:2mm} .cizgi{height:6mm} h1{font-size:17pt} .ANAHTAR .blok{padding:.8mm 1.5mm;margin-bottom:1.2mm} .ANAHTAR .tablo td{padding:.4mm 1mm} .ANAHTAR .ornek{font-size:9pt}",
+  "css": ".blok{padding:1.5mm 2mm;margin-bottom:2mm} .cizgi{height:6mm} h1{font-size:17pt} .ANAHTAR .blok{padding:.8mm 1.5mm;margin-bottom:1.2mm} .ANAHTAR .tablo td{padding:.4mm 1mm} .ANAHTAR .ornek{font-size:9pt} .blok:has(.bgorsel){display:flow-root}",
   "sayfalar": [
     [
       {
@@ -106,21 +106,17 @@ export default {
         ]
       },
       {
-        "tur": "html",
-        "baslik": "Çizimden kanıt topla",
-        "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 110\" role=\"img\" aria-label=\"Duvara bağlı dolap ve açık çıkış yolu\"><g fill=\"white\" stroke=\"black\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M8 5v98h282\"/><rect x=\"28\" y=\"23\" width=\"70\" height=\"75\"/><path d=\"M63 23v75M55 55v10M71 55v10M28 30H12V15h23\"/><rect x=\"204\" y=\"12\" width=\"58\" height=\"86\"/><circle cx=\"250\" cy=\"58\" r=\"2\"/><path d=\"M118 85h64m-10-8 10 8-10 8\"/><rect x=\"39\" y=\"82\" width=\"12\" height=\"12\"/></g></svg>",
-        "anahtarHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 110\" role=\"img\" aria-label=\"Duvara bağlı dolap ve açık çıkış yolu\"><g fill=\"white\" stroke=\"black\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M8 5v98h282\"/><rect x=\"28\" y=\"23\" width=\"70\" height=\"75\"/><path d=\"M63 23v75M55 55v10M71 55v10M28 30H12V15h23\"/><rect x=\"204\" y=\"12\" width=\"58\" height=\"86\"/><circle cx=\"250\" cy=\"58\" r=\"2\"/><path d=\"M118 85h64m-10-8 10 8-10 8\"/><rect x=\"39\" y=\"82\" width=\"12\" height=\"12\"/></g></svg>"
-      },
-      {
         "tur": "yaz",
         "baslik": "Resmi yorumla",
         "sorular": [
           {
             "s": "Çizimde hangi iki hazırlık görülüyor? Her birinin neden gerekli olduğunu yaz.",
             "satir": 4,
-            "cevap": "Dolap duvara bağlıdır; devrilme riski azalır. Çıkış yolu açıktır; güvenli çıkışı engelleyen eşya yoktur."
+            "cevap": "Dolap duvara sabitlenmiştir; devrilme riski azalır. Kapı yanında hazır afet çantası vardır; gerekli malzemelere kolay ulaşılır."
           }
-        ]
+        ],
+        "gorsel": "Baski/Sosyal Bilgiler/Afetlere Hazırlık/resim/afet-hazirlik.png",
+        "gorselGen": "36mm"
       },
       {
         "tur": "tablo",

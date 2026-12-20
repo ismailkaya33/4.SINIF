@@ -183,6 +183,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T67. (2026-12-20, yayında, denenmedi) **Sosyal defter notu "Türkiye ve Mersin Haritaları"** (main b0ad059, portal e553a48, Apps Script aktarımı başarılı): TEST40 ile portala gir → Defter Notlarım → Sosyal Bilgiler → "Hava Olaylarını Gözlemliyorum" ile "Yeryüzü Şekilleri" arasında görünmeli, "Henüz sınıfta işlenmedi" yazmalı, resme dokununca büyümeli. Sitede `materyaller.html` Sosyal bölümünde de görünmeli. Konu işlenince öğretmen panelinde 📍 İşlenen konulardan işaretle.
 - [ ] T65. (2026-12-20, öğrenci isteği; 21:00'den sonra yayında, canlıda denenmedi) **Deneme karnesinde "Yanlışlarıma bak"** `deneme.html`: TEST40 ile denemeyi bitir → sınav kapanmadan önce karnede soru soru cevaplar gizli, "kapanınca görebilirsin" notu görünmeli → kapanış saatinden sonra aynı cihazda aynı ad/soyad/sınıfla gir → karne açılmalı (sınava tekrar girilmemeli) → yanlış/boş kutuya dokun: soru görseli + "Senin cevabın / Doğru cevap" görünmeli → "Yanlışlarımı ve boşlarımı sırayla gör" ile Önceki/Sonraki çalışmalı. Telefonda ve tahtada dokunarak dene. Yerel: sahte öğrenciyle 17:00 (gizli) ve 21:30 (açık) denendi, öğretmen kontrol modu açık.
 - [ ] T66. (2026-12-20, hazır, denenmedi) **Ritim Adımı** `Atolye/ritimadimi.html` (puansız, A36): TEST40 ile portala gir → "Sanat ve Müzik" kartında "Ritim Adımı 🥁" görünmeli → portal içinde açılmalı, ses gelmeli → Yankı'da Boşluk tuşuyla 4 vuruş 4 yeşil vermeli → Ritim Bestecisi'nde ritim yazıp "Dinle" çalışmalı → akıllı tahtada Tahta Modu + kanon denenmeli → «Portala Dön» → "Çalışmayı bitirdim — bildir" çalışmalı; puan satırı beklenmez.
 - [ ] T64. (2026-12-19, hazır, denenmedi) **Sanat ve Müzik kartı + Nota Atölyesi** `Atolye/notaatolyesi.html` (puansız, A36): TEST40 ile portala gir → Derslerim'de mor "Sanat ve Müzik" kartı görünmeli → Nota Atölyesi portal içinde açılmalı, piyanodan ses gelmeli → «Portala Dön» → "Çalışmayı bitirdim — bildir" düğmesi çalışmalı; öğretmen panelinde puan/sonuç satırı beklenmez.
@@ -254,7 +255,9 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   bölme alıştırmaları ve sıradaki alt konular (10/100/1000'e zihinden bölme, sonra tahmin). Haftalık baskı sayfası
   `Baski/Haftalik/14-hafta/14-hafta.html` (araç `tools/hafta-baski-sayfasi.mjs`). Eksikler Codex brifinde
   `docs/codex-brif-hafta14-kagitlar.md` (Mat 2 kâğıt + bölmede tahmin, Fen deney/ilginç bilgiler + ünite değerlendirme, Sosyal
-  harita defter notu + kâğıt). ~~Açık: `kaynak-odev.json`'a Türkçe Avcı 107–112 eklensin mi~~ 2026-12-19 öğretmen: **eklenmez**, portal kartı 101–106 kalır (107–112 yalnız sınıfta). ZEP 14 yok.
+  harita defter notu + kâğıt). 2026-12-20: Codex üretti + düzeltti; 8 kâğıtta SVG yerine çizgi resim (öğretmen kararı: elle
+  SVG yasak). **Öğretmen Sosyal "Türkiye ve Mersin Haritaları" defter notu + 3 kes-yapıştır resmini onayladı** (baskıya gidebilir).
+  ~~Açık: `kaynak-odev.json`'a Türkçe Avcı 107–112 eklensin mi~~ 2026-12-19 öğretmen: **eklenmez**, portal kartı 101–106 kalır (107–112 yalnız sınıfta). ZEP 14 yok.
 - [~] A36. (YENİ 2026-12-19, öğretmen kararı) **Sanat ve Müzik Atölyesi bölümü:** yeni klasör `Atolye/` (ders adı "Sanat ve
   Müzik"); Oyunlar gibi **puansız**: sonuç kaydı, takip, defter notu, değerlendirme yok. Sitede (kütüphane + materyaller) görünür;
   ~~öğrenci portalında henüz yok~~ 2026-12-19 öğretmen onayıyla **portala da eklendi** (portal dalı 38f61f5, dağıtım @146): Derslerim'de
