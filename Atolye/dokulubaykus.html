@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokulu baykuş</title>
+<meta name="claude:search" content="Ilkokul 4. sinif ogrencileri icin adim adim baykus cizimi. Her adimda yeni cizgi gercek bir kursun kalem gibi kagit dokusunun uzerine cizilir, ogrenci ayni cizgiyi kendi kagidina cizer. Kara kalem ya da boya kalemi teknigi secilebilir. Yonlendirmeli cizim, directed drawing, doku ve valor calismasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1e2452;--bg2:#161b3f;--ink:#f6f3ea;--soft:#b9bfe6;--acc:#ff7a1a;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px 16px;padding:10px clamp(12px,3vw,32px);background:var(--bg2);flex-wrap:wrap}
+header h1{font:800 clamp(24px,3vw,36px)/1.05 "Baloo 2",sans-serif;margin:0;color:var(--sun)}
+header small{color:var(--soft);font-size:15px}
+header .sp{flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:#2f3775;color:var(--ink);font-weight:800}
+button:hover{background:#3a4390}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.seg{display:flex;background:#2a3170;border-radius:16px;padding:4px;gap:4px}
+.seg button{background:transparent;font-size:15px;min-height:40px;padding:6px 12px}
+.seg button[aria-pressed=true]{background:var(--sun);color:#2a2200}
+#dots{display:flex;gap:6px;flex-wrap:wrap;padding:10px clamp(12px,3vw,32px) 0}
+#dots button{min-height:14px;height:14px;width:clamp(14px,3vw,34px);padding:0;border-radius:7px;background:#3a4280}
+#dots button.done{background:var(--soft)}
+#dots button.on{background:var(--acc)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(12px,2.5vw,32px);padding:14px clamp(12px,3vw,32px);align-items:stretch;min-height:0}
+#paper{border-radius:6px;position:relative;min-height:320px;background:#f7f6f1;box-shadow:0 18px 40px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.2);overflow:hidden}
+#paper canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#glow{mix-blend-mode:multiply}
+#replay{position:absolute;right:10px;bottom:10px;background:rgba(40,40,46,.08);color:#2b2b30;font-size:15px}
+#replay:hover{background:rgba(40,40,46,.16)}
+#panel{display:flex;flex-direction:column;gap:14px;justify-content:center}
+#num{font-weight:800;color:var(--acc);font-size:clamp(18px,2vw,24px)}
+#ttl{font:800 clamp(32px,4.2vw,52px)/1.05 "Baloo 2",sans-serif;margin:0}
+#txt{font-size:clamp(22px,2.4vw,32px);line-height:1.35;margin:0;font-weight:700}
+.box{background:#2a3170;border-radius:16px;padding:12px 16px;font-size:clamp(17px,1.6vw,21px);color:#e3e6ff;margin:0}
+.box b{color:var(--sun)}
+ul{margin:0;padding-left:1.2em;font-size:clamp(18px,1.8vw,23px)}
+.teach{font-size:14px;color:var(--soft);margin:0}
+label.hl{display:inline-flex;align-items:center;gap:10px;font-size:16px;color:var(--soft);cursor:pointer;min-height:44px}
+label.hl input{width:22px;height:22px;accent-color:var(--acc)}
+nav{display:flex;gap:14px;padding:0 clamp(12px,3vw,32px) 16px}
+nav button{flex:1;min-height:clamp(60px,8vh,84px);font-size:clamp(22px,2.6vw,32px);border-radius:20px}
+#next{background:var(--acc);color:#1b1206}
+#next:hover{background:#ff8f3d}
+#resume{display:none;margin:10px clamp(12px,3vw,32px) 0;background:var(--sun);color:#2a2200;border-radius:14px;padding:8px 14px;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800}
+#resume.show{display:flex}
+#resume button{background:#2a2200;color:var(--sun);font-size:15px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}#paper{min-height:0;aspect-ratio:1}#panel{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dokulu baykuş</h1>
+  <small>4. sınıf · Görsel Sanatlar · yaklaşık 40 dakika</small>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="Çizim tekniği">
+    <button type="button" id="mKara" aria-pressed="true">Kara kalem</button>
+    <button type="button" id="mRenk" aria-pressed="false">Boya kalemi</button>
+  </div>
+  <button id="full" type="button">Tam ekran</button>
+</header>
+<div id="resume" role="status"><span id="resumeTxt"></span><button id="restart" type="button">Baştan başla</button></div>
+<div id="dots" aria-label="Adımlar"></div>
+<main>
+  <div id="paper" role="img" aria-label="Baykuş çizimi"><canvas id="cv"></canvas><canvas id="glow"></canvas><button id="replay" type="button">Tekrar göster</button></div>
+  <section id="panel" aria-live="polite">
+    <div id="num"></div>
+    <h2 id="ttl"></h2>
+    <p id="txt"></p>
+    <div id="extra"></div>
+    <p id="tip" class="box"></p>
+    <label class="hl"><input type="checkbox" id="hlOn" checked> Yeni çizgiyi turuncu ile işaretle</label>
+  </section>
+</main>
+<nav>
+  <button id="prev" type="button">◀ Geri</button>
+  <button id="next" type="button">İleri ▶</button>
+</nav>
+<script>
+/* Kaynak: kullanıcının "Draw Anything" sayfasındaki kalem motoru (js/core.js, pencil.js bölümü), değiştirilmeden alındı. */
+/* pencil.js
+   Graphite on toothy paper, laid down in numbers.
+   The paper has one fixed height field (its tooth). A stroke is rasterised into a plane of
+   floats, one plane per pigment, and every pixel it touches takes pigment according to the
+   pressure there: light strokes catch only the peaks of the tooth, heavy strokes fill the
+   valleys. The same grain is hit by every stroke, which is what makes shading read as
+   pencil instead of noise.
+   Nothing here needs a document until a canvas is handed in, so the core also runs in a
+   worker and under node. Exposes PENCIL on the global object. */
+(function (G) {
+  'use strict';
+  var DOC = typeof document !== 'undefined' ? document : null;
+
+  /* ---------- small maths ---------- */
+  function rng(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function noise1(seed) {
+    var r = rng(seed), g = new Float32Array(256), i;
+    for (i = 0; i < 256; i++) g[i] = r() * 2 - 1;
+    return function (x) {
+      var k = Math.floor(x), f = x - k, a = g[k & 255], b = g[(k + 1) & 255], u = f * f * (3 - 2 * f);
+      return a + (b - a) * u;
+    };
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function sstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+
+  /* ---------- paper tooth ---------- */
+  var SOFT = 0.2, NT = 512, MT = NT - 1, paperCache = {};
+  function gaussWrap(src, N, sigma) {
+    var R = Math.max(1, Math.ceil(sigma * 2.6)), k = new Float32Array(2 * R + 1), s = 0, i, x, y, j, acc;
+    for (i = -R; i <= R; i++) { k[i + R] = Math.exp(-(i * i) / (2 * sigma * sigma)); s += k[i + R]; }
+    for (i = 0; i < k.length; i++) k[i] /= s;
+    var tmp = new Float32Array(N * N), out = new Float32Array(N * N), m = N - 1;
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+      acc = 0; for (j = -R; j <= R; j++) acc += src[y * N + ((x + j) & m)] * k[j + R];
+      tmp[y * N + x] = acc;
+    }
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+      acc = 0; for (j = -R; j <= R; j++) acc += tmp[((y + j) & m) * N + x] * k[j + R];
+      out[y * N + x] = acc;
+    }
+    return out;
+  }
+  function unit(a) {
+    var n = a.length, m = 0, v = 0, i;
+    for (i = 0; i < n; i++) m += a[i]; m /= n;
+    for (i = 0; i < n; i++) { a[i] -= m; v += a[i] * a[i]; }
+    v = Math.sqrt(v / n) || 1;
+    for (i = 0; i < n; i++) a[i] /= v;
+    return a;
+  }
+  /* spread the heights evenly from 0 to 1, so "the tooth above t" is always a share 1 - t of the paper */
+  function equalize(a) {
+    var n = a.length, lo = Infinity, hi = -Infinity, i, B = 4096, h = new Uint32Array(B);
+    for (i = 0; i < n; i++) { if (a[i] < lo) lo = a[i]; if (a[i] > hi) hi = a[i]; }
+    var sc = (B - 1) / (hi - lo || 1);
+    for (i = 0; i < n; i++) h[(a[i] - lo) * sc | 0]++;
+    var cdf = new Float32Array(B), c = 0;
+    for (i = 0; i < B; i++) { c += h[i]; cdf[i] = c / n; }
+    for (i = 0; i < n; i++) a[i] = cdf[(a[i] - lo) * sc | 0];
+    return a;
+  }
+  /* One paper per device scale. scale = device px per CSS px. */
+  function paper(scale) {
+    var key = Math.round((scale || 1) * 4) / 4;
+    if (paperCache[key]) return paperCache[key];
+    var N = NT, r = rng(90210), i, n = N * N, x, y;
+    var w1 = new Float32Array(n), w2 = new Float32Array(n);
+    for (i = 0; i < n; i++) { w1[i] = r(); w2[i] = r(); }
+    /* fine tooth, a clumping octave, and a slow drift so tone is never flat */
+    var fine = unit(gaussWrap(w1, N, Math.max(0.6, 0.5 * key)));
+    var clump = unit(gaussWrap(w2, N, Math.max(1.0, 1.05 * key)));
+    var D = 32, dg = new Float32Array(D * D), h = new Float32Array(n), cell = N / D;
+    for (i = 0; i < D * D; i++) dg[i] = r() * 2 - 1;
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+      var gx = x / cell, gy = y / cell, x0 = gx | 0, y0 = gy | 0, fx = gx - x0, fy = gy - y0, x1 = (x0 + 1) % D, y1 = (y0 + 1) % D;
+      fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+      var dr = lerp(lerp(dg[y0 * D + x0], dg[y0 * D + x1], fx), lerp(dg[y1 * D + x0], dg[y1 * D + x1], fx), fy);
+      i = y * N + x; h[i] = fine[i] * 0.86 + clump[i] * 0.34 + dr * 0.16;
+    }
+    equalize(h);
+    return (paperCache[key] = { N: N, h: h, scale: key });
+  }
+
+  /* ---------- tools ----------
+     tip: diameter in CSS px at full pressure; thin: fraction of it at zero pressure
+     flow: opacity of one pass at full pressure; cov: share of the tooth reached at p=0 and p=1
+     film: share laid down regardless of tooth (lets layers build); hard: core of a broad tip
+     space: set on broad tips (the side of the lead), which have a soft edge */
+  var TOOLS = {
+    '2H': { rgb: [40, 41, 46], tip: 1.5, thin: 0.6, flow: 0.8, cov: [0.2, 0.8], film: 0.03, hard: 0.5, gamma: 1.25 },
+    'HB': { rgb: [40, 41, 46], tip: 1.9, thin: 0.55, flow: 0.86, cov: [0.26, 0.94], film: 0.04, hard: 0.42, gamma: 1.15 },
+    '2B': { rgb: [40, 41, 46], tip: 2.3, thin: 0.5, flow: 0.9, cov: [0.3, 0.98], film: 0.05, hard: 0.36, gamma: 1.05 },
+    '4B': { rgb: [40, 41, 46], tip: 2.9, thin: 0.5, flow: 0.93, cov: [0.34, 1], film: 0.06, hard: 0.3, gamma: 1.0 },
+    /* a sharp point held lightly, for the fine hatching that goes over the tone */
+    'HBf': { rgb: [40, 41, 46], tip: 1.9, thin: 0.55, flow: 0.6, cov: [0.2, 0.94], film: 0.04, hard: 0.42, gamma: 1.1 },
+    '2Bf': { rgb: [40, 41, 46], tip: 2.3, thin: 0.5, flow: 0.7, cov: [0.24, 0.98], film: 0.05, hard: 0.36, gamma: 1.05 },
+    'charF': { rgb: [22, 22, 25], tip: 2.6, thin: 0.5, flow: 0.7, cov: [0.2, 0.96], film: 0.05, hard: 0.34, gamma: 1.0 },
+    /* a slightly blunt point for laying tone: soft-edged, translucent, so tone is built in layers */
+    'HBs': { rgb: [40, 41, 46], tip: 3.0, thin: 0.7, flow: 0.56, cov: [0.14, 0.93], film: 0.03, hard: 0.35, gamma: 1.0, space: 0.14 },
+    '2Bs': { rgb: [40, 41, 46], tip: 3.3, thin: 0.68, flow: 0.66, cov: [0.18, 0.98], film: 0.04, hard: 0.38, gamma: 1.0, space: 0.14 },
+    'charS': { rgb: [22, 22, 25], tip: 4.4, thin: 0.7, flow: 0.62, cov: [0.12, 0.95], film: 0.05, hard: 0.3, gamma: 0.95, space: 0.13 },
+    'whiteS': { rgb: [250, 250, 246], tip: 3.4, thin: 0.7, flow: 0.6, cov: [0.12, 0.9], film: 0.04, hard: 0.38, gamma: 1.0, space: 0.14 },
+    /* the side of the lead, for tone */
+    'side': { rgb: [44, 45, 50], tip: 15, thin: 0.8, flow: 0.24, cov: [0.14, 0.72], film: 0.03, hard: 0.55, gamma: 1.0, space: 0.14 },
+    'side4B': { rgb: [26, 27, 32], tip: 18, thin: 0.8, flow: 0.34, cov: [0.18, 0.95], film: 0.05, hard: 0.5, gamma: 1.0, space: 0.14 },
+    /* charcoal: broad, dark, dusty */
+    'char': { rgb: [20, 20, 23], tip: 4.2, thin: 0.45, flow: 0.9, cov: [0.16, 0.96], film: 0.05, hard: 0.3, gamma: 0.95 },
+    'charFine': { rgb: [22, 22, 25], tip: 2.6, thin: 0.5, flow: 0.9, cov: [0.2, 0.96], film: 0.05, hard: 0.34, gamma: 1.0 },
+    'charSide': { rgb: [22, 22, 25], tip: 26, thin: 0.8, flow: 0.36, cov: [0.12, 0.92], film: 0.06, hard: 0.5, gamma: 0.95, space: 0.13 },
+    /* ink: no tooth, a steady black line */
+    'ink': { rgb: [16, 17, 22], tip: 1.35, thin: 0.78, flow: 0.985, cov: [1.2, 1.2], film: 0.0, hard: 0.7, gamma: 0.5, plain: 1 },
+    'inkFine': { rgb: [16, 17, 22], tip: 0.95, thin: 0.8, flow: 0.98, cov: [1.2, 1.2], film: 0.0, hard: 0.7, gamma: 0.5, plain: 1 },
+    'inkBold': { rgb: [16, 17, 22], tip: 2.3, thin: 0.7, flow: 0.985, cov: [1.2, 1.2], film: 0.0, hard: 0.7, gamma: 0.5, plain: 1 },
+    /* chalks for toned paper */
+    'white': { rgb: [250, 250, 246], tip: 2.4, thin: 0.6, flow: 0.9, cov: [0.26, 0.95], film: 0.05, hard: 0.4, gamma: 1.1 },
+    'whiteSide': { rgb: [250, 250, 246], tip: 15, thin: 0.8, flow: 0.3, cov: [0.14, 0.84], film: 0.04, hard: 0.55, gamma: 1.0, space: 0.14 },
+    'sanguine': { rgb: [160, 62, 38], tip: 2.0, thin: 0.55, flow: 0.84, cov: [0.26, 0.93], film: 0.05, hard: 0.42, gamma: 1.1 },
+    'sanguineSoft': { rgb: [158, 60, 38], tip: 2.0, thin: 0.6, flow: 0.8, cov: [0.26, 0.9], film: 0.05, hard: 0.45, gamma: 1.1 },
+    'sanguineSide': { rgb: [160, 62, 38], tip: 15, thin: 0.8, flow: 0.24, cov: [0.14, 0.76], film: 0.04, hard: 0.55, gamma: 1.0, space: 0.14 },
+    /* kept for marks on white sheets */
+    'blue': { rgb: [58, 138, 206], tip: 1.6, thin: 0.6, flow: 0.72, cov: [0.3, 0.9], film: 0.05, hard: 0.45, gamma: 1.1 },
+    'red': { rgb: [201, 40, 45], tip: 1.8, thin: 0.6, flow: 0.84, cov: [0.3, 0.94], film: 0.05, hard: 0.42, gamma: 1.1 }
+  };
+  /* a waxy coloured pencil of any colour */
+  function colored(rgb, side) {
+    return side === 'soft' ? { rgb: rgb, tip: 3.1, thin: 0.7, flow: 0.58, cov: [0.16, 0.95], film: 0.05, hard: 0.36, gamma: 1.0, space: 0.14 }
+      : side ? { rgb: rgb, tip: 13, thin: 0.8, flow: 0.26, cov: [0.16, 0.86], film: 0.05, hard: 0.55, gamma: 1.0, space: 0.14 }
+      : { rgb: rgb, tip: 2.1, thin: 0.55, flow: 0.84, cov: [0.3, 0.96], film: 0.06, hard: 0.42, gamma: 1.1 };
+  }
+  var WK = 0.38;   /* a pointed tool's line is this share of its tip across, either side of the middle */
+  var toolId = 0, toolCache = {};
+  function prep(o) {
+    var i, p, r = new Float32Array(257), a = new Float32Array(257), th = new Float32Array(257);
+    for (i = 0; i <= 256; i++) {
+      p = i / 256;
+      r[i] = o.tip * lerp(o.thin, 1, p) * (o.space ? 0.5 : WK);
+      a[i] = clamp(o.flow * Math.pow(p, o.gamma), 0, 0.985);
+      th[i] = 1 - lerp(o.cov[0], o.cov[1], p);
+    }
+    o._id = ++toolId; o._r = r; o._a = a; o._th = th; o._soft = o.space ? Math.max(0.05, 1 - o.hard) : 0;
+    o._key = o.rgb[0] + ',' + o.rgb[1] + ',' + o.rgb[2];
+    return o;
+  }
+  function tool(t) {
+    var o, k;
+    if (!t) o = TOOLS.HB;
+    else if (typeof t === 'string') o = TOOLS[t] || TOOLS.HB;
+    else if (t._id) return t;
+    else {
+      var key = JSON.stringify(t);
+      o = toolCache[key];
+      if (!o) {
+        var base = TOOLS[t.base || 'HB']; o = {};
+        for (k in base) if (k.charAt(0) !== '_') o[k] = base[k];
+        for (k in t) if (k !== 'base') o[k] = t[k];
+        toolCache[key] = o;
+      }
+    }
+    return o._id ? o : prep(o);
+  }
+
+  /* ---------- a layer: one plane of floats per pigment ---------- */
+  var TB = 5, TS = 1 << TB;   /* what has changed is kept as tiles this many px square, so a frame of scattered strokes redraws little */
+  function Layer(w, h) { this.w = w; this.h = h; this.inks = []; this.map = {}; this.tw = (w + TS - 1) >> TB; this.th = (h + TS - 1) >> TB; this.tile = new Uint8Array(this.tw * this.th); this.x1 = -1; this.clean(); }
+  Layer.prototype.clean = function () { if (this.x1 >= 0) this.tile.fill(0); this.x0 = this.w; this.y0 = this.h; this.x1 = -1; this.y1 = -1; };
+  /* note a changed box of px, inclusive and already inside the layer */
+  Layer.prototype.touch = function (x0, y0, x1, y1) {
+    var T = this.tile, tw = this.tw, a = x0 >> TB, b = x1 >> TB, c = y0 >> TB, d = y1 >> TB, x, y;
+    for (y = c; y <= d; y++) for (x = a; x <= b; x++) T[y * tw + x] = 1;
+    if (x0 < this.x0) this.x0 = x0; if (y0 < this.y0) this.y0 = y0; if (x1 > this.x1) this.x1 = x1; if (y1 > this.y1) this.y1 = y1;
+  };
+  Layer.prototype.ink = function (rgb, key) {
+    var k = this.map[key]; if (k) return k;
+    k = this.map[key] = { rgb: rgb, a: new Float32Array(this.w * this.h), lum: rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11 };
+    this.inks.push(k); this.inks.sort(function (p, q) { return p.lum - q.lum; });   /* light pigments sit on top */
+    return k;
+  };
+  /* straight RGBA for a rectangle, written into out (w * h * 4). hh: the paper, used to dither the faintest tones */
+  Layer.prototype.rgba = function (x0, y0, w, h, out, hh) {
+    var W = this.w, inks = this.inks, n = inks.length, x, y, i, o = 0, k, al, pr, pg, pb, pa, q, d;
+    if (!n) { out.fill(0); return out; }
+    if (n === 1) {
+      var A = inks[0].a, r = inks[0].rgb[0], g = inks[0].rgb[1], b = inks[0].rgb[2];
+      for (y = y0; y < y0 + h; y++) for (x = x0, i = y * W + x0; x < x0 + w; x++, i++, o += 4) {
+        al = A[i];
+        if (al > 0) { d = hh ? hh[((y & MT) << 9) | (x & MT)] : 0.5; out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = (al * 255 + d) | 0; }
+        else out[o + 3] = 0;
+      }
+      return out;
+    }
+    for (y = y0; y < y0 + h; y++) for (x = x0, i = y * W + x0; x < x0 + w; x++, i++, o += 4) {
+      pr = pg = pb = pa = 0;
+      for (k = 0; k < n; k++) { al = inks[k].a[i]; if (al > 0) { q = inks[k].rgb; pr = q[0] * al + pr * (1 - al); pg = q[1] * al + pg * (1 - al); pb = q[2] * al + pb * (1 - al); pa = al + pa * (1 - al); } }
+      if (pa > 0) { d = hh ? hh[((y & MT) << 9) | (x & MT)] : 0.5; out[o] = pr / pa; out[o + 1] = pg / pa; out[o + 2] = pb / pa; out[o + 3] = (pa * 255 + d) | 0; }
+      else out[o + 3] = 0;
+    }
+    return out;
+  };
+  /* the same marks laid over straight RGBA that is already in out. Says whether anything changed. */
+  Layer.prototype.over = function (x0, y0, w, h, out, hh) {
+    var W = this.w, inks = this.inks, n = inks.length, x, y, i, o = 0, k, al, pr, pg, pb, pa, q, d, sa, da, ra, f, any = false;
+    if (!n) return false;
+    var A = inks[0].a, r = inks[0].rgb[0], g = inks[0].rgb[1], b = inks[0].rgb[2];
+    for (y = y0; y < y0 + h; y++) for (x = x0, i = y * W + x0; x < x0 + w; x++, i++, o += 4) {
+      if (n === 1) { pa = A[i]; if (pa <= 0) continue; pr = r; pg = g; pb = b; }
+      else {
+        pr = pg = pb = pa = 0;
+        for (k = 0; k < n; k++) { al = inks[k].a[i]; if (al > 0) { q = inks[k].rgb; pr = q[0] * al + pr * (1 - al); pg = q[1] * al + pg * (1 - al); pb = q[2] * al + pb * (1 - al); pa = al + pa * (1 - al); } }
+        if (pa <= 0) continue; pr /= pa; pg /= pa; pb /= pa;
+      }
+      d = hh ? hh[((y & MT) << 9) | (x & MT)] : 0.5; sa = (pa * 255 + d) | 0; if (!sa) continue;
+      any = true; da = out[o + 3];
+      if (!da) { out[o] = pr; out[o + 1] = pg; out[o + 2] = pb; out[o + 3] = sa; continue; }
+      sa /= 255; f = da / 255 * (1 - sa); ra = sa + f;
+      out[o] = (pr * sa + out[o] * f) / ra; out[o + 1] = (pg * sa + out[o + 1] * f) / ra; out[o + 2] = (pb * sa + out[o + 2] * f) / ra; out[o + 3] = ra * 255;
+    }
+    return any;
+  };
+  Layer.prototype.wipe = function (x0, y0, w, h) {
+    var W = this.w, k, y;
+    if (x0 == null) { for (k = 0; k < this.inks.length; k++) this.inks[k].a.fill(0); return; }
+    for (k = 0; k < this.inks.length; k++) for (y = y0; y < y0 + h; y++) this.inks[k].a.fill(0, y * W + x0, y * W + x0 + w);
+  };
+  /* take off a share k of everything inside a box, as a kneaded eraser does */
+  Layer.prototype.lift = function (k, x0, y0, x1, y1) {
+    var W = this.w, q, x, y, A;
+    x0 = Math.max(0, x0 | 0); y0 = Math.max(0, y0 | 0); x1 = Math.min(this.w, Math.ceil(x1)); y1 = Math.min(this.h, Math.ceil(y1));
+    for (q = 0; q < this.inks.length; q++) { A = this.inks[q].a; for (y = y0; y < y1; y++) for (x = x0; x < x1; x++) A[y * W + x] *= 1 - k; }
+    if (x1 > x0 && y1 > y0) this.touch(x0, y0, x1 - 1, y1 - 1);
+  };
+
+  /* ---------- the rasteriser ----------
+     Every pixel remembers which stroke last touched it and how strongly, so a stroke that crosses
+     itself, or whose pieces overlap at a joint, darkens a pixel once. */
+  var SID = new Int32Array(0), SV = new Float32Array(0), stamp = 1;
+  function need(n) { if (SID.length < n) { SID = new Int32Array(n); SV = new Float32Array(n); } }
+  function nextId() { if (stamp > 2000000000) { stamp = 1; SID.fill(0); } return ++stamp; }
+
+  /* one piece of a stroke from (x0,y0) to (x1,y1), in device px. Radius r, opacity a and tooth threshold t run evenly from end to end. */
+  function seg(L, A, Hh, id, soft, film, x0, y0, r0, a0, t0, x1, y1, r1, a1, t1) {
+    var W = L.w, Hn = L.h, dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy;
+    var rm = (r0 > r1 ? r0 : r1) + 0.5, R2 = rm * rm, ax = dx < 0 ? -dx : dx, ay = dy < 0 ? -dy : dy, inv = L2 > 1e-9 ? 1 / L2 : 0, invS = 1 / SOFT;
+    var xa = (x0 < x1 ? x0 : x1) - rm, xb = (x0 > x1 ? x0 : x1) + rm, ya = (y0 < y1 ? y0 : y1) - rm, yb = (y0 > y1 ? y0 : y1) + rm;
+    var ix0 = xa < 0 ? 0 : xa | 0, ix1 = xb > W - 1 ? W - 1 : xb | 0, iy0 = ya < 0 ? 0 : ya | 0, iy1 = yb > Hn - 1 ? Hn - 1 : yb | 0;
+    if (ix1 < ix0 || iy1 < iy0) return;
+    var ix, iy, px, py, t, ex, ey, d, r, c, v, i, cv, e, lo, hi, cen, ext, len = Math.sqrt(L2);
+    if ((ix1 >> TB) - (ix0 >> TB) < 2 || (iy1 >> TB) - (iy0 >> TB) < 2) L.touch(ix0, iy0, ix1, iy1);
+    else {   /* a long slanted piece: note the tiles along it, not the whole box round it */
+      e = Math.ceil(len / 16); ext = rm + 8;
+      for (i = 0; i <= e; i++) {
+        px = x0 + dx * i / e; py = y0 + dy * i / e;
+        lo = px - ext; hi = px + ext; cen = py - ext; c = py + ext;
+        if (lo < ix0) lo = ix0; if (hi > ix1) hi = ix1; if (cen < iy0) cen = iy0; if (c > iy1) c = iy1;
+        if (hi >= lo && c >= cen) L.touch(lo | 0, cen | 0, hi | 0, c | 0);
+      }
+    }
+    var da = a1 - a0, dr = r1 - r0, dt = t1 - t0, film1 = 1 - film;
+    if (ax >= ay) {
+      ext = ax > 1e-6 ? rm * len / ax : rm;
+      for (ix = ix0; ix <= ix1; ix++) {
+        px = ix + 0.5;
+        if (ax > 1e-6) { t = (px - x0) / dx; t = t < 0 ? 0 : t > 1 ? 1 : t; cen = y0 + t * dy; } else cen = y0;
+        lo = cen - ext; hi = cen + ext; if (lo < iy0) lo = iy0; if (hi > iy1) hi = iy1;
+        for (iy = lo | 0; iy <= hi; iy++) {
+          py = iy + 0.5;
+          t = ((px - x0) * dx + (py - y0) * dy) * inv; if (t < 0) t = 0; else if (t > 1) t = 1;
+          ex = px - x0 - t * dx; ey = py - y0 - t * dy; d = ex * ex + ey * ey; if (d >= R2) continue; d = Math.sqrt(d); r = r0 + dr * t;
+          if (soft) { c = (r - d) / (r * soft + 0.75); if (c <= 0) continue; if (c > 1) c = 1; c = c * c * (3 - 2 * c); }
+          else { c = r + 0.5 - d; if (c <= 0) continue; if (c > 1) c = 1; e = r + r; if (c > e) c = e; }
+          cv = (Hh[((iy & MT) << 9) | (ix & MT)] - t0 - dt * t) * invS + 0.5; if (cv < 0) cv = 0; else if (cv > 1) cv = 1;
+          v = (a0 + da * t) * c * (film + film1 * cv); if (v < 0.003) continue;
+          i = iy * W + ix;
+          if (SID[i] !== id) { SID[i] = id; SV[i] = v; A[i] += v * (1 - A[i]); }
+          else if (v > SV[i]) { e = (v - SV[i]) / (1 - SV[i]); SV[i] = v; A[i] += e * (1 - A[i]); }
+        }
+      }
+    } else {
+      ext = rm * len / ay;
+      for (iy = iy0; iy <= iy1; iy++) {
+        py = iy + 0.5;
+        t = (py - y0) / dy; t = t < 0 ? 0 : t > 1 ? 1 : t; cen = x0 + t * dx;
+        lo = cen - ext; hi = cen + ext; if (lo < ix0) lo = ix0; if (hi > ix1) hi = ix1;
+        for (ix = lo | 0; ix <= hi; ix++) {
+          px = ix + 0.5;
+          t = ((px - x0) * dx + (py - y0) * dy) * inv; if (t < 0) t = 0; else if (t > 1) t = 1;
+          ex = px - x0 - t * dx; ey = py - y0 - t * dy; d = ex * ex + ey * ey; if (d >= R2) continue; d = Math.sqrt(d); r = r0 + dr * t;
+          if (soft) { c = (r - d) / (r * soft + 0.75); if (c <= 0) continue; if (c > 1) c = 1; c = c * c * (3 - 2 * c); }
+          else { c = r + 0.5 - d; if (c <= 0) continue; if (c > 1) c = 1; e = r + r; if (c > e) c = e; }
+          cv = (Hh[((iy & MT) << 9) | (ix & MT)] - t0 - dt * t) * invS + 0.5; if (cv < 0) cv = 0; else if (cv > 1) cv = 1;
+          v = (a0 + da * t) * c * (film + film1 * cv); if (v < 0.003) continue;
+          i = iy * W + ix;
+          if (SID[i] !== id) { SID[i] = id; SV[i] = v; A[i] += v * (1 - A[i]); }
+          else if (v > SV[i]) { e = (v - SV[i]) / (1 - SV[i]); SV[i] = v; A[i] += e * (1 - A[i]); }
+        }
+      }
+    }
+  }
+
+  /* ---------- surfaces ----------
+     A Surface draws on a canvas (strokes gather in a layer, and flush() lays what has gathered over
+     the canvas) or straight into a Layer that the caller keeps (no canvas, nothing to flush).
+     scale: device px per unit. toothScale: the paper's grain. tipScale: how thick tools are, if not scale. */
+  var LAYERS = typeof WeakMap !== 'undefined' ? new WeakMap() : null, scratch = null, scx = null;
+  function layerFor(cv) {
+    var L = LAYERS.get(cv);
+    if (!L || L.w !== cv.width || L.h !== cv.height) { L = new Layer(cv.width, cv.height); LAYERS.set(cv, L); }
+    return L;
+  }
+  function release(cv) { if (LAYERS && cv) LAYERS.delete(cv.canvas || cv); }
+  function Surface(target, scale, toothScale, tipScale) {
+    this.s = scale; this.ts = tipScale || scale; this.pp = paper(toothScale || scale);
+    if (target instanceof Layer) { this.L = target; this.ctx = null; } else { this.ctx = target; this.L = layerFor(target.canvas); }
+    need(this.L.w * this.L.h);
+  }
+  Surface.prototype._layer = function () {
+    if (this.ctx) { var c = this.ctx.canvas; if (this.L.w !== c.width || this.L.h !== c.height || LAYERS.get(c) !== this.L) { this.L = layerFor(c); need(this.L.w * this.L.h); } }
+    return this.L;
+  };
+  /* an open stroke, fed a point at a time */
+  Surface.prototype.begin = function (t, seed) { return new Stroker(this, t, seed); };
+  /* a whole stroke: [{x,y,p}] or a flat [x,y,p, x,y,p ...] */
+  Surface.prototype.stroke = function (pts, t, seed) {
+    var st = new Stroker(this, t, seed), i;
+    if (typeof pts[0] === 'number') for (i = 0; i < pts.length; i += 3) st.add(pts[i], pts[i + 1], pts[i + 2]);
+    else for (i = 0; i < pts.length; i++) st.add(pts[i].x, pts[i].y, pts[i].p);
+    st.end();
+  };
+  /* many strokes at once from a pack (see Pack below): strokes [from, to), optionally only those on one layer */
+  Surface.prototype.pack = function (pk, from, to, only) {
+    var L = this._layer(), Hh = this.pp.h, k = this.s / 16, ts = this.ts, xy = pk.xy, pr = pk.pr, off = pk.off, tl = pk.tool, ly = pk.layer;
+    var q, i, a, b, t = null, ti = -1, A = null, id, x0, y0, r0, a0, t0, x1, y1, r1, a1, t1, p, soft = 0, film = 0, R, AL, TH;
+    if (to > pk.n) to = pk.n;
+    for (q = from || 0; q < to; q++) {
+      if (only != null && ly[q] !== only) continue;
+      if (tl[q] !== ti) { ti = tl[q]; t = tool(pk.tools[ti]); A = L.ink(t.rgb, t._key).a; soft = t._soft; film = t.film; R = t._r; AL = t._a; TH = t._th; }
+      id = nextId(); a = off[q]; b = off[q + 1];
+      p = pr[a]; x0 = xy[a * 2] * k; y0 = xy[a * 2 + 1] * k; r0 = R[p] * ts; if (r0 < 0.3) r0 = 0.3; a0 = AL[p]; t0 = TH[p];
+      if (b - a === 1) { seg(L, A, Hh, id, soft, film, x0, y0, r0, a0, t0, x0, y0, r0, a0, t0); continue; }
+      for (i = a + 1; i < b; i++) {
+        p = pr[i]; x1 = xy[i * 2] * k; y1 = xy[i * 2 + 1] * k; r1 = R[p] * ts; if (r1 < 0.3) r1 = 0.3; a1 = AL[p]; t1 = TH[p];
+        seg(L, A, Hh, id, soft, film, x0, y0, r0, a0, t0, x1, y1, r1, a1, t1);
+        x0 = x1; y0 = y1; r0 = r1; a0 = a1; t0 = t1;
+      }
+    }
+  };
+  /* part of one stroke of a pack: the pieces between its points k0 and k1. Passing the same id for every part of a stroke
+     keeps a stroke that is drawn over several frames from darkening its own joints. */
+  Surface.prototype.part = function (pk, q, k0, k1, id) {
+    var L = this._layer(), Hh = this.pp.h, k = this.s / 16, ts = this.ts, xy = pk.xy, pr = pk.pr, a = pk.off[q], m = pk.off[q + 1] - a;
+    var t = tool(pk.tools[pk.tool[q]]), A = L.ink(t.rgb, t._key).a, R = t._r, AL = t._a, TH = t._th, i, p, x0, y0, r0, a0, t0, x1, y1, r1, a1, t1;
+    if (k1 > m - 1) k1 = m - 1;
+    p = pr[a + k0]; x0 = xy[(a + k0) * 2] * k; y0 = xy[(a + k0) * 2 + 1] * k; r0 = R[p] * ts; if (r0 < 0.3) r0 = 0.3; a0 = AL[p]; t0 = TH[p];
+    if (m === 1) { seg(L, A, Hh, id, t._soft, t.film, x0, y0, r0, a0, t0, x0, y0, r0, a0, t0); return; }
+    for (i = a + k0 + 1; i <= a + k1; i++) {
+      p = pr[i]; x1 = xy[i * 2] * k; y1 = xy[i * 2 + 1] * k; r1 = R[p] * ts; if (r1 < 0.3) r1 = 0.3; a1 = AL[p]; t1 = TH[p];
+      seg(L, A, Hh, id, t._soft, t.film, x0, y0, r0, a0, t0, x1, y1, r1, a1, t1);
+      x0 = x1; y0 = y1; r0 = r1; a0 = a1; t0 = t1;
+    }
+  };
+  /* lay what has gathered over the canvas: the whole changed box when most of it changed, else only the tiles that did.
+     The canvas's own pixels are read, the new marks are laid over them here, and they are written back, so no second
+     canvas has to be copied for every piece. */
+  function put(sf, L, ctx, x, y, w, h) {
+    if (x + w > L.w) w = L.w - x; if (y + h > L.h) h = L.h - y; if (w <= 0 || h <= 0) return;
+    var id = ctx.getImageData(x, y, w, h);
+    if (L.over(x, y, w, h, id.data, sf.pp.h)) ctx.putImageData(id, x, y);
+    L.wipe(x, y, w, h);
+  }
+  Surface.prototype.flush = function () {
+    var L = this.L; if (!this.ctx || L.x1 < L.x0 || !DOC) return;
+    var ctx = this.ctx, T = L.tile, tw = L.tw, a = L.x0 >> TB, b = L.x1 >> TB, c = L.y0 >> TB, d = L.y1 >> TB, n = 0, x, y, i, j, r, open = [], next, runs, hit;
+    for (y = c; y <= d; y++) for (x = a; x <= b; x++) if (T[y * tw + x]) n++;
+    if (n * 3 >= (b - a + 1) * (d - c + 1) * 2 || (b - a + 1) * (d - c + 1) <= 4) put(this, L, ctx, L.x0, L.y0, L.x1 - L.x0 + 1, L.y1 - L.y0 + 1);
+    else {
+      for (y = c; y <= d + 1; y++) {   /* runs of changed tiles in each row, joined down the rows where they line up */
+        runs = [];
+        if (y <= d) for (x = a; x <= b; x++) if (T[y * tw + x]) { i = x; while (x < b && T[y * tw + x + 1]) x++; runs.push(i, x); }
+        next = [];
+        for (i = 0; i < open.length; i++) {
+          r = open[i]; hit = false;
+          for (j = 0; j < runs.length; j += 2) if (runs[j] === r[0] && runs[j + 1] === r[1]) { runs[j] = -1; hit = true; break; }
+          if (hit) next.push(r); else put(this, L, ctx, r[0] << TB, r[2] << TB, (r[1] - r[0] + 1) << TB, (y - r[2]) << TB);
+        }
+        for (j = 0; j < runs.length; j += 2) if (runs[j] >= 0) next.push([runs[j], runs[j + 1], y]);
+        open = next;
+      }
+    }
+    L.clean();
+  };
+
+  var TREM = noise1(77);
+  function Stroker(sf, t, seed) {
+    this.sf = sf; this.t = tool(t); this.id = nextId();
+    var r = rng((seed || 1) * 7919 + 13);
+    this.wj = 0.92 + 0.16 * r(); this.aj = 0.9 + 0.2 * r(); this.ph = r() * 300;
+    this.len = 0; this.n = 0; this.x = 0; this.y = 0;
+    this.px = 0; this.py = 0; this.pr = 0; this.pa = 0; this.pt = 0;
+    this.L = sf._layer(); this.A = this.L.ink(this.t.rgb, this.t._key).a;
+  }
+  Stroker.prototype.add = function (x, y, p) {
+    var sf = this.sf, s = sf.s, t = this.t, X = x * s, Y = y * s;
+    p = p == null ? 0.6 : p < 0 ? 0 : p > 1 ? 1 : p;
+    if (this.n) this.len += Math.hypot(X - this.px, Y - this.py);
+    /* a slow tremor in pressure, as a hand has */
+    var pm = p * (1 + 0.11 * TREM(this.ph + this.len / (26 * s))), k = pm <= 0 ? 0 : pm >= 1 ? 256 : pm * 256 | 0;
+    var r = t._r[k] * sf.ts * this.wj, a = t._a[k] * this.aj, th = t._th[k];
+    if (r < 0.3) r = 0.3; if (a > 0.985) a = 0.985;
+    if (this.n) {
+      if (sf.L !== this.L) { this.L = sf._layer(); this.A = this.L.ink(t.rgb, t._key).a; }
+      seg(this.L, this.A, sf.pp.h, this.id, t._soft, t.film, this.px, this.py, this.pr, this.pa, this.pt, X, Y, r, a, th);
+    }
+    this.px = X; this.py = Y; this.pr = r; this.pa = a; this.pt = th; this.n++; this.x = x; this.y = y;
+  };
+  Stroker.prototype.end = function () {
+    if (this.n === 1) seg(this.L, this.A, this.sf.pp.h, this.id, this.t._soft, this.t.film, this.px, this.py, this.pr, this.pa, this.pt, this.px, this.py, this.pr, this.pa, this.pt);
+  };
+  Stroker.prototype.flush = function () {};
+
+  /* draw one whole stroke now: pts = [{x,y,p}] in CSS px */
+  function draw(ctx, scale, pts, t, seed) {
+    var sf = new Surface(ctx, scale);
+    sf.stroke(pts, t, seed); sf.flush();
+  }
+
+  /* ---------- packs: a great many strokes, kept as numbers ----------
+     xy: Int16 pairs in sixteenths of a unit; pr: pressure 0..255 per point; off: where each stroke starts;
+     tool: index into tools[]; layer: 0 guide, 1 drawing, 2 lights. */
+  /* wide: places are kept in 32 bits, for a sheet more than 2047 px high or across; without it, in 16 */
+  function Pack(tools, wide) {
+    this.tools = tools || []; this.n = 0; this.np = 0; this.max = wide ? 2147483647 : 32767;
+    this.off = new Uint32Array(2048); this.xy = wide ? new Int32Array(16384) : new Int16Array(16384); this.pr = new Uint8Array(8192);
+    this.tool = new Uint8Array(2048); this.layer = new Uint8Array(2048); this.len = 0;
+  }
+  function grow(a, n) { var b = new a.constructor(Math.max(n, a.length * 2)); b.set(a); return b; }
+  Pack.prototype.toolIndex = function (t) { var i = this.tools.indexOf(t); if (i < 0) { i = this.tools.length; this.tools.push(t); } return i; };
+  Pack.prototype.begin = function (ti, layer) {
+    if (this.n + 2 > this.off.length) { this.off = grow(this.off, this.n + 2); this.tool = grow(this.tool, this.n + 2); this.layer = grow(this.layer, this.n + 2); }
+    this.off[this.n] = this.np; this.tool[this.n] = ti; this.layer[this.n] = layer == null ? 1 : layer;
+  };
+  Pack.prototype.pt = function (x, y, p) {
+    if (this.np + 1 > this.pr.length) { this.pr = grow(this.pr, this.np + 1); this.xy = grow(this.xy, (this.np + 1) * 2); }
+    var X = Math.round(x * 16), Y = Math.round(y * 16), M = this.max;
+    this.xy[this.np * 2] = X < -M - 1 ? -M - 1 : X > M ? M : X; this.xy[this.np * 2 + 1] = Y < -M - 1 ? -M - 1 : Y > M ? M : Y;
+    this.pr[this.np] = p <= 0 ? 0 : p >= 1 ? 255 : p * 255 + 0.5 | 0; this.np++;
+  };
+  Pack.prototype.end = function () { if (this.np > this.off[this.n]) { this.n++; this.off[this.n] = this.np; } };
+  Pack.prototype.done = function () {
+    this.off = this.off.slice(0, this.n + 1); this.tool = this.tool.slice(0, this.n); this.layer = this.layer.slice(0, this.n);
+    this.xy = this.xy.slice(0, this.np * 2); this.pr = this.pr.slice(0, this.np);
+    return this;
+  };
+  /* where stroke q starts and ends, and its middle, in units */
+  Pack.prototype.mid = function (q) { var a = this.off[q], b = this.off[q + 1] - 1, m = (a + b) >> 1; return [this.xy[m * 2] / 16, this.xy[m * 2 + 1] / 16]; };
+
+  /* ---------- the hand: turns ideal geometry into something a person drew ---------- */
+  var handSeed = 1;
+  /* resample a polyline at an even step, keeping corners */
+  function resample(pts, step) {
+    var out = [], i, a, b, d, acc = 0, t;
+    if (!pts.length) return out;
+    out.push({ x: pts[0].x, y: pts[0].y });
+    for (i = 1; i < pts.length; i++) {
+      a = pts[i - 1]; b = pts[i]; d = Math.hypot(b.x - a.x, b.y - a.y);
+      if (d < 1e-6) continue;
+      t = step - acc;
+      while (t <= d) { out.push({ x: a.x + (b.x - a.x) * t / d, y: a.y + (b.y - a.y) * t / d }); t += step; }
+      acc = (acc + d) % step;
+    }
+    var L = pts[pts.length - 1], q = out[out.length - 1];
+    if (Math.hypot(L.x - q.x, L.y - q.y) > step * 0.3) out.push({ x: L.x, y: L.y });
+    return out;
+  }
+  function pathLength(pts) { var L = 0, i; for (i = 1; i < pts.length; i++) L += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); return L; }
+
+  /* opts: wobble px, wave px, press 0..1, taper px, seed, over px (overshoot both ends), bow px, noise */
+  function human(ideal, opts) {
+    opts = opts || {};
+    var seed = opts.seed || (handSeed += 17), step = opts.step || 2.2;
+    var pts = resample(ideal, step), n = pts.length, out = [], i;
+    if (n < 2) return pts.map(function (p) { return { x: p.x, y: p.y, p: opts.press || 0.6 }; });
+    var L = pathLength(pts), wob = opts.wobble == null ? 0.55 : opts.wobble, wave = opts.wave || 70;
+    /* noise: three noise functions to use for every stroke of a batch, which saves making three tables for each */
+    var nz = opts.noise, n1 = nz ? nz[0] : noise1(seed), n2 = nz ? nz[1] : noise1(seed + 101), n3 = nz ? nz[2] : noise1(seed + 211), r = rng(seed + 5);
+    var press = opts.press == null ? 0.62 : opts.press, taper = opts.taper == null ? 7 : opts.taper;
+    var ph1 = r() * 100, ph2 = r() * 100, ph3 = r() * 100, s = 0, bow = opts.bow || 0;
+    var over = opts.over || 0;
+    if (over) {
+      var a0 = pts[0], a1 = pts[1], b0 = pts[n - 1], b1 = pts[n - 2];
+      var d0 = Math.hypot(a0.x - a1.x, a0.y - a1.y) || 1, d1 = Math.hypot(b0.x - b1.x, b0.y - b1.y) || 1, o0 = over * (0.5 + r()), o1 = over * (0.5 + r());
+      pts.unshift({ x: a0.x + (a0.x - a1.x) / d0 * o0, y: a0.y + (a0.y - a1.y) / d0 * o0 });
+      pts.push({ x: b0.x + (b0.x - b1.x) / d1 * o1, y: b0.y + (b0.y - b1.y) / d1 * o1 });
+      n = pts.length; L += o0 + o1;
+    }
+    for (i = 0; i < n; i++) {
+      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)];
+      var dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
+      if (i) s += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      var off = wob * (0.72 * n1(ph1 + s / wave) + 0.28 * n2(ph2 + s / (wave * 0.27)));
+      if (bow) off += bow * Math.sin(Math.PI * s / L);
+      var tp = 1;
+      if (taper > 0) tp = Math.min(1, 0.35 + 0.65 * Math.min(s, L - s) / taper);
+      out.push({
+        x: pts[i].x + nx * off, y: pts[i].y + ny * off,
+        p: clamp(press * tp * (1 + 0.13 * n3(ph3 + s / 50)), 0.02, 1)
+      });
+    }
+    return out;
+  }
+
+  /* shape helpers: each returns an ideal polyline in CSS px */
+  function line(x1, y1, x2, y2) { return [{ x: x1, y: y1 }, { x: x2, y: y2 }]; }
+  function arc(cx, cy, rx, ry, a0, a1, rot) {
+    var out = [], n = Math.max(8, Math.ceil(Math.abs(a1 - a0) * Math.max(rx, ry) / 2.2)), i, a, c = Math.cos(rot || 0), s = Math.sin(rot || 0), x, y;
+    for (i = 0; i <= n; i++) {
+      a = a0 + (a1 - a0) * i / n; x = Math.cos(a) * rx; y = Math.sin(a) * ry;
+      out.push({ x: cx + x * c - y * s, y: cy + x * s + y * c });
+    }
+    return out;
+  }
+  function bezier(p0, p1, p2, p3) {
+    var out = [], n = 28, i, t, u;
+    for (i = 0; i <= n; i++) {
+      t = i / n; u = 1 - t;
+      out.push({
+        x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
+        y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y
+      });
+    }
+    return out;
+  }
+  /* a smooth curve through points (Catmull-Rom), closed or open */
+  function spline(pts, closed, per) {
+    var out = [], n = pts.length, i, j, p0, p1, p2, p3, t, t2, t3, sg = per || 14;
+    if (n < 3) return pts.slice();
+    var last = closed ? n : n - 1;
+    for (i = 0; i < last; i++) {
+      p0 = pts[closed ? (i - 1 + n) % n : Math.max(0, i - 1)]; p1 = pts[i % n];
+      p2 = pts[(i + 1) % n]; p3 = pts[closed ? (i + 2) % n : Math.min(n - 1, i + 2)];
+      for (j = 0; j < sg; j++) {
+        t = j / sg; t2 = t * t; t3 = t2 * t;
+        out.push({
+          x: 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3),
+          y: 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3)
+        });
+      }
+    }
+    out.push(closed ? { x: out[0].x, y: out[0].y } : { x: pts[n - 1].x, y: pts[n - 1].y });
+    return out;
+  }
+
+  /* parallel hatching clipped to a test function inside(x,y). Returns ideal segments. */
+  function hatch(box, angle, gap, inside, opts) {
+    opts = opts || {};
+    var r = rng(opts.seed || 3), c = Math.cos(angle), s = Math.sin(angle), nx = -s, ny = c;
+    var cx = box.x + box.w / 2, cy = box.y + box.h / 2, R = Math.hypot(box.w, box.h) / 2 + 2, segs = [], o, t, on, sx, sy, x, y, step = opts.step || 1.5;
+    for (o = -R; o <= R; o += gap * (1 + (r() - 0.5) * (opts.uneven == null ? 0.3 : opts.uneven))) {
+      on = false;
+      for (t = -R; t <= R; t += step) {
+        x = cx + nx * o + c * t; y = cy + ny * o + s * t;
+        var ins = x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h && (!inside || inside(x, y));
+        if (ins && !on) { on = true; sx = x; sy = y; }
+        else if (!ins && on) { on = false; if (Math.hypot(x - sx, y - sy) > (opts.min || 3)) segs.push([{ x: sx, y: sy }, { x: x - c * step, y: y - s * step }]); }
+      }
+      if (on) segs.push([{ x: sx, y: sy }, { x: x, y: y }]);
+    }
+    return segs;
+  }
+
+  /* ---------- a sheet's worth of plain paper, as a canvas for CSS ---------- */
+  function paperTile(size, seed, tint) {
+    var cv = DOC.createElement('canvas'); cv.width = cv.height = size;
+    var cx = cv.getContext('2d'), id = cx.createImageData(size, size), d = id.data, r = rng(seed || 4), i, v;
+    var n = size * size, a = new Float32Array(n), b = new Float32Array(n);
+    for (i = 0; i < n; i++) { a[i] = r(); b[i] = r(); }
+    a = unit(gaussWrap(a, size, 0.9)); b = unit(gaussWrap(b, size, 5));
+    tint = tint || [250, 250, 247];
+    for (i = 0; i < n; i++) {
+      v = a[i] * 2.4 + b[i] * 1.9;
+      d[i * 4] = clamp(tint[0] + v, 0, 255); d[i * 4 + 1] = clamp(tint[1] + v, 0, 255); d[i * 4 + 2] = clamp(tint[2] + v * 0.9, 0, 255); d[i * 4 + 3] = 255;
+    }
+    cx.putImageData(id, 0, 0);
+    /* a few fibres, light and dark, never loud enough to show the tile */
+    cx.lineWidth = 0.7;
+    for (i = 0; i < size / 5; i++) {
+      var x = r() * size, y = r() * size, L = 4 + r() * 16, an = r() * Math.PI;
+      cx.strokeStyle = r() < 0.55 ? 'rgba(20,24,30,0.045)' : 'rgba(255,255,255,0.075)';
+      cx.beginPath(); cx.moveTo(x, y);
+      cx.quadraticCurveTo(x + Math.cos(an) * L * 0.5 + (r() - 0.5) * 5, y + Math.sin(an) * L * 0.5 + (r() - 0.5) * 5, x + Math.cos(an) * L, y + Math.sin(an) * L);
+      cx.stroke();
+    }
+    return cv;
+  }
+
+  G.PENCIL = {
+    rng: rng, noise1: noise1, clamp: clamp, lerp: lerp, sstep: sstep,
+    paper: paper, tool: tool, TOOLS: TOOLS, colored: colored, Layer: Layer, Pack: Pack, Surface: Surface,
+    surface: function (target, scale, tooth, tip) { return new Surface(target, scale, tooth, tip); }, release: release, nextId: nextId, draw: draw, ctxOpt: { willReadFrequently: true },
+    human: human, resample: resample, pathLength: pathLength,
+    line: line, arc: arc, bezier: bezier, spline: spline, hatch: hatch, paperTile: paperTile
+  };
+})(typeof self !== 'undefined' ? self : typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+{
+const P=window.PENCIL;
+const $=id=>document.getElementById(id);
+const OX=20,OY=70,U=380; // çizim alanı: viewBox 20 70 380 380
+
+/* ---------- adımlar ---------- */
+const TONE=15;
+const steps=[
+ {t:'Hazırlan',x:'Bugün adım adım bir baykuş çizeceğiz. Her adımda sadece yeni çıkan çizgiyi kâğıdına çiz.',intro:true},
+ {t:'Gövde',x:'Kâğıdının ortasına kocaman bir yumurta çiz.',tip:'Kalemine hafif bastır. Yanlış olursa kolayca silersin.'},
+ {t:'Kulaklar',x:'Yumurtanın tepesine iki sivri kulak çiz. Kulaklar küçük üçgenlere benzer.',tip:'Kulakların içinde kalan yumurta çizgisini silebilirsin.'},
+ {t:'Yüz',x:'Yumurtanın üst kısmına büyük bir kalp çiz. Bu kalp baykuşun yüzü olacak.',tip:'Kalbin alt ucu yumurtanın ortasına yakın olsun.'},
+ {t:'Gözler',x:'Kalbin içine iki büyük daire çiz.',tip:'Bir şişe kapağının etrafından çizersen daireler düzgün olur.'},
+ {t:'Göz bebekleri',x:'Her gözün içine küçük bir daire çiz. Onun içine de minicik bir parlama dairesi ekle.',tip:'Göz bebekleri biraz içe bakarsa baykuş sana bakıyormuş gibi görünür.'},
+ {t:'Gaga',x:'İki gözün arasına ucu aşağı bakan küçük bir üçgen çiz.'},
+ {t:'Kanatlar',x:'Gövdenin iki yanına yaprak gibi uzun kanatlar çiz.',tip:'İki kanat birbirinin aynası gibi olsun.'},
+ {t:'Dal ve ayaklar',x:'Baykuşun altına uzun bir dal çiz. Dalın üstüne her ayak için üç küçük parmak ekle.'},
+ {t:'Doku: göğüs tüyleri',x:'Göğsüne sıra sıra küçük “u” harfleri çiz. Her yeni sırayı biraz kaydır.',tip:'<b>Doku nedir?</b> Aynı çizgiyi tekrar tekrar çizince yüzey yumuşak, sert ya da pürüzlü görünür. Buna doku denir.'},
+ {t:'Doku: kanat tüyleri',x:'Kanatların içine, kanadın şekline uyan uzun kavisli çizgiler çiz.'},
+ {t:'Doku: baş tüyleri',x:'Başın tepesine küçük “v” harfleri çiz.'},
+ {t:'Doku: ağaç kabuğu',x:'Dalın üstüne dalgalı çizgiler ve küçük bir budak çiz.',tip:'Kabuk serttir. Çizgilerini tüylerden daha kesik ve pürüzlü yap.'},
+ {t:'Yapraklar',x:'Dalın iki ucuna birer yaprak çiz. Yaprağın ortasından bir damar geçir.'},
+ {t:'Gölge',x:'Göz bebeklerini iyice koyu karala. Sağdaki kanadı ve dalın altını yan yana çizgilerle karala.',tip:'Işık soldan geliyor. Işığın gelmediği yerler daha koyu olur. Parlama dairelerini beyaz bırak.'},
+ {mode:{
+   kara:{t:'Açık ve koyu tonlar',x:'Kalemini yan yatır ve hafifçe karala. Gövde açık, kanatlar ve dal daha koyu olsun.',tip:'<b>Değer (valör):</b> Aynı kalemle hafif bastırınca açık, sert bastırınca koyu ton elde edersin. Gözleri ve yüzü açık bırak.'},
+   renk:{t:'Boya',x:'Şimdi boya kalemlerinle boya. Gövde kahverengi, yüz krem, gözler sarı, yapraklar yeşil.',tip:'Aynı kalemle hafif bastırırsan açık, sert bastırırsan koyu renk elde edersin. Parlama noktalarını beyaz bırak.'}}},
+ {t:'Tebrikler!',x:'Baykuşun bitti. Çiziminin altına adını yaz ve sınıfa getir.',end:true}
+];
+const LAST=steps.length-1;
+
+/* ---------- şekiller (viewBox birimleri) ---------- */
+// elipsi tepeden başlat: el çizimi gibi
+const ellTop=(cx,cy,rx,ry)=>`M${cx},${cy-ry} A${rx},${ry} 0 1 0 ${cx},${cy+ry} A${rx},${ry} 0 1 0 ${cx},${cy-ry}`;
+const SH={
+ body:ellTop(200,265,110,135),
+ earL:'M138,158 L126,92 L172,135',earR:'M262,158 L274,92 L228,135',
+ face:'M200,172 C152,140 100,150 96,198 C92,248 150,276 200,252 C250,276 308,248 304,198 C300,150 248,140 200,172',
+ eyeL:ellTop(152,200,38,38),eyeR:ellTop(248,200,38,38),
+ pupL:ellTop(158,205,17,17),pupR:ellTop(242,205,17,17),
+ hlL:ellTop(164,198,5,5),hlR:ellTop(248,198,5,5),
+ beak:'M188,228 L212,228 L200,250 Z',
+ wingL:'M100,250 C82,305 98,355 145,380 C142,330 132,285 100,250',
+ wingR:'M300,250 C318,305 302,355 255,380 C258,330 268,285 300,250',
+ branch:'M30,412 C120,402 280,400 372,406 L370,432 C280,428 120,430 32,438 Z',
+ twig:'M300,404 L335,372',
+ leafA:'M335,372 C350,345 380,345 390,350 C380,375 352,382 335,372',veinA:'M338,370 L386,352',
+ leafB:'M58,410 C46,385 56,364 70,358 C82,380 78,400 58,410',veinB:'M59,406 L70,362'
+};
+const FEET=[[160,401],[172,404],[184,401],[216,401],[228,404],[240,401]];
+
+// her adımın çizgileri: [d, kalem, baskı]
+const LINES={
+ 1:[[SH.body,'HB',.6]],
+ 2:[[SH.earL,'HB',.62],[SH.earR,'HB',.62]],
+ 3:[[SH.face,'HB',.6]],
+ 4:[[SH.eyeL,'HB',.62],[SH.eyeR,'HB',.62]],
+ 5:[[SH.pupL,'HB',.62],[SH.pupR,'HB',.62],[SH.hlL,'HB',.45],[SH.hlR,'HB',.45]],
+ 6:[[SH.beak,'HB',.65]],
+ 7:[[SH.wingL,'HB',.62],[SH.wingR,'HB',.62]],
+ 8:[[SH.branch,'2B',.62],[SH.twig,'2B',.6],...FEET.map(([x,y])=>[ellTop(x,y,6,9),'HB',.6])],
+ 9:[0,1,2,3].flatMap(r=>{const y=285+r*23,o=[];for(let x=150+(r%2)*10;x<=232;x+=20)o.push([`M${x},${y} q10,12 20,0`,'HBf',.55]);return o}),
+ 10:[['M110,272 C102,308 114,345 140,370','HBf',.5],['M122,272 C118,305 126,340 143,366','HBf',.5],['M290,272 C298,308 286,345 260,370','HBf',.5],['M278,272 C282,305 274,340 257,366','HBf',.5]],
+ 11:[[180,152],[200,143],[220,152]].map(([x,y])=>[`M${x-6},${y} l6,8 l6,-8`,'HBf',.55]),
+ 12:[['M50,423 c20,-5 40,4 60,0 s40,4 60,0','2Bf',.55],['M200,419 c20,-5 40,4 60,0 s30,3 45,0','2Bf',.55],['M290,424 c15,-3 30,3 50,0','2Bf',.55],[ellTop(95,418,9,4),'2Bf',.55]],
+ 13:[[SH.leafA,'HB',.6],[SH.veinA,'HBf',.45],[SH.leafB,'HB',.6],[SH.veinB,'HBf',.45]]
+};
+
+/* ---------- yollar: örnekleme ve içerisi testi ---------- */
+const NS='http://www.w3.org/2000/svg',tmpSvg=document.createElementNS(NS,'svg');
+tmpSvg.setAttribute('style','position:absolute;width:0;height:0;visibility:hidden');document.body.appendChild(tmpSvg);
+const tp=document.createElementNS(NS,'path');tmpSvg.appendChild(tp);
+function sample(d){
+  tp.setAttribute('d',d);const L=tp.getTotalLength(),n=Math.max(2,Math.ceil(L/1.6)),out=[];
+  for(let i=0;i<=n;i++){const p=tp.getPointAtLength(L*i/n);out.push({x:p.x-OX,y:p.y-OY})}
+  return out;
+}
+const tc=document.createElement('canvas').getContext('2d'),P2={};
+const inP=(k,x,y)=>tc.isPointInPath(P2[k]||(P2[k]=new Path2D(SH[k].endsWith('Z')?SH[k]:SH[k]+' Z')),x+OX,y+OY);
+P2.earLc=new Path2D('M138,158 L126,92 L172,135 Z');P2.earRc=new Path2D('M262,158 L274,92 L228,135 Z');
+const inEye=(x,y)=>inP('eyeL',x,y)||inP('eyeR',x,y);
+const inPup=(x,y)=>(inP('pupL',x,y)||inP('pupR',x,y))&&!(inP('hlL',x,y)||inP('hlR',x,y));
+const inWing=(x,y)=>inP('wingL',x,y)||inP('wingR',x,y);
+const inBodyAll=(x,y)=>inP('body',x,y)||tc.isPointInPath(P2.earLc,x+OX,y+OY)||tc.isPointInPath(P2.earRc,x+OX,y+OY);
+const inFeet=(x,y)=>FEET.some(([fx,fy])=>((x+OX-fx)/6)**2+((y+OY-fy)/9)**2<1);
+const inBranch=(x,y)=>inP('branch',x,y)&&!inFeet(x,y);
+const inLeaf=(x,y)=>inP('leafA',x,y)||inP('leafB',x,y);
+const box=d=>{tp.setAttribute('d',d);const b=tp.getBBox();return{x:b.x-OX-6,y:b.y-OY-6,w:b.width+12,h:b.height+12}};
+
+// ton/boya alanı: [kutu yolu, içeride mi, kalem, baskı, açı, aralık]
+function hatches(list,seed){
+  const out=[];
+  list.forEach(([bd,ins,tool,press,ang,gap],j)=>{
+    P.hatch(box(bd),ang,gap,ins,{seed:seed+j*31,step:.8,min:1.5}).forEach(s=>out.push({pts:s,tool,press,h:1}));
+  });
+  return out;
+}
+const SHADE=()=>hatches([
+  [SH.pupL,inPup,'4B',.85,.7,1.1],[SH.pupR,inPup,'4B',.85,.7,1.1],[SH.pupL,inPup,'4B',.8,-.7,1.3],[SH.pupR,inPup,'4B',.8,-.7,1.3],
+  [SH.wingR,(x,y)=>inP('wingR',x,y),'HBs',.5,-1.15,2.2],
+  [SH.branch,(x,y)=>inBranch(x,y)&&y+OY>421-(x+OX-30)*0.012,'2Bs',.55,-1.0,2]
+],100);
+const TONES={
+ kara:()=>hatches([
+  [SH.body,(x,y)=>inBodyAll(x,y)&&!inP('face',x,y)&&!inWing(x,y),'HBs',.26,.85,2.8],
+  [SH.body,(x,y)=>inBodyAll(x,y)&&!inP('face',x,y)&&!inWing(x,y)&&x+OX>235,'HBs',.38,.85,2.6],
+  [SH.face,(x,y)=>inP('face',x,y)&&!inEye(x,y)&&!inP('beak',x,y),'HBs',.16,.9,3.6],
+  [SH.wingL,(x,y)=>inP('wingL',x,y),'HBs',.5,.95,2.2],[SH.wingR,(x,y)=>inP('wingR',x,y),'HBs',.55,.95,2],
+  [SH.wingR,(x,y)=>inP('wingR',x,y),'HBs',.45,-.5,2.4],
+  [SH.beak,(x,y)=>inP('beak',x,y),'HBs',.5,.9,1.6],
+  [SH.branch,inBranch,'2Bs',.55,.95,2],[SH.branch,inBranch,'2Bs',.4,-.4,2.6],
+  [SH.leafA,inLeaf,'HBs',.3,.9,2.6],[SH.leafB,inLeaf,'HBs',.3,.9,2.6],
+  [SH.branch,inFeet,'HBs',.45,.9,1.6]
+ ],300),
+ renk:()=>{const c=rgb=>P.colored(rgb,'soft');const L=[
+  [SH.body,(x,y)=>inBodyAll(x,y)&&!inP('face',x,y)&&!inWing(x,y),c([150,96,58]),.6,.85,2.2],
+  [SH.body,(x,y)=>inBodyAll(x,y)&&!inP('face',x,y)&&!inWing(x,y)&&x+OX>230,c([110,66,38]),.5,-.6,2.6],
+  [SH.face,(x,y)=>inP('face',x,y)&&!inEye(x,y)&&!inP('beak',x,y),c([236,200,150]),.5,.9,2.4],
+  [SH.face,(x,y)=>inEye(x,y)&&!inP('pupL',x,y)&&!inP('pupR',x,y),c([250,200,40]),.7,.9,1.8],
+  [SH.beak,(x,y)=>inP('beak',x,y),c([235,120,30]),.75,.9,1.5],
+  [SH.wingL,(x,y)=>inP('wingL',x,y),c([100,60,36]),.7,.95,1.9],[SH.wingR,(x,y)=>inP('wingR',x,y),c([90,52,30]),.75,.95,1.8],
+  [SH.branch,inBranch,c([96,62,36]),.75,.95,1.8],
+  [SH.leafA,inLeaf,c([70,160,70]),.7,.9,1.8],[SH.leafB,inLeaf,c([70,160,70]),.7,.9,1.8],
+  [SH.branch,inFeet,c([235,120,30]),.7,.9,1.4]
+ ];return hatches([...L.map(a=>{const b=a.slice();b[3]=Math.min(1,a[3]*1.25);return b}),...L.map(a=>{const b=a.slice();b[3]=a[3]*.8;b[4]=a[4]-1.6;b[5]=a[5]*1.3;return b})],500)}
+};
+
+/* ---------- bir adımın kalem darbeleri, el çizimi gibi ---------- */
+const strokeCache={};
+function strokesOf(n,mode){
+  const key=n===TONE?n+mode:n;
+  if(strokeCache[key])return strokeCache[key];
+  let raw=[];
+  if(LINES[n])raw=LINES[n].map(([d,tool,press])=>{const pts=sample(d),a=pts[0],b=pts[pts.length-1];return{pts,tool,press,closed:Math.hypot(a.x-b.x,a.y-b.y)<1}});
+  if(n===14)raw=SHADE();
+  if(n===TONE)raw=TONES[mode]();
+  let seed=n*1000;
+  const out=raw.map(s=>({tool:s.tool,pts:P.human(s.pts,s.h?{press:s.press,wobble:.25,taper:2.5,seed:++seed,step:1.4}:{press:Math.min(1,s.press*1.3),wobble:.45,taper:5,over:s.closed?0:.8,seed:++seed,step:1.3})}));
+  return strokeCache[key]=out;
+}
+
+/* ---------- tuval ---------- */
+const cv=$('cv'),gl=$('glow'),ctx=cv.getContext('2d',P.ctxOpt),gctx=gl.getContext('2d');
+let css=0,dpr=1,K=1,step=0,mode='kara',hl=true,anim=0;
+$('paper').style.backgroundImage=`url(${P.paperTile(256,4,[247,246,241]).toDataURL()})`;
+function size(){
+  const r=$('paper').getBoundingClientRect();css=Math.floor(Math.min(r.width,r.height)-16);if(css<100)css=100;
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  for(const c of[cv,gl]){c.width=c.height=Math.round(css*dpr);c.style.width=c.style.height=css+'px'}
+  K=css*dpr/U;
+}
+function surface(){return P.surface(ctx,K,dpr,K*1.25)}
+function whole(st,sf){for(const s of st){const k=sf.begin(s.tool,1);for(const p of s.pts)k.add(p.x,p.y,p.p);k.end()}}
+function glowPath(st,upto){
+  gctx.clearRect(0,0,gl.width,gl.height);if(!hl)return;
+  gctx.save();gctx.scale(K,K);gctx.lineCap=gctx.lineJoin='round';gctx.strokeStyle='rgba(255,122,26,.42)';gctx.lineWidth=7;
+  let left=upto;
+  for(const s of st){if(left<=0)break;gctx.beginPath();const m=Math.min(s.pts.length,left);for(let i=0;i<m;i++){const p=s.pts[i];i?gctx.lineTo(p.x,p.y):gctx.moveTo(p.x,p.y)}gctx.stroke();left-=s.pts.length}
+  gctx.restore();
+}
+function render(animate){
+  cancelAnimationFrame(anim);
+  const fin=step===0||step===LAST,v=fin?TONE:step;
+  ctx.clearRect(0,0,cv.width,cv.height);P.release(cv);gctx.clearRect(0,0,gl.width,gl.height);
+  const sf=surface();
+  const upto=fin?v+1:v,lines=()=>{for(let i=1;i<Math.min(upto,14);i++)whole(strokesOf(i,mode),sf)};
+  for(let i=14;i<upto;i++)whole(strokesOf(i,mode),sf);
+  lines();sf.flush();
+  if(fin)return;
+  const cur=strokesOf(v,mode),total=cur.reduce((a,s)=>a+s.pts.length,0),glowOn=v<14;
+  const after=()=>{if(v>=14){lines();sf.flush()}};
+  if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches){whole(cur,sf);after();sf.flush();if(glowOn)glowPath(cur,total);return}
+  const ms=Math.min(v>=14?5200:3600,Math.max(1100,total*(v>=14?3:9)));
+  const t0=performance.now();let si=0,pi=0,done=0,k=null;
+  const tick=now=>{
+    const want=Math.min(total,Math.ceil(total*Math.min(1,(now-t0)/ms)));
+    while(done<want){
+      const s=cur[si];
+      if(!k)k=sf.begin(s.tool,1);
+      const p=s.pts[pi++];k.add(p.x,p.y,p.p);done++;
+      if(pi>=s.pts.length){k.end();k=null;si++;pi=0}
+    }
+    sf.flush();if(glowOn)glowPath(cur,done);
+    if(done<total)anim=requestAnimationFrame(tick);else after();
+  };
+  anim=requestAnimationFrame(tick);
+}
+
+/* ---------- arayüz ---------- */
+function info(){
+  const s=steps[step],m=s.mode?s.mode[mode]:s;
+  $('num').textContent=s.intro?'Başlamadan önce':s.end?'Bitti':`Adım ${step} / ${LAST-1}`;
+  $('ttl').textContent=m.t;$('txt').textContent=m.x;
+  $('tip').innerHTML=m.tip?(m.tip.startsWith('<b>')?m.tip:'<b>İpucu:</b> '+m.tip):'';
+  $('tip').style.display=m.tip?'':'none';
+  let ex='';
+  if(s.intro)ex=`<ul><li>Kurşun kalem ve silgi</li><li>Bir beyaz kâğıt</li><li>${mode==='kara'?'Yumuşak bir kara kalem (2B ya da 4B) varsa onu da al':'Boya kalemleri'}</li></ul>
+    <p class="teach" style="margin-top:12px">Öğretmen için: Görsel Sanatlar G.4.1.7 (doku, değer, renk). Üstteki düğmeyle kara kalem ya da boya kalemi tekniği seçilebilir.</p>`;
+  if(s.end)ex=`<p class="box"><b>Düşün:</b> Hangi doku en çok hoşuna gitti? Tüyler mi, kabuk mu? Neden?</p>`;
+  $('extra').innerHTML=ex;
+  $('prev').disabled=step===0;
+  $('next').textContent=s.intro?'Başla ▶':s.end?'Baştan başla ↺':'İleri ▶';
+  $('replay').style.display=step>0&&step<LAST?'':'none';
+  $('hlOn').parentElement.style.display=step>0&&step<14?'':'none';
+  [...$('dots').children].forEach((b,i)=>{b.className=i===step?'on':i<step?'done':'';b.setAttribute('aria-current',i===step?'step':'false')});
+  $('mKara').setAttribute('aria-pressed',mode==='kara');$('mRenk').setAttribute('aria-pressed',mode==='renk');
+  try{localStorage.setItem('cizim-baykus',JSON.stringify({step,mode}))}catch(e){}
+}
+function go(n,animate=true){step=Math.max(0,Math.min(LAST,n));$('resume').classList.remove('show');info();render(animate)}
+function setMode(m){if(m===mode)return;mode=m;info();render(step===TONE)}
+
+$('dots').innerHTML=steps.map((s,i)=>`<button type="button" aria-label="${i===0?'Giriş':i===LAST?'Bitiş':'Adım '+i}"></button>`).join('');
+[...$('dots').children].forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+$('prev').addEventListener('click',()=>go(step-1));
+$('next').addEventListener('click',()=>go(step===LAST?0:step+1));
+$('replay').addEventListener('click',()=>render(true));
+$('restart').addEventListener('click',()=>go(0));
+$('mKara').addEventListener('click',()=>setMode('kara'));
+$('mRenk').addEventListener('click',()=>setMode('renk'));
+$('hlOn').addEventListener('change',e=>{hl=e.target.checked;render(false)});
+$('full').addEventListener('click',async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){$('full').disabled=true;$('full').textContent='Tam ekran yok'}});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button,input'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(step+1)}else if(e.key==='ArrowLeft')go(step-1)});
+let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{const r=$('paper').getBoundingClientRect(),n=Math.max(100,Math.floor(Math.min(r.width,r.height)-16));if(n!==css){size();render(false)}},120)});
+
+function start(d){
+  let s=d&&typeof d.step==='number'?d:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem('cizim-baykus')||'null')}catch(e){}}
+  if(s){step=Math.max(0,Math.min(LAST,s.step|0));if(s.mode==='renk'||s.mode==='kara')mode=s.mode}
+  if(step>0&&step<LAST){$('resumeTxt').textContent=`Kaldığın yerden devam ediyorsun: Adım ${step}`;$('resume').classList.add('show')}
+  size();info();render(false);ro.observe($('paper'));
+}
+window.claude?.hot?.snapshot?.(()=>({step,mode}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
