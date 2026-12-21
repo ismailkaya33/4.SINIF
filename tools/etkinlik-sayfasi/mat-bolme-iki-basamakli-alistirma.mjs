@@ -6,7 +6,7 @@ export default {
   kazanimlar: ['M.4.1.5.1'],
   ders: 'Matematik',
   konu: 'Bölme İşlemi',
-  baslik: 'Bölme Çalıştırma Kâğıtları',
+  baslik: 'Bölme Alıştırmaları',
   gorsel: true,
   sayfalar: [
     [
