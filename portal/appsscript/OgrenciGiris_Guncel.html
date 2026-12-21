@@ -1269,7 +1269,7 @@ function cevapKuyrugunuGonder_(){
    const s=r.sonuclar[i],yer=cevapKuyrugu.indexOf(x);if(yer>=0)cevapKuyrugu.splice(yer,1);cevapKayitlariBekleyen.delete(x.key);
    if(!s||!s.basarili)return;
    if(oyunCer.contentWindow===x.pencere)x.pencere.postMessage({type:"4d:answer-ack",schemaVersion:1,activityId:x.veri.activityId,questionId:x.veri.questionId,locked:!!s.kilitli,saved:s.kayit||null},"https://ismailkaya33.github.io");
-   if(!s.kilitli){if(!kaydedilenEtkinlikler.has(x.veri.activityId))yarimEtkinlikler.add(x.veri.activityId);if(aktifEtkinlik===x.veri.activityId)cevapSayaci++;}
+   if(!s.kilitli){if(!kaydedilenEtkinlikler.has(x.veri.activityId)){const yid=x.veri.activityId,yk=yarimEtkinlikler.get(yid)||{id:yid,cevap:0,toplam:0};yk.cevap=Number(yk.cevap||0)+1;yarimEtkinlikler.set(yid,yk);}if(aktifEtkinlik===x.veri.activityId)cevapSayaci++;}
   });
   etkinlikDurumlariniYenile();cevapDurumuYaz_();
   if(cevapKuyrugu.length)cevapZamanla_(100);
