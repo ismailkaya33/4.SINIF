@@ -102,7 +102,8 @@
     {"id":"insan-hak-cocuk-yetiskin","yol":"Insanhaklari/cocukveyetiskinfarklar.html","ad":"İnsan Hakları, Yurttaşlık ve Demokrasi • Zaman Yolcusu: Büyüme Macerası","konu":"İnsan Hakları, Yurttaşlık ve Demokrasi","kazanim":"Y.4.1.4 Çocuk ile yetişkin arasındaki farkları açıklar.","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"insan-hak-ozgurluk-sorumluluk","yol":"Insanhaklari/hakozgurluksorumluluk.html","ad":"İnsan Hakları, Yurttaşlık ve Demokrasi • İnsan Hakları – Hak, Özgürlük ve Sorumluluklarımız","konu":"İnsan Hakları, Yurttaşlık ve Demokrasi","kazanim":"Y.4.2.1 Hak, özgürlük ve sorumluluk arasındaki ilişkiyi fark eder.","maxTotal":15,"dersListesinde":true,"tur":"etkinlik","soruSayisi":15},
     {"id":"trafik-temel-kavramlar","yol":"Trafik/temelkavramlar.html","ad":"Trafik Güvenliği • Trafik Dedektifleri | TG.4.1.1","konu":"Trafik Güvenliği","kazanim":"TG.4.1.2 Trafikle ilgili temel kavramları açıklar. (doğrulanmalı: dosyada TG.4.1.1 de geçiyor)","maxTotal":14,"dersListesinde":true,"tur":"etkinlik","soruSayisi":14},
-    {"id":"mat-zihinden-bolme-tahmin","yol":"Matematik/zihindenbolmetahmin.html","ad":"Matematik • Portakal Deposu: Zihinden Bölme ve Tahmin","konu":"Matematik","kazanim":"M.4.1.5.3 10, 100 ve 1000'e zihinden bölme; M.4.1.5.4 Bölme sonucunu tahmin etme","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
+    {"id":"mat-zihinden-bolme-tahmin","yol":"Matematik/zihindenbolmetahmin.html","ad":"Matematik • Portakal Deposu: Zihinden Bölme ve Tahmin","konu":"Matematik","kazanim":"M.4.1.5.3 10, 100 ve 1000'e zihinden bölme; M.4.1.5.4 Bölme sonucunu tahmin etme","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"fen-madde-ozellikleri","yol":"Fen/maddeozellikleri.html","ad":"Fen Bilimleri • Madde Dedektifleri: Özellikleri Keşfet","konu":"Fen Bilimleri","kazanim":"F.4.4.1.1 Beş duyu organını kullanarak maddeyi niteleyen temel özellikleri açıklar","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -203,6 +204,7 @@
     {"yol":"Sosyal/millimucadele.html","ad":"Sosyal Bilgiler • Millî Mücadele Yolculuğu (1918–1923)"},
     {"yol":"Insanhaklari/hakozgurluksorumluluk.html","ad":"İnsan Hakları, Yurttaşlık ve Demokrasi • İnsan Hakları – Hak, Özgürlük ve Sorumluluklarımız"},
     {"yol":"Trafik/temelkavramlar.html","ad":"Trafik Güvenliği • Trafik Dedektifleri | TG.4.1.1"},
-    {"yol":"Matematik/zihindenbolmetahmin.html","ad":"Matematik • Portakal Deposu: Zihinden Bölme ve Tahmin"}
+    {"yol":"Matematik/zihindenbolmetahmin.html","ad":"Matematik • Portakal Deposu: Zihinden Bölme ve Tahmin"},
+    {"yol":"Fen/maddeozellikleri.html","ad":"Fen Bilimleri • Madde Dedektifleri: Özellikleri Keşfet"}
   ]
 }
