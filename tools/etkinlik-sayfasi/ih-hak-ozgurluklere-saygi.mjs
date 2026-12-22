@@ -1,6 +1,7 @@
-// Y.4.2.6 — doğrulanmalı
+﻿// Y.4.2.6 — doğrulanmalı
 // 12. hafta: 7–11 Aralık 2026
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders:'Insanhaklari', baslik:'Hak ve Özgürlüklere Saygı',
   sayfalar:[[
     { tur:'metin', genis:true, baslik:'Herkesin hakkı değerlidir', metin:[

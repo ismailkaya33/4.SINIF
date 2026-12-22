@@ -1,5 +1,6 @@
-// Defter notu: Fen/DefterNotlari/fen-alkol-sigara-1..2.png — kazanım kodu doğrulanmalı
+﻿// Defter notu: Fen/DefterNotlari/fen-alkol-sigara-1..2.png — kazanım kodu doğrulanmalı
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Fen', baslik: 'Sigara ve Alkolün Zararları',
   sayfalar: [[

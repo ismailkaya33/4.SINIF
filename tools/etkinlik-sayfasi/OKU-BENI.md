@@ -1,8 +1,29 @@
 # Etkinlik sayfaları (basılı, 2 × A4)
 
 Öğretmenin isteği (2026-11-21): defter notu olan her konu için **2 sayfalık, çıktıya hazır etkinlik sayfası**.
-A4 verimli kullanılır (iki sütun, sıkı satır arası, 11 pt gövde), her konunun ayrı cevap anahtarı vardır.
+A4 verimli kullanılır (iki sütun, sıkı satır arası), her konunun ayrı cevap anahtarı vardır.
 Baskı materyalidir: portala/siteye gönderilmez.
+
+## Yeni tasarım (öğretmenin kararı 2026-12-22)
+
+Yeni konu dosyaları kendiliğinden yeni tasarımla basılır:
+
+- **Gövde 12 pt** (eskiden 11 pt); bütün yazılar bir derece büyüdü, çizgi ve kutu yükseklikleri de arttı.
+- **Problem, işlem, kareli, kavram, sema, grafik blokları tek sütuna yayılır** (`genis` yazmaya gerek yok;
+  `genis: false` ile iki sütuna sokulabilir). Çözüm alanı varsayılan **34 mm** ve içinde yazı çizgileri var.
+- **Somutlaştırıcı görsel bloklar:** `kavram`, `sema`, `grafik` (aşağıdaki tabloda). Her yeni kâğıtta en az biri olur.
+- **Soru başına küçük resim:** `problem`, `coktan` ve `yaz` sorularının her birine `gorsel: 'Baski/_Kaynaklar/<Ders adı>/<Konu>/resim/<ad>.png'`
+  (+ `gorselGen?: '24mm'`) yazılabilir; resim sorunun sağına oturur, yazı etrafından akar, çözüm kutusu altına iner.
+  Dar sütunda 20 mm, tek sütunda 22–26 mm iyi durur. Resim **siyah-beyaz PNG çizgi resim** olur (Codex çizer);
+  elle kodlanmış SVG sahne yasaktır (öğretmenin 2026-12-19 kararı). Resim dosyası yoksa kesik çizgili yer tutucu basılır,
+  araç `resim yok` uyarısı verir — kâğıt yine çıkar. Süs resmi konmaz: resim soruda geçen nesneyi/durumu gösterir.
+  Resmin çevresindeki beyaz boşluk basımda kendiliğinden kırpılır (`tools/resim-kirp.mjs`, kes-yapıştırla ortak):
+  aynı mm'de resim daha büyük görünür; kırpılmış kopya `<ad>.kirpik.png` olarak yanına yazılır, kaynak değişmez.
+- **Açıklayıcı soru cümlesi:** kestirme soru yazılmaz; araç kısa problem/soru cümlelerini uyarır.
+- **Soru sayısı azalır, sayfa yine 2 A4 kalır** (öğretmenin kararı). Doluluk hedefi yine %85–100.
+
+2026-12-22'den önceki konu dosyalarının başında `tasarim: 1` yazar: o kâğıtlar eski punto ve düzende basılır,
+**bu satır silinmez**. Eski bir kâğıdı yeni tasarıma almak öğretmenin kararıdır (satır silinir, sayfa yeniden dengelenir).
 
 ## Basmak
 
@@ -90,6 +111,9 @@ Her blok `{ tur, baslik, yonerge?, genis? }` alır (`genis: true` iki sütunu ka
 | `html` | `html`, `anahtarHtml` (SVG yön gülü, kroki, aile ağacı gibi) |
 | `labirent` | `dogru` (yol üstündekiler, sırayla), `yanlis` (tuzaklar), `sutun?` 5, `satir?` 4. Yol sol üstten sağ alta, tek doğru yol. Doğru sayısı en az sütun+satır−1; araç tek/çift uyumunu ve tuzak sayısını söyler. Genelde `genis: true` |
 | `sifre` | `kelime` (ör. 'KURT'), `sorular: [{ s, sec, d }]` (soru sayısı = harf sayısı), `alt?`. Doğru seçeneğin harfi gizli kelimeyi verir |
+| `kavram` | **Yeni (2026-12-22).** Kavram haritası: `merkez: 'Başlık'`, `dallar: [{ ad:'Dal', alt:['madde', '[boş madde]'] }]`. Merkez üstte, dallar altında yan yana. `[köşeli parantez]` içindeki yazı öğrencide boş kutu, anahtarda kırmızı |
+| `sema` | **Yeni (2026-12-22).** Akış şeması: `adimlar: ['1. adım', '[2. adım]']`, `yon?: 'saga'` (vars.) ya da `'asagi'`. Numaralı kutular, aralarında ok |
+| `grafik` | **Yeni (2026-12-22).** Sütun grafiği: `veri: [['Pazartesi', 12]]`, `eksen?: 'Öğrenci sayısı'`, `adim?`, `enCok?`, `yuk?` (çizim yüksekliği mm, vars. 52), `bos?: true` (sütunları öğrenci çizer) |
 | `resim` | `sekil` (kalp, onay, ev, ok, gulen, yildiz) ya da `desen: ['..X..']`, `dogru` (X sayısı kadar), `yanlis` (nokta sayısı kadar; 7×6 şekillerde toplam 42). Doğru kutular boyanınca resim çıkar |
 
 Görsel türler (`labirent`, `sifre`, `resim`) çeşitlilik içindir: her yeni konuya en az biri konur (öğretmenin isteği 2026-12-05).

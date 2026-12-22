@@ -148,9 +148,8 @@ elle çizilmiş gibi, yer yer üst üste geçilmiş canlı çizgiler, az ve gev�
 sıcak; gri dolgu ve renk yok. Beyaz zemin, arka plan yok ya da çok az; az sayıda büyük öğe; yatay 3:2; resimde hiçbir
 yazı, harf ya da sayı olmasın." Örnekler: `Baski/ornekler/defter-notu-stili/resimler/` (yalnız bu bilgisayarda).
 Resmin altına kısa yazı gerekirse görselde `altyazi: '…'` (resim küçülür, bütünü görünür).
-**Renk:** kes-yapıştır ve basılı görseller varsayılan siyah-beyaz (öğretmen her çıktıyı renkli basamıyor). Renk yalnız bilgi
-taşıyorsa (bozulan besin, mevsim, bayrak, harita renkleri, mıknatıs uçları, trafik ışığı); Claude not dosyasında görselin yanına
-`// renkli: neden` yazar ve öğretmene hangilerinin renkli basılacağını tek satırla söyler.
+**Renk (öğretmenin kararı, 2026-12-22):** **kes-yapıştır resimleri renkli**
+(renkliyi öğretmen siyah-beyaz da basabilir). Etkinlik/değerlendirme kâğıdındaki resimler siyah-beyaz çizgi resim kalır (6.0b).
 Eski tarzlar (minimalist, karikatür) yalnız geçmiş çizimler için: `references/eski-defter-notu-yollari.md`.
 Eski tam sayfa ChatGPT defter notu düzenleri (el yazısı defter / sketchnote): `references/eski-defter-notu-yollari.md`.
 - Her istemde ayrıca: "Hedef kitle 10–13 yaş: düzenli ve okunaklı olsun." Tarz cümlesi yukarıdaki `TARZ` (serbest eskiz).
@@ -186,6 +185,8 @@ Tarayıcı yolu:
   (WebP/PNG, birkaç yüz KB) `data:` olarak eklenir.
 
 ## 4.3 Kodla sketchnote: kavram haritası ve şema (öğretmenin kararı, 2026-11-13)
+> **Eski yol:** yeni defter notu Yol A ile yapılır (6.0). Bu bölüm yalnız eski sketchnote notlarını düzeltirken ve
+> kavram haritası gerektiğinde geçerli; yollar artık `Baski/_Kaynaklar/...` altında (6.0b).
 **Hangi yol?** Yazının birebir doğru olması gereken, kutu-ok-simge ile anlatılan işler (kavram haritası, sınıflandırma,
 süreç, karşılaştırma, "Unutma!" özetli şema) → **kodla sketchnote**. Sahne, manzara, karakter, ayrıntılı resim,
 boyama sayfası → ChatGPT (4.2). Kodla çizimde Türkçe yazım hatası olmaz, PDF vektördür (her boyutta keskin),
@@ -202,14 +203,16 @@ indirme adımı yoktur, tek HTML dosyası internetsiz açılır. Simgeler basit 
 - Basmak: `node tools/sketchnote-yap.mjs tools/sketchnote/notlar/<ad>.js --png <yol>.png --pdf <yol>.pdf [--html <yol>.html]`
   (Edge ile; PNG 1984×2806, PDF A4). Defter notu PNG'si `<Ders>/DefterNotlari/`, baskı PDF'i `Baski/<Ders>/`.
   Araç basmadan önce **taşmayı** denetler; "Yazı kutudan taşıyor: …" derse o kutunun metni kısaltılır.
-- Tarz 4.2'deki sketchnote kuralıdır: beyaz zemin, siyah kalem çizgisi, yalnız sarı + mavi vurgu, karakter yok.
+- Tarz: beyaz zemin, siyah kalem çizgisi, yalnız sarı + mavi vurgu, karakter yok.
   Metin 4. sınıf dilinde, kısa (kutu başına 1–2 cümle + örnekler). İçerik bilgisi doğrulanır; kazanım kodu sayfaya
   yazılmaz (gerekirse "doğrulanmalı").
 - Basılan PNG Claude tarafından açılıp (Read) kontrol edilir; öğretmene PNG + PDF gösterilir.
 
 ## 5. Öğretmene sonuç (portal bağlantısı)
 Öğrenciler 6 haneli kodla portala girer; etkinlik portalın içinde açılınca sonuç öğretmen paneline kendiliğinden gider. **EKR1 kodu, öğrencinin kod kopyalaması ve ayrı öğretmen paneli YOKTUR.**
-- `assets/rapor_motoru.js` (v2) etkinliğe gömülür: `python -I scripts/birlestir.py kaynak.html cikti.html`.
+- **Yeni etkinlik `node tools/etkinlik-yap.mjs tools/etkinlik/<ad>.mjs` ile kurulur** (rapor motoru v3 + cevap defteri
+  `tools/sonuc-defteri.js` + soru kutusu gömülü gelir; her cevap `4d:answer` ile anında kaydedilir ve kilitlenir, sonda tek
+  `4d:activity-finished`). Ayrıntı `MIMARI.md`. Aşağıdaki v2 çağrıları yalnız eski etkinliklerde görülür:
 - Oyun başında `RaporMotoru.init({oyunId, oyunAdi, kazanimlar})`, her maddeden sonra `RaporMotoru.kaydet({kazanim, madde, yanilgi, ilkDenemeDogru, deneme, ipucu, cozumGoruldu, sureMs, tekrar})`, sonda `RaporMotoru.ekranCiz(el)` (öğrenciye "Kazanım Karnem" + sonucu portala gönderir; oyun başına bir kez).
 - `oyunId` = portal kayıt listesindeki kimlik (ör. `tur-ikilemeler`). Yeni kimlik için `4d-etkinlik-takibe-al` skill'ine göre `portal/etkinlik-kayitlari.json` dosyasına eklenir (portal dalı; canlıya çıkmadan önce öğretmenin onayı).
 - **Oyunlar klasörü için sonuç kaydı gerekmez** (öğretmenin kararı); rapor motoru eklenmeyebilir.
@@ -247,24 +250,49 @@ tablo, alt alta işlem, problem, kelime avı; zorluk kuralı (çok adımlı, hat
 eklenince aynı konunun etkinlik dosyası da yazılır.
 **Görselli tarz (öğretmenin kararı 2026-12-05):** yeni konular kendiliğinden görselli basılır: küçük yavru kurt maskotu
 (dikkat çekmez; başlıkta ve hatırlatma kutusunda), ders ve görev simgeleri, sayfa altında "kolaydı / biraz zordu / zordu"
-yüzleri, öğrenci bilgisi **yalnız 1. sayfada**. Tahta sürümünde simgeler var; ~~maskot yok~~ renkli maskot var (2026-12-12). Görseller kodla çizilir
+yüzleri, öğrenci bilgisi **yalnız 1. sayfada**. Tahta sürümünde simgeler ve renkli maskot var (2026-12-12). Görseller kodla çizilir
 (`tools/gorsel-kutuphane.mjs`); her sayfa için ChatGPT'ye gidilmez. Eski konu dosyalarında `gorsel: false` yazar, değiştirilmez.
 Her yeni konuya en az bir **görsel soru türü** konur: `labirent` (doğru kutulardan çıkışa), `sifre` (doğru seçeneklerin
 harfi gizli kelime), `resim` (doğruları boya, gizli resim çıksın). Biçim `tools/etkinlik-sayfasi/OKU-BENI.md`.
+
+**Yeni kâğıt tasarımı (öğretmenin kararı 2026-12-22) — etkinlik, ev ödevi ve değerlendirme kâğıtlarının hepsinde:**
+1. **Punto bir derece büyük:** gövde 12 pt (eskiden 11 pt), öteki yazılar da bir derece büyüdü. Araçta kendiliğinden
+   gelir; konu dosyasına bir şey yazılmaz. 2026-12-22'den önceki konu dosyalarında `tasarim: 1` yazar → eski kâğıt
+   aynen basılır, **bu satır silinmez**. Eski bir kâğıdı yeni tasarıma almak öğretmenin kararıdır.
+2. **Somutlaştırıcı görsel şart:** her kâğıtta kavram haritası (`kavram`), akış şeması (`sema`) ya da sütun grafiği
+   (`grafik`) bloklarından **en az biri** bulunur; tablo ve şekil de bol kullanılır. Hepsi kodla çizilir
+   (`tools/gorsel-semalar.mjs`), ChatGPT'ye gidilmez. Köşeli parantez (`[...]`) içine yazılan kutu öğrencide boş kalır,
+   cevap anahtarında kırmızı görünür. Bu, görsel soru türü (`labirent`/`sifre`/`resim`) şartının yerine geçmez.
+2b. **Soru başına küçük resim (öğretmenin isteği 2026-12-22):** her problem ve çoktan seçmeli/yazma sorusunun yanında,
+   soruyu somutlaştıran küçük bir resim olur — soru nesnesi/durumu görünür (kalem paketi, hurda vinci…). Konu dosyasında
+   sorunun içine `gorsel: 'Baski/_Kaynaklar/<Ders adı>/<Konu>/resim/<ad>.png'`, gerekirse `gorselGen` yazılır; dosyanın
+   kendisi **siyah-beyaz PNG çizgi resim** olarak Codex'e çizdirilir (brif örneği `docs/codex-brif-hafta16-soru-resimleri.md`),
+   **elle kodlanmış SVG sahne yasak**. Resim gelmeden kâğıt basılabilir (yer tutucu çıkar). Süs resmi konmaz; öğrencinin
+   kendi çizebileceği basit liste/tablo resme çevrilmez. Resimler öğretmene gösterilmeden baskıya gitmez.
+3. **Açıklayıcı cümle:** soru ve problemler kestirme yazılmaz ("48 : 6 = ?" değil). Durum anlatılır, ne isteniyorsa
+   tam cümleyle söylenir; problem en az iki cümle olur. **İpucu vermek değildir** — çözüm yolu söylenmez. Araç kısa
+   soruları uyarır ("kestirme soru cümlesi").
+4. **Çözüm alanı geniş:** problem ve işlem blokları tek sütuna yayılır (araç kendiliğinden `genis` yapar), çözüm yeri
+   varsayılan 34 mm ve içinde yazı çizgileri vardır. Çok adımlı problemde `yer: 42`–`48` verilir.
+5. **Soru sayısı azalır, sayfa yine 2 A4'tür** (öğretmenin kararı): büyüyen punto ve geniş alan için blok/soru
+   çıkarılır, sayfa sayısı artırılmaz. Doluluk hedefi yine %85–100.
 
 ### 6.0b Tahta sürümü — HER etkinlik kâğıdı, ev ödevi VE değerlendirme için (öğretmenin kararı, 2026-11-30; değerlendirme 2026-12-02)
 Basılı her etkinlik kâğıdı, sınıf içi çalışma kâğıdı, ev ödevi ve değerlendirme (sınav) **tahta sürümüyle birlikte** teslim
 edilir: kâğıt dağıtılırken / sınav birlikte kontrol edilirken tahtada bölüm bölüm ilerlenir, cevaplar tek tek (ya da
 dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
-- **Klasör düzeni (öğretmenin kararı, 2026-12-13; 12-02'deki `Baski/tahta/` düzeninin yerine):** konunun her şeyi
-  bir arada: `Baski/<Ders adı>/<Konu>/<Başlık> (<tür>).html|pdf`, tahta sürümü `<Başlık> (<tür> - tahta).html`,
-  cevap anahtarı `<Başlık> (<tür> - cevap anahtarı).pdf`, defter notu `defter notu/`, kâğıt resimleri `resim/`.
+- **Klasör düzeni (öğretmenin kararı, 2026-12-22; 12-13 düzeninin yerine):** konu klasöründe **alt klasör yok**; yalnız
+  öğretmenin açacağı dosyalar, işleniş sırasıyla numaralı: `<kısa ad> <n> - <alt başlık> (<tür>).<uzantı>` (ör.
+  `Bölme 2 - İki Basamaklı Sayıya Bölme (defter notu).jpg`, aynı numarayla `(kes-yapıştır).pdf`, `(etkinlik).pdf`,
+  `(etkinlik - tahta).html`, `(etkinlik - cevap anahtarı).pdf`; ödev/değerlendirme de kâğıdının numarasıyla) + portal
+  etkinliğinin `(etkileşimli etkinlik).html` kopyası. Bütün kaynaklar (kaynak HTML, `resim/`, `defter notu/` sayfa.png,
+  kes-*.png, istemler) `Baski/_Kaynaklar/<Ders adı>/<Konu>/` altında; araçlar (`baski-yolu.mjs` → `kaynakKlasoru`,
+  `kaynakYolu`) oraya kendisi yazar ve okur. Numara/alt başlık sırası `tools/baski-sira.json`'da (yeni çok notlu konu
+  oraya eklenir); `node tools/baski-duzenle.mjs` (önce `--dene`) dosyaları numaralar ve kaynakları taşır.
   Ders adları `Türkçe`, `Matematik`, `Fen Bilimleri`, `Sosyal Bilgiler`, `İnsan Hakları`, `Trafik Güvenliği`; tür
   `etkinlik` / `ödev` / `değerlendirme` / `ödev çözümü` / `çıkış kartı`. Günün sorusu: `Baski/Günün Sorusu/`; sınıf
   listesi `Baski/Ayarlar/sinif-listesi.json`. Yol kuralı `tools/baski-yolu.mjs`.
-  **Konu klasörünün üstü sade (2026-12-13):** yalnız PDF'ler, tahta HTML'leri, `<Konu> (defter notu).png` ve portal
-  etkinliğinin `(etkileşimli etkinlik).html` kopyası; HTML kaynakları ve tek resimler `kaynak/`, `resim/`, `defter notu/`
-  alt klasörlerinde. İş bitince `node tools/baski-duzenle.mjs` (yeni portal etkinliği/defter notunun konusu
+  İş bitince `node tools/baski-duzenle.mjs` (yeni portal etkinliği/defter notunun konusu
   `tools/baski-duzen.json`'a yazılır). Kes-yapıştırda defter notundan gelen resim `defter` (mm) ile defterdeki boyunda basılır.
 - **Varsayılan yol:** kâğıdı `tools/etkinlik-sayfasi/<ad>.mjs` konu dosyasıyla yaz (ev ödevi de; 2 sayfa şartı ödevde
   yok), sonra `node tools/tahta-sunum-yap.mjs tools/etkinlik-sayfasi/<ad>.mjs`. Aynı dosyadan çıktığı için sıralar ve
@@ -296,7 +324,9 @@ Codex'e `-i` ile bu klasördeki tam yollarıyla verilir.
 - **Not sayfası yalnız ekranda/tahtada** gösterilir; baskıya gitmez. **Baskıya yalnız kes-yapıştır görselleri** gider
   (kesme çizgili; sabit sayı yok, 2026-12-13: `node tools/kes-yapistir-yap.mjs tools/kes-yapistir/<ad>.json` resmi okunur
   en küçük boyunun altına inmeden sayfaya en çok sığdırır; tek resimli ya da karışık boylu sayfa olabilir). Öğrenci yazıyı, basit tablo/grafik/haritayı kendisi deftere yazar-çizer.
-  Dosyalar `Baski/<Ders adı>/<Konu>/defter notu/` (sayfa.png, kes-*.png, istemler); kes PDF'i konu klasöründe.
+  Dosyalar `Baski/_Kaynaklar/<Ders adı>/<Konu>/defter notu/` (sayfa.png, kes-*.png, istemler); kes PDF'i konu klasöründe.
+  **Her defter notunun kendi kes-yapıştır PDF'i olur** (2026-12-22), adı notla aynı numarada. Bir konuda birden çok not
+  varsa tek JSON'da `notlar: [{cikti, sayfalar…}, …]` dizisi (örnek `tools/kes-yapistir/mat-bolme.json`).
 - Tarz: çizgili/kareli defter sayfası, Patrick Hand benzeri yuvarlak çocuk yazısı, mürekkep + suluboya manzaralı
   resimler, renkli kavram haritası, vurgu boyaları; dolu ama öğrencinin yazacağı kadar kısa.
 1. Claude konunun sayfa metnini (başlık, tanım, kavram haritası etiketleri, maddeler, "Sıra sende") `istem-5-sayfa.txt`
@@ -322,13 +352,15 @@ Eski yollar (D2D, kodla sketchnote not, iki parça ChatGPT) yalnız eski notlar�
 
 ## 7. Çalışma akışı ve dosyanın yeri
 1. Kazanımı 2–3 satırda özetle, türü ve mekaniği bir cümleyle gerekçelendir, kazanım planını yaz.
-2. Etkinliği `assets/oyun-iskeleti.html` kalıbından başlat (karıştırma, ipucu, ikinci şans, çözüm, rapor çağrıları hazır), içeriği `OYUN` nesnesine yaz, motoru `birlestir.py` ile göm.
-   Kalıpta görsel donanım hazırdır: `OYUN.tema` (renkler, hikâye, karakter adı, ödül simgesi), `sahneSVG()` başlık çizimi,
-   `karakterSVG()` rehber karakter (mutlu/düşün/üzgün), her maddede `gorsel` (`bloklar`, `sayiDogrusu`, `emoji`, `svg`),
-   konfeti, ses, yol haritası, rozetli bitiş ekranı. **Tema, sahne ve karakter her etkinlikte konuya göre değiştirilir**
-   (örnekteki "Hazine Adası/baykuş" her etkinliğe kopyalanmaz); konuya özgü yeni görsel türü gerekiyorsa `CIZ` içine eklenir.
+2. Etkinliği `node tools/etkinlik-yap.mjs tools/etkinlik/<ad>.mjs` ile kur (veri biçimi `tools/soru-kutusu.js` başı; uzun
+   üretim Codex'e brifle verilir). **Tema ve sahne her etkinlikte konuya göre değişir** (4.1a macera kuralı).
+   **Kapsam (öğretmenin kararı, 2026-12-22):** konunun her alt başlığına ayrı portal etkinliği; en çok sıradaki 2 alt
+   başlık birleşir. Her konunun etkinliği olur. **İnsan Hakları ve Trafik** etkinlikleri konuyu kendisi öğretir (sınıfta
+   düzenli işlenemiyor): kısa anlatım/hikâye → uygulama → kontrol.
+   **Paylaşım kopyası:** yeni etkinlik yayına girince `node tools/paylasim-yap.mjs` (sonuç göndermeyen, portal uyarısı
+   olmayan kopya `Paylasim/<Ders adı>/`; yalnız bu bilgisayarda). Araç "⚠ kalan" cümle yazarsa `DEGIS` listesine eklenir.
 3. Kontrol: `python -I scripts/html_kontrol.py dosya.html` + sayısal cevapları kodla doğrula + tarayıcıda (Edge headless olur) en az iki profille oyna (hepsi doğru / yanılgılı). Sınanmayan şeyi "çalışıyor" deme.
-4. Dosya adı: ASCII, küçük harf, boşluksuz (ör. `cumhuriyet.html`). Dosyayı depoda (`C:\Users\ismai\Projeler\4.SINIF`, **main** dalı) ilgili ders klasörüne koy: `Turkce`, `Matematik`, `Fen`, `Sosyal`, `Insanhaklari`, `Trafik`, `Oyunlar`.
+4. Dosya adı: ASCII, küçük harf, boşluksuz (ör. `cumhuriyet.html`). Dosyayı depoda (`C:\Users\ismai\Projeler\4.SINIF`, **main** dalı) ilgili ders klasörüne koy: `Turkce`, `Matematik`, `Fen`, `Sosyal`, `Insanhaklari`, `Trafik`, `Oyunlar`, `Atolye`.
 5. GitHub'a göndermeden önce öğretmene ne yayınlanacağını söyle ve onay al. Gönderince GitHub `icerik-katalogu.json`'a kendisi ekler; 2–3 dk sonra portalda "YENİ" etiketiyle görünür.
 6. Teslim mesajı kısa (büyük işte dürüst teslim raporu: sınanan / yalnızca kodla bakılan / eksik-riskli / kazanım eşleşmesi).
 

@@ -1,4 +1,4 @@
-// Çarpma Atölyesi (Matematik/carpmaatolyesi.html) etkinliğinin kâğıt hâli — kazanım kodu doğrulanmalı
+﻿// Çarpma Atölyesi (Matematik/carpmaatolyesi.html) etkinliğinin kâğıt hâli — kazanım kodu doğrulanmalı
 
 const rakamlar = n => [...String(n)].reverse().map(Number);
 const basamakSayisi = n => String(n).length;
@@ -347,6 +347,7 @@ export function dogrula() {
 
 const kaydirma = { a: 47, onlar: 3, taban: 10 };
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Matematik', baslik: 'Alt Alta Çarpma — Kutulu Şablon', css: css + yeniCss,
   sayfalar: [[

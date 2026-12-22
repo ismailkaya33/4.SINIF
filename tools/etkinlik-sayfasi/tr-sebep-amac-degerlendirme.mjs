@@ -1,8 +1,9 @@
-// Öğretmenin verdiği PDF'ten ("Değerlendirme Sayfası") uyarlandı.
+﻿// Öğretmenin verdiği PDF'ten ("Değerlendirme Sayfası") uyarlandı.
 // 100 puan: A(42) + B(18) + C(20) + D(20)
 // Sayfa 1: A soruları 1-3 + B + C | Sayfa 2: A soruları 4-6 + D + puan kutusu
 const b = (tur, baslik, alanlar) => ({ tur, baslik, genis: true, ...alanlar });
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders: 'Turkce',
   konu:'Sebep-Sonuç ve Amaç-Sonuç Cümleleri', baslik: 'Sebep–Sonuç ve Amaç–Sonuç — Değerlendirme',
   tahtaTur: 'değerlendirme',

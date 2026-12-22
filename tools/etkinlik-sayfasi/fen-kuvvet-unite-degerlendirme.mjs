@@ -1,5 +1,6 @@
-// Hafta 14–15: PNG çizgi resimler, yerel baskı.
+﻿// Hafta 14–15: PNG çizgi resimler, yerel baskı.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "kazanimlar": [
     "F.4.3.1.1",
     "F.4.3.2.1",
@@ -131,7 +132,7 @@ export default {
             "d": 0
           }
         ],
-        "gorsel": "Baski/Fen Bilimleri/Kuvvet ve Mıknatıs Tekrarı/resim/fen-kutup.png",
+        "gorsel": "Baski/_Kaynaklar/Fen Bilimleri/Kuvvet ve Mıknatıs Tekrarı/resim/fen-kutup.png",
         "gorselGen": "75mm"
       },
       {
@@ -149,7 +150,7 @@ export default {
             "d": 3
           }
         ],
-        "gorsel": "Baski/Fen Bilimleri/Kuvvet ve Mıknatıs Tekrarı/resim/fen-kutup.png",
+        "gorsel": "Baski/_Kaynaklar/Fen Bilimleri/Kuvvet ve Mıknatıs Tekrarı/resim/fen-kutup.png",
         "gorselGen": "75mm"
       },
       {

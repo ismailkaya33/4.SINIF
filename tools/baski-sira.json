@@ -1,0 +1,66 @@
+{
+  "aciklama": "Konu klasöründeki dosyaların işleniş sırası (öğretmenin kararı 2026-12-22). Anahtar: '<Ders adı>/<Konu>'. kisa: numaranın önündeki kısa ad ('Bölme' → 'Bölme 1 - …'). Her 'sira' öğesi bir alt başlıktır: ad = defter notunun ve kes-yapıştırın adı; defter = defter-notlari.json'daki '<ders klasörü>/<dosya>'; dosyalar = aynı numarayı alacak dosyaların konu klasöründeki başlıkları (adın ' (' öncesi: kâğıt, tahta, cevap anahtarı, etkileşimli etkinlik). Kes-yapıştır PDF'i '<ad> (kes-yapıştır).pdf' adıyla basılır (tools/kes-yapistir/*.json → notlar). node tools/baski-duzenle.mjs numarayı ekler.",
+  "konular": {
+    "Matematik/Bölme İşlemi": {
+      "kisa": "Bölme",
+      "sira": [
+        { "ad": "Bir Basamaklı Sayıya Bölme", "defter": "Matematik/mat-bolme-1.jpg", "dosyalar": ["Bölme İşlemi"] },
+        { "ad": "İki Basamaklı Sayıya Bölme", "defter": "Matematik/mat-bolme-2.jpg", "dosyalar": ["Bölme Alıştırmaları"] },
+        { "ad": "10, 100 ve 1000'e Zihinden Bölme", "defter": "Matematik/mat-bolme-3.jpg", "dosyalar": ["10, 100 ve 1000'e Zihinden Bölme"] },
+        { "ad": "Bölmede Tahmin", "defter": "Matematik/mat-bolme-4.jpg", "dosyalar": ["Bölmede Tahmin"] },
+        { "ad": "Bölüm Kaç Basamaklı", "defter": "Matematik/mat-bolme-5.jpg", "dosyalar": ["Bölme Alıştırmaları ve Bölümün Basamak Sayısı"] },
+        { "ad": "Bölmenin Püf Noktaları", "defter": "Matematik/mat-bolme-6.jpg", "dosyalar": ["Bölme Püf Noktaları"] }
+      ]
+    },
+    "Matematik/Çarpma İşlemi": { "kisa": "Çarpma", "kesHepsi": "defter notu/mat-carpma-kes-yapistir.pdf", "sira": [
+      { "ad": "Çarpma İşleminin Anlamı ve Terimleri", "defter": "Matematik/mat-carpma-1.png" },
+      { "ad": "Eldeli ve İki Basamaklı Sayıyla Çarpma", "defter": "Matematik/mat-carpma-2.png" },
+      { "ad": "Üç Sayı ile Çarpma", "defter": "Matematik/mat-carpma-3.png" } ] },
+    "Fen Bilimleri/Besinler ve Besin İçerikleri": { "kisa": "Besinler", "sira": [
+      { "ad": "Besin İçeriklerinin Önemi", "defter": "Fen/besinler1.png" },
+      { "ad": "Besin İçeriklerinin Görevleri - Vitaminler", "defter": "Fen/besinler2.png" },
+      { "ad": "Besin İçeriklerinin Görevleri - Proteinler", "defter": "Fen/besinler3.png" } ] },
+    "Fen Bilimleri/Sigara ve Alkolün Zararları": { "kisa": "Sigara-Alkol", "kesHepsi": "defter notu/fen-alkol-sigara-kes-yapistir.pdf", "sira": [
+      { "ad": "Sigara, Alkol ve Vücudumuz", "defter": "Fen/fen-alkol-sigara-1.png" },
+      { "ad": "Bağımlılık", "defter": "Fen/fen-alkol-sigara-2.png" } ] },
+    "Sosyal Bilgiler/Kurtuluş Destanımız Millî Mücadele": { "kisa": "Millî Mücadele", "sira": [
+      { "ad": "Osmanlı Devleti'nin Durumu", "defter": "Sosyal/millimucadele1.png" },
+      { "ad": "Millî Mücadele'nin Hazırlıkları", "defter": "Sosyal/millimucadele2.png" },
+      { "ad": "Millî Mücadele'de Cephelerimiz", "defter": "Sosyal/millimucadele3.png" },
+      { "ad": "Önemli Savaşlar - I. İnönü Savaşı", "defter": "Sosyal/millimucadele4.png" },
+      { "ad": "Önemli Savaşlar - Sakarya Meydan Muharebesi", "defter": "Sosyal/millimucadele5.png" },
+      { "ad": "Mudanya Ateşkes Antlaşması", "defter": "Sosyal/millimucadele6.png" },
+      { "ad": "Cumhuriyet'in İlanı", "defter": "Sosyal/millimucadele7.png" } ] },
+    "Sosyal Bilgiler/Yönler": { "kisa": "Yönler", "kesHepsi": "defter notu/sos-yonler-kes-yapistir.pdf", "sira": [
+      { "ad": "Ana Yönler ve Ara Yönler", "defter": "Sosyal/sos-yonler-1.png" },
+      { "ad": "Güneş ve Pusula ile Yön Bulma", "defter": "Sosyal/sos-yonler-2.png" } ] },
+    "Sosyal Bilgiler/Kroki": { "kisa": "Kroki", "kesHepsi": "defter notu/sos-kroki-kes-yapistir.pdf", "sira": [
+      { "ad": "Kroki Nedir", "defter": "Sosyal/sos-kroki-1.png" },
+      { "ad": "Simgeler ve Açıklama Kutusu", "defter": "Sosyal/sos-kroki-2.png" } ] },
+    "Sosyal Bilgiler/Yer Şekilleri ve Nüfus": { "kisa": "Yer Şekilleri", "sira": [
+      { "ad": "Yeryüzü Şekilleri", "defter": "Sosyal/sos-yer-sekilleri-nufus-1.jpg", "kes": "defter notu/yer-sekilleri-kes-yapistir.pdf" },
+      { "ad": "Yer Şekilleri ve Nüfus", "defter": "Sosyal/sos-yer-sekilleri-nufus-2.jpg", "kes": "defter notu/nufus-kes-yapistir.pdf" } ] },
+    "Fen Bilimleri/Maddenin Özellikleri": { "kisa": "Madde", "sira": [
+      { "ad": "Maddeyi Duyularımla Tanırım", "defter": "Fen/fen-madde-1.jpg" },
+      { "ad": "Yüzer mi, Emer mi, Çeker mi", "defter": "Fen/fen-madde-2.jpg", "dosyalar": ["Maddeyi Niteleyen Özellikler"] } ] },
+    "Sosyal Bilgiler/Afetlere Hazırlık": { "kisa": "Afet", "sira": [
+      { "ad": "Doğal Afetleri Tanıyorum", "defter": "Sosyal/sos-afetlere-hazirlik-1.jpg" },
+      { "ad": "Afetlere Hazırlanıyorum", "defter": "Sosyal/sos-afetlere-hazirlik-2.jpg" } ] },
+    "Türkçe/Cümle Bilgisi": { "kisa": "Cümle", "kesHepsi": "defter notu/tr-cumle-bilgisi-kes-yapistir.pdf", "sira": [
+      { "ad": "Cümle Nedir", "defter": "Turkce/tr-cumle-bilgisi-1.png" },
+      { "ad": "Olumlu ve Olumsuz Cümle", "defter": "Turkce/tr-cumle-bilgisi-2.png" },
+      { "ad": "Kurallı ve Devrik Cümle", "defter": "Turkce/tr-cumle-bilgisi-3.png" } ] },
+    "Türkçe/Çıkarım Yapma ve Başlık Bulma": { "kisa": "Çıkarım", "sira": [
+      { "ad": "Çıkarım Yapma", "defter": "Turkce/tr-cikarim-baslik-1.png" },
+      { "ad": "Başlık Bulma", "defter": "Turkce/tr-cikarim-baslik-2.png" } ] },
+    "Türkçe/Gerçek ve Hayalî Ögeler, Kahramanlar": { "kisa": "Gerçek-Hayal", "sira": [
+      { "ad": "Gerçek ve Hayalî Ögeler", "defter": "Turkce/tr-gercek-hayal-1.png" },
+      { "ad": "Kahramanları Karşılaştırma", "defter": "Turkce/tr-gercek-hayal-2.png" } ] },
+    "Türkçe/Bilgi Kaynağı Güvenilir mi": { "kisa": "Bilgi Kaynağı", "kesHepsi": "defter notu/tr-bilgi-kaynagi-kes-yapistir.pdf", "sira": [
+      { "ad": "Bilgi Kaynakları", "defter": "Turkce/tr-bilgi-kaynagi-1.png" },
+      { "ad": "Güvenilir mi, Şüpheli mi", "defter": "Turkce/tr-bilgi-kaynagi-2.png" } ] },
+    "İnsan Hakları/Haklarım Kısıtlanırsa": { "kisa": "Haklar", "kesHepsi": "defter notu/ih-hak-ihlali-kes-yapistir.pdf", "sira": [
+      { "ad": "Hak İhlali ve Hakkın Kısıtlanması", "defter": "Insanhaklari/ih-hak-ihlali-1.png" },
+      { "ad": "Çözümde Sorumluluklarım", "defter": "Insanhaklari/ih-hak-ihlali-2.png" } ] }
+  }
+}

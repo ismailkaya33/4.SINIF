@@ -1,12 +1,17 @@
 {
   "baslik": "Bölme İşlemi — Kes-yapıştır",
-  "cikti": "Baski/Matematik/Bölme İşlemi/Bölme İşlemi (kes-yapıştır).pdf",
-  "sayfalar": [
-    [ { "resim": "Baski/Matematik/Bölme İşlemi/defter notu/bolme-1-bir-basamakli/kes-terimler.png", "defter": 166 } ],
-    [ { "resim": "Baski/Matematik/Bölme İşlemi/defter notu/bolme-2-iki-basamakli/kes-kitaplar.png", "defter": 147 } ],
-    [ { "resim": "Baski/Matematik/Bölme İşlemi/defter notu/bolme-3-zihinden/kes-kitaplar.png", "defter": 95 } ],
-    [ { "resim": "Baski/Matematik/Bölme İşlemi/defter notu/bolme-4-tahmin/kes-kurabiye.png", "defter": 185 } ],
-    [ { "resim": "Baski/Matematik/Bölme İşlemi/defter notu/bolme-5-basamak-sayisi/kes-kartlar.png", "defter": 91 } ],
-    [ { "resim": "Baski/Matematik/Bölme İşlemi/defter notu/bolme-6-puf-noktalari/kes-hedef.png", "defter": 78 } ]
+  "notlar": [
+    { "cikti": "Baski/Matematik/Bölme İşlemi/Bir Basamaklı Sayıya Bölme (kes-yapıştır).pdf",
+      "sayfalar": [ [ { "resim": "Baski/_Kaynaklar/Matematik/Bölme İşlemi/defter notu/bolme-1-bir-basamakli/kes-terimler.png", "defter": 166 } ] ] },
+    { "cikti": "Baski/Matematik/Bölme İşlemi/İki Basamaklı Sayıya Bölme (kes-yapıştır).pdf",
+      "sayfalar": [ [ { "resim": "Baski/_Kaynaklar/Matematik/Bölme İşlemi/defter notu/bolme-2-iki-basamakli/kes-kitaplar.png", "defter": 147 } ] ] },
+    { "cikti": "Baski/Matematik/Bölme İşlemi/10, 100 ve 1000'e Zihinden Bölme (kes-yapıştır).pdf",
+      "sayfalar": [ [ { "resim": "Baski/_Kaynaklar/Matematik/Bölme İşlemi/defter notu/bolme-3-zihinden/kes-kitaplar.png", "defter": 95 } ] ] },
+    { "cikti": "Baski/Matematik/Bölme İşlemi/Bölmede Tahmin (kes-yapıştır).pdf",
+      "sayfalar": [ [ { "resim": "Baski/_Kaynaklar/Matematik/Bölme İşlemi/defter notu/bolme-4-tahmin/kes-kurabiye.png", "defter": 185 } ] ] },
+    { "cikti": "Baski/Matematik/Bölme İşlemi/Bölüm Kaç Basamaklı (kes-yapıştır).pdf",
+      "sayfalar": [ [ { "resim": "Baski/_Kaynaklar/Matematik/Bölme İşlemi/defter notu/bolme-5-basamak-sayisi/kes-kartlar.png", "defter": 91 } ] ] },
+    { "cikti": "Baski/Matematik/Bölme İşlemi/Bölmenin Püf Noktaları (kes-yapıştır).pdf",
+      "sayfalar": [ [ { "resim": "Baski/_Kaynaklar/Matematik/Bölme İşlemi/defter notu/bolme-6-puf-noktalari/kes-hedef.png", "defter": 78 } ] ] }
   ]
 }

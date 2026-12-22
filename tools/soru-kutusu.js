@@ -2,7 +2,7 @@
  * Tek dosyalı etkinliğe gömülür (internetsiz). Gerekli: tools/sonuc-defteri.js (createResultBook); isteğe bağlı:
  * tools/kareli-islem.js (kareli soru ve adım adım çözüm), tools/islem-alani.js (matematik karalama).
  * Kullanım: SoruKutusu.baslat(OYUN)  — OYUN biçimi: tools/etkinlik/OKU-BENI.md
- * Soru türleri: secmeli, grupla, eslestir, sirala, bosluk, dogruyanlis, isaretle, sayidogrusu, kisa, kareli.
+ * Soru türleri: secmeli, grupla, eslestir, sirala, bosluk, dogruyanlis, isaretle, sayidogrusu, kisa, kareli, paketle, tahmin.
  * Her soru bitince cevap defterine TEK kayıt gider (ilk kayıt kesin). Etkinlikte 2. deneme hakkı var; iki yanlışta
  * çözüm gösterilir ve soru yanlış sayılır. Değerlendirmede (OYUN.tur === 'degerlendirme') ilk cevap kesindir.
  * Sürükle-bırak Pointer Events ile (fare + parmak + akıllı tahta); her sürüklemenin "dokun-seç, dokun-bırak" yolu da var. */
@@ -12,8 +12,10 @@
   const karistir = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const RENK = { Matematik: '#2f6f9f', Turkce: '#b0413e', Fen: '#2f8f5b', Sosyal: '#b7791f', Insanhaklari: '#7b5ea7', Trafik: '#c2410c' };
-  const TUR_SIMGE = { secmeli: '☑', grupla: '🧺', eslestir: '🔗', sirala: '↕', bosluk: '▭', dogruyanlis: '⇄', isaretle: '👆', sayidogrusu: '📏', kisa: '✎', kareli: '▦' };
+  const TUR_SIMGE = { paketle: '📦', tahmin: '⚖', secmeli: '☑', grupla: '🧺', eslestir: '🔗', sirala: '↕', bosluk: '▭', dogruyanlis: '⇄', isaretle: '👆', sayidogrusu: '📏', kisa: '✎', kareli: '▦' };
   const TUR_YONERGE = {
+    paketle: 'Ayarını yap, sonra bandı çalıştır. Her kasa eşit miktarda alır.',
+    tahmin: 'Önce yuvarla ve tahmin et, sonra gerçek bölümü bulup karşılaştır.',
     grupla: 'Kartları doğru kutuya sürükle (ya da karta, sonra kutuya dokun).',
     eslestir: 'Soldan bir karta, sonra eşi olan sağdaki karta dokun.',
     sirala: 'Kartları sürükleyerek ya da oklarla doğru sıraya koy.',
@@ -34,6 +36,7 @@
     } catch (e) { /* ses yoksa sessiz geç */ }
   }
   function konfeti(el) {
+    if (OYUN?.susHareketi === false) return;
     const r = (el || document.body).getBoundingClientRect(), renk = ['#f59f00', '#e8590c', '#2f9e44', '#1c7ed6', '#ae3ec9'];
     for (let i = 0; i < 28; i++) {
       const p = document.createElement('i'); p.className = 'sk-konfeti';
@@ -71,6 +74,93 @@
   // ---------------- soru türleri ----------------
   // Her tür: ciz(q, alan) → {kontrol(): {dogru, cevap, yanlislar?}, coz(): doğru cevabı göster, geriAl?(): yanlışları geri al}
   const TURLER = {
+    paketle(q, alan) {
+      const sor = q.sor || 'kasa', dogru = sor === 'kasa' ? q.toplam / q.kasa : sor === 'toplam' ? q.kasaSayisi * q.kasa : q.toplam / q.kasaSayisi;
+      const ad = sor === 'kasa' ? 'Kasa sayısı' : sor === 'toplam' ? 'Toplam portakal' : 'Kasadaki portakal sayısı';
+      let secilen = sor === 'boy' ? null : 0;
+      alan.innerHTML = `<div class="sk-depo"><p>${sor !== 'toplam' ? `Toplam: <b>${q.toplam}</b> portakal · ` : ''}${sor !== 'kasa' ? `Kasa sayısı: <b>${q.kasaSayisi}</b> · ` : ''}${sor !== 'boy' ? `Her kasa: <b>${q.kasa}</b> portakal` : ''}</p>
+        <fieldset class="sk-ayar"><legend>${ad}</legend>${sor === 'boy' ? '<p>Kasadaki portakal sayısını seç.</p>' + [10,100,1000].map(n => `<button data-boy="${n}" aria-pressed="false">${n}</button>`).join('') : `<label>${ad} <input data-paket type="number" inputmode="numeric" min="0" max="999999" step="1" value="0"></label><div class="sk-ayar-ok">${[-1000,-100,-10,-1,1,10,100,1000].map(n => `<button data-ekle="${n}" aria-label="${n > 0 ? 'Artır' : 'Azalt'} ${Math.abs(n)}">${n > 0 ? '+' : '−'}${Math.abs(n)}</button>`).join('')}</div>`}</fieldset>
+        <div class="sk-bant" aria-label="Kasa bandı"></div><p class="sk-bant-sonuc" role="status">Ayarını yapınca bandı çalıştır.</p></div>`;
+      const bant = $('.sk-bant', alan), sonuc = $('.sk-bant-sonuc', alan);
+      const ciz = (calis = false) => {
+        const boy = sor === 'boy' ? secilen || 10 : q.kasa;
+        const sayi = sor === 'kasa' ? secilen : q.kasaSayisi;
+        const toplam = sor === 'toplam' ? secilen : q.toplam;
+        const tam = Math.min(sayi, Math.floor(toplam / boy)), kismi = toplam % boy;
+        const n = Math.min(10, sayi);
+        bant.classList.toggle('calis', calis);
+        // Büyük partilerde örnek kasalar tüm bandı orantılı temsil eder; son örnek son kasadır.
+        bant.innerHTML = Array.from({length:n}, (_, i) => {
+          const sira = n === 1 ? sayi - 1 : Math.floor(i * (sayi - 1) / (n - 1));
+          const doluluk = !calis ? 0 : sira < tam ? 100 : sira === tam ? kismi / boy * 100 : 0;
+          return `<span class="sk-kasa" aria-label="${sira + 1}. kasa, yüzde ${Math.round(doluluk)} dolu"><span style="height:${doluluk}%">${esc(q.nesne || '🍊')}</span></span>`;
+        }).join('') + `<b class="sk-kasa-carpan">× ${sayi} kasa${sayi > 10 ? ' (örnek görünüm)' : ''}</b>`;
+        if (calis) {
+          const kalan = Math.max(0, toplam - sayi * boy), bos = Math.max(0, sayi - Math.ceil(toplam / boy)), eksik = Math.max(0, sayi * boy - toplam);
+          sonuc.textContent = kalan ? `Kalan: ${kalan} portakal — banda taştı.` : eksik ? `Boş: ${bos} kasa${kismi ? ` · Son dolu kasada eksik: ${boy - kismi} portakal` : ''}.` : 'Bütün kasalar tam doldu. Kalan: 0 · Boş: 0 kasa.';
+          sonuc.className = 'sk-bant-sonuc ' + (secilen === dogru ? 'dogru' : 'yanlis');
+          if (kalan) bant.insertAdjacentHTML('beforeend', `<span class="sk-tasma">${esc(q.nesne || '🍊')} +${kalan}</span>`);
+        }
+      };
+      const degistir = n => {
+        if (S.kilit) return;
+        secilen = Math.max(0, Math.min(999999, Math.trunc(n)));
+        if ($('[data-paket]', alan)) $('[data-paket]', alan).value = secilen;
+        $$('[data-boy]', alan).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.boy === secilen)));
+        ciz(); sonuc.textContent = 'Ayar hazır. Bandı çalıştır.'; sonuc.className = 'sk-bant-sonuc'; kontrolHazir(true);
+      };
+      $$('[data-ekle]', alan).forEach(b => b.onclick = () => degistir(secilen + +b.dataset.ekle));
+      $$('[data-boy]', alan).forEach(b => b.onclick = () => degistir(+b.dataset.boy));
+      const inp = $('[data-paket]', alan);
+      if (inp) inp.oninput = () => { if (S.kilit) return; if (!inp.value || !inp.validity.valid) { kontrolHazir(false); return; } degistir(+inp.value); };
+      ciz();
+      const kontrolBtn = $('#sk-kontrol'); if (kontrolBtn) kontrolBtn.textContent = 'Bandı çalıştır';
+      return {
+        kontrol: () => { ciz(true); return { dogru: secilen === dogru, cevap: String(secilen) }; },
+        geriAl: () => { $('.sk-ayar', alan).disabled = true; kontrolHazir(false); setTimeout(() => { if (!alan.isConnected || S.kilit) return; $('.sk-ayar', alan).disabled = false; kontrolHazir(true); }, 1000); },
+        coz: () => { secilen = dogru; if (inp) inp.value = dogru; $$('[data-boy]', alan).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.boy === dogru))); ciz(true); },
+        bitti: () => { $('.sk-ayar', alan).disabled = true; }
+      };
+    },
+
+    tahmin(q, alan) {
+      const yuvarlak = Math.round(q.a / q.yuvarla) * q.yuvarla, hedef = yuvarlak / q.b, gercek = q.a / q.b;
+      const yanlis = yuvarlak + (yuvarlak <= q.a ? q.yuvarla : -q.yuvarla);
+      const yanlisBasamak = q.yuvarla === 10 ? 100 : q.yuvarla / 10;
+      let basamakYanlisi = Math.round(q.a / yanlisBasamak) * yanlisBasamak;
+      // Yuvarlak sayılarda da üç farklı seçenek kalmasını sağla.
+      if (basamakYanlisi === yuvarlak || basamakYanlisi === yanlis) basamakYanlisi += yanlisBasamak;
+      const basamakAdi = {10: 'onluğa', 100: 'yüzlüğe', 1000: 'binliğe'}[q.yuvarla];
+      let sec = null, durum = [];
+      alan.innerHTML = `<div class="sk-tahmin"><fieldset data-adim="0"><legend>1 · ${q.a} sayısını en yakın ${basamakAdi} yuvarla</legend><div class="sk-yuvarla">${karistir([yuvarlak, yanlis, basamakYanlisi]).map(n => `<button data-yuvarla="${n}" aria-pressed="false">${n}</button>`).join('')}</div></fieldset>
+        <fieldset data-adim="1" hidden><legend>2 · Tahmini bölüm</legend><label>Seçtiğin yuvarlanmış sayıyı ${q.b}'e böl. <input data-tahmin type="text" inputmode="decimal" aria-label="Tahmini bölüm"></label></fieldset>
+        <fieldset data-adim="2" hidden><legend>3 · Gerçek bölüm</legend><label>${q.a} : ${q.b} = <input data-gercek type="text" inputmode="decimal" aria-label="Gerçek bölüm"></label><p>Gerekirse işlem alanını kullan.</p></fieldset>
+        ${q.farkSor ? '<fieldset data-adim="3" hidden><legend>4 · Karşılaştır</legend><label>Tahminin ile gerçek bölümün arasındaki fark <input data-fark type="text" inputmode="decimal" aria-label="Tahmin ile gerçek arasındaki fark"></label></fieldset>' : ''}
+        <div class="sk-kantar" role="status" hidden></div></div>`;
+      const t = $('[data-tahmin]', alan), g = $('[data-gercek]', alan), f = $('[data-fark]', alan);
+      const say = el => el && el.value.trim() !== '' ? Number(el.value.trim().replace(',', '.')) : NaN;
+      const hazir = () => {
+        $('[data-adim="1"]', alan).hidden = sec === null;
+        $('[data-adim="2"]', alan).hidden = !Number.isFinite(say(t));
+        if (f) $('[data-adim="3"]', alan).hidden = !Number.isFinite(say(g));
+        kontrolHazir(sec !== null && Number.isFinite(say(t)) && Number.isFinite(say(g)) && (!f || Number.isFinite(say(f))));
+      };
+      $$('[data-yuvarla]', alan).forEach(b => b.onclick = () => { if (S.kilit || b.disabled) return; sec = +b.dataset.yuvarla; $$('[data-yuvarla]', alan).forEach(x => x.setAttribute('aria-pressed', String(x === b))); hazir(); });
+      [t,g,f].filter(Boolean).forEach(el => el.oninput = () => { if (!S.kilit) hazir(); });
+      const tart = () => { const k = $('.sk-kantar', alan); k.hidden = false; k.textContent = `⚖ Tahminin ${say(t)}, gerçek ${say(g)}, fark ${Math.abs(say(t) - say(g))}`; };
+      return {
+        kontrol: () => {
+          durum = [sec === yuvarlak, Math.abs(say(t) - hedef) <= (q.tolerans || 0), say(g) === gercek];
+          if (f) durum.push(durum[1] && durum[2] && say(f) === Math.abs(say(t) - gercek));
+          durum.forEach((ok,i) => { const el = $(`[data-adim="${i}"]`, alan); el.classList.toggle('yanlis', !ok); el.classList.toggle('dogru', ok); });
+          if (durum[2]) tart(); // Gerçek bölüm doğrulanmadan karşılaştırma cevap sızdırmaz.
+          return {dogru: durum.every(Boolean), cevap: `${sec}|${t.value}|${g.value}`};
+        },
+        geriAl: () => { durum.forEach((ok,i) => { $(`[data-adim="${i}"]`, alan).disabled = ok; }); hazir(); },
+        coz: () => { sec = yuvarlak; t.value = hedef; g.value = gercek; if (f) f.value = Math.abs(hedef - gercek); $$('[data-yuvarla]', alan).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.yuvarla === sec))); hazir(); tart(); },
+        bitti: () => $$('fieldset', alan).forEach(el => el.disabled = true)
+      };
+    },
     secmeli(q, alan) {
       const sec = karistir(q.secenekler.map((t, i) => ({ t, i })));
       alan.innerHTML = `<div class="sk-secenekler ${q.secenekler.some(s => String(s).length > 28) ? 'uzun' : ''}">${sec.map((o, k) =>
@@ -109,6 +199,7 @@
       const es = new Map(); let sol = null;
       const renkler = ['#1c7ed6', '#e8590c', '#2f9e44', '#ae3ec9', '#f59f00', '#0ca678'];
       const ciz = () => {
+        if (!alan.isConnected) return; // Önceki sorunun resize dinleyicisi yeni sorunun kontrolünü değiştirmesin.
         const kutu = $('.sk-eslestir', alan), r0 = kutu.getBoundingClientRect(), svg = $('.sk-cizgiler', alan);
         svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
         svg.innerHTML = [...es].map(([a, b], n) => {
@@ -339,7 +430,7 @@
       balon((S.deneme === 1 ? ['Harika! 🎉', 'Süpersin! ⭐', 'Tam isabet! 🎯'][Math.floor(Math.random() * 3)] : 'Bu sefer oldu! 👏') + ' ' + (q.aciklama || ''), 'iyi');
       bitirDugmeleri();
     } else if (S.deneme < 2 && !degerlendirme) {
-      ses(false); $('.sk-soru').classList.add('titre'); setTimeout(() => $('.sk-soru')?.classList.remove('titre'), 500);
+      ses(false); if (OYUN.susHareketi !== false) { $('.sk-soru').classList.add('titre'); setTimeout(() => $('.sk-soru')?.classList.remove('titre'), 500); }
       if (S.tur.geriAl) S.tur.geriAl();
       balon('Bir daha dene! ' + (q.ipucu ? '💡 ' + q.ipucu : 'Yanlış olanları düzelt.'), 'uyari');
     } else {
@@ -382,6 +473,7 @@
     document.documentElement.style.setProperty('--sk-ana', oyun.renk || RENK[oyun.ders] || '#2f6f9f');
     const st = document.createElement('style'); st.textContent = CSS + (window.KareliIslem ? window.KareliIslem.CSS : ''); document.head.append(st);
     kok = document.createElement('div'); kok.id = 'sk';
+    if (oyun.susHareketi === false) kok.classList.add('sk-sade');
     if (window.__islemAlani) kok.classList.add('islem'); // sağ üstteki "İşlem alanı" düğmesine yer aç
     kok.innerHTML = `<header class="sk-baslik"><div class="sk-maskot-kucuk">${oyun.maskotBas || ''}</div><div><small>${esc(oyun.dersAd || oyun.ders)} · ${oyun.tur === 'degerlendirme' ? 'Değerlendirme' : 'Etkinlik'}</small><h1>${esc(oyun.ad)}</h1></div>
         <button id="sk-ses" class="sk-ikon" aria-label="Sesi aç/kapat">🔊</button></header>
@@ -403,6 +495,19 @@
   }
 
   const CSS = `
+.sk-depo fieldset,.sk-tahmin fieldset{border:2px solid #d6cfbf;border-radius:14px;padding:12px;margin:10px 0;min-width:0}
+.sk-ayar button,.sk-yuvarla button{background:#fff;border:2px solid #6b6457;border-radius:10px;min-height:44px;padding:8px 12px;font-size:18px;margin:3px;color:#1d2633}
+.sk-ayar input,.sk-tahmin input{box-sizing:border-box;max-width:100%;width:180px;font-family:inherit;font-weight:700;font-size:22px;border:2px solid #6b6457;border-radius:10px;padding:10px}
+.sk-ayar label,.sk-tahmin label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:18px}
+.sk-ayar-ok{display:flex;flex-wrap:wrap;margin-top:8px}.sk-ayar [aria-pressed="true"],.sk-yuvarla [aria-pressed="true"]{background:#fff0ce;border:3px solid #bd5200}
+.sk-bant{display:flex;flex-wrap:wrap;gap:8px;align-items:end;border-bottom:8px solid #30343b;padding:14px 0}
+.sk-kasa{display:block;position:relative;overflow:hidden;width:58px;height:58px;border:3px solid #202020;border-radius:3px;background:repeating-linear-gradient(0deg,#f3e5cb 0 14px,#9b8060 15px 17px)}
+.sk-kasa>span{position:absolute;bottom:0;left:0;right:0;background:#f6a63a;text-align:center;overflow:hidden;transition:height .6s ease-out;font-size:28px}
+.sk-kasa-carpan{align-self:center}.sk-tasma{border:2px solid #b52c24;background:#fff1dc;padding:8px;border-radius:8px}
+.sk-bant-sonuc,.sk-kantar{padding:12px;border:2px solid #d6cfbf;border-radius:12px;font-size:20px;font-weight:700}
+.sk-kantar{background:#fff4d6}.sk-tahmin legend,.sk-ayar legend{font-weight:700;font-size:18px}
+.sk-sade .sk-soru,.sk-sade .sk-durak,.sk-sade .yanlis{animation:none;transition:none}.sk-sade .sk-dykart{transition:none}
+.sk-sade button:focus-visible{outline:3px solid #135b9e;outline-offset:3px}
 #sk{--sk-zemin:#f6f3ec;--sk-kart:#fff;--sk-yazi:#1d2633;--sk-iyi:#2f9e44;--sk-kotu:#e03131;--sk-uyari:#f59f00;max-width:1100px;margin:0 auto;padding:12px 14px 20px;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--sk-yazi)}
 body{background:var(--sk-zemin,#f6f3ec);margin:0}
 #sk button{font-family:inherit;cursor:pointer}
@@ -484,7 +589,7 @@ body{background:var(--sk-zemin,#f6f3ec);margin:0}
 @keyframes sk-konfeti{to{transform:translate(var(--x),calc(var(--y) * -1)) rotate(var(--d));opacity:0}}
 @keyframes sk-gir{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes sk-titre{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-@media (max-width:700px){.sk-secenekler,.sk-sepetler{grid-template-columns:1fr}.sk-eslestir{gap:40px}.sk-maskot{width:60px}.sk-sahne{grid-template-columns:repeat(var(--dar,2),1fr)}.sk-ozet{columns:1}}
+@media (max-width:700px){.sk-secenekler,.sk-sepetler{grid-template-columns:1fr}.sk-eslestir{gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sk-eslestir .sk-kart{padding-left:6px;padding-right:6px;font-size:18px;overflow-wrap:break-word}.sk-maskot{width:60px}.sk-sahne{grid-template-columns:repeat(var(--dar,2),1fr)}.sk-ozet{columns:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`;
 
   window.SoruKutusu = { baslat, TURLER };

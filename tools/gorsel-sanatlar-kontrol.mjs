@@ -4,6 +4,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {spawn} from 'node:child_process';
 const root = path.resolve('Baski/Görsel Sanatlar');
+const kroot = path.resolve('Baski/_Kaynaklar/Görsel Sanatlar'); // kaynak/ burada (karar 2026-12-22)
 const browser = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   ['--headless', '--disable-gpu', '--no-sandbox', '--remote-debugging-port=0', '--user-data-dir=' + path.resolve('tmp/gorsel-sanatlar-edge'), 'about:blank'],
   {windowsHide: true, stdio: ['ignore', 'ignore', 'pipe']});
@@ -29,7 +30,7 @@ try {
  for(const topic of topics) {
   for(const mode of (topic!=='Maskotumuzu Çiziyorum'?['paper','board','answer']:['paper','board'])) {
    const board=mode==='board';
-   const file=path.join(root,topic,board?`${topic} (etkinlik - tahta).html`:`kaynak/${topic} (etkinlik${mode==='answer'?' - cevap anahtarı':''}).html`);
+   const file=board?path.join(root,topic,`${topic} (etkinlik - tahta).html`):path.join(kroot,topic,`kaynak/${topic} (etkinlik${mode==='answer'?' - cevap anahtarı':''}).html`);
    html=fs.readFileSync(file,'utf8');
    await call('Emulation.setDeviceMetricsOverride',{width:board?1600:794,height:board?1000:1123,deviceScaleFactor:1,mobile:false});
    await call('Page.navigate',{url:url+'/?kontrol='+Date.now()});
@@ -48,12 +49,12 @@ try {
     reports.push({topic,mode,page:i+1,...data});
     if(!board || [0,6,count-1].includes(i)) {
      const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
-     fs.writeFileSync(path.join(root,topic,'kaynak',board?`tahta-kontrol-${i+1}.png`:mode==='answer'?'cevap-onizleme.png':`onizleme-${i+1}.png`),Buffer.from(shot.data,'base64'));
+     fs.writeFileSync(path.join(kroot,topic,'kaynak',board?`tahta-kontrol-${i+1}.png`:mode==='answer'?'cevap-onizleme.png':`onizleme-${i+1}.png`),Buffer.from(shot.data,'base64'));
     }
    }
   }
  }
- fs.writeFileSync(process.argv[2]==='meslek'?path.join(root,topics[0],'kaynak','gorsel-kontrol.json'):path.join(root,'gorsel-kontrol.json'),JSON.stringify(reports,null,2));
+ fs.writeFileSync(process.argv[2]==='meslek'?path.join(kroot,topics[0],'kaynak','gorsel-kontrol.json'):path.join(root,'gorsel-kontrol.json'),JSON.stringify(reports,null,2));
  console.log(JSON.stringify(reports.filter(r=>r.broken||r.overflow.length),null,2));
  console.log(`${reports.length} ekran kontrol edildi.`);
  if(reports.some(r=>r.broken||r.overflow.length)) process.exitCode=1;

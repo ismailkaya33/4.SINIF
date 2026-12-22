@@ -42,7 +42,7 @@ Sketchnote.defterNotu({
 
   gorseller: [
     // 1 — Aynı sincap: gerçek / hayalî (ChatGPT)
-    { ad: 'Gerçek mi, hayalî mi?', resim: 'Baski/Türkçe/_kaynak-resimler/gercek-hayal-sincap.png',
+    { ad: 'Gerçek mi, hayalî mi?', resim: 'Baski/_Kaynaklar/Türkçe/_kaynak-resimler/gercek-hayal-sincap.png',
       istem: 'Bir görsel oluştur: Aynı kızıl sincabın iki hâli. Sol panel: sonbahar ormanında gerçekte yapabileceği bir şeyi yapan, kıyafetsiz, dört ayaklı kızıl sincap, ön patileriyle toprağa bir fındık gömüyor, yerde sararmış yapraklar. Sağ panel: aynı sincap küçük bir koltukta oturmuş, yuvarlak gözlük takmış, patilerinde açık bir kitap okuyor, yanındaki küçük masada bir çay fincanı var; masal havası.' + IKI_PANEL + ORTAK,
       etiketler: [{ x: 128, y: 336, t: 'GERÇEK: fındık saklar', boy: 20, renk: '#2a9d8f' }, { x: 383, y: 336, t: 'HAYALÎ: kitap okur', boy: 20 }] },
     // 2 — Venn şeması (kodla)

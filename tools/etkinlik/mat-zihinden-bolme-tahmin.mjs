@@ -1,0 +1,38 @@
+const K='M.4.1.5.3', T='M.4.1.5.4';
+const ozetler=['34000 portakalın kasa sayısı','10’luk kasalarla büyük parti','Kasadaki portakal sayısını bulma','73 kasadaki toplam portakal','Bölmede basamak sayısıyla gruplama','Zihinden bölme fişleri','Sıfır örüntülerindeki hatalar','Satıştan sonra kalanı kasalara bölme','936 : 3 tahmin ve karşılaştırma','2436 : 6 tahmin ve karşılaştırma','4350 : 50 tahmin ve karşılaştırma','6846 : 7 tahmin ve karşılaştırma','7200 : 100 hata bulma','Paletlerden kamyon sayısına','5280 : 5 tahmini sayı doğrusunda','3276 : 6 tahmin ile gerçeğin farkı'];
+const q=(id,tur,soru,alan,ipucu,aciklama,kazanim=K)=>({id,tur,soru,...alan,kazanim,ozet:ozetler[Number(id.slice(1))-1],ipucu,aciklama});
+const paket=(id,soru,alan)=>{
+ const sor=alan.sor||'kasa', n=sor==='kasa'?alan.toplam/alan.kasa:sor==='toplam'?alan.kasaSayisi*alan.kasa:alan.toplam/alan.kasaSayisi;
+ const islem=sor==='kasa'?`${alan.toplam} / ${alan.kasa}`:sor==='toplam'?`${alan.kasaSayisi} * ${alan.kasa}`:`${alan.toplam} / ${alan.kasaSayisi}`;
+ return q(id,'paketle',soru,{...alan,nesne:'🍊',hesaplar:[{islem,cevap:n}]},'Toplam, kasa sayısı ve her kasadaki miktar arasındaki çarpma ilişkisini kullan.',`${islem.replace('/',':').replace('*','×')} = ${n}. Kasa sayısı ile kasadaki portakal sayısının çarpımı toplamı vermelidir.`);
+};
+const tahmin=(id,a,b,yuvarla,farkSor=false)=>{
+ const r=Math.round(a/yuvarla)*yuvarla,e=r/b,g=a/b,d=Math.abs(e-g);
+ const basamak=yuvarla===1000?'binliğe':yuvarla===100?'yüzlüğe':'onluğa';
+ const kural=id==='p11'?'Onlar basamağı 5 olduğu için yukarı yuvarlanır: 4400. ':'';
+ return q(id,'tahmin',`${a} portakal ${b} kamyona eşit paylaştırılıyor. Portakal sayısını en yakın ${basamak} yuvarlayarak tahmin et, gerçek bölümü bul${farkSor?' ve tahmininle gerçek bölüm arasındaki farkı yaz':', iki sonucu karşılaştır'}.`,{a,b,yuvarla,tolerans:0,farkSor,hesaplar:[{islem:`Math.round(${a}/${yuvarla})*${yuvarla}`,cevap:r},{islem:`${r}/${b}`,cevap:e},{islem:`${a}/${b}`,cevap:g},{islem:`Math.abs(${e}-${g})`,cevap:d}]},'Yuvarlama basamağının sağındaki rakama bak. Gerçek bölüm için çarpma ile sağlama yap; fark için büyükten küçüğü çıkar.',`${kural}${a}, ${r} olarak yuvarlanır; tahmin ${e}, gerçek bölüm ${g}, fark ${d} olur.`,T);
+};
+const ciftler=[[48000,100],[63000,1000],[82000,10],[96000,1000]].map(([a,b])=>[`${a} : ${b}`,String(a/b)]);
+const kapak=`<svg viewBox="0 0 480 180" width="480" style="max-width:100%" role="img" aria-label="Portakal deposu, kasa bandı ve yükleme kamyonu"><g stroke="black" stroke-width="3" stroke-linejoin="round"><path d="M15 145V40L100 10l85 30v105" fill="#f3e5cb"/><path d="M65 145V65h70v80" fill="white"/><rect x="35" y="132" width="310" height="20" rx="10" fill="#ddd"/><path d="M350 100h68l35 25v27H350z" fill="#d6e5e1"/><circle cx="373" cy="156" r="13" fill="white"/><circle cx="433" cy="156" r="13" fill="white"/>${[80,160,240].map(x=>`<g><rect x="${x}" y="88" width="60" height="43" fill="#f3e5cb"/><path d="M${x} 105h60M${x} 119h60"/>${[15,31,46].map(dx=>`<circle cx="${x+dx}" cy="83" r="10" fill="#f6a63a"/>`).join('')}</g>`).join('')}</g></svg>`;
+export default {
+ id:'mat-zihinden-bolme-tahmin',ad:'Portakal Deposu: Zihinden Bölme ve Tahmin',ders:'Matematik',dersAd:'Matematik',hedef:'Matematik/zihindenbolmetahmin.html',susHareketi:false,
+ giris:'Mersin’deki narenciye deposunda portakallar seni bekliyor. Portakalları kasalara ve kamyonlara bölüştürerek depoyu çalıştırırsın.',kapak,
+ bolumler:[
+ {ad:'1. İstasyon · Kasa bandı',sorular:[
+ paket('p1','34000 portakalı 100’lük kasalara doldur. Hiç portakal artmadan kaç kasa dolar?',{toplam:34000,kasa:100}),
+ paket('p2','58000 portakal 10’luk kasalara doldurulacak. Kaç kasa gerekir?',{toplam:58000,kasa:10}),
+ paket('p3','46 kasanın her birine eşit sayıda portakal kondu, toplam 46000 oldu. Her kasada kaç portakal var?',{toplam:46000,kasaSayisi:46,sor:'boy'}),
+ paket('p4','Her birinde 1000 portakal olan 73 kasa hazır. Depoya gelen toplam portakalı bul.',{kasa:1000,kasaSayisi:73,sor:'toplam'})]},
+ {ad:'2. İstasyon · Sıfırların sırrı',sorular:[
+ q('p5','grupla','Bölünce sonuç kaç basamak küçülür?',{gruplar:['1 basamak','2 basamak','3 basamak'],kartlar:[[45000,10],[45000,100],[45000,1000],[60000,100],[9000,1000],[87000,10]].map(([a,b])=>({t:`${a} : ${b}`,g:Math.log10(b)-1})),hesaplar:[[45000,10],[45000,100],[45000,1000],[60000,100],[9000,1000],[87000,10]].map(([a,b])=>({islem:`${a}/${b}`,cevap:a/b}))},'İşlem kartını, sonuçtaki basamak sayısının ne kadar azaldığını gösteren kutuya koy.','10’a bölmede bir, 100’e bölmede iki, 1000’e bölmede üç sıfır atılır. Örneğin iki sıfır atılır: 45000 → 450.'),
+ q('p6','eslestir','Sıfırları ve basamak değerlerini izleyerek depo fişlerini sonuçlarıyla eşleştir.',{ciftler,hesaplar:[[48000,100],[63000,1000],[82000,10],[96000,1000]].map(([a,b])=>({islem:`${a}/${b}`,cevap:a/b}))},'10, 100 ve 1000’e bölünce sayının basamak değeri nasıl değişir?','Bölenin her sıfırı için sayı bir basamak küçülür. Sonuçlar sırayla 480, 63, 8200 ve 96’dır.'),
+ q('p7','dogruyanlis','İşçinin örüntü fişlerini kontrol et: her ifade doğru mu yanlış mı?',{ifadeler:[['45000 : 100 = 4500',false,'100’e bölmede iki sıfır atılır: 45000 → 450.'],['92000 : 1000 = 92',true,'Üç sıfır atılır: 92000 → 92; sağlama: 92 × 1000 = 92000.'],['45000 : 1000 işleminin sonucu, 45000 : 100 işleminin sonucunun 10 katıdır.',false,'45000 : 100 = 450; 45000 : 1000 = 45. Bölüm 10 katına çıkmaz, 10’da birine iner.']],hesaplar:[{islem:'45000/100',cevap:450},{islem:'92000/1000',cevap:92},{islem:'45000/1000',cevap:45}]},'İlk iki fişte sonucu bölenle çarparak kontrol et; üçüncü fişte aynı sayıyı iki farklı bölene bölüp sonuçları karşılaştır.','100’e bölmede iki sıfır atılır: 45000 → 450; 1000’e bölmede üç sıfır atılır: 45000 → 45. Aynı toplamda bölen 10 katına çıkınca bölüm 10’da birine iner.'),
+ q('p8','kisa','Depoda 27000 portakal vardı, 3000 portakal satıldı. Kalanlar 100’lük kasalara konursa kaç kasa dolar?',{dogru:(27000-3000)/100,birim:'kasa',hesaplar:[{islem:'27000-3000',cevap:27000-3000},{islem:'24000/100',cevap:24000/100}]},'Önce kalan portakal sayısını bul, sonra kalanı kasalara böl.','27000 − 3000 = 24000 portakal kaldı. 24000 : 100 = 240 kasa dolar.')]},
+ {ad:'3. İstasyon · Kamyon tahmini',sorular:[tahmin('p9',936,3,100),tahmin('p10',2436,6,100),tahmin('p11',4350,50,100),tahmin('p12',6846,7,1000)]},
+ {ad:'4. İstasyon · Depo müdürü',sorular:[
+ q('p13','secmeli','Bir işçi 7200 : 100 işleminin sonucunu 720 buldu. Hatası ne?',{secenekler:["100 yerine 10'a bölmüş.",'İşlem doğru, sonuç 720.','Sondaki sıfırların hepsini atmış.',"7200'den 100 çıkarmış."],dogru:0,hesaplar:[{islem:'7200/100',cevap:72},{islem:'7200/10',cevap:720}]},'İşçinin bulduğu sonucu bölenle çarpıp başlangıçla karşılaştır.','720 × 100 = 72000 olduğundan sağlama tutmaz. Doğru bölüm 72’dir; 720, 10’a bölmenin sonucudur.'),
+ q('p14','kisa','36000 portakal, 1000’lik paletlere yerleştiriliyor. Her kamyon 9 palet alıyor; bütün paletler için kaç tam kamyon gerekir?',{dogru:36000/1000/9,birim:'kamyon',hesaplar:[{islem:'36000/1000',cevap:36},{islem:'36/9',cevap:4}]},'Önce palet sayısını bul, sonra paletleri kamyonlara bölüştür.','36000 : 1000 = 36 palet; 36 : 9 = 4 kamyon. 4 kamyon da tam dolar.'),
+ q('p15','sayidogrusu','5280 : 5 işlemi için 5280’i en yakın yüzlüğe yuvarla. Tahmini bölümü sayı doğrusunda göster.',{min:1000,max:1150,adim:10,etiket:50,dogru:Math.round(5280/100)*100/5,tolerans:0,hesaplar:[{islem:'Math.round(5280/100)*100',cevap:5300},{islem:'5300/5',cevap:1060}]},'Önce yuvarlama yap; bölümün hangi iki işaret arasına düştüğünü düşün.','5280 yaklaşık 5300’dür; 5300 : 5 = 1060. Tahmin, 1050 ile 1100 arasındadır.',T),
+ tahmin('p16',3276,6,1000,true)]}
+ ]
+};

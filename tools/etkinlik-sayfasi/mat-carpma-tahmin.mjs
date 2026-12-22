@@ -1,6 +1,7 @@
-// M.4.1.4.5 — doğrulanmalı
+﻿// M.4.1.4.5 — doğrulanmalı
 // 12. hafta: 7–11 Aralık 2026
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders: 'Matematik', baslik: 'Çarpımı Tahmin Etme',
   sayfalar: [[
     { tur:'metin', genis:true, baslik:'Tahmin et, hesapla, karşılaştır', metin:[

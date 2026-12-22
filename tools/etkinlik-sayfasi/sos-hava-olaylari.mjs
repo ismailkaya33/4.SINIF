@@ -1,7 +1,8 @@
-// RESİM hava-gozlem.png: Pencereden güvenli biçimde bulutlara bakan bir çocuk çizilecek.
+﻿// RESİM hava-gozlem.png: Pencereden güvenli biçimde bulutlara bakan bir çocuk çizilecek.
 // RESİM hava-defter.png: Tarih, saat ve hava simgesi bulunan açık bir gözlem defteri çizilecek.
 // SB.4.3.4 — 14–18 Aralık. Veriler, grafik çalışması için örnektir.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "ders": "Sosyal",
   "konu": "Hava Olayları ve Gözlem",
   "baslik": "Hava Olayları ve Resimli Grafik",
@@ -12,7 +13,7 @@ export default {
         "tur": "metin",
         "genis": true,
         "baslik": "Gözlemden grafiğe",
-        "gorsel": "Baski/Sosyal Bilgiler/Hava Olayları ve Gözlem/resim/hava-gozlem.png",
+        "gorsel": "Baski/_Kaynaklar/Sosyal Bilgiler/Hava Olayları ve Gözlem/resim/hava-gozlem.png",
         "gorselGen": "30mm",
         "metin": [
           "Güneşli, bulutlu, parçalı bulutlu, yağmurlu, karlı, rüzgârlı, sisli, şimşekli/fırtınalı hava ve dolu gözlenebilir. Aynı gün birkaç olay görülebilir.",
@@ -180,7 +181,7 @@ export default {
         "tur": "yaz",
         "genis": true,
         "baslik": "Say, denetle, tersine düşün",
-        "gorsel": "Baski/Sosyal Bilgiler/Hava Olayları ve Gözlem/resim/hava-defter.png",
+        "gorsel": "Baski/_Kaynaklar/Sosyal Bilgiler/Hava Olayları ve Gözlem/resim/hava-defter.png",
         "gorselGen": "30mm",
         "sorular": [
           {

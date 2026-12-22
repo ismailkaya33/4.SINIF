@@ -1,4 +1,5 @@
 ﻿export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders: 'Turkce', baslik: 'Karşılaştırma Cümleleri',
   css: '.sayfa:nth-child(2) .blok { margin-bottom:1mm; padding:.8mm 2.2mm; } .sayfa:nth-child(2) .cizgi { height:5mm; }',
   sayfalar: [[

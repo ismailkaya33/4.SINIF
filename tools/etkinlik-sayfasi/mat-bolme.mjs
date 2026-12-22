@@ -1,6 +1,7 @@
-// M.4.1.5.1 — Üç basamaklı doğal sayıları en çok iki basamaklı doğal sayılara böler.
+﻿// M.4.1.5.1 — Üç basamaklı doğal sayıları en çok iki basamaklı doğal sayılara böler.
 // M.4.1.5.2 — En çok dört basamaklı bir sayıyı bir basamaklı bir sayıya böler.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
  ders:'Matematik',baslik:'Bölme İşlemi',kimliksiz:true,
  sayfalar:[[
   {tur:'bosluk',genis:true,baslik:'Terimleri yerleştir',kutu:['bölünen','bölen','bölüm','kalan'],maddeler:[
@@ -8,11 +9,11 @@ export default {
    'Sağlamada [bölüm] ile [bölen] çarpılır; [kalan] eklenince [bölünen] bulunur.'
   ]},
   {tur:'kareli',genis:true,baslik:'Basamakları koru',yonerge:'Bölümü ve kalanı bul. Ara 0 gereken basamağı atlama. Her işlemi çarpıp toplayarak denetle.',sutun:3,islemler:['4836:4','2863:7','5629:8']},
-  {tur:'problem',genis:true,baslik:'Pazarda eşit paylaştır',gorsel:'Baski/Matematik/Bölme İşlemi/resim/bolme-pazar.png',gorselGen:'36mm',sorular:[
+  {tur:'problem',genis:true,baslik:'Pazarda eşit paylaştır',gorsel:'Baski/_Kaynaklar/Matematik/Bölme İşlemi/resim/bolme-pazar.png',gorselGen:'36mm',sorular:[
    {s:'2468 elmanın 308’i ayrıldı. Kalan elmalar 6 kasaya eşit kondu. Her kasaya kaç elma düştü?',yer:26,verilen:'2468 elma; ayrılan 308 elma; 6 kasa.',istenen:'Her kasadaki elma sayısı.',islem:'2160:6',cozum:'2468 − 308 = 2160; 2160 : 6 = 360. Sağlama: 360 × 6 = 2160.',cevap:'Her kasada 360 elma vardır.'}
   ]},
   {tur:'siniflandir',genis:true,baslik:'Artan var mı?',yonerge:'Her işlemi hesapla. Kartları kalan durumuna göre ayır.',gruplar:[{ad:'Kalansız',uyeler:['4872 : 6','5624 : 8']},{ad:'Kalanlı',uyeler:['4875 : 6','2459 : 6']}]},
-  {tur:'dy',genis:true,baslik:'İki koşulu da denetle',gorsel:'Baski/Matematik/Bölme İşlemi/resim/bolme-koli.png',gorselGen:'20mm',maddeler:[
+  {tur:'dy',genis:true,baslik:'İki koşulu da denetle',gorsel:'Baski/_Kaynaklar/Matematik/Bölme İşlemi/resim/bolme-koli.png',gorselGen:'20mm',maddeler:[
    ['2459 için bölüm 408, bölen 6, kalan 11 geçerli bir bölmedir.',false],
    ['Bölüneni geri bulmak için bölüm ile bölen çarpılır, kalan eklenir.',true],
    ['4836 : 4 işleminde bölümdeki ara 0 silinirse bölüm değişmez.',false]

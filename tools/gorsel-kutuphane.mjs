@@ -73,6 +73,6 @@ export const SIMGE = {
 export const simge = (ad, boy) => cizgi(SIMGE[ad] || SIMGE.yildiz, boy);
 
 // blok türü → görev simgesi
-export const TUR_SIMGE = { bosluk: 'kalem', dy: 'onay', eslestir: 'eslestir', coktan: 'secim', tablo: 'tablo', yaz: 'kalem', problem: 'ampul', islem: 'islem', kareli: 'islem', siniflandir: 'sinif', kelimeavi: 'buyutec', metin: 'kitap', html: 'yildiz', labirent: 'labirent', sifre: 'kilit', resim: 'firca' };
+export const TUR_SIMGE = { bosluk: 'kalem', dy: 'onay', eslestir: 'eslestir', coktan: 'secim', tablo: 'tablo', yaz: 'kalem', problem: 'ampul', islem: 'islem', kareli: 'islem', siniflandir: 'sinif', kelimeavi: 'buyutec', metin: 'kitap', html: 'yildiz', labirent: 'labirent', sifre: 'kilit', resim: 'firca', kavram: 'ampul', sema: 'islem', grafik: 'tablo' };
 // ders → ders simgesi
 export const DERS_SIMGE = { Turkce: 'kitap', Matematik: 'islem', Fen: 'tupe', Sosyal: 'dunya', Insanhaklari: 'kalp', Trafik: 'isik' };

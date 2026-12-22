@@ -45,7 +45,7 @@ Ana oturum sana şunları verir: dosya yolu, iddia edilen kazanım kod(lar)ı, t
 9. **Oyunlar/** dosyasıysa yalnız eğlence, oynanabilirlik, çevrimdışı çalışma, uygunluk ve erişilebilirliğe bak;
    kazanım, defter notu, değerlendirme ve sonuç takibi **önerme** (öğretmen kararı).
 
-## Çıktı (en fazla 40 satır, sade Türkçe)
+## Çıktı (kısa, sade Türkçe; ana oturum bunu öğretmene aktaracak)
 ```
 DOSYA: <yol> · TÜR: <tür> · KAZANIM: <kod(lar)> (planda var / doğrulanmalı)
 ENGELLEYİCİ (yayından önce mutlaka düzeltilmeli)

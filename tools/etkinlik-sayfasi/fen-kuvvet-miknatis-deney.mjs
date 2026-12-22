@@ -1,5 +1,6 @@
-// Hafta 14–15: PNG çizgi resimler, yerel baskı.
+﻿// Hafta 14–15: PNG çizgi resimler, yerel baskı.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "kazanimlar": [
     "F.4.3.1.1",
     "F.4.3.2.1",
@@ -18,7 +19,7 @@ export default {
         "metin": [
           "Mıknatısı telefona, tablete ve akıllı tahtaya yaklaştırma. Küçük mıknatısları ağza alma. Cam bardağı öğretmen tutsun. Önce tahminini yaz; sonra gözlemini kaydet."
         ],
-        "gorsel": "Baski/Fen Bilimleri/Kuvvet ve Mıknatıs Tekrarı/resim/fen-deney.png",
+        "gorsel": "Baski/_Kaynaklar/Fen Bilimleri/Kuvvet ve Mıknatıs Tekrarı/resim/fen-deney.png",
         "gorselGen": "36mm"
       },
       {

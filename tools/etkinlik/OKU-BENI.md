@@ -41,6 +41,8 @@ Tam örnek: `mat-bolme-ornek.mjs` (bütün türler).
 | `isaretle` | `ogeler: [{ t, dogru? }]`, `resim?` (SVG), `sutun?` — resimlere dokunarak seç |
 | `sayidogrusu` | `min`, `max`, `adim`, `etiket`, `dogru`, `tolerans` |
 | `kisa` | `dogru` (sayı ya da metin), `birim?` |
+| `paketle` | `toplam`, `kasa` (10/100/1000), `nesne?`, `sor?: 'kasa'\|'toplam'\|'boy'`, `kasaSayisi` (son iki durumda). Tek sayısal cevap; bant doluluk, artan ve boş kasaları gösterir. |
+| `tahmin` | `a`, `b`, `yuvarla` (10/100/1000), `tolerans`. Yuvarlama → tahmini bölüm → gerçek bölüm; tek kayıt `yuvarlama\|tahmin\|gerçek`. `farkSor: true` ise öğrenci farkı da yazar; doğruluk koşuluna katılır, kayıt biçimi değişmez. Gerçek bölüm ve yuvarlanmış sayı/bölen tam çıkacak veriler seçilir. |
 | `kareli` | `a`, `b` — varsayılan bölme (`a : b`): bölüm ve kalan; `islem: 'carpma'` verilirse çarpım karelere yazılır. Yanlışta adım adım çözüm açılır |
 
 Bir etkinlikte **en az 5 farklı tür** olur; yalnız çoktan seçmeli etkinlik yapılmaz. Resimler SVG olarak veri dosyasına

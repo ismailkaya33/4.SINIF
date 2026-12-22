@@ -1,5 +1,6 @@
-// Defter notu: Sosyal/DefterNotlari/mersinkultur.png — kazanım kodu doğrulanmalı
+﻿// Defter notu: Sosyal/DefterNotlari/mersinkultur.png — kazanım kodu doğrulanmalı
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Yaşadığımız Çevre: Mersin\'in Kültür Ögeleri',
   sayfalar: [[

@@ -1,5 +1,6 @@
 ﻿const b = (tur, baslik, alanlar) => ({ tur, baslik, genis: true, ...alanlar });
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', konu:'Sebep-Sonuç ve Amaç-Sonuç Cümleleri', baslik: 'Sebep mi, Amaç mı? — Sınıf İçi Çalışma',
   css: '.ust h1{font-size:13pt}.tablo td{padding:1.6mm}.liste>li{margin-bottom:2mm}.esles li{min-height:10mm}.ANAHTAR .esles li{min-height:10mm}',

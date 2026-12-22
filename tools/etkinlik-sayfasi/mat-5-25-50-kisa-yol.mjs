@@ -1,5 +1,6 @@
-// Kazanım: M.4.1.4.x (5, 25, 50 ile kısa yoldan çarpma) — kod doğrulanmalı
+﻿// Kazanım: M.4.1.4.x (5, 25, 50 ile kısa yoldan çarpma) — kod doğrulanmalı
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders: 'Matematik', baslik: 'Kısa Yoldan Çarpma: 5, 25 ve 50',
   sayfalar: [[
     { tur: 'metin', baslik: 'Kısa yol neden işe yarar?', metin: [

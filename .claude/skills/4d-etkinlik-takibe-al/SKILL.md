@@ -14,8 +14,9 @@ Kullanıcı öğretmendir ve kod bilmez. Her adımı sade Türkçe ile, teknik t
    - Mesaj yalnızca **bir kez** gider (`finishSent` benzeri bir bayrak) ve "Yeniden oyna" bayrağı sıfırlar.
    - Mesaj **her bitişte** gider: "her görev doğru olursa" şartı yasak; geçilen görev yanlış sayılır (CLAUDE.md "Sonuç kuralı").
 2. Göndermiyorsa önce bunu `main` dalında ekle. Bu değişiklik GitHub Pages ile birkaç dakikada yayına çıkar.
-   `4d-icerik-uret` ile üretilen etkinliklerde `rapor_motoru.js` v2 bu mesajı zaten gönderir; yalnızca `OYUN.id` portal
-   kimliğiyle aynı olmalı. Oyunlar klasörü takibe alınmaz (öğretmenin kararı).
+   `node tools/etkinlik-yap.mjs` ile kurulan etkinliklerde rapor motoru v3 bu mesajı (ve her cevapta `4d:answer`) zaten
+   gönderir; yalnızca `OYUN.id` portal kimliğiyle aynı olmalı. v2 (`rapor_motoru.js`) yalnız eski etkinliklerde görülür.
+   Oyunlar klasörü takibe alınmaz (öğretmenin kararı).
 
 ## Kısa yol: tek komut (2026-12-19)
 Yeni etkinlik için aşağıdaki kayıt adımlarının hepsini (takip satırı, katalog-esitle, portal denetimi, içerik listesi,

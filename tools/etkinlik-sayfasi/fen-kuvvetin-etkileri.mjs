@@ -1,7 +1,8 @@
-// FB.4.3 Kuvvetin Etkileri — kazanım kodu doğrulanmalı
+﻿// FB.4.3 Kuvvetin Etkileri — kazanım kodu doğrulanmalı
 // RESİM kuvvet-itme-cekme.png: Bir çocuk alışveriş arabasını itiyor, diğeri çekmeceyi çekiyor (iki sahne yan yana).
 // RESİM kuvvet-sekil.png: Elle sıkılan sünger ve elde ezilmiş oyun hamuru yan yana.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "ders": "Fen",
   "konu": "Kuvvetin Etkileri",
   "baslik": "Kuvvetin Etkileri",
@@ -11,7 +12,7 @@ export default {
         "tur": "bosluk",
         "genis": true,
         "baslik": "Etkiyi fark et",
-        "gorsel": "Baski/Fen Bilimleri/Kuvvetin Etkileri/resim/kuvvet-itme-cekme.png",
+        "gorsel": "Baski/_Kaynaklar/Fen Bilimleri/Kuvvetin Etkileri/resim/kuvvet-itme-cekme.png",
         "gorselGen": "30mm",
         "kutu": [
           "itme",
@@ -137,7 +138,7 @@ export default {
         "tur": "siniflandir",
         "genis": true,
         "baslik": "Kuvvet kalkınca ne olur?",
-        "gorsel": "Baski/Fen Bilimleri/Kuvvetin Etkileri/resim/kuvvet-sekil.png",
+        "gorsel": "Baski/_Kaynaklar/Fen Bilimleri/Kuvvetin Etkileri/resim/kuvvet-sekil.png",
         "gorselGen": "30mm",
         "yonerge": "Cisimleri koparmadan veya kırmadan şekillerini değiştirdiğimizi düşün. Serbest bırakılınca eski şekline dönmesine göre ayır.",
         "gruplar": [

@@ -1,5 +1,6 @@
-const b = (tur, baslik, alanlar) => ({ tur, baslik, genis: true, ...alanlar });
+﻿const b = (tur, baslik, alanlar) => ({ tur, baslik, genis: true, ...alanlar });
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders: 'Turkce', baslik: 'İş, Durum ve Oluş Cümleleri',
   tahtaAd: 'İş, Durum ve Oluş Cümleleri - Çalışma Kâğıdı',
   css: '.ust h1{font-size:13pt}.blok h3 .no{display:none}.liste>li{margin-bottom:2mm}.tablo td{padding:1.6mm}.yaz>li{margin-bottom:3mm}',

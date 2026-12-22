@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 // Kes-yapıştır sayfası: resimleri A4'e, okunurluğu bozmadan EN FAZLA kopya olacak şekilde dizer (öğretmenin isteği 2026-12-13).
 // Sabit "1 A4 = 4" kuralı yok: her resmin `en` değeri (mm) o resmin okunur kalacağı en küçük genişliktir. Araç bu sınırın
 // altına inmeden sayfaya sığan en çok kopyayı bulur, sonra boş kalan yeri resmi büyüterek doldurur. Bir sayfada farklı
@@ -6,7 +6,7 @@
 //
 // Kullanım: node tools/kes-yapistir-yap.mjs <ayar.json>     ayar dosyası:
 //   { "baslik": "Bölme İşlemi — Kes-yapıştır",
-//     "cikti": "Baski/Matematik/Bölme İşlemi/defter notu/Bölme İşlemi (kes-yapıştır).pdf",   (yanına .html de yazılır)
+//     "cikti": "Baski/_Kaynaklar/Matematik/Bölme İşlemi/defter notu/Bölme İşlemi (kes-yapıştır).pdf",   (yanına .html de yazılır)
 //     "sayfalar": [                                  her öğe bir A4
 //       [ { "resim": "Baski/.../kes-terimler.png", "en": 95 } ],                 tek resim: sayfa onun kopyalarıyla dolar
 //       [ { "resim": "a.png", "en": 120 }, { "resim": "b.png", "en": 60 } ]      karışık: takımlar (a+b) sığdığı kadar
@@ -15,11 +15,15 @@
 //   `defter` (mm, öğretmenin isteği 2026-12-13): resmin deftere yapıştırılınca kaplayacağı genişlik = defter notu
 //   sayfasında kapladığı pay × 210 mm (öğrenci defteri A4). Verilirse resim TAM bu genişlikte basılır (büyütülmez,
 //   küçültülmez); sayfaya bu boyda kaç takım sığarsa o kadar dizilir. Sayfadaki bütün resimlerde `defter` olmalı.
+// Her defter notuna ayrı PDF (karar 2026-12-22): { "notlar": [ { "cikti": "…/Bir Basamaklı Sayıya Bölme (kes-yapıştır).pdf",
+//   "sayfalar": [...] }, … ] }. Ad, tools/baski-sira.json'daki alt başlık adıdır; numarayı baski-duzenle.mjs ekler.
 // Çıktı: HTML (resimler göreli değil, dosya yolu ile) + Edge ile A4 PDF. Kesme çizgisi kesik gri; kenar boşluğu 4 mm.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { kaynakKlasoru, kaynakYolu } from './baski-yolu.mjs';
+import { kirp } from './resim-kirp.mjs';
 
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const ayarYol = process.argv[2];
@@ -97,28 +101,17 @@ function karisikDuzen(res, sabit) {
   return iyi.yer;
 }
 
-// Resmin çevresindeki beyaz boşluğu kırp (aynı yerde resim daha büyük görünür). Windows'ta System.Drawing ile;
-// kırpılmış kopya "<ad>.kirpik.png" olarak yanına yazılır, kaynak resim değişmez. "kirp": false ile kapatılır.
-function kirp(yol) {
-  const hedef = yol.replace(/\.(png|jpe?g|webp)$/i, '.kirpik.png');
-  if (fs.existsSync(hedef) && fs.statSync(hedef).mtimeMs >= fs.statSync(yol).mtimeMs) return hedef;
-  if (process.platform !== 'win32' || /\.webp$/i.test(yol)) return yol;
-  const ps = `Add-Type -AssemblyName System.Drawing; $b=[Drawing.Bitmap]::FromFile($env:KY_GIRDI);
-$w=$b.Width;$h=$b.Height;$r=New-Object Drawing.Rectangle 0,0,$w,$h;
-$d=$b.LockBits($r,[Drawing.Imaging.ImageLockMode]::ReadOnly,[Drawing.Imaging.PixelFormat]::Format32bppArgb);
-$n=$d.Stride*$h;$p=New-Object byte[] $n;[Runtime.InteropServices.Marshal]::Copy($d.Scan0,$p,0,$n);$b.UnlockBits($d);
-$x0=$w;$y0=$h;$x1=-1;$y1=-1;for($y=0;$y -lt $h;$y+=2){$o=$y*$d.Stride;for($x=0;$x -lt $w;$x+=2){$i=$o+$x*4;
-if(($p[$i] -lt 235 -or $p[$i+1] -lt 235 -or $p[$i+2] -lt 235) -and $p[$i+3] -gt 20){if($x -lt $x0){$x0=$x};if($x -gt $x1){$x1=$x};if($y -lt $y0){$y0=$y};if($y -gt $y1){$y1=$y}}}}
-if($x1 -lt 0){$b.Save($env:KY_CIKTI);exit};$m=[int]([Math]::Max($w,$h)*0.02);$x0=[Math]::Max(0,$x0-$m);$y0=[Math]::Max(0,$y0-$m);$x1=[Math]::Min($w-1,$x1+$m);$y1=[Math]::Min($h-1,$y1+$m);
-$k=$b.Clone((New-Object Drawing.Rectangle $x0,$y0,($x1-$x0+1),($y1-$y0+1)),$b.PixelFormat);$k.Save($env:KY_CIKTI,[Drawing.Imaging.ImageFormat]::Png);$k.Dispose();$b.Dispose()`;
-  execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', ps], { env: { ...process.env, KY_GIRDI: yol, KY_CIKTI: hedef }, stdio: 'ignore' });
-  return fs.existsSync(hedef) ? hedef : yol;
-}
+// Beyaz boşluk kırpma ortak modülde (2026-12-22): tools/resim-kirp.mjs — etkinlik kâğıdı soru resimleri de kullanır.
 
+const TAR = ['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'].find(p => fs.existsSync(p));
+// "notlar" (öğretmenin kararı 2026-12-22): her defter notunun kendi PDF'i. Her öğe { "cikti", "sayfalar", "baslik"? }.
+for (const N of A.notlar || [A]) uret({ ...A, ...N });
+
+function uret(A) {
 const cikti = path.resolve(KOK, A.cikti);
 fs.mkdirSync(path.dirname(cikti), { recursive: true });
 const ozet = [];
-const hazirla = r => { let yol = path.resolve(KOK, r.resim); if (r.kirp !== false && A.kirp !== false) yol = kirp(yol); const b = boyut(yol); return { ...r, yol, oran: b.w / b.h, en: r.defter ? Math.min(r.defter, IW) : (r.en || 85) }; };
+const hazirla = r => { let yol = kaynakYolu(KOK, r.resim); if (r.kirp !== false && A.kirp !== false) yol = kirp(yol); const b = boyut(yol); return { ...r, yol, oran: b.w / b.h, en: r.defter ? Math.min(r.defter, IW) : (r.en || 85) }; };
 // Sabit (defter) boyda karışık sayfa: bir sayfaya az takım sığıyorsa her resim kendi sayfasına dizilir.
 // Ölçü: bir kâğıttan çıkan takım sayısı. Karışık = sayfadaki takım; ayrı = 1 / Σ(1 / o resmin sayfadaki kopya sayısı).
 const sayfaListesi = A.sayfalar.flatMap(s => {
@@ -142,12 +135,12 @@ const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>
 .a4:last-child{page-break-after:auto;break-after:auto}
 .a4 img{position:absolute;object-fit:contain;outline:.3mm dashed #999;outline-offset:1.6mm}
 </style></head><body>${sayfalarHtml.join('')}</body></html>`;
-// PDF'in kaynağı olan HTML, PDF'in yanındaki kaynak/ alt klasörüne yazılır (konu klasörü sade kalsın).
-const htmlYol = path.join(path.dirname(cikti), 'kaynak', path.basename(cikti).replace(/\.pdf$/i, '.html'));
+// PDF'in kaynağı olan HTML konu klasörünün dışında: Baski/_Kaynaklar/<Ders>/<Konu>/kaynak/ (karar 2026-12-22).
+const htmlYol = path.join(kaynakKlasoru(path.dirname(cikti)), 'kaynak', path.basename(cikti).replace(/\.pdf$/i, '.html'));
 fs.mkdirSync(path.dirname(htmlYol), { recursive: true });
 fs.writeFileSync(htmlYol, html);
-const TAR = ['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'].find(p => fs.existsSync(p));
 if (TAR && /\.pdf$/i.test(cikti)) {
   execFileSync(TAR, ['--headless', '--disable-gpu', '--no-pdf-header-footer', '--allow-file-access-from-files', '--virtual-time-budget=5000', '--print-to-pdf=' + cikti, pathToFileURL(htmlYol).href], { stdio: 'ignore' });
 }
 console.log(ozet.join('\n') + `\n✓ ${path.relative(KOK, cikti)}`);
+}

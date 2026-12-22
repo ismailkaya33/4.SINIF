@@ -1,5 +1,6 @@
-// SB.4.3.5 — Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur.
+﻿// SB.4.3.5 — Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
  ders:'Sosyal',baslik:'Yer Şekilleri ve Nüfus',kimliksiz:true,
  sayfalar:[[
   {tur:'eslestir',genis:true,baslik:'Ayırıcı özelliği bul',ciftler:[
@@ -12,7 +13,7 @@ export default {
    'Üç yanı suyla çevrili kara [yarımada] olarak adlandırılır.',
    'Denizin karaya büyükçe girdiği yer [körfez], daha küçük girdiği yer [koy] olarak adlandırılır.'
   ]},
-  {tur:'siniflandir',genis:true,baslik:'Yeri ve nedeni birlikte düşün',yonerge:'Genel nüfus durumuna göre sınıflandır.',gorsel:'Baski/Sosyal Bilgiler/Yer Şekilleri ve Nüfus/resim/yer-dag-koyu.png',gorselGen:'36mm',gruplar:[
+  {tur:'siniflandir',genis:true,baslik:'Yeri ve nedeni birlikte düşün',yonerge:'Genel nüfus durumuna göre sınıflandır.',gorsel:'Baski/_Kaynaklar/Sosyal Bilgiler/Yer Şekilleri ve Nüfus/resim/yer-dag-koyu.png',gorselGen:'36mm',gruplar:[
    {ad:'Kalabalık',uyeler:['Verimli büyük ova','Ulaşımı kolay kıyı','İş imkânı çok kıyı ovası']},
    {ad:'Seyrek',uyeler:['Yüksek, dik dağlık yer','Tarım alanı az dağlık kesim','Kışları uzun ve sert yüksek yer']}
   ]},
@@ -28,7 +29,7 @@ export default {
    ['Türkiye’de nüfus kıyılarda ve büyük ovalarda genellikle yoğundur.',true]
   ]}
  ],[
-  {tur:'metin',genis:true,baslik:'İki yer, iki yaşam alanı',gorsel:'Baski/Sosyal Bilgiler/Yer Şekilleri ve Nüfus/resim/yer-kiyi-ovasi.png',gorselGen:'40mm',metin:[
+  {tur:'metin',genis:true,baslik:'İki yer, iki yaşam alanı',gorsel:'Baski/_Kaynaklar/Sosyal Bilgiler/Yer Şekilleri ve Nüfus/resim/yer-kiyi-ovasi.png',gorselGen:'40mm',metin:[
    'Bir kasaba kıyıdaki geniş bir ovada kurulmuştur. Toprağı verimlidir. Düz yerde yol, ev ve fabrika yapmak kolaydır. Ulaşım kolay, iş imkânı çoktur. Kasabanın nüfusu yoğundur.',
    'Bir köy ise yüksek, dağlık bir yerdedir. Yamaçlar diktir. Tarım alanı azdır ve ulaşım zordur. Kışlar uzun ve sert geçer. Köyün nüfusu seyrektir.'
   ]},

@@ -1,5 +1,6 @@
-// Hafta 14–15: PNG çizgi resimler; yerel baskı, commit/push yok.
+﻿// Hafta 14–15: PNG çizgi resimler; yerel baskı, commit/push yok.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "kazanimlar": [
     "SB.4.3.5"
   ],
@@ -13,7 +14,7 @@ export default {
         "tur": "metin",
         "genis": true,
         "baslik": "Türkiye: dağları ve kıyıları incele",
-        "gorsel": "Baski/Sosyal Bilgiler/Türkiye ve Mersin Haritaları/resim/turkiye-cizgi.png",
+        "gorsel": "Baski/_Kaynaklar/Sosyal Bilgiler/Türkiye ve Mersin Haritaları/resim/turkiye-cizgi.png",
         "gorselGen": "180mm",
         "metin": [
           "Şematik harita. Üst kuzey, alt güney; sol batı, sağ doğudur. Deniz adlarını konum bilgine göre tamamla."
@@ -128,7 +129,7 @@ export default {
         "tur": "metin",
         "genis": true,
         "baslik": "Mersin: dağ, ova ve delta",
-        "gorsel": "Baski/Sosyal Bilgiler/Türkiye ve Mersin Haritaları/resim/mersin-cizgi.png",
+        "gorsel": "Baski/_Kaynaklar/Sosyal Bilgiler/Türkiye ve Mersin Haritaları/resim/mersin-cizgi.png",
         "gorselGen": "180mm",
         "metin": [
           "Şematik harita. Üst kuzey, alt güney. A: dağlık kuzey; B: kıyı ovası; C: Göksu Deltası. Silifke, Erdemli, Mersin ve Tarsus kıyı ovasındadır."

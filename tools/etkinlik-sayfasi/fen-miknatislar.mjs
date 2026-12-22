@@ -2,6 +2,7 @@
 // RESİM miknatis-ceker-cekmez.png: Çubuk mıknatısa yapışan ataşlar ve çivi; ayrı duran tahta kalem, plastik tarak ve alüminyum kutu.
 // RESİM miknatis-kutuplar.png: Üstte uzaklaşan, altta birleşen iki çift çubuk mıknatıs ve küçük bir U mıknatıs.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "ders": "Fen",
   "konu": "Mıknatıslar",
   "baslik": "Mıknatıslar",
@@ -11,7 +12,7 @@ export default {
         "tur": "bosluk",
         "genis": true,
         "baslik": "Mıknatısın özellikleri",
-        "gorsel": "Baski/Fen Bilimleri/Mıknatıslar/resim/miknatis-ceker-cekmez.png",
+        "gorsel": "Baski/_Kaynaklar/Fen Bilimleri/Mıknatıslar/resim/miknatis-ceker-cekmez.png",
         "gorselGen": "30mm",
         "kutu": [
           "demir",
@@ -60,7 +61,7 @@ export default {
         "tur": "tablo",
         "genis": true,
         "baslik": "Karşılaşan kutuplar",
-        "gorsel": "Baski/Fen Bilimleri/Mıknatıslar/resim/miknatis-kutuplar.png",
+        "gorsel": "Baski/_Kaynaklar/Fen Bilimleri/Mıknatıslar/resim/miknatis-kutuplar.png",
         "gorselGen": "30mm",
         "yonerge": "Karşı karşıya gelen kutuplar için iter / çeker yaz.",
         "basliklar": [

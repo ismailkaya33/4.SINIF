@@ -1,4 +1,4 @@
-// RESİM carpma-kumas.png: Kumaş ruloları ve sevkiyat için ayrılmış bir rulo çizilecek.
+﻿// RESİM carpma-kumas.png: Kumaş ruloları ve sevkiyat için ayrılmış bir rulo çizilecek.
 // RESİM carpma-yem.png: Yan yana yem çuvalları ve bir yem kabı çizilecek.
 // M.4.1.4.6 — Doğal sayılarla çarpma işlemini gerektiren problemleri çözer.
 // Kazanım ve 13. hafta eşleşmesi: öğretmenin onayladığı 2026-12-08 tarihli brif.
@@ -8,6 +8,7 @@
 // onlar basamağını kaydırmama. Şifredeki çeldiriciler bu yanılgıları temsil eder.
 // Gerçek kişi/okul bilgisi yok; boş kimlik alanı da istenmediği için kapalı.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "ders": "Matematik",
   "konu": "Çarpma Problemleri",
   "baslik": "Çarpma Problemleri",
@@ -26,7 +27,7 @@ export default {
         "tur": "problem",
         "genis": true,
         "baslik": "Dokuma atölyesinde",
-        "gorsel": "Baski/Matematik/Çarpma Problemleri/resim/carpma-kumas.png",
+        "gorsel": "Baski/_Kaynaklar/Matematik/Çarpma Problemleri/resim/carpma-kumas.png",
         "gorselGen": "30mm",
         "sorular": [
           {
@@ -99,7 +100,7 @@ export default {
         "tur": "problem",
         "genis": true,
         "baslik": "İki hafta sonra",
-        "gorsel": "Baski/Matematik/Çarpma Problemleri/resim/carpma-yem.png",
+        "gorsel": "Baski/_Kaynaklar/Matematik/Çarpma Problemleri/resim/carpma-yem.png",
         "gorselGen": "30mm",
         "sorular": [
           {

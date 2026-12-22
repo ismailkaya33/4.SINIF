@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karma görsel dil — Sosyal Bilgiler: kroki ve yönler</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,sans-serif;background:#1b1d22;color:#fff;min-height:100vh}
+  header{padding:18px 24px;background:#23262d;border-bottom:1px solid #343842}
+  header h1{font-size:20px;font-weight:600}
+  header p{font-size:14px;color:#9aa1ad;margin-top:4px}
+  .sahne{padding:24px}
+  .not{max-width:1100px;margin:0 auto 16px;font-size:14px;color:#9aa1ad;line-height:1.6;background:#23262d;border-left:3px solid #5b6475;padding:12px 16px;border-radius:0 10px 10px 0}
+  .not b{color:#e6eaf0}
+  .kutu{max-width:1100px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+
+  .D{background:#fbf6ea;color:#3a3226;padding:28px 32px;position:relative;overflow:hidden}
+  .D::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.16'/></svg>")}
+  .D::before{content:"";position:absolute;inset:0;background:
+    repeating-linear-gradient(0deg,transparent 0 31px,rgba(58,50,38,.06) 31px 32px);pointer-events:none}
+  .D .ic{position:relative;z-index:2}
+  .D .ust{display:flex;align-items:center;gap:18px;margin-bottom:10px;flex-wrap:wrap}
+  .D .can{font-size:22px;letter-spacing:3px;filter:saturate(.75)}
+  .D .seritKutu{flex:1;min-width:200px;max-width:340px}
+  .D .seritKutu svg{display:block;width:100%;height:26px}
+  .D .soruNo{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:18px;color:#6b5f4a}
+  .D h2{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:30px;color:#2f2a20;margin-bottom:2px}
+  .D .soru{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:25px;color:#2f2a20;margin:6px 0 10px;min-height:66px;line-height:1.35}
+  .D .yonler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px;margin-top:14px}
+  .D .yn{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:19px;padding:12px 6px;border:2.5px solid #3a3226;
+    background:#fff;color:#3a3226;border-radius:14px;cursor:pointer;box-shadow:3px 3px 0 #3a3226;transition:.1s}
+  .D .yn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #3a3226}
+  .D .yn:active{transform:translate(3px,3px);box-shadow:0 0 0 #3a3226}
+  .D .yn.dogru{background:#cdebd4}
+  .D .yn.yanlis{background:#ffd9d2;animation:salla .35s}
+  @keyframes salla{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .D .dg{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:20px;padding:12px 24px;border:2.5px solid #3a3226;
+    background:#ffd98a;color:#3a3226;border-radius:16px;cursor:pointer;box-shadow:4px 4px 0 #3a3226;margin-top:16px}
+  .D .dg:active{transform:translate(4px,4px);box-shadow:0 0 0 #3a3226}
+  .D .sonuc{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:25px;color:#1f6b3a;margin-top:12px;min-height:36px;
+    opacity:0;transform:translateY(10px);transition:.45s}
+  .D .sonuc.gor{opacity:1;transform:none}
+  .konfeti{position:absolute;width:9px;height:14px;border-radius:2px;z-index:5;pointer-events:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="kalem" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="5" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="g" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="yumusakGolge" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5"/></filter>
+  <linearGradient id="yaprakRenk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9ec77f"/><stop offset="1" stop-color="#6d9e55"/>
+  </linearGradient>
+  <linearGradient id="catiRenk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f3c46b"/><stop offset="1" stop-color="#dfa23f"/>
+  </linearGradient>
+</defs></svg>
+
+<header>
+  <h1>Sosyal Bilgiler — kroki ve yönler</h1>
+  <p>Dördüncü deneme: burada çizim süs değil, <b>sorunun kendisi</b>. Cevap krokiye bakmadan verilemiyor.</p>
+</header>
+
+<section class="sahne">
+  <div class="not"><b>Neden bu konu seçildi.</b> Matematikte hareket işlemi, fende süreci, Türkçede ilişkiyi anlatıyordu. Burada çizimin işi başka: <b>bilgiyi taşıyor</b>. Kroki olmasa soru sorulamaz. Pusula iğnesi cevaba dönüyor, okuldan binaya kesik çizgili ok uzanıyor, bina zıplıyor — yani çocuk yönü ezberlemiyor, ekranda yürüyor. Üçüncü soru bilerek iki adımlı.</div>
+  <div class="kutu">
+    <div class="D" id="kKutu"><div class="ic">
+      <div class="ust">
+        <span class="can" id="kCan">❤️❤️❤️</span>
+        <span class="seritKutu"><svg id="kSerit" viewBox="0 0 300 26" preserveAspectRatio="none"></svg></span>
+        <span class="soruNo" id="kNo">1. soru / 3</span>
+      </div>
+      <h2>Mahallemizin krokisi</h2>
+      <p class="soru" id="kSoru"></p>
+      <svg id="kSahne" width="760" height="450" viewBox="0 0 760 450" style="max-width:100%;height:auto"></svg>
+      <div class="yonler" id="kYonler"></div>
+      <button class="dg" id="kSifirla">Baştan</button>
+      <div class="sonuc" id="kSonuc"></div>
+    </div></div>
+  </div>
+</section>
+
+<script>
+const KAHVE='#3a3226';
+function serit(oran){
+  let s=`<rect x="2" y="3" width="296" height="20" rx="10" fill="#fff" stroke="${KAHVE}" stroke-width="2.5"/>`;
+  s+=`<clipPath id="cl"><rect x="4" y="5" width="${292*oran}" height="16" rx="8"/></clipPath>`;
+  s+=`<g clip-path="url(#cl)"><rect x="4" y="5" width="292" height="16" fill="#ffd98a"/>`;
+  for(let i=-2;i<34;i++) s+=`<path d="M${i*10} 23 L${i*10+12} 3" stroke="#e0a86a" stroke-width="4"/>`;
+  s+=`</g>`;
+  document.getElementById('kSerit').innerHTML=s;
+}
+function konfeti(kap){
+  const renk=['#e0a86a','#ffd98a','#1f6b3a','#c25b4a','#3a3226'];
+  for(let i=0;i<64;i++){
+    const d=document.createElement('div');d.className='konfeti';
+    d.style.background=renk[i%renk.length];
+    d.style.left=(30+Math.random()*40)+'%';d.style.top='40%';
+    kap.appendChild(d);
+    const dx=(Math.random()-.5)*700, dy=160+Math.random()*260, dr=Math.random()*900;
+    d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},
+               {transform:`translate(${dx}px,${dy}px) rotate(${dr}deg)`,opacity:0}],
+              {duration:1400+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>d.remove();
+  }
+}
+
+/* ---- kroki verisi ---- */
+const MX=400, MY=235, R=152;
+const YONLER=[
+  {k:'K', ad:'Kuzey',       aci:-90},
+  {k:'KD',ad:'Kuzeydoğu',   aci:-45},
+  {k:'D', ad:'Doğu',        aci:0},
+  {k:'GD',ad:'Güneydoğu',   aci:45},
+  {k:'G', ad:'Güney',       aci:90},
+  {k:'GB',ad:'Güneybatı',   aci:135},
+  {k:'B', ad:'Batı',        aci:180},
+  {k:'KB',ad:'Kuzeybatı',   aci:-135}
+];
+const YER={
+  K :{ad:'cami',      ciz:'cami'},
+  KD:{ad:'hastane',   ciz:'hastane'},
+  D :{ad:'market',    ciz:'market'},
+  GD:{ad:'stadyum',   ciz:'stadyum'},
+  G :{ad:'fırın',     ciz:'firin'},
+  GB:{ad:'postane',   ciz:'postane'},
+  B :{ad:'kütüphane', ciz:'kutuphane'},
+  KB:{ad:'park',      ciz:'park'}
+};
+function nokta(aci){
+  const r=aci*Math.PI/180;
+  return {x:MX+R*Math.cos(r), y:MY+R*Math.sin(r)};
+}
+function simge(tip){
+  const S={
+    cami:`<path d="M10 44h44v-14q-22 -18 -44 0z" fill="#fff"/><path d="M32 12v-8"/><circle cx="32" cy="6" r="3" fill="#fff"/><path d="M58 44V18" stroke-width="4"/><path d="M58 14l4 6h-8z" fill="#fff"/>`,
+    hastane:`<rect x="12" y="16" width="42" height="28" rx="4" fill="#fff"/><path d="M33 22v16M25 30h16" stroke="#c25b4a" stroke-width="4"/>`,
+    market:`<rect x="12" y="22" width="42" height="22" rx="3" fill="#fff"/><path d="M8 22h50l-5 -10H13z" fill="#ffd98a"/><path d="M22 12v10M33 12v10M44 12v10"/>`,
+    stadyum:`<ellipse cx="33" cy="32" rx="24" ry="13" fill="#fff"/><ellipse cx="33" cy="32" rx="12" ry="6"/><path d="M11 20V8M55 20V8"/><path d="M11 8l8 4-8 4M55 8l-8 4 8 4" fill="#ffd98a"/>`,
+    firin:`<rect x="12" y="20" width="42" height="24" rx="4" fill="#fff"/><path d="M20 20v-6h8v6"/><path d="M24 14q-4 -6 0 -10" /><circle cx="33" cy="33" r="7" fill="#e0a86a"/>`,
+    postane:`<rect x="12" y="18" width="42" height="26" rx="4" fill="#fff"/><path d="M12 20l21 15 21-15"/>`,
+    kutuphane:`<path d="M10 16h20q3 0 3 3v25q0-3-3-3H10z" fill="#fff"/><path d="M56 16H36q-3 0-3 3v25q0-3 3-3h20z" fill="#fff"/><path d="M33 19v25"/>`,
+    park:`<path d="M33 46V28" stroke-width="5"/><path d="M33 34l-10 -8M33 38l11 -7"/><path d="M33 28q-22 -1 -17 -14q-5 -11 8 -13q3 -10 14 -7q12 -5 15 6q12 6 4 15q4 11 -10 13q-8 3 -14 0z" fill="url(#yaprakRenk)"/>`
+  };
+  return S[tip]||'';
+}
+
+const SORULAR=[
+  {metin:'Hastane, okulun hangi yönünde?', cevap:'KD',
+   aciklama:'Hastane okulun kuzeydoğusunda.'},
+  {metin:'Kütüphaneye gitmek için okuldan hangi yöne yürümelisin?', cevap:'B',
+   aciklama:'Kütüphane okulun batısında.'},
+  {metin:'Okuldan çıkıp önce güneye, sonra doğuya yürüdün. Hangi yöndeki binaya yaklaştın?', cevap:'GD',
+   aciklama:'Güney + doğu = güneydoğu. Orada stadyum var.'}
+];
+let sira=0, can=3, bitti=false;
+
+function kCiz(vurgu){
+  const CZ=`fill="none" stroke="${KAHVE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
+  let s='';
+  // ---- yollar + okul: kalem dokulu ----
+  s+=`<g filter="url(#kalem)" ${CZ}>`;
+  s+=`  <path d="M${MX} 40 V430 M60 ${MY} H740" stroke="#ddd1b7" stroke-width="24"/>`;
+  s+=`  <path d="M${MX} 40 V430 M60 ${MY} H740" stroke="#fffdf6" stroke-width="17"/>`;
+  s+=`  <path d="M${MX} 40 V430" stroke="#e0a86a" stroke-width="2.5" stroke-dasharray="14 12"/>`;
+  s+=`  <path d="M60 ${MY} H740" stroke="#e0a86a" stroke-width="2.5" stroke-dasharray="14 12"/>`;
+  s+=`</g>`;
+  // ok (doğru cevapta çizilir) — filtresiz, akıcı olsun
+  s+=`<g id="kOk" opacity="0" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>`;
+  // okul
+  s+=`<ellipse cx="${MX}" cy="${MY+36}" rx="52" ry="8" fill="#3a3226" opacity=".15" filter="url(#yumusakGolge)"/>`;
+  s+=`<g filter="url(#kalem)" ${CZ} transform="translate(${MX-46},${MY-40})">
+        <rect x="0" y="16" width="92" height="56" rx="8" fill="#fffdf6" stroke-width="3.6"/>
+        <path d="M-6 18 L46 -8 L98 18z" fill="url(#catiRenk)" stroke-width="3.6"/>
+        <path d="M46 -8 v-13M40 -21 h14 v8 h-14z" fill="#c25b4a" stroke-width="2.4"/>
+        <rect x="14" y="32" width="18" height="16" rx="3" fill="#cfe6f0" stroke-width="2.4"/>
+        <rect x="60" y="32" width="18" height="16" rx="3" fill="#cfe6f0" stroke-width="2.4"/>
+        <path d="M38 72 v-22 q8 -6 16 0 v22" fill="#e9d3ae" stroke-width="2.6"/>
+        <text x="46" y="90" font-family="Comic Sans MS,cursive" font-size="19" fill="${KAHVE}" text-anchor="middle" stroke="none">OKUL</text>
+      </g>`;
+  // ---- 8 yerleşim: her biri kendi dokusunda ----
+  YONLER.forEach(y=>{
+    const p=nokta(y.aci), yer=YER[y.k], v=(vurgu===y.k);
+    s+=`<g id="yer_${y.k}" style="transform-origin:${p.x}px ${p.y}px">
+          <ellipse cx="${p.x}" cy="${p.y+31}" rx="34" ry="6" fill="#3a3226" opacity=".14" filter="url(#yumusakGolge)"/>
+          <g filter="url(#kalem)" ${CZ}>
+            <rect x="${p.x-37}" y="${p.y-32}" width="74" height="60" rx="12" fill="${v?'#cdebd4':'#fffdf6'}" stroke-width="${v?4.4:3}"/>
+            <g transform="translate(${p.x-33},${p.y-30})">${simge(yer.ciz)}</g>
+          </g>
+          <text x="${p.x}" y="${p.y+46}" font-family="Comic Sans MS,cursive" font-size="17" fill="${v?'#1f6b3a':'#6b5f4a'}" text-anchor="middle">${yer.ad}</text>
+        </g>`;
+  });
+  // ---- pusula: kadran dokulu, iğne filtresiz (dönerken akıcı) ----
+  s+=`<ellipse cx="78" cy="134" rx="46" ry="7" fill="#3a3226" opacity=".14" filter="url(#yumusakGolge)"/>`;
+  s+=`<g filter="url(#kalem)" ${CZ} transform="translate(78,78)">
+        <circle cx="0" cy="0" r="53" fill="#fffdf6" stroke-width="4"/>
+        <circle cx="0" cy="0" r="44" stroke-width="1.8" opacity=".45"/>
+        <g opacity=".6" stroke-width="2">
+          <path d="M0 -53 v8M0 53 v-8M-53 0 h8M53 0 h-8"/>
+          <path d="M-37 -37 l5 5M37 -37 l-5 5M-37 37 l5 -5M37 37 l-5 -5"/>
+        </g>
+        <text x="0" y="-32" font-family="Comic Sans MS,cursive" font-size="18" fill="#c25b4a" text-anchor="middle" stroke="none">K</text>
+        <text x="0" y="45" font-family="Comic Sans MS,cursive" font-size="17" fill="#6b5f4a" text-anchor="middle" stroke="none">G</text>
+        <text x="39" y="7" font-family="Comic Sans MS,cursive" font-size="17" fill="#6b5f4a" text-anchor="middle" stroke="none">D</text>
+        <text x="-39" y="7" font-family="Comic Sans MS,cursive" font-size="17" fill="#6b5f4a" text-anchor="middle" stroke="none">B</text>
+      </g>`;
+  s+=`<g transform="translate(78,78)" stroke="${KAHVE}" stroke-width="2" stroke-linejoin="round">
+        <g id="kIgne" style="transform-origin:0px 0px">
+          <path d="M0 -27 l9 27 -9 8 -9 -8z" fill="#c25b4a"/>
+          <path d="M0 27 l9 -27 -9 -8 -9 8z" fill="#fffdf6"/>
+        </g>
+        <circle cx="0" cy="0" r="4.5" fill="${KAHVE}"/>
+      </g>`;
+  document.getElementById('kSahne').innerHTML=s;
+}
+function kYonlerCiz(){
+  document.getElementById('kYonler').innerHTML=
+    YONLER.map(y=>`<button class="yn" data-k="${y.k}">${y.ad}</button>`).join('');
+  document.getElementById('kYonler').querySelectorAll('.yn').forEach(b=>{
+    b.onclick=()=>kCevap(b);
+  });
+}
+function kSoruYaz(){
+  document.getElementById('kSoru').textContent=SORULAR[sira].metin;
+  document.getElementById('kNo').textContent=(sira+1)+'. soru / '+SORULAR.length;
+  serit(sira/SORULAR.length*.9+.05);
+}
+function kCevap(btn){
+  if(bitti) return;
+  const s=SORULAR[sira], k=btn.dataset.k;
+  if(k!==s.cevap){
+    btn.classList.remove('yanlis'); void btn.offsetWidth; btn.classList.add('yanlis');
+    can=Math.max(0,can-1);
+    document.getElementById('kCan').textContent='❤️'.repeat(can)+'🤍'.repeat(3-can);
+    return;
+  }
+  btn.classList.add('dogru');
+  bitti=true;
+  const y=YONLER.find(o=>o.k===k), p=nokta(y.aci);
+  kCiz(k); // vurgulu yeniden çiz
+  // pusula iğnesi cevaba dönsün
+  const ig=document.getElementById('kIgne');
+  ig.animate([{transform:'rotate(0deg)'},{transform:`rotate(${y.aci+90}deg)`}],
+             {duration:700,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'});
+  // okuldan binaya ok çizilsin
+  const ok=document.getElementById('kOk');
+  const dx=p.x-MX, dy=p.y-MY, uz=Math.hypot(dx,dy), ux=dx/uz, uy=dy/uz;
+  const x1=MX+ux*62, y1=MY+uy*62, x2=p.x-ux*44, y2=p.y-uy*44;
+  ok.innerHTML=`<path id="kCizgi" d="M${x1} ${y1} L${x2} ${y2}" stroke="#1f6b3a" stroke-width="4" stroke-dasharray="10 9"/>
+    <path d="M${x2} ${y2} l${(-ux*18-uy*9).toFixed(1)} ${(-uy*18+ux*9).toFixed(1)} M${x2} ${y2} l${(-ux*18+uy*9).toFixed(1)} ${(-uy*18-ux*9).toFixed(1)}" stroke="#1f6b3a" stroke-width="4"/>`;
+  ok.setAttribute('opacity','1');
+  const cz=document.getElementById('kCizgi'), boy=cz.getTotalLength();
+  cz.style.strokeDasharray=boy; cz.style.strokeDashoffset=boy;
+  cz.animate([{strokeDashoffset:boy},{strokeDashoffset:0}],{duration:600,delay:250,easing:'ease-out',fill:'forwards'})
+    .onfinish=()=>{cz.style.strokeDasharray='10 9';cz.style.strokeDashoffset=0;};
+  // bina zıplasın
+  const g=document.getElementById('yer_'+k);
+  if(g) g.animate([{transform:'scale(1)'},{transform:'scale(1.14)'},{transform:'scale(1)'}],
+                  {duration:520,delay:800,easing:'ease-out'});
+  // sonuç
+  setTimeout(()=>{
+    const c=document.getElementById('kSonuc');
+    c.textContent=s.aciklama;
+    c.classList.add('gor');
+    serit((sira+1)/SORULAR.length*.9+.05);
+    if(sira===SORULAR.length-1){
+      c.textContent=s.aciklama+'  Krokiyi çözdün!';
+      konfeti(document.getElementById('kKutu'));
+    }else{
+      setTimeout(()=>{ sira++; bitti=false; kBasla(false); },3200);
+    }
+  },1000);
+}
+function kBasla(sifirla){
+  if(sifirla){ sira=0; can=3; document.getElementById('kCan').textContent='❤️❤️❤️'; }
+  bitti=false;
+  document.getElementById('kSonuc').classList.remove('gor');
+  kCiz(null); kYonlerCiz(); kSoruYaz();
+}
+document.getElementById('kSifirla').onclick=()=>kBasla(true);
+kBasla(true);
+</script>
+</body>
+</html>

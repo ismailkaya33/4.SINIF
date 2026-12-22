@@ -1,5 +1,6 @@
-// Defter notu: Sosyal/DefterNotlari/millikultur.png — kazanım: SB.4.2.2 (tools/defter-kazanim.json)
+﻿// Defter notu: Sosyal/DefterNotlari/millikultur.png — kazanım: SB.4.2.2 (tools/defter-kazanim.json)
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Millî Kültür Ögelerimiz',
   sayfalar: [[

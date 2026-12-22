@@ -1,6 +1,7 @@
-// Öğretmenin verdiği PDF'ten ("Dedektif Çalışma Kâğıdı") uyarlandı.
+﻿// Öğretmenin verdiği PDF'ten ("Dedektif Çalışma Kâğıdı") uyarlandı.
 const b = (tur, baslik, alanlar) => ({ tur, baslik, genis: true, ...alanlar });
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders: 'Turkce',
   konu:'Sebep-Sonuç ve Amaç-Sonuç Cümleleri', baslik: 'Dedektif Çalışma Kâğıdı — Sebep ve Amaç–Sonuç',
   tahtaAd: 'Sebep–Sonuç ve Amaç–Sonuç — Dedektif Çalışma Kâğıdı',

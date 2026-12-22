@@ -1,4 +1,4 @@
-// Defter notu: Sosyal/DefterNotlari/sos-yonler-1..2.png — kazanım kodu doğrulanmalı
+﻿// Defter notu: Sosyal/DefterNotlari/sos-yonler-1..2.png — kazanım kodu doğrulanmalı
 const YONLER = [['K', 0], ['KD', 45], ['D', 90], ['GD', 135], ['G', 180], ['GB', 225], ['B', 270], ['KB', 315]];
 function yonGulu(anahtar) {
   const parca = YONLER.map(([ad, a]) => {
@@ -12,6 +12,7 @@ function yonGulu(anahtar) {
   return `<svg viewBox="0 0 200 200" style="width:62mm;display:block;margin:0 auto">${parca}<circle cx="100" cy="100" r="5" fill="#111"/></svg>`;
 }
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Yönler',
   sayfalar: [[

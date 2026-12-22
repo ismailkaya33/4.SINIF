@@ -1,6 +1,6 @@
 > **Behavioral Directives (Token Efficiency):**
-> 1. Think before acting. Read existing files before writing code.
-> 2. Be concise in output but thorough in reasoning.
+> 1. Read existing files before writing code.
+> 2. Be concise in output.
 > 3. Prefer editing over rewriting whole files.
 > 4. Do not re-read files you have already read.
 > 5. Test your code before declaring done.

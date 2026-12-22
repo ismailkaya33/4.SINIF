@@ -1,5 +1,6 @@
-// Defter notu: Matematik/DefterNotlari/cikarmadaverilmeyen.png — kazanım kodu doğrulanmalı
+﻿// Defter notu: Matematik/DefterNotlari/cikarmadaverilmeyen.png — kazanım kodu doğrulanmalı
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Matematik', baslik: 'Çıkarma İşleminde Verilmeyenleri Bulma',
   sayfalar: [[

@@ -1,7 +1,7 @@
 {
   "yerelKonular": ["Türkçe/Karşılaştırma, Benzetme ve Örneklendirme"],
   "aciklama": "Portal etkinliklerinin ve defter notlarının Baski/<Ders adı>/<Konu>/ içindeki kopyalarının yeri (öğretmenin isteği 2026-12-13: tahtada telefonsuz açmak, Drive'da paylaşmak). Yeni etkinlik/defter notu eklenince buraya bir satır yazılır, sonra: node tools/baski-duzenle.mjs. Değer: <Ders adı>/<Konu> (Baski klasöründeki adla).",
-  "yolASayfasiPortalda": ["Matematik/Bölme İşlemi", "Fen Bilimleri/Mıknatıslar", "Fen Bilimleri/Kuvvetin Etkileri", "Sosyal Bilgiler/Doğal ve Beşerî Unsurlar", "Sosyal Bilgiler/Hava Olayları ve Gözlem"],
+  "yolASayfasiPortalda": ["Matematik/Bölme İşlemi", "Fen Bilimleri/Mıknatıslar", "Fen Bilimleri/Kuvvetin Etkileri", "Sosyal Bilgiler/Doğal ve Beşerî Unsurlar", "Sosyal Bilgiler/Hava Olayları ve Gözlem", "Türkçe/Karşılaştırma Cümleleri"],
   "etkinlikler": {
     "Matematik/mat-carpma-bolme-sinav.html": "Matematik/Çarpma ve Bölme Ünite Değerlendirmesi",
     "Turkce/anafikiranaduygu.html": "Türkçe/Metnin Konusu, Ana Fikri ve Ana Duygusu",
@@ -71,6 +71,12 @@
     "Fen/kuvvetatolyesi.html": "Fen Bilimleri/Kuvvetin Etkileri",
     "Fen/miknatislaboratuvari.html": "Fen Bilimleri/Mıknatıslar",
     "Fen/miknatisatolyesi.html": "Fen Bilimleri/Mıknatıslar",
+    "Fen/maddeozellikleri.html": "Fen Bilimleri/Maddenin Özellikleri",
+    "Matematik/zihindenbolmetahmin.html": "Matematik/Bölme İşlemi",
+    "Matematik/bolmeatolyesi.html": "Matematik/Bölme İşlemi",
+    "Insanhaklari/farkliliklarasaygi.html": "İnsan Hakları/Farklılıklara Saygı",
+    "Trafik/trafikmeslekleri.html": "Trafik Güvenliği/Trafikle İlgili Meslekler ve Kurumlar",
+    "Turkce/benzetmeorneklendirme.html": "Türkçe/Karşılaştırma, Benzetme ve Örneklendirme",
     "Fen/maddeatolyesi.html": "Fen Bilimleri/Maddenin Özellikleri",
 
     "Sosyal/ailetarihi.html": "Sosyal Bilgiler/Aile Tarihim",
@@ -141,6 +147,9 @@
     "Matematik/mat-bolme-3.jpg": "Matematik/Bölme İşlemi",
     "Matematik/mat-bolme-4.jpg": "Matematik/Bölme İşlemi",
     "Matematik/mat-bolme-5.jpg": "Matematik/Bölme İşlemi",
+    "Turkce/tr-benzetme-orneklendirme.jpg": "Türkçe/Karşılaştırma, Benzetme ve Örneklendirme",
+    "Fen/fen-madde-1.jpg": "Fen Bilimleri/Maddenin Özellikleri",
+    "Fen/fen-madde-2.jpg": "Fen Bilimleri/Maddenin Özellikleri",
     "Matematik/mat-bolme-6.jpg": "Matematik/Bölme İşlemi",
     "Fen/besinler1.png": "Fen Bilimleri/Besinler ve Besin İçerikleri",
     "Fen/besinler2.png": "Fen Bilimleri/Besinler ve Besin İçerikleri",

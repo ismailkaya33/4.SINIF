@@ -1,5 +1,6 @@
-// Hafta 14–15: PNG çizgi resimler, yerel baskı.
+﻿// Hafta 14–15: PNG çizgi resimler, yerel baskı.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "kazanimlar": [
     "M.4.1.5.1",
     "M.4.1.5.2"
@@ -142,7 +143,7 @@ export default {
             "cevap": "430 kitap."
           }
         ],
-        "gorsel": "Baski/Matematik/Bölme İşlemi/resim/bolme-kitap.png",
+        "gorsel": "Baski/_Kaynaklar/Matematik/Bölme İşlemi/resim/bolme-kitap.png",
         "gorselGen": "36mm"
       },
       {

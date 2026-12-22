@@ -1,7 +1,8 @@
-// RESİM dogal-vadi.png: Kendiliğinden oluşmuş dağ, akarsu ve orman içeren bir vadi çizilecek.
+﻿// RESİM dogal-vadi.png: Kendiliğinden oluşmuş dağ, akarsu ve orman içeren bir vadi çizilecek.
 // RESİM cevre-manzara.png: Dağ, dere, köprü, tarla, baraj gölü ve düzenlenmiş park içeren bir manzara çizilecek.
 // SB.4.3.3 — kazanım kodu yıllık plandan; içerik MEB 4. sınıf.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "ders": "Sosyal",
   "konu": "Doğal ve Beşerî Unsurlar",
   "baslik": "Doğal ve Beşerî Unsurlar",
@@ -11,7 +12,7 @@ export default {
         "tur": "bosluk",
         "genis": true,
         "baslik": "Oluşumunu düşün",
-        "gorsel": "Baski/Sosyal Bilgiler/Doğal ve Beşerî Unsurlar/resim/dogal-vadi.png",
+        "gorsel": "Baski/_Kaynaklar/Sosyal Bilgiler/Doğal ve Beşerî Unsurlar/resim/dogal-vadi.png",
         "gorselGen": "30mm",
         "kutu": [
           "doğal",
@@ -120,7 +121,7 @@ export default {
         "tur": "metin",
         "genis": true,
         "baslik": "Manzarayı sözcüklerle incele",
-        "gorsel": "Baski/Sosyal Bilgiler/Doğal ve Beşerî Unsurlar/resim/cevre-manzara.png",
+        "gorsel": "Baski/_Kaynaklar/Sosyal Bilgiler/Doğal ve Beşerî Unsurlar/resim/cevre-manzara.png",
         "gorselGen": "30mm",
         "metin": [
           "Dağın eteğinde doğal dere ve orman vardır. İnsanlar dereye köprü yapmış, tarla açmıştır. Baraj kurularak baraj gölü oluşturulmuş, kıyıdaki parka ağaç dikilmiştir."

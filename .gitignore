@@ -31,3 +31,6 @@ Paylasim/
 tmp/
 _yedek-*/
 .claude/launch.json
+
+# Araç denemelerinin geçici çıktıları (tarayıcı profili, log, örnek HTML): GitHub'a gitmez
+.tmp/

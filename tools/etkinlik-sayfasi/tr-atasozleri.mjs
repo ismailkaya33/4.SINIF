@@ -1,5 +1,6 @@
-// Defter notu: Turkce/DefterNotlari/atasozleri.png — kazanım: T.4.3.11 (tools/defter-kazanim.json)
+﻿// Defter notu: Turkce/DefterNotlari/atasozleri.png — kazanım: T.4.3.11 (tools/defter-kazanim.json)
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Atasözleri',
   sayfalar: [[

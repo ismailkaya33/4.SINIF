@@ -1,7 +1,8 @@
-// RESİM carpma-kutu.png: Eşit sayıda kalem içeren kapalı kutular ve ayrı duran kalemler çizilecek.
+﻿// RESİM carpma-kutu.png: Eşit sayıda kalem içeren kapalı kutular ve ayrı duran kalemler çizilecek.
 // RESİM carpma-teklif.png: İki farklı fiyat etiketi taşıyan defter paketleri çizilecek.
 // M.4.1.4.6 — Doğal sayılarla çarpma işlemini gerektiren problemleri çözer.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "ders": "Matematik",
   "konu": "Çarpma Problemleri",
   "baslik": "Çarpma Problemleri 2 – Düşün, Bul, Kur",
@@ -12,7 +13,7 @@ export default {
         "tur": "problem",
         "genis": true,
         "baslik": "Gereksiz bilgiyi bul",
-        "gorsel": "Baski/Matematik/Çarpma Problemleri/resim/carpma-kutu.png",
+        "gorsel": "Baski/_Kaynaklar/Matematik/Çarpma Problemleri/resim/carpma-kutu.png",
         "gorselGen": "30mm",
         "yonerge": "İşe yaramayan sayıyı işaretle. İşlem sırasını düşün ve çöz.",
         "sorular": [
@@ -31,7 +32,7 @@ export default {
         "tur": "problem",
         "genis": true,
         "baslik": "Hangi teklif daha uygun?",
-        "gorsel": "Baski/Matematik/Çarpma Problemleri/resim/carpma-teklif.png",
+        "gorsel": "Baski/_Kaynaklar/Matematik/Çarpma Problemleri/resim/carpma-teklif.png",
         "gorselGen": "30mm",
         "sorular": [
           {

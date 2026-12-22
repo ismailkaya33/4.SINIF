@@ -1,5 +1,6 @@
-// Hafta 14–15: PNG çizgi resimler.
+﻿// Hafta 14–15: PNG çizgi resimler.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "kazanimlar": [
     "M.4.1.5.3"
   ],
@@ -147,7 +148,7 @@ export default {
             "cevap": "72 paket."
           }
         ],
-        "gorsel": "Baski/Matematik/Bölme İşlemi/resim/zihinden-depo.png",
+        "gorsel": "Baski/_Kaynaklar/Matematik/Bölme İşlemi/resim/zihinden-depo.png",
         "gorselGen": "36mm"
       },
       {

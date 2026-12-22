@@ -3,7 +3,7 @@
 //   node tools/gorsel-sanatlar-yap.mjs meslek     → Görsel Sanat Alanındaki Meslekler
 //   node tools/gorsel-sanatlar-yap.mjs maskot     → Maskotumuzu Çiziyorum (portaldaki kurt, 2026-12-13)
 //   node tools/gorsel-sanatlar-yap.mjs yer        → Yer Şekilleri Manzaram (Sosyal Bilgiler ile ortak)
-// Çıktı: Baski/Görsel Sanatlar/<Konu>/<Başlık> (etkinlik).pdf, (etkinlik - tahta).html, cevap anahtarı; HTML kaynağı ve önizleme kaynak/.
+// Çıktı: Baski/Görsel Sanatlar/<Konu>/<Başlık> (etkinlik).pdf, (etkinlik - tahta).html, cevap anahtarı; HTML kaynağı, önizleme ve resimler Baski/_Kaynaklar/Görsel Sanatlar/<Konu>/.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -12,6 +12,7 @@ import http from 'node:http';
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DERS = path.join(KOK, 'Baski', 'Görsel Sanatlar');
+const KDERS = path.join(KOK, 'Baski', '_Kaynaklar', 'Görsel Sanatlar'); // resim/ ve kaynak/ burada (karar 2026-12-22)
 const png = ad => 'data:image/png;base64,' + fs.readFileSync(path.join(KOK, 'gorseller', 'maskot', ad + '.png')).toString('base64');
 const KIYAFET = [['erkek-kapusonlu', 'Kapüşonlu'], ['kiz-tulum', 'Tulum'], ['erkek-kolej', 'Kolej ceketi'],
   ['kiz-yagmurluk', 'Yağmurluk'], ['erkek-yelek', 'Yelek'], ['kiz-kapusonlu', 'Fiyonk ve kapüşonlu']];
@@ -21,7 +22,7 @@ const MASKOT = 'Maskotumuzu Çiziyorum';
 const YER = 'Yer Şekilleri Manzaram';
 const resimOnbellek = new Map();
 function resim(konu, ad, alt = ad) {
-  const dosya = path.join(DERS, konu, 'resim', ad + '.png');
+  const dosya = path.join(KDERS, konu, 'resim', ad + '.png');
   if (!resimOnbellek.has(dosya)) resimOnbellek.set(dosya, fs.readFileSync(dosya).toString('base64'));
   return '<img class="cizim" src="data:image/png;base64,' + resimOnbellek.get(dosya) + '" alt="' + alt + '" style="display:block;width:100%;height:100%;object-fit:contain">';
 }
@@ -214,7 +215,7 @@ const calistir = args => new Promise((ok, red) => {
   c.on('error', red); c.on('exit', k => k === 0 ? ok() : red(Error('Edge: ' + k)));
 });
 async function bas(e) {
-  const klasor = path.join(DERS, e.konu), kaynak = path.join(klasor, 'kaynak'), ad = `${e.konu} (etkinlik`;
+  const klasor = path.join(DERS, e.konu), kaynak = path.join(KDERS, e.konu, 'kaynak'), ad = `${e.konu} (etkinlik`;
   fs.mkdirSync(kaynak, {recursive: true});
   fs.writeFileSync(path.join(kaynak, ad + ').html'), e.ogrenci);
   if (e.cevap) fs.writeFileSync(path.join(kaynak, ad + ' - cevap anahtarı).html'), e.cevap);

@@ -1,4 +1,4 @@
-// 2026-12-21: Bölme püf noktaları — 1 sayfa basılı hatırlatma kâğıdı (öğretmenin isteği). Öğrenci deftere yapıştırır.
+﻿// 2026-12-21: Bölme püf noktaları — 1 sayfa basılı hatırlatma kâğıdı (öğretmenin isteği). Öğrenci deftere yapıştırır.
 // İçerik tahtadaki tools/tahta-sunum/mat-bolme-puf-noktalari.mjs ile aynı sırada ve aynı örneklerle; burada çözümler açık yazılı.
 // Kazanım: M.4.1.5.1. Az mürekkep: ince çerçeve, dolgu yok.
 const kutu = ic => `<div style="border:1.5px solid #555;border-radius:8px;padding:4px 7px;margin:3px 0">${ic}</div>`;
@@ -6,6 +6,7 @@ const ornek = ic => `<div style="margin:3px 0 0;padding-left:6px;border-left:3px
 const katlar = d => `<div style="display:grid;grid-template-columns:repeat(3,auto);gap:2px 10px;margin:3px 0">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<span style="white-space:nowrap${k === 7 ? ';font-weight:700;text-decoration:underline' : ''}">${k} × ${d} = ${k * d}</span>`).join('')}</div>`;
 
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   kazanimlar: ['M.4.1.5.1'],
   ders: 'Matematik',
   konu: 'Bölme İşlemi',

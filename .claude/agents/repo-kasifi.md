@@ -1,6 +1,6 @@
 ---
 name: repo-kasifi
-description: 4/D sınıf portalını geliştirmek için GitHub'da açık kaynak depo (repo) ve ücretsiz öğretmen aracı arar, adayları inceler (lisans, bakım, güvenlik, KVKK, çevrimdışı çalışma, projeye uyum), kısa ve kanıtlı öneri listesi döner. Daha önce incelenenleri docs/repo-kesif/incelenenler.md'den okuyup tekrar önermez. Dosya değiştirmez, kod indirip çalıştırmaz. Haftalık "4/D Repo keşfi" görevi ve "GitHub'da işimize yarayacak ne var?" gibi isteklerde kullanılır.
+description: 4/D sınıf portalını geliştirmek için GitHub'da açık kaynak depo (repo) ve ücretsiz öğretmen aracı arar, adayları inceler (lisans, bakım, güvenlik, KVKK, çevrimdışı çalışma, projeye uyum), kısa ve kanıtlı öneri listesi döner. Daha önce incelenenleri docs/repo-kesif/incelenenler.md'den okuyup tekrar önermez. Dosya değiştirmez, kod indirip çalıştırmaz. Yalnız öğretmen istediğinde (ör. "GitHub'da işimize yarayacak ne var?") kullanılır.
 tools: Read, Grep, Glob, WebSearch, WebFetch, PowerShell
 model: sonnet
 maxTurns: 40
@@ -63,7 +63,7 @@ Arama araçları (yalnız **okuma**):
 7. **Öğretmen kararlarına uy:** Oyunlar için sonuç kaydı/defter notu/değerlendirme önerme; Türkçe'de ders kitabı
    metnine özel etkinlik önerme; baskı materyalini portala koymayı önerme.
 
-## Çıktı (en çok 60 satır, sade Türkçe, teknik terim kullanırsan parantez içinde benzetmeyle açıkla)
+## Çıktı (kısa ve göz gezdirilebilir, sade Türkçe, teknik terim kullanırsan parantez içinde benzetmeyle açıkla)
 ```
 REPO KEŞFİ — <tarih> · taranan: <N> aday · derin incelenen: <M> · önerilen: <K>
 

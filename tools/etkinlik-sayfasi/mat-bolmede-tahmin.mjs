@@ -1,5 +1,6 @@
-// Hafta 14–15: PNG çizgi resimler; yerel baskı, commit/push yok.
+﻿// Hafta 14–15: PNG çizgi resimler; yerel baskı, commit/push yok.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "kazanimlar": [
     "M.4.1.5.4"
   ],
@@ -117,7 +118,7 @@ export default {
             "cevap": "Yüzlüğe yuvarlama tahmini 700; tam bölüm karşılaştırmasında 4 eksiktir."
           }
         ],
-        "gorsel": "Baski/Matematik/Bölme İşlemi/resim/tahmin-gise.png",
+        "gorsel": "Baski/_Kaynaklar/Matematik/Bölme İşlemi/resim/tahmin-gise.png",
         "gorselGen": "36mm"
       },
       {

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Görsel dil örnekleri — aynı soru, dört ayrı yüz</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,sans-serif;background:#1b1d22;color:#fff;min-height:100vh}
+  header{padding:18px 24px;background:#23262d;border-bottom:1px solid #343842}
+  header h1{font-size:20px;font-weight:600;letter-spacing:.2px}
+  header p{font-size:14px;color:#9aa1ad;margin-top:4px}
+  nav{display:flex;gap:10px;padding:14px 24px;background:#1f2229;flex-wrap:wrap}
+  nav button{font:inherit;font-size:15px;font-weight:600;padding:11px 20px;border:2px solid #3a3f4a;background:#2a2e36;color:#c6ccd6;border-radius:12px;cursor:pointer;transition:.15s}
+  nav button:hover{border-color:#5b6475}
+  nav button.aktif{background:#fff;color:#1b1d22;border-color:#fff}
+  .sahne{padding:24px;display:none}
+  .sahne.aktif{display:block}
+  .not{max-width:1100px;margin:0 auto 16px;font-size:14px;color:#9aa1ad;line-height:1.6;background:#23262d;border-left:3px solid #5b6475;padding:12px 16px;border-radius:0 10px 10px 0}
+  .not b{color:#e6eaf0}
+  .kutu{max-width:1100px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+
+  /* ============ A — ŞU ANKİ TARZ ============ */
+  .A{background:#f4f6f9;color:#223;padding:40px 36px;font-family:"Segoe UI",sans-serif}
+  .A .ust{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+  .A .rozet{background:#e8edf5;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#4a5568}
+  .A .puan{font-size:15px;color:#4a5568;font-weight:600}
+  .A h2{font-size:30px;font-weight:700;margin-bottom:10px;color:#1a202c}
+  .A .alt{font-size:19px;color:#4a5568;margin-bottom:28px}
+  .A .siklar{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .A .sik{background:#fff;border:2px solid #dde3ec;border-radius:12px;padding:20px;font-size:24px;font-weight:600;cursor:pointer;text-align:left;font-family:inherit;color:#2d3748;transition:.15s}
+  .A .sik:hover{border-color:#4299e1;background:#f0f7ff}
+  .A .sik.dogru{border-color:#38a169;background:#f0fff4}
+  .A .sik.yanlis{border-color:#e53e3e;background:#fff5f5}
+  .A .emoji{font-size:34px;margin-bottom:14px}
+
+  /* ============ B — ESKİZ / DEFTER ============ */
+  .B{background:#fbf6ea;color:#3a3226;padding:34px 32px;position:relative}
+  .B::before{content:"";position:absolute;inset:0;background:
+    repeating-linear-gradient(0deg,transparent 0 31px,rgba(58,50,38,.07) 31px 32px);pointer-events:none}
+  .B .ic{position:relative}
+  .B h2{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:32px;color:#2f2a20;margin-bottom:6px}
+  .B .alt{font-size:19px;color:#6b5f4a;margin-bottom:18px;font-family:"Segoe UI",sans-serif}
+  .B .tezgah{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
+  .B .dugmeler{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .B .dg{font:inherit;font-family:"Comic Sans MS","Segoe Print",cursive;font-size:20px;padding:12px 24px;border:2.5px solid #3a3226;background:#fff;color:#3a3226;border-radius:14px;cursor:pointer;box-shadow:3px 3px 0 #3a3226;transition:.1s}
+  .B .dg:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #3a3226}
+  .B .dg:active{transform:translate(3px,3px);box-shadow:0 0 0 #3a3226}
+  .B .sonuc{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:26px;color:#1f6b3a;margin-top:18px;min-height:34px}
+
+  /* ============ C — OYUN / SAHNE ============ */
+  .C{background:radial-gradient(120% 100% at 50% 0%,#2b2a63 0%,#13112b 55%,#0b0a1c 100%);color:#fff;padding:30px 28px;position:relative;overflow:hidden}
+  .C .yildiz{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.5}
+  .C .ic{position:relative;z-index:2}
+  .C .ust{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+  .C .can{font-size:24px;letter-spacing:2px}
+  .C .cubuk{flex:1;height:14px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;max-width:320px}
+  .C .cubuk i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#ffd166,#ff8fab);border-radius:999px;transition:width .5s}
+  .C h2{font-size:30px;font-weight:800;margin-bottom:4px;text-shadow:0 2px 12px rgba(255,209,102,.35)}
+  .C .alt{font-size:18px;color:#b9b6e8;margin-bottom:16px}
+  .C .alan{display:flex;gap:22px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+  .C .dugmeler{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+  .C .dg{font:inherit;font-size:20px;font-weight:700;padding:14px 28px;border:0;border-radius:999px;cursor:pointer;
+    background:linear-gradient(180deg,#ffd166,#f6a623);color:#3b2a00;box-shadow:0 6px 0 #b9761a,0 10px 24px rgba(0,0,0,.4);transition:.1s}
+  .C .dg:hover{filter:brightness(1.07)}
+  .C .dg:active{transform:translateY(4px);box-shadow:0 2px 0 #b9761a}
+  .C .dg.ikinci{background:linear-gradient(180deg,#8d8ae8,#5b56c9);color:#fff;box-shadow:0 6px 0 #3f3b9b,0 10px 24px rgba(0,0,0,.4)}
+  .C .sonuc{text-align:center;font-size:24px;font-weight:700;margin-top:16px;min-height:34px;color:#9ef7c0}
+  .konfeti{position:absolute;width:9px;height:14px;border-radius:2px;z-index:5;pointer-events:none}
+
+  /* ============ D — KARMA (kâğıt + hareket) ============ */
+  .D{background:#fbf6ea;color:#3a3226;padding:30px 32px;position:relative;overflow:hidden}
+  /* kâğıt dokusu: ince tanecik + defter çizgisi */
+  .D::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.16'/></svg>")}
+  .D::before{content:"";position:absolute;inset:0;background:
+    repeating-linear-gradient(0deg,transparent 0 31px,rgba(58,50,38,.06) 31px 32px);pointer-events:none}
+  .D .ic{position:relative;z-index:2}
+  .D .ust{display:flex;align-items:center;gap:18px;margin-bottom:14px;flex-wrap:wrap}
+  .D .can{font-size:22px;letter-spacing:3px;filter:saturate(.75)}
+  .D .seritKutu{flex:1;min-width:200px;max-width:340px}
+  .D .seritKutu svg{display:block;width:100%;height:26px}
+  .D .soruNo{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:18px;color:#6b5f4a}
+  .D h2{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:33px;color:#2f2a20;margin-bottom:4px}
+  .D .alt{font-size:19px;color:#6b5f4a;margin-bottom:14px}
+  .D .tezgah{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+  .D .dugmeler{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;align-items:center}
+  .D .dg{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:21px;padding:13px 26px;border:2.5px solid #3a3226;
+    background:#ffd98a;color:#3a3226;border-radius:16px;cursor:pointer;box-shadow:4px 4px 0 #3a3226;transition:.1s}
+  .D .dg.ikinci{background:#fff}
+  .D .dg:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 #3a3226}
+  .D .dg:active{transform:translate(4px,4px);box-shadow:0 0 0 #3a3226}
+  .D .sonuc{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:27px;color:#1f6b3a;margin-top:14px;min-height:38px;
+    opacity:0;transform:translateY(10px);transition:.45s}
+  .D .sonuc.gor{opacity:1;transform:none}
+  @keyframes dZipla{0%,100%{transform:translateY(0)}35%{transform:translateY(-9px)}}
+  .D .zipla{animation:dZipla .5s ease}
+</style>
+</head>
+<body>
+
+<!-- ortak çizim tanımları: kalem titremesi, gölge, kurabiye rengi -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="kalem" x="-12%" y="-12%" width="124%" height="124%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" result="gurultu"/>
+    <feDisplacementMap in="SourceGraphic" in2="gurultu" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="yumusakGolge" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter>
+  <radialGradient id="kurabiyeRenk" cx="35%" cy="30%">
+    <stop offset="0" stop-color="#f0c285"/><stop offset="1" stop-color="#cf9048"/>
+  </radialGradient>
+</defs></svg>
+
+<header>
+  <h1>Aynı soru, dört ayrı yüz</h1>
+  <p>Soru her dördünde de aynı: <b>48 kurabiye, 4 tabak — her tabağa kaç tane düşer?</b> Değişen tek şey görsel dil. Düğmelere bas, farkı hareket ederken gör.</p>
+</header>
+
+<nav>
+  <button class="aktif" data-s="A">A · Şu anki tarz</button>
+  <button data-s="B">B · Eskiz / defter</button>
+  <button data-s="C">C · Oyun sahnesi</button>
+  <button data-s="D">D · Karma ★</button>
+</nav>
+
+<!-- ============================= A ============================= -->
+<section class="sahne aktif" id="sA">
+  <div class="not"><b>A — bugün portalda olan tarz.</b> Renkli kutu, emoji, dört şık. Doğru çalışıyor ama çocuk ekranda bir dünya değil, boyanmış bir test görüyor. Karşılaştırma için koydum.</div>
+  <div class="kutu">
+    <div class="A">
+      <div class="ust"><span class="rozet">Soru 3 / 10</span><span class="puan">Puan: 20</span></div>
+      <div class="emoji">🍪</div>
+      <h2>48 kurabiye 4 tabağa eşit paylaştırılıyor.</h2>
+      <p class="alt">Her tabağa kaç kurabiye düşer?</p>
+      <div class="siklar">
+        <button class="sik" data-d="0">A) 8</button>
+        <button class="sik" data-d="1">B) 12</button>
+        <button class="sik" data-d="0">C) 14</button>
+        <button class="sik" data-d="0">D) 16</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= B ============================= -->
+<section class="sahne" id="sB">
+  <div class="not"><b>B — eskiz / defter tarzı.</b> Kâğıt materyallerindeki "serbest eskiz" tarzının ekran hâli: krem kâğıt, çizgi defter zemini, elle çizilmiş gibi kalın konturlar, gölgeli düğmeler. Her şey <b>kodla çizili</b> (SVG) — hazır resim yok, dosya küçük kalıyor. Sakin ve okunaklı; ödev kâğıdıyla aynı dili konuşur.</div>
+  <div class="kutu">
+    <div class="B"><div class="ic">
+      <h2>Pastanede paylaştırma</h2>
+      <p class="alt">Tezgâhta 48 kurabiye var. Usta 4 tabağa eşit koyacak. Tabaklara dokun ya da "Paylaştır" de.</p>
+      <div class="tezgah">
+        <svg id="bUsta" width="150" height="190" viewBox="0 0 150 190" aria-label="Pastacı"></svg>
+        <svg id="bSahne" width="640" height="230" viewBox="0 0 640 230" aria-label="Tezgâh ve tabaklar"></svg>
+      </div>
+      <div class="dugmeler">
+        <button class="dg" id="bPay">Paylaştır</button>
+        <button class="dg" id="bSifirla">Baştan</button>
+      </div>
+      <div class="sonuc" id="bSonuc"></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============================= C ============================= -->
+<section class="sahne" id="sC">
+  <div class="not"><b>C — oyun sahnesi.</b> Koyu zemin, parlayan renkler, maskot, canlar, dolan çubuk, doğru cevapta konfeti. Soru aynı ama çocuk "test çözüyorum" demiyor, "oynuyorum" diyor. Tahtada en çok dikkat çeken bu; yorucu olmaması için ders başına bir tane yeter.</div>
+  <div class="kutu">
+    <div class="C" id="cKutu"><div class="ic">
+      <div class="ust">
+        <span class="can">❤️❤️🤍</span>
+        <div class="cubuk"><i id="cCubuk"></i></div>
+        <span style="font-weight:700;color:#ffd166">3/10</span>
+      </div>
+      <h2>KURABİYE FABRİKASI</h2>
+      <p class="alt">48 kurabiye bandın üstünde. 4 kutuya eşit dolacak. Kaç tane düşer?</p>
+      <div class="alan">
+        <svg id="cRobot" width="150" height="180" viewBox="0 0 150 180" aria-label="Robot"></svg>
+        <svg id="cSahne" width="620" height="240" viewBox="0 0 620 240" aria-label="Bant ve kutular"></svg>
+      </div>
+      <div class="dugmeler">
+        <button class="dg" id="cPay">BANDI ÇALIŞTIR</button>
+        <button class="dg ikinci" id="cSifirla">Baştan</button>
+      </div>
+      <div class="sonuc" id="cSonuc"></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============================= D ============================= -->
+<section class="sahne" id="sD">
+  <div class="not"><b>D — karma: B'nin kâğıdı + C'nin hareketi.</b> Zemin ve çizim eskiz tarzında kalıyor (göz yorulmuyor, ödev kâğıdıyla aynı dil), ama oyunun canlılığı geliyor: elle çizilmiş ilerleme şeridi, canlar, kurabiyeler zıplayarak düşüyor, tabaklar sarsılıyor, sonunda sıcak renklerde konfeti ve pastacı seviniyor. Önerdiğim yol bu.</div>
+  <div class="kutu">
+    <div class="D" id="dKutu"><div class="ic">
+      <div class="ust">
+        <span class="can">❤️❤️🤍</span>
+        <span class="seritKutu"><svg id="dSerit" viewBox="0 0 300 26" preserveAspectRatio="none"></svg></span>
+        <span class="soruNo">3. soru / 10</span>
+      </div>
+      <h2>Pastanede paylaştırma</h2>
+      <p class="alt">Tezgâhta 48 kurabiye var. Usta 4 tabağa eşit koyacak. Kaç tane düşer?</p>
+      <div class="tezgah">
+        <svg id="dUsta" width="150" height="190" viewBox="0 0 150 190" aria-label="Pastacı"></svg>
+        <svg id="dSahne" width="640" height="230" viewBox="0 0 640 230" aria-label="Tezgâh ve tabaklar"></svg>
+      </div>
+      <div class="dugmeler">
+        <button class="dg" id="dPay">Paylaştır</button>
+        <button class="dg ikinci" id="dSifirla">Baştan</button>
+      </div>
+      <div class="sonuc" id="dSonuc">Her tabakta 12 kurabiye → 48 ÷ 4 = 12</div>
+    </div></div>
+  </div>
+</section>
+
+<script>
+/* ---------- sekmeler ---------- */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('aktif'));
+    document.querySelectorAll('.sahne').forEach(x=>x.classList.remove('aktif'));
+    b.classList.add('aktif');
+    document.getElementById('s'+b.dataset.s).classList.add('aktif');
+  };
+});
+
+/* ---------- A ---------- */
+document.querySelectorAll('.A .sik').forEach(s=>{
+  s.onclick=()=>s.classList.add(s.dataset.d==='1'?'dogru':'yanlis');
+});
+
+/* ================= B — eskiz ================= */
+const KAHVE='#3a3226', KREM='#fbf6ea';
+function bCiz(){
+  // pastacı
+  document.getElementById('bUsta').innerHTML=`
+    <g fill="none" stroke="${KAHVE}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 52c0-14 10-22 31-22s31 8 31 22" fill="#fff"/>
+      <path d="M40 52h70v7H40z" fill="#fff"/>
+      <circle cx="75" cy="82" r="23" fill="#ffe3c4"/>
+      <circle cx="67" cy="79" r="2.4" fill="${KAHVE}" stroke="none"/>
+      <circle cx="84" cy="79" r="2.4" fill="${KAHVE}" stroke="none"/>
+      <path d="M67 91c4 5 13 5 17 0"/>
+      <path d="M52 112h46l9 58H43z" fill="#fff"/>
+      <path d="M62 120h26v26H62z" fill="${KREM}"/>
+      <path d="M98 118l22 18M52 118l-18 20"/>
+      <circle cx="124" cy="140" r="6" fill="#ffe3c4"/>
+      <circle cx="30" cy="142" r="6" fill="#ffe3c4"/>
+    </g>`;
+  bSahne();
+}
+function bSahne(){
+  let s=`<g fill="none" stroke="${KAHVE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">`;
+  // tezgah
+  s+=`<path d="M10 150h620" stroke-width="4"/><path d="M30 150v62M610 150v62" />`;
+  s+=`<path d="M20 130h180v20H20z" fill="#fff"/><text x="110" y="145" font-family="Comic Sans MS,cursive" font-size="17" fill="${KAHVE}" text-anchor="middle" stroke="none">tezgâh</text>`;
+  // kurabiye yığını (tezgahta)
+  s+=`<g id="bYigin">`;
+  for(let i=0;i<48;i++){
+    const x=36+(i%12)*13, y=96+Math.floor(i/12)*11;
+    s+=`<circle class="bkur" cx="${x}" cy="${y}" r="5.4" fill="#e0a86a" stroke="${KAHVE}" stroke-width="2"/>`;
+  }
+  s+=`</g>`;
+  // tabaklar
+  for(let t=0;t<4;t++){
+    const cx=250+t*95;
+    s+=`<ellipse cx="${cx}" cy="196" rx="42" ry="11" fill="#fff"/>`;
+    s+=`<text x="${cx}" y="226" font-family="Comic Sans MS,cursive" font-size="17" fill="#6b5f4a" text-anchor="middle" stroke="none">${t+1}. tabak</text>`;
+  }
+  s+=`</g>`;
+  document.getElementById('bSahne').innerHTML=s;
+}
+function bPaylastir(){
+  const kur=[...document.querySelectorAll('#bSahne .bkur')];
+  if(!kur.length) return;
+  document.getElementById('bSonuc').textContent='';
+  kur.forEach((k,i)=>{
+    const t=i%4, sira=Math.floor(i/4);
+    const hx=250+t*95-30+(sira%6)*12, hy=190-Math.floor(sira/6)*9;
+    setTimeout(()=>{
+      k.style.transition='transform .45s cubic-bezier(.3,1.5,.5,1)';
+      k.style.transform=`translate(${hx-(+k.getAttribute('cx'))}px,${hy-(+k.getAttribute('cy'))}px)`;
+    }, 60+i*38);
+  });
+  setTimeout(()=>{
+    document.getElementById('bSonuc').textContent='Her tabakta 12 kurabiye var → 48 ÷ 4 = 12';
+  }, 60+kur.length*38+500);
+}
+document.getElementById('bPay').onclick=bPaylastir;
+document.getElementById('bSifirla').onclick=()=>{bSahne();document.getElementById('bSonuc').textContent='';};
+bCiz();
+
+/* ================= C — oyun ================= */
+const cKutu=document.getElementById('cKutu');
+for(let i=0;i<60;i++){
+  const d=document.createElement('div');d.className='yildiz';
+  d.style.left=Math.random()*100+'%';d.style.top=Math.random()*70+'%';
+  d.style.opacity=(.2+Math.random()*.6);d.style.transform=`scale(${1+Math.random()*1.6})`;
+  cKutu.appendChild(d);
+}
+function cCiz(){
+  document.getElementById('cRobot').innerHTML=`
+    <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9f9bff"/><stop offset="1" stop-color="#5b56c9"/></linearGradient></defs>
+    <g>
+      <path d="M75 26v-14" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="75" cy="8" r="6" fill="#ffd166"/>
+      <rect x="38" y="26" width="74" height="58" rx="18" fill="url(#gr)"/>
+      <rect x="50" y="44" width="50" height="24" rx="12" fill="#0e0c22"/>
+      <circle cx="64" cy="56" r="6" fill="#6ff2d0"/><circle cx="86" cy="56" r="6" fill="#6ff2d0"/>
+      <rect x="46" y="90" width="58" height="56" rx="16" fill="url(#gr)"/>
+      <rect x="60" y="104" width="30" height="22" rx="8" fill="#0e0c22"/>
+      <circle cx="75" cy="115" r="6" fill="#ffd166"/>
+      <rect x="20" y="96" width="22" height="12" rx="6" fill="#5b56c9"/>
+      <rect x="108" y="96" width="22" height="12" rx="6" fill="#5b56c9"/>
+      <rect x="54" y="150" width="16" height="22" rx="7" fill="#3f3b9b"/>
+      <rect x="80" y="150" width="16" height="22" rx="7" fill="#3f3b9b"/>
+    </g>`;
+  cSahne();
+}
+function cSahne(){
+  let s=`<defs>
+    <linearGradient id="bant" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3770"/><stop offset="1" stop-color="#211f49"/></linearGradient>
+    <radialGradient id="kur"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#d98b3a"/></radialGradient>
+  </defs>`;
+  s+=`<rect x="10" y="86" width="600" height="26" rx="13" fill="url(#bant)" stroke="#6f6ab8" stroke-width="2"/>`;
+  for(let i=0;i<18;i++) s+=`<circle cx="${28+i*33}" cy="99" r="4" fill="#6f6ab8" opacity=".55"/>`;
+  s+=`<g>`;
+  for(let i=0;i<48;i++){
+    const x=28+(i%16)*18, y=56+Math.floor(i/16)*9;
+    s+=`<circle class="ckur" cx="${x}" cy="${y}" r="6" fill="url(#kur)" stroke="#ffe9c9" stroke-width="1.2"/>`;
+  }
+  s+=`</g>`;
+  for(let t=0;t<4;t++){
+    const x=70+t*130;
+    s+=`<rect x="${x}" y="150" width="96" height="60" rx="12" fill="rgba(255,255,255,.07)" stroke="#8d8ae8" stroke-width="2.5"/>`;
+    s+=`<text x="${x+48}" y="232" font-family="Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#b9b6e8" text-anchor="middle">KUTU ${t+1}</text>`;
+  }
+  document.getElementById('cSahne').innerHTML=s;
+}
+function konfeti(kap,renkler){
+  kap=kap||cKutu;
+  const renk=renkler||['#ffd166','#6ff2d0','#ff8fab','#8d8ae8','#fff'];
+  for(let i=0;i<70;i++){
+    const d=document.createElement('div');d.className='konfeti';
+    d.style.background=renk[i%renk.length];
+    d.style.left=(30+Math.random()*40)+'%';d.style.top='45%';
+    kap.appendChild(d);
+    const dx=(Math.random()-.5)*700, dy=180+Math.random()*260, dr=Math.random()*900;
+    d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},
+               {transform:`translate(${dx}px,${dy}px) rotate(${dr}deg)`,opacity:0}],
+              {duration:1400+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>d.remove();
+  }
+}
+function cPaylastir(){
+  const kur=[...document.querySelectorAll('#cSahne .ckur')];
+  if(!kur.length) return;
+  document.getElementById('cSonuc').textContent='';
+  kur.forEach((k,i)=>{
+    const t=i%4, sira=Math.floor(i/4);
+    const hx=70+t*130+16+(sira%6)*13, hy=196-Math.floor(sira/6)*16;
+    setTimeout(()=>{
+      k.style.transition='transform .5s cubic-bezier(.25,1.6,.45,1)';
+      k.style.transform=`translate(${hx-(+k.getAttribute('cx'))}px,${hy-(+k.getAttribute('cy'))}px)`;
+    }, 50+i*34);
+  });
+  setTimeout(()=>{
+    document.getElementById('cSonuc').textContent='Her kutuda 12 kurabiye! 48 ÷ 4 = 12';
+    document.getElementById('cCubuk').style.width='70%';
+    konfeti();
+  }, 50+kur.length*34+500);
+}
+document.getElementById('cPay').onclick=cPaylastir;
+document.getElementById('cSifirla').onclick=()=>{cSahne();document.getElementById('cSonuc').textContent='';document.getElementById('cCubuk').style.width='40%';};
+cCiz();
+
+/* ================= D — karma (kâğıt + hareket) ================= */
+const dKutu=document.getElementById('dKutu');
+function dSerit(oran){
+  let s=`<rect x="2" y="3" width="296" height="20" rx="10" fill="#fff" stroke="${KAHVE}" stroke-width="2.5"/>`;
+  s+=`<clipPath id="dClip"><rect x="4" y="5" width="${292*oran}" height="16" rx="8"/></clipPath>`;
+  s+=`<g clip-path="url(#dClip)"><rect x="4" y="5" width="292" height="16" fill="#ffd98a"/>`;
+  for(let i=-2;i<34;i++) s+=`<path d="M${i*10} 23 L${i*10+12} 3" stroke="#e0a86a" stroke-width="4"/>`;
+  s+=`</g>`;
+  document.getElementById('dSerit').innerHTML=s;
+}
+const TEN='#f6d7b0', BEYAZ='#fffdf6', GOLGE='#e7d7b8';
+function dUstaCiz(sevinc){
+  const kol = sevinc
+    ? `<path d="M57 118 q-17 -13 -19 -31" stroke-width="4"/><circle cx="37" cy="84" r="7.5" fill="${TEN}" stroke-width="3"/>
+       <path d="M93 118 q18 -11 20 -29" stroke-width="4"/><circle cx="114" cy="86" r="7.5" fill="${TEN}" stroke-width="3"/>`
+    : `<path d="M56 116 q-24 14 -27 34" stroke-width="4"/><circle cx="28" cy="155" r="7.5" fill="${TEN}" stroke-width="3"/>
+       <path d="M94 116 q22 8 26 22" stroke-width="4"/><circle cx="121" cy="142" r="7.5" fill="${TEN}" stroke-width="3"/>
+       <g><rect x="101" y="124" width="44" height="7" rx="3.5" fill="${BEYAZ}" stroke-width="2.4"/>
+          <circle cx="112" cy="118" r="5" fill="url(#kurabiyeRenk)" stroke-width="2"/>
+          <circle cx="124" cy="118" r="5" fill="url(#kurabiyeRenk)" stroke-width="2"/>
+          <circle cx="136" cy="118" r="5" fill="url(#kurabiyeRenk)" stroke-width="2"/></g>`;
+  const goz = sevinc
+    ? `<path d="M62 80 q5 -6 10 0M79 80 q5 -6 10 0" stroke-width="2.6"/>`
+    : `<circle cx="67" cy="79" r="2.8" fill="${KAHVE}" stroke="none"/><circle cx="84" cy="79" r="2.8" fill="${KAHVE}" stroke="none"/>
+       <path d="M62 71 q5 -4 10 -1M79 70 q5 -3 10 1" stroke-width="2.2"/>`;
+  const agiz = sevinc
+    ? `<path d="M64 88 q11 14 22 0 q-11 5 -22 0z" fill="#c9705f" stroke-width="2.6"/>`
+    : `<path d="M67 90 q8 7 16 0" stroke-width="2.6"/>`;
+  document.getElementById('dUsta').innerHTML=`
+    <ellipse cx="75" cy="179" rx="40" ry="7" fill="#3a3226" opacity=".16" filter="url(#yumusakGolge)"/>
+    <g filter="url(#kalem)" fill="none" stroke="${KAHVE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- gövde -->
+      <path d="M54 108 q21 -7 42 0 l10 64 q-31 8 -62 0z" fill="${BEYAZ}" stroke-width="4.2"/>
+      <path d="M96 112 l10 60 q-11 3 -22 3 l8 -63z" fill="${GOLGE}" stroke="none"/>
+      <path d="M61 120 h28 v32 q-14 6 -28 0z" fill="#fbf6ea" stroke-width="2.6"/>
+      <path d="M61 120 q14 7 28 0" stroke-width="2.2"/>
+      <g opacity=".4" stroke-width="1.6">
+        <path d="M64 130 l8 -8M64 140 l10 -10M66 150 l9 -9"/>
+      </g>
+      ${kol}
+      <!-- baş -->
+      <path d="M53 84 q-6 -2 -6 -6M97 84 q6 -2 6 -6" stroke-width="2.4"/>
+      <circle cx="53" cy="82" r="5.5" fill="${TEN}" stroke-width="2.6"/>
+      <circle cx="97" cy="82" r="5.5" fill="${TEN}" stroke-width="2.6"/>
+      <circle cx="75" cy="80" r="23.5" fill="${TEN}" stroke-width="4.2"/>
+      <ellipse cx="62" cy="88" rx="5.5" ry="3.6" fill="#e2967a" opacity=".5" stroke="none"/>
+      <ellipse cx="88" cy="88" rx="5.5" ry="3.6" fill="#e2967a" opacity=".5" stroke="none"/>
+      ${goz}
+      ${agiz}
+      <!-- kep -->
+      <path d="M53 58 q-4 -10 4 -14 q-2 -13 12 -13 q6 -8 14 -2 q14 -4 14 10 q10 5 4 19z" fill="${BEYAZ}" stroke-width="4.2"/>
+      <path d="M51 57 h48 v9 q-24 5 -48 0z" fill="${BEYAZ}" stroke-width="3.4"/>
+      <path d="M58 60 v5M70 61 v5M82 61 v5M92 60 v5" stroke-width="1.8" opacity=".45"/>
+    </g>`;
+}
+function dSahne(){
+  let s='';
+  // ---- durağan kısım: tezgâh (kalem dokulu) ----
+  s+=`<ellipse cx="320" cy="214" rx="300" ry="9" fill="#3a3226" opacity=".10" filter="url(#yumusakGolge)"/>`;
+  s+=`<g filter="url(#kalem)" fill="none" stroke="${KAHVE}" stroke-linecap="round" stroke-linejoin="round">`;
+  s+=`  <path d="M14 142 h612 q8 0 8 8 v6 q0 8 -8 8 H14 q-8 0 -8 -8 v-6 q0 -8 8 -8z" fill="#e9d3ae" stroke-width="4"/>`;
+  s+=`  <g opacity=".45" stroke-width="1.6">
+          <path d="M40 150 q60 4 120 0M200 157 q70 -5 140 0M360 150 q80 5 150 0M520 157 q50 -4 100 0"/>
+        </g>`;
+  s+=`  <path d="M34 164 v54M606 164 v54" stroke-width="5"/>`;
+  s+=`  <path d="M34 190 h572" stroke-width="2.4" opacity=".5"/>`;
+  // küçük kırıntılar
+  s+=`  <g fill="${KAHVE}" stroke="none" opacity=".45">
+          <circle cx="232" cy="139" r="1.8"/><circle cx="246" cy="137" r="1.3"/><circle cx="470" cy="138" r="1.6"/>
+        </g>`;
+  s+=`</g>`;
+  // ---- tabaklar: her biri kendi grubunda (sarsılırken sadece kendisi yeniden çizilsin) ----
+  for(let t=0;t<4;t++){
+    const cx=250+t*95;
+    s+=`<g class="dtabak" data-t="${t}" style="transform-origin:${cx}px 196px">
+          <ellipse cx="${cx}" cy="203" rx="40" ry="7" fill="#3a3226" opacity=".15" filter="url(#yumusakGolge)"/>
+          <g filter="url(#kalem)" fill="none" stroke="${KAHVE}" stroke-linecap="round">
+            <ellipse cx="${cx}" cy="196" rx="43" ry="12" fill="${BEYAZ}" stroke-width="3.6"/>
+            <ellipse cx="${cx}" cy="194" rx="31" ry="7" stroke-width="1.8" opacity=".5"/>
+          </g>
+          <text x="${cx}" y="226" font-family="Comic Sans MS,cursive" font-size="17" fill="#6b5f4a" text-anchor="middle">${t+1}. tabak</text>
+        </g>`;
+  }
+  // ---- kurabiyeler: filtresiz (akıcı hareket için) ----
+  s+=`<g id="dKurGrup">`;
+  for(let i=0;i<48;i++){
+    const x=36+(i%12)*13, y=102+Math.floor(i/12)*11, d=(i*37)%360;
+    s+=`<g class="dkur" data-cx="${x}" data-cy="${y}" transform="translate(0,0)">
+          <circle cx="${x}" cy="${y}" r="5.8" fill="url(#kurabiyeRenk)" stroke="${KAHVE}" stroke-width="1.9"/>
+          <g fill="#6b4426" stroke="none" opacity=".85" transform="rotate(${d} ${x} ${y})">
+            <circle cx="${x-2.2}" cy="${y-1.8}" r="1.25"/><circle cx="${x+2.4}" cy="${y+.4}" r="1.1"/>
+            <circle cx="${x-.6}" cy="${y+2.6}" r="1"/>
+          </g>
+        </g>`;
+  }
+  s+=`</g>`;
+  document.getElementById('dSahne').innerHTML=s;
+}
+let dCalisiyor=false;
+function dPaylastir(){
+  const kur=[...document.querySelectorAll('#dSahne .dkur')];
+  if(!kur.length||dCalisiyor) return;
+  dCalisiyor=true;
+  const tabaklar=[...document.querySelectorAll('#dSahne .dtabak')];
+  document.getElementById('dSonuc').classList.remove('gor');
+  kur.forEach((k,i)=>{
+    const t=i%4, sira=Math.floor(i/4);
+    const hx=250+t*95-30+(sira%6)*12, hy=189-Math.floor(sira/6)*9;
+    const dx=hx-(+k.dataset.cx), dy=hy-(+k.dataset.cy);
+    setTimeout(()=>{
+      // zıplayarak iniş: önce yukarı kavis, sonra tabağa düşüş
+      k.animate([
+        {transform:'translate(0,0)'},
+        {transform:`translate(${dx*.55}px,${dy-46}px)`,offset:.55},
+        {transform:`translate(${dx}px,${dy+6}px)`,offset:.86},
+        {transform:`translate(${dx}px,${dy}px)`}
+      ],{duration:560,easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'});
+      // tabak sarsılsın
+      const tb=tabaklar[t];
+      if(tb) setTimeout(()=>tb.animate([{transform:'scaleY(1)'},{transform:'scaleY(.86)'},{transform:'scaleY(1)'}],
+        {duration:220,easing:'ease-out'}),470);
+    }, 60+i*34);
+  });
+  const bit=60+kur.length*34+620;
+  setTimeout(()=>{
+    document.getElementById('dSonuc').classList.add('gor');
+    dSerit(.7);
+    dUstaCiz(true);
+    document.getElementById('dUsta').classList.add('zipla');
+    konfeti(dKutu,['#e0a86a','#ffd98a','#1f6b3a','#c25b4a','#3a3226']);
+    setTimeout(()=>document.getElementById('dUsta').classList.remove('zipla'),600);
+    dCalisiyor=false;
+  }, bit);
+}
+document.getElementById('dPay').onclick=dPaylastir;
+document.getElementById('dSifirla').onclick=()=>{
+  dSahne(); dSerit(.4); dUstaCiz(false);
+  document.getElementById('dSonuc').classList.remove('gor'); dCalisiyor=false;
+};
+dSerit(.4); dUstaCiz(false); dSahne();
+</script>
+</body>
+</html>

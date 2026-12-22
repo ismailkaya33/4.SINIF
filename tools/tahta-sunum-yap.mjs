@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 // 4/D — ETKİNLİK SAYFASI → AKILLI TAHTA SUNUMU (öğretmenin isteği, 2026-11-30).
 // Kâğıt hangi konu dosyasından basılıyorsa tahta sunumu da aynı dosyadan çıkar: sorular, sıralar, eşleştirme harfleri
 // kâğıttakiyle birebir aynıdır. Tahtada her bölüm büyük yazıyla açılır; cevaplar dokundukça TEK TEK görünür.
@@ -19,8 +19,9 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { simge, TUR_SIMGE, DERS_SIMGE, kurt, kurtBoy } from './gorsel-kutuphane.mjs';
 import { labirentKur, sifreKur, resimKur, GORSEL_TUR_AD } from './gorsel-sorular.mjs';
+import { kavramHtml, semaHtml, grafikHtml, SEMA_TUR_AD } from './gorsel-semalar.mjs';
 import { createRequire } from 'node:module';
-import { konuKlasoru, ciktiAdi } from './baski-yolu.mjs';
+import { konuKlasoru, ciktiAdi, kaynakYolu } from './baski-yolu.mjs';
 const KI = createRequire(import.meta.url)('./kareli-islem.js'); // kareli defter işlemleri (kâğıtla ortak)
 
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
@@ -38,7 +39,7 @@ const DERS = {
   Turkce: ['Türkçe', '#e76f51', '📖'], Matematik: ['Matematik', '#3a86ff', '🔢'], Fen: ['Fen Bilimleri', '#2a9d8f', '🔬'],
   Sosyal: ['Sosyal Bilgiler', '#9b5de5', '🗺️'], Insanhaklari: ['İnsan Hakları', '#c9871a', '⚖️'], Trafik: ['Trafik Güvenliği', '#e63946', '🚦'],
 };
-const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', coktan: '🔘', tablo: '📋', yaz: '📝', islem: '➗', kareli: '➗', problem: '🧩', siniflandir: '🗂️', kelimeavi: '🔍', html: '🧭', labirent: '🌀', sifre: '🔐', resim: '🎨' };
+const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', coktan: '🔘', tablo: '📋', yaz: '📝', islem: '➗', kareli: '➗', problem: '🧩', siniflandir: '🗂️', kelimeavi: '🔍', html: '🧭', labirent: '🌀', sifre: '🔐', resim: '🎨', kavram: '🗺️', sema: '➡️', grafik: '📊' };
 
 let SINIF = null;
 if (!arg.includes('--sinif-listesiz')) {
@@ -101,7 +102,13 @@ function satir(s) { // [cevap] → açılır boşluk, {7} → açılır kutucuk
 const duz = s => bicim(kac(s)); // cevap içermeyen yazı
 
 // ---------- bloklar → ekranlar (çok sorulu bloklarda her soru ayrı ekran) ----------
+// Soru başına küçük resim (2026-12-22): kâğıttakiyle aynı dosya, tahtada sorunun üstünde görünür
+const soruGorsel = q => { if (!q.gorsel) return ''; const tam = kaynakYolu(KOK, q.gorsel);
+  return fs.existsSync(tam) ? `<img class="tgorsel sgorsel" alt="" src="data:image/${/\.jpe?g$/i.test(tam) ? 'jpeg' : 'png'};base64,${fs.readFileSync(tam).toString('base64')}">` : ''; };
 const tek = h => [h];
+// Şema/kavram/grafik ekranı: öğrenci hâli, boş yer varsa tıklayınca cevap hâline döner
+const semaEkran = (og, ak) => og === ak ? `<div class="sh"><template><div class="og">${og}</div></template></div>`
+  : cvp(`<div class="sh"><template><div class="og">${og}</div><div class="ak">${ak}</div></template></div>`, 'v takas');
 // Kareli defterde adım adım işlem (2026-12-12): "Sonraki" her basışta BİR basamak ilerler, maskot balonda açıklar.
 // Alt alta / yan yana düğmesiyle yazılış değişir. Ekranda en çok bir adımlı işlem olur; sırası öteki cevaplar arasında korunur.
 const att = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -118,11 +125,11 @@ const BLOK = {
     return tek(`<div class="esles"><ol class="liste">${b.ciftler.map(c => `<li>${cvp(HARF[sag.indexOf(c[1])], 'kutu')}<span>${satir(c[0])}</span></li>`).join('')}</ol>` +
       `<ul class="harfli">${sag.map((s, i) => `<li><b>${HARF[i]})</b> ${satir(s)}</li>`).join('')}</ul></div>`);
   },
-  coktan: b => b.sorular.map(q => `<p class="soru">${satir(q.s)}</p><div class="secenek${q.alt || q.sec.some(o => o.length > 28) ? ' alt' : ''}">${q.sec.map((o, i) =>
+  coktan: b => b.sorular.map(q => soruGorsel(q) + `<p class="soru">${satir(q.s)}</p><div class="secenek${q.alt || q.sec.some(o => o.length > 28) ? ' alt' : ''}">${q.sec.map((o, i) =>
     i === q.d ? cvp(`<b>${'ABCD'[i]})</b> ${satir(o)}`, 'v sec') : `<span class="sec"><b>${'ABCD'[i]})</b> ${satir(o)}</span>`).join('')}</div>`),
   tablo: b => tek(`<table class="tablo${b.ortala ? ' orta' : ''}">${b.basliklar ? `<tr>${b.basliklar.map((h, i) => `<th${b.genislik ? ` style="width:${b.genislik[i]}"` : ''}>${satir(h)}</th>`).join('')}</tr>` : ''}` +
     b.satirlar.map(r => `<tr>${r.map(c => `<td>${String(c).startsWith('?') ? cvp(duz(String(c).slice(1)), 'hucre') : satir(c)}</td>`).join('')}</tr>`).join('') + '</table>'),
-  yaz: b => b.sorular.map(q => `<p class="soru">${satir(q.s)}</p>` +
+  yaz: b => b.sorular.map(q => soruGorsel(q) + `<p class="soru">${satir(q.s)}</p>` +
     (q.cevap ? `<div class="etiket">Örnek cevap</div>${cvp(satir(q.cevap), 'blok')}` : '<div class="etiket">Cevaplar öğrenciye göre değişir.</div>')),
   islem: b => tek(`<div class="islemler">${b.islemler.map((x, i) => {
     const { a, b: bb, op, sonuc } = islemHesap(x); const gen = Math.max(String(a).length, String(bb).length, String(sonuc).length);
@@ -132,7 +139,7 @@ const BLOK = {
   kareli: b => b.islemler.map(x => { const q = typeof x === 'string' ? { islem: x } : x;
     return `<p class="soru">${q.s ? satir(q.s) : kac(islemYazi(q.islem))}</p>${adimli(q.islem, b.yanYana)}`; }),
   // problem adım adım (2026-12-12): verilenler → istenen → çözüm satırları tek tek → (kareli işlem) → cevap
-  problem: b => b.sorular.map(q => `<p class="soru">${satir(q.s)}</p>` +
+  problem: b => b.sorular.map(q => soruGorsel(q) + `<p class="soru">${satir(q.s)}</p>` +
     (q.verilen ? `<div class="etiket">Verilenler</div>${cvp(satir(q.verilen), 'blok coz')}` : '') +
     (q.istenen ? `<div class="etiket">İstenen</div>${cvp(satir(q.istenen), 'blok coz')}` : '') +
     (q.cozum ? `<div class="etiket">Çözüm</div>${q.cozum.split(/,\s+(?=\d)|\.\s+/).filter(Boolean).map(x => cvp(satir(x.trim()), 'blok coz')).join('')}` : '') +
@@ -165,6 +172,10 @@ const BLOK = {
     const { hucre, boya } = resimKur(b);
     return tek(cvp(`<table class="izg rs">${hucre.map((s, y) => `<tr>${s.map((h, x) => `<td${boya.has(y + ',' + x) ? ' class="a"' : ''}>${duz(h)}</td>`).join('')}</tr>`).join('')}</table>`, 'v avi'));
   },
+  // somutlaştırıcı görseller (2026-12-22): kâğıtla aynı çizim; boş bırakılan yerler tıklayınca açılır
+  kavram: b => tek(semaEkran(kavramHtml(b, false), kavramHtml(b, true))),
+  sema: b => tek(semaEkran(semaHtml(b, false), semaHtml(b, true))),
+  grafik: b => tek(semaEkran(grafikHtml(b, false), grafikHtml(b, true))),
   // kâğıda özel şekiller (yön gülü, kutulu çarpma…) kendi kâğıt CSS'iyle ayrı bir "gölge" içinde çizilir; tahtanın görünüşünü bozmaz
   html: b => tek(b.anahtarHtml ? cvp(`<div class="sh"><template><div class="og">${b.html}</div><div class="ak">${b.anahtarHtml}</div></template></div>`, 'v takas')
     : `<div class="sh"><template><div class="og">${b.html}</div></template></div>`),
@@ -179,7 +190,7 @@ function ekranlar(k) {
       const f = BLOK[b.tur]; if (!f) throw new Error('Bilinmeyen blok türü: ' + b.tur);
       ADIM = 0; const parcalar = f(b); // cevaplar data-s sırasıyla açılır (ekran içinde artan sıra yeter)
       if (b.gorsel && !b.ustHtml) { // kâğıttaki Codex resmi tahtada da (gömülü; dosya yoksa atlanır)
-        const tam = path.resolve(KOK, b.gorsel);
+        const tam = kaynakYolu(KOK, b.gorsel);
         if (fs.existsSync(tam)) parcalar[0] = `<img class="tgorsel" alt="" src="data:image/${/\.jpe?g$/i.test(tam) ? 'jpeg' : 'png'};base64,${fs.readFileSync(tam).toString('base64')}">` + parcalar[0];
       }
       if (b.ustHtml) parcalar[0] = b.ustYan // ustYan: şekil solda, soru sağda (geniş harita için)
@@ -481,7 +492,7 @@ function belge(k, ad) {
   const G = k.gorsel !== false;
   const E = ekranlar(k).map(e => G ? { ...e, ik: simge(TUR_SIMGE[e.tur]) } : e);
   const basIk = G ? `<span class="dsim">${simge(DERS_SIMGE[k.ders])}</span>` : ik;
-  const TUR = { bosluk: 'Boşluk doldurma', dy: 'Doğru / yanlış', eslestir: 'Eşleştirme', coktan: 'Çoktan seçmeli', tablo: 'Tablo', yaz: 'Yazma', islem: 'İşlemler', kareli: 'Kareli işlem (adım adım)', problem: 'Problem', siniflandir: 'Sınıflandırma', kelimeavi: 'Kelime avı', html: 'Şekil', ...GORSEL_TUR_AD };
+  const TUR = { bosluk: 'Boşluk doldurma', dy: 'Doğru / yanlış', eslestir: 'Eşleştirme', coktan: 'Çoktan seçmeli', tablo: 'Tablo', yaz: 'Yazma', islem: 'İşlemler', kareli: 'Kareli işlem (adım adım)', problem: 'Problem', siniflandir: 'Sınıflandırma', kelimeavi: 'Kelime avı', html: 'Şekil', ...GORSEL_TUR_AD, ...SEMA_TUR_AD };
   const js = s => JSON.stringify(s).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="tr">

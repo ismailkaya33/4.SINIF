@@ -1,9 +1,10 @@
-// Her madde 5 puan; bütün alt cevaplar birlikte değerlendirilir. Toplam 100 puan.
+﻿// Her madde 5 puan; bütün alt cevaplar birlikte değerlendirilir. Toplam 100 puan.
 const h=(islem,cevap)=>({islem,cevap});
 const yaz=(id,kazanim,s,cevap,hesaplar,satir=2)=>({tur:'yaz',baslik:id.toUpperCase(),puan:'5 puan',kazanim,sorular:[{id,s,cevap,satir,hesaplar}]});
 const coktan=(id,kazanim,s,sec,d,hesaplar)=>({tur:'coktan',baslik:id.toUpperCase(),puan:'5 puan',kazanim,sorular:[{id,s,sec,d,hesaplar}]});
 const kareli=(id,kazanim,islem)=>({id,kazanim,islem});
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
  ders:'Matematik',baslik:'Çarpma ve Bölme Ünite Değerlendirmesi',konu:'Çarpma ve Bölme Ünite Değerlendirmesi',tahtaTur:'değerlendirme',
  css:`.no{display:none}.ust h1{font-size:13pt}.blok{padding:1.5mm 2mm;margin-bottom:2mm}.blok h3{font-size:10.5pt}.icerik{column-gap:4mm}.karelik{--k:4.5mm;justify-content:space-around}.kkap p{max-width:84mm}.puan-kutusu{border:1.5px solid #111;padding:1.3mm 3mm;display:flex;justify-content:space-between}.ANAHTAR .ornek{font-size:10pt}.gs{width:5mm;height:5mm}.liste li{margin-bottom:1mm}.sayfa:first-of-type .ust{flex-wrap:wrap}.kim{flex-basis:100%;grid-template-columns:auto 70mm auto 50mm!important}`,
  sayfalar:[[

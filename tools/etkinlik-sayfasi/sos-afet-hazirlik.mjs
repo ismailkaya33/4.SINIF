@@ -1,5 +1,6 @@
-// Hafta 14–15: PNG çizgi resimler; yerel baskı, commit/push yok.
+﻿// Hafta 14–15: PNG çizgi resimler; yerel baskı, commit/push yok.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "ders": "Sosyal",
   "konu": "Afetlere Hazırlık",
   "baslik": "Afetlere Hazırlık · SB.4.3.6",
@@ -115,7 +116,7 @@ export default {
             "cevap": "Dolap duvara sabitlenmiştir; devrilme riski azalır. Kapı yanında hazır afet çantası vardır; gerekli malzemelere kolay ulaşılır."
           }
         ],
-        "gorsel": "Baski/Sosyal Bilgiler/Afetlere Hazırlık/resim/afet-hazirlik.png",
+        "gorsel": "Baski/_Kaynaklar/Sosyal Bilgiler/Afetlere Hazırlık/resim/afet-hazirlik.png",
         "gorselGen": "36mm"
       },
       {

@@ -1,6 +1,7 @@
-// TG.4.1.7 — doğrulanmalı
+﻿// TG.4.1.7 — doğrulanmalı
 // 12. hafta: 7–11 Aralık 2026
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders:'Trafik', baslik:'Ulaşım Araçlarını Karşılaştıralım',
   sayfalar:[[
     { tur:'metin', genis:true, baslik:'Yolculuğa göre araç seç', metin:[

@@ -1,6 +1,7 @@
-// Öğretmenin verdiği beş etkinlik. Aynı kaynak basılı kâğıdı ve tahta sürümünü üretir.
+﻿// Öğretmenin verdiği beş etkinlik. Aynı kaynak basılı kâğıdı ve tahta sürümünü üretir.
 const b = (tur, baslik, alanlar) => ({ tur, baslik, genis: true, ...alanlar });
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders: 'Turkce', konu:'Sebep-Sonuç ve Amaç-Sonuç Cümleleri', baslik: 'Sebep–Sonuç ve Amaç–Sonuç Cümleleri',
   tahtaAd: 'Sebep–Sonuç ve Amaç–Sonuç Cümleleri - Çalışma Kâğıdı',
   css: '.ust h1{font-size:13pt}.blok h3 .no{display:none}.liste>li{margin-bottom:2.8mm}.tablo td{padding:2mm}.yaz>li{margin-bottom:3mm}',

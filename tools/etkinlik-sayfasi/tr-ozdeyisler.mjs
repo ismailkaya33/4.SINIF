@@ -1,5 +1,6 @@
-// Defter notu: Turkce/DefterNotlari/ozdeyisler.png — kazanım kodu doğrulanmalı (yıllık planda bulunamadı)
+﻿// Defter notu: Turkce/DefterNotlari/ozdeyisler.png — kazanım kodu doğrulanmalı (yıllık planda bulunamadı)
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Turkce', baslik: 'Özdeyişler',
   sayfalar: [[

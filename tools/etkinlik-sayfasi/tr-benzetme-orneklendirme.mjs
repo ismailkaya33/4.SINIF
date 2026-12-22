@@ -1,5 +1,6 @@
-// Hafta 14–15: PNG çizgi resimler; yerel baskı, commit/push yok.
+﻿// Hafta 14–15: PNG çizgi resimler; yerel baskı, commit/push yok.
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   "ders": "Turkce",
   "konu": "Karşılaştırma, Benzetme ve Örneklendirme",
   "baslik": "Karşılaştırma, Benzetme ve Örneklendirme",
@@ -124,7 +125,7 @@ export default {
             "cevap": "Örnek: İkisi de yavaş ilerler. Salyangozun kabuğu sarmal bir merdiven gibidir. İkinci cümlede biçim benzerliği kurulmuştur."
           }
         ],
-        "gorsel": "Baski/Türkçe/Karşılaştırma, Benzetme ve Örneklendirme/resim/tr-hayvan.png",
+        "gorsel": "Baski/_Kaynaklar/Türkçe/Karşılaştırma, Benzetme ve Örneklendirme/resim/tr-hayvan.png",
         "gorselGen": "36mm"
       },
       {

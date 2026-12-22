@@ -1,4 +1,4 @@
-// Defter notu: Sosyal/DefterNotlari/ailetarihi.png — kazanım: SB.4.2.1 (tools/defter-kazanim.json)
+﻿// Defter notu: Sosyal/DefterNotlari/ailetarihi.png — kazanım: SB.4.2.1 (tools/defter-kazanim.json)
 const AGAC = (anahtar) => {
   const k = (x, y, ad, yaz) => `<rect x="${x}" y="${y}" width="92" height="30" rx="5" fill="#fff" stroke="#111" stroke-width="1.3"/><text x="${x + 46}" y="${y + 12}" font-size="9" text-anchor="middle" fill="#555">${ad}</text>${anahtar && yaz ? `<text x="${x + 46}" y="${y + 25}" font-size="9" text-anchor="middle" fill="#c00">${yaz}</text>` : `<line x1="${x + 8}" y1="${y + 25}" x2="${x + 84}" y2="${y + 25}" stroke="#999"/>`}`;
   const c = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} V${(y1 + y2) / 2} H${x2} V${y2}" fill="none" stroke="#111"/>`;
@@ -13,6 +13,7 @@ const AGAC = (anahtar) => {
   </svg>`;
 };
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   gorsel: false, // 2026-12-05 öncesi konu: eski (görselsiz) tarz korunur
   ders: 'Sosyal', baslik: 'Aile Tarihim',
   sayfalar: [[

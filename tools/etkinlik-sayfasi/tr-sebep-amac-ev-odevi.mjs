@@ -1,6 +1,7 @@
-// Öğretmenin verdiği PDF'ten ("Dedektif Defteri — Ev Ödevi") uyarlandı.
+﻿// Öğretmenin verdiği PDF'ten ("Dedektif Defteri — Ev Ödevi") uyarlandı.
 const b = (tur, baslik, alanlar) => ({ tur, baslik, genis: true, ...alanlar });
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders: 'Turkce',
   konu:'Sebep-Sonuç ve Amaç-Sonuç Cümleleri', baslik: 'Dedektif Defteri — Sebep ve Amaç–Sonuç (Ev Ödevi)',
   tahtaTur: 'ödev',

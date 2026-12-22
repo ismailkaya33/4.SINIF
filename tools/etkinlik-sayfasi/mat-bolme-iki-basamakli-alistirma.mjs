@@ -1,8 +1,9 @@
-// 2026-12-21: Bölme ayrı çalıştırma kâğıtları (öğretmenin isteği). Yalnız bölme alıştırması, 4 sayfa, kolaydan zora.
+﻿// 2026-12-21: Bölme ayrı çalıştırma kâğıtları (öğretmenin isteği). Yalnız bölme alıştırması, 4 sayfa, kolaydan zora.
 // Sıra = sınıfta anlatım sırası: 1) ısınma (tek basamaklı bölen) 2) 3 basamaklı : 2 basamaklı 3) 4 basamaklı : 2 basamaklı
 // 4) karışık ustalık (4–5 basamaklı). 2. ve 3. sayfada bölen hep iki basamaklıdır. Kazanım: M.4.1.5.1 (yıllık plan).
 // Püf noktaları tahtası: tools/tahta-sunum/mat-bolme-puf-noktalari.mjs
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   kazanimlar: ['M.4.1.5.1'],
   ders: 'Matematik',
   konu: 'Bölme İşlemi',

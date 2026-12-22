@@ -89,7 +89,7 @@ Sketchnote.defterNotu({
       yazi(nX - 10, 326, 'nokta', 22, { class: 'kalin', fill: S.m(R.kirmizi) });
     } },
     // 2 — Olay anlatan cümle (ChatGPT)
-    { ad: 'Bir olayı anlatan cümle', resim: 'Baski/Türkçe/_kaynak-resimler/cumle-2-olay.png',
+    { ad: 'Bir olayı anlatan cümle', resim: 'Baski/_Kaynaklar/Türkçe/_kaynak-resimler/cumle-2-olay.png',
       istem: 'Bir görsel oluştur: Okul bahçesinde 10 yaşında bir kız çocuğu bir bankta oturmuş, elindeki kitabı dikkatle okuyor; arkada ağaçlar ve okul binasının bir köşesi.' + ORTAK,
       etiketler: [{ x: 255, y: 336, t: 'Elif bahçede kitap okuyor.', boy: 24, renk: '#1d3557' }] },
     // 3 — Olumludan olumsuza (kodla)
@@ -119,7 +119,7 @@ Sketchnote.defterNotu({
       yazi(255, 346, 'olumsuzluk: -ma / -me, yok, değil', 19, { 'text-anchor': 'middle', fill: S.m(R.lacivert) });
     } },
     // 4 — Hava güneşli / değil (ChatGPT)
-    { ad: 'Olumlu ve olumsuz', resim: 'Baski/Türkçe/_kaynak-resimler/cumle-4-olumlu-olumsuz.png',
+    { ad: 'Olumlu ve olumsuz', resim: 'Baski/_Kaynaklar/Türkçe/_kaynak-resimler/cumle-4-olumlu-olumsuz.png',
       istem: 'Bir görsel oluştur: Aynı okul bahçesinin iki hâli. Sol panel: güneşli, açık mavi gökyüzü, çocuklar dışarıda top oynuyor. Sağ panel: aynı bahçe bulutlu ve yağmurlu, bahçe boş, su birikintileri var.' + IKI_PANEL + ORTAK,
       etiketler: [{ x: 128, y: 336, t: 'Hava güneşli.', boy: 22, renk: '#2a9d8f' }, { x: 383, y: 336, t: 'Hava güneşli değil.', boy: 22 }] },
     // 5 — Soru sözcükleri (kodla)
@@ -140,11 +140,11 @@ Sketchnote.defterNotu({
       yazi(255, 330, 'Geldin mi?   Okudun mu?   Hazır mısın?', 21, { 'text-anchor': 'middle', fill: S.m(R.lacivert) });
     } },
     // 6 — Soru soran öğrenci (ChatGPT)
-    { ad: 'Soru soran öğrenci', resim: 'Baski/Türkçe/_kaynak-resimler/cumle-6-soru.png',
+    { ad: 'Soru soran öğrenci', resim: 'Baski/_Kaynaklar/Türkçe/_kaynak-resimler/cumle-6-soru.png',
       istem: 'Bir görsel oluştur: Sınıfta sırasında oturan 10 yaşında bir erkek öğrenci, merakla elini kaldırmış öğretmenine bir şey soruyor; öğretmen tahtanın önünde gülümseyerek dinliyor. Öğrenci resmin solunda, öğretmen sağında; üst kısımda yazı için boş alan kalsın.' + ORTAK,
       etiketler: [{ x: 255, y: 336, t: 'Öğretmenim, bu soruyu tekrar anlatır mısınız?', boy: 19, renk: '#1d3557' }] },
     // 7 — Ünlem: şaşkınlık ve sevinç (ChatGPT)
-    { ad: 'Ünlem cümlesi', resim: 'Baski/Türkçe/_kaynak-resimler/cumle-7-unlem.png',
+    { ad: 'Ünlem cümlesi', resim: 'Baski/_Kaynaklar/Türkçe/_kaynak-resimler/cumle-7-unlem.png',
       istem: 'Bir görsel oluştur: Doğum günü masasında 10 yaşında bir kız çocuğu, yeni açtığı hediye kutusundan çıkan bir teleskobu görünce sevinç ve şaşkınlıkla iki elini yanaklarına götürmüş; yüz ifadesi abartılı ve çok net.' + ORTAK,
       etiketler: [{ x: 255, y: 336, t: 'Ne güzel bir hediye!', boy: 26 }] },
     // 8 — Kurallı / devrik (kodla)

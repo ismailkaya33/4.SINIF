@@ -1,4 +1,4 @@
-// M.4.1.4.6 — Doğal sayılarla çarpma işlemini gerektiren problemleri çözer.
+﻿// M.4.1.4.6 — Doğal sayılarla çarpma işlemini gerektiren problemleri çözer.
 // Öğretmenin isteği (2026-12-13): akıl yürütme ve mantık problemleri; bölme yok (yalnız "yarısı" gibi temel durum).
 // 1–6 öğretmenin verdiği örnek dosyadan; 7–10 aynı tarzda yeni. Tahtada adım adım çözümü (Anla → Planla → Çöz → Kontrol):
 // Baski/Matematik/Çarpma Problemleri/Çarpma Problemleri 3 - Akıl Yürütme (adım adım çözüm - tahta).html
@@ -7,6 +7,7 @@
 const p = (baslik, s, cozum, cevap, yer = 30, ek = {}) => ({ tur: 'problem', baslik, ...ek, sorular: [{ s, cozum, cevap, yer }] });
 
 export default {
+  tasarim: 1, // 2026-12-22 oncesi kagit: eski punto ve duzen korunur (bu satir silinmez)
   ders: 'Matematik',
   konu: 'Çarpma Problemleri',
   baslik: 'Çarpma Problemleri 3 – Akıl Yürütme',
@@ -17,7 +18,7 @@ export default {
       p('Kütüphane bağışı',
         'Bir okul kütüphanesinde 450 kitap vardır. Okula her birinde 24 kitap bulunan 15 koli kitap bağışlandı. Rafa dizerken 38 kitabın yıprandığı görülüp depoya kaldırıldı. Son durumda raflarda kaç kitap vardır?',
         '15 × 24 = 360; 450 + 360 = 810; 810 − 38 = 772.', '772 kitap.', 30,
-        { genis: true, gorsel: 'Baski/Matematik/Çarpma Problemleri/resim/carpma-depo.png', gorselGen: '30mm' }),
+        { genis: true, gorsel: 'Baski/_Kaynaklar/Matematik/Çarpma Problemleri/resim/carpma-depo.png', gorselGen: '30mm' }),
       p('Kırtasiyecinin kârı',
         'Bir kırtasiyeci tanesi 18 TL’den 35 defter aldı. Bunların 20 tanesini 25 TL’den, kalanını 22 TL’den sattı. Kırtasiyeci kaç TL kâr etti?',
         '35 × 18 = 630; 20 × 25 = 500; 35 − 20 = 15; 15 × 22 = 330; 500 + 330 = 830; 830 − 630 = 200.', '200 TL.', 58),
