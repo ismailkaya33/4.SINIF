@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pastanede Paylaştırma</title>
+<!-- Sahneli etkinlik · karma görsel dil · 2026-12-22 · üretici: tools/sahne-yap.mjs
+     Elle düzenleme: tools/sahne/mat-bolme-pastanesi.js dosyasını değiştirip yeniden üret. -->
+<style>/* 4/D — Sahne dili (karma görsel dil: kâğıt zemin + oyun hareketi). 2026-12-22 öğretmen onayı.
+ * Tek dosyalı etkinliklere gömülür; dış bağlantı yoktur. Ölçüler akıllı tahta (75") için büyük tutulmuştur. */
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI",system-ui,sans-serif;
+  background:#efe7d6;color:#3a3226;min-height:100vh;
+  display:flex;justify-content:center;padding:18px 14px 90px;
+}
+
+/* ---------- kâğıt ---------- */
+.kagit{
+  width:min(1100px,100%);background:#fbf6ea;border-radius:20px;position:relative;overflow:hidden;
+  padding:clamp(18px,2.4vw,32px);box-shadow:0 14px 40px rgba(58,50,38,.22);
+}
+/* defter çizgisi */
+.kagit::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(58,50,38,.06) 31px 32px);
+}
+/* kâğıt taneciği */
+.kagit::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.16'/></svg>");
+}
+.ic{position:relative;z-index:2}
+
+/* ---------- üst şerit: canlar, ilerleme, soru sayısı ---------- */
+.ust{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.canlar{font-size:clamp(20px,2vw,26px);letter-spacing:3px;filter:saturate(.75)}
+.serit{flex:1 1 220px;max-width:360px}
+.serit svg{display:block;width:100%;height:26px}
+.soru-no{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:clamp(16px,1.5vw,20px);color:#6b5f4a}
+
+/* ---------- başlık ve soru ---------- */
+.ad{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:clamp(26px,3.2vw,38px);color:#2f2a20;line-height:1.2}
+.soru{
+  font-family:"Comic Sans MS","Segoe Print",cursive;
+  font-size:clamp(20px,2.4vw,30px);color:#2f2a20;line-height:1.35;margin:8px 0 12px;min-height:1.4em;
+}
+.alt-bilgi{font-size:clamp(15px,1.7vw,20px);color:#6b5f4a;margin-bottom:10px}
+
+/* ---------- sahne alanı ---------- */
+.alan{display:flex;justify-content:center;align-items:flex-end;gap:16px;flex-wrap:wrap;min-height:120px}
+.alan svg{max-width:100%;height:auto}
+
+/* ---------- düğmeler ---------- */
+.dugmeler{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.dg{
+  font-family:"Comic Sans MS","Segoe Print",cursive;font-size:clamp(17px,1.9vw,23px);
+  padding:13px 26px;min-height:52px;border:2.5px solid #3a3226;border-radius:16px;cursor:pointer;
+  background:#ffd98a;color:#3a3226;box-shadow:4px 4px 0 #3a3226;transition:.1s;
+}
+.dg.ikinci{background:#fffdf6}
+.dg:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 #3a3226}
+.dg:active{transform:translate(4px,4px);box-shadow:0 0 0 #3a3226}
+.dg[disabled]{opacity:.45;cursor:default;transform:none;box-shadow:4px 4px 0 #3a3226}
+
+/* ---------- şıklar / kelime fişleri ---------- */
+.secenekler{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px;max-width:760px}
+.sec{
+  font-family:"Comic Sans MS","Segoe Print",cursive;font-size:clamp(17px,1.9vw,23px);
+  padding:14px 18px;min-height:56px;border:2.5px solid #3a3226;border-radius:14px;cursor:pointer;
+  background:#fffdf6;color:#3a3226;box-shadow:3px 3px 0 #3a3226;transition:.12s;text-align:left;
+}
+.sec:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #3a3226}
+.sec.dogru{background:#cdebd4}
+.sec.yanlis{background:#ffd9d2;animation:salla .35s}
+.sec.kullanildi{opacity:.35;cursor:default;box-shadow:none;transform:none}
+@keyframes salla{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ---------- sonuç satırı ---------- */
+.sonuc{
+  font-family:"Comic Sans MS","Segoe Print",cursive;font-size:clamp(19px,2.1vw,26px);
+  color:#1f6b3a;margin-top:14px;min-height:1.5em;opacity:0;transform:translateY(10px);transition:.45s;
+}
+.sonuc.gor{opacity:1;transform:none}
+.sonuc.hata{color:#b3452f}
+
+/* ---------- karne ---------- */
+.karne{
+  margin-top:18px;border:3px solid #3a3226;border-radius:18px;background:#fffdf6;
+  padding:18px 22px;box-shadow:5px 5px 0 #3a3226;
+}
+.karne h2{font-family:"Comic Sans MS","Segoe Print",cursive;font-size:clamp(22px,2.6vw,30px);margin-bottom:8px}
+.karne p{font-size:clamp(17px,1.9vw,22px);margin:4px 0}
+
+/* ---------- konfeti ---------- */
+.konfeti{position:absolute;width:9px;height:15px;border-radius:2px;z-index:5;pointer-events:none}
+
+/* ---------- karakter tepkisi ---------- */
+@keyframes zipla{0%,100%{transform:translateY(0)}35%{transform:translateY(-10px)}}
+.zipla{animation:zipla .5s ease}
+
+/* Hareket rahatsız eden öğrenci için: işletim sisteminde "hareketi azalt" açıksa
+ * sahne çalışır ama sallanma/zıplama durur, geçişler kısalır. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head><body>
+<script>const ACTIVITY_ID = "mat-bolme-pastanesi";</script>
+<script>/* Tek dosyalı etkinliklere gömülen cevap defteri. HTML içine kopyalanır; ağ bağımlılığı yoktur.
+ * v2 (2026-12-04, öğrenci şikâyetleri): alt şerit ince; cevaptan sonra "Devam/Sonraki" düğmesi görünür alana kaydırılır;
+ * etkinlik bitince "Alıştırma olarak tekrar çöz" (adres #alistirma): o turda hiçbir şey portala gitmez, kilit yoktur. */
+function createResultBook(activityId, questionIds) {
+  const practice = /(^|[#&])alistirma(&|$)/.test(location.hash);
+  const inFrame = window.parent !== window, portal = inFrame && !practice;
+  const allowed = new Set(questionIds), rows = new Map(), pending = new Map();
+  let ready = !portal, restored = () => {}, finishAction = () => {}, panel;
+  let finished = false, startedAt = Date.now(), attemptId = newAttempt();
+  const clean = value => String(value ?? '').replace(/[<>]/g, '').slice(0, 80);
+  function newAttempt() { return 'r1-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14); }
+  function post(message) { if (portal) window.parent.postMessage(message, '*'); }
+  function summary() {
+    const answers = [...rows.values()];
+    const correct = answers.filter(a => a.correct).length;
+    return {correct, wrong: questionIds.length - correct, total: questionIds.length,
+      answered: answers.length, blank: questionIds.length - answers.length,
+      firstTry: answers.filter(a => a.correct && a.firstTry).length};
+  }
+  /* Cevaptan sonra açılan açıklama "Devam" düğmesini aşağı iterse düğmeyi görünür alana getir. */
+  function showNext() {
+    const re = /devam|sonraki|sıradaki|ileri|next/;
+    const look = () => {
+      const bar = panel ? panel.getBoundingClientRect().height : 0;
+      const btn = [...document.querySelectorAll('button,a,[role="button"]')].find(b => {
+        if (panel && panel.contains(b)) return false;
+        if (b.disabled || b.hidden || b.getAttribute('aria-disabled') === 'true') return false;
+        const r = b.getBoundingClientRect(), s = getComputedStyle(b);
+        return r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && re.test((b.textContent || '').toLocaleLowerCase('tr'));
+      });
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - bar - 8 || r.top < 0) btn.scrollIntoView({block: 'center', behavior: 'smooth'});
+    };
+    setTimeout(look, 350); setTimeout(look, 1300);
+  }
+  function startPractice() {
+    location.hash = 'alistirma';
+    location.reload();
+  }
+  function refresh() {
+    if (!panel) return;
+    const status = panel.querySelector('[data-status]');
+    if (practice && inFrame) status.textContent = '🔁 Alıştırma turu: cevapların kaydedilmez, öğretmenine giden puanın değişmez.';
+    else status.textContent = ready ? rows.size + ' / ' + questionIds.length + ' cevap kaydedildi (değiştirilemez).' : '';
+    status.hidden = !status.textContent;
+    panel.querySelector('[data-finish]').disabled = !ready || finished;
+    panel.querySelector('[data-practice]').hidden = !(portal && ready && (finished || rows.size >= questionIds.length));
+    panel.querySelector('details').hidden = !rows.size || practice;
+    const list = panel.querySelector('[data-rows]'); list.replaceChildren();
+    rows.forEach(a => { const p = document.createElement('p');
+      p.textContent = (a.correct ? '✓ ' : '✗ ') + a.questionId + ' · ' + a.answer + ' · Kilitli'; list.append(p); });
+    document.body.style.setProperty('padding-bottom', (panel.getBoundingClientRect().height + 16) + 'px', 'important');
+  }
+  function accept(a) {
+    if (!a || !allowed.has(a.questionId) || typeof a.correct !== 'boolean') return false;
+    const value = {questionId: a.questionId, correct: a.correct,
+      firstTry: a.correct && a.firstTry === true, answer: clean(a.answer)};
+    const changed = JSON.stringify(rows.get(a.questionId)) !== JSON.stringify(value);
+    rows.set(a.questionId, value); pending.delete(a.questionId); return changed;
+  }
+  const book = {
+    rows, get ready() { return ready; }, get finished() { return finished; }, get practice() { return practice; },
+    has: id => rows.has(id), get: id => rows.get(id), summary,
+    configure(onRestore, onFinish) { restored = onRestore; finishAction = onFinish; },
+    save(questionId, correct, firstTry, answer) {
+      if (!ready || finished || !allowed.has(questionId) || rows.has(questionId)) return false;
+      const row = {questionId, correct: !!correct, firstTry: !!correct && !!firstTry, answer: clean(answer)};
+      rows.set(questionId, row);
+      const message = {type: '4d:answer', schemaVersion: 1, activityId, ...row};
+      if (portal) { pending.set(questionId, message); post(message); }
+      refresh(); showNext(); return true;
+    },
+    end() {
+      if (!ready || finished) return null;
+      finished = true;
+      const stats = summary();
+      post({type: '4d:activity-finished', schemaVersion: 1, activityId, attemptId,
+        correct: stats.correct, wrong: stats.wrong, total: stats.total, firstTry: stats.firstTry,
+        durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000))});
+      refresh(); return stats;
+    },
+    restart() {
+      finished = false; startedAt = Date.now(); attemptId = newAttempt();
+      if (!portal) rows.clear();
+      refresh();
+    },
+    practiceAgain: startPractice
+  };
+  window.addEventListener('message', event => {
+    const d = event.data;
+    if (!portal || event.source !== window.parent || !d || d.activityId !== activityId) return;
+    if (d.type === '4d:saved-answers' && Array.isArray(d.answers)) {
+      let changed = !ready;
+      d.answers.forEach(a => { changed = accept(a) || changed; });
+      ready = true; refresh(); if (changed && !finished) restored();
+    }
+    if (d.type === '4d:answer-ack' && allowed.has(d.questionId)) {
+      // Yalnız doğrulanmış kaydı kabul et; boş onay bekleyen iletinin tekrarını durdurmaz.
+      if (d.saved && typeof d.saved === 'object' && typeof d.saved.correct === 'boolean') {
+        const changed = accept({...d.saved, questionId: d.questionId});
+        refresh(); if (changed && !finished) restored();
+      }
+    }
+  });
+  const announce = () => post({type: '4d:ready', schemaVersion: 1, activityId});
+  setInterval(() => { if (!ready) announce(); pending.forEach(post); }, 5000);
+  window.addEventListener('load', () => {
+    const style = document.createElement('style');
+    style.textContent = '#answer-book{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#18212b;border-top:2px solid #6379b7;padding:4px 10px;max-height:40vh;overflow:auto;font:14px Arial;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#answer-book button{padding:6px 12px;min-height:38px;font:700 15px Arial;cursor:pointer;border-radius:8px}#answer-book [data-practice]{background:#fff4d6;border:2px solid #c98a00}#answer-book p{margin:2px 0}#answer-book [data-status]{flex:1 1 220px;margin:0}#answer-book details{flex:1 1 100%}#answer-book summary{cursor:pointer}';
+    document.head.append(style);
+    panel = document.createElement('section'); panel.id = 'answer-book';
+    panel.innerHTML = '<p data-status role="status"></p><button type="button" data-finish>Bitir / karnemi gör</button><button type="button" data-practice hidden>🔁 Alıştırma olarak tekrar çöz</button><details><summary>Kayıtlı cevaplarım</summary><div data-rows></div></details>';
+    panel.querySelector('[data-finish]').onclick = () => finishAction();
+    panel.querySelector('[data-practice]').onclick = startPractice;
+    document.body.append(panel);
+    if (window.ResizeObserver) new ResizeObserver(refresh).observe(panel);
+    // Kayıtlar arka planda yüklenir; açılışta etkinliği örten bir bekleme ekranı gösterilmez.
+    refresh(); announce();
+  });
+  return book;
+}
+</script>
+<script>/* 4/D — Sahne dili motoru. Tek dosyalı etkinliğe gömülür (tools/sahne-yap.mjs).
+ * İşi: kâğıt çerçeveyi kurmak, canları/ilerleme şeridini/karneyi yönetmek, cevabı cevap defterine yazmak.
+ * Sahnenin içini (çizim + hareket) görev dosyası yazar: Sahne.baslat({ gorevler:[{ kur(s){...} }] }).
+ * Sonuç kuralı burada sağlanır: her görev 4d:answer ile kaydedilir, sonda tek 4d:activity-finished gider. */
+(function (global) {
+  'use strict';
+
+  /* ---------- ortak çizim yardımcıları ---------- */
+  const Ciz = {
+    KAHVE: '#3a3226', TEN: '#f6d7b0', BEYAZ: '#fffdf6', KAGIT: '#fbf6ea',
+    AHSAP: '#e9d3ae', YESIL: '#1f6b3a', KIRMIZI: '#c25b4a',
+
+    /* Durağan çizim: kalem titremesi uygulanır. Hareket eden parçalarda KULLANMA (her karede yeniden hesaplanır). */
+    kalem(icerik, ekBoyama) {
+      return `<g filter="url(#kalem)" fill="none" stroke="${Ciz.KAHVE}" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round" ${ekBoyama || ''}>${icerik}</g>`;
+    },
+    /* Hareket eden çizim: filtresiz, akıcı. */
+    hareketli(icerik, ekBoyama) {
+      return `<g fill="none" stroke="${Ciz.KAHVE}" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round" ${ekBoyama || ''}>${icerik}</g>`;
+    },
+    /* Yere düşen yumuşak gölge — nesnenin boşlukta asılı durmamasını sağlar. */
+    golge(cx, cy, rx, ry) {
+      return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry || Math.max(6, rx / 6)}"
+        fill="#3a3226" opacity=".15" filter="url(#yumusakGolge)"/>`;
+    },
+    /* Elle çizilmiş etiket kartı. */
+    kart(x, y, en, boy, dolgu) {
+      return `<path d="M${x} ${y} h${en} q8 0 8 8 v${boy - 16} q0 8 -8 8 H${x} q-8 0 -8 -8 v-${boy - 16} q0 -8 8 -8z"
+        fill="${dolgu || Ciz.BEYAZ}" stroke-width="3.6"/>`;
+    },
+    yazi(x, y, metin, boyut, renk, hiza) {
+      return `<text x="${x}" y="${y}" font-family="Comic Sans MS,Segoe Print,cursive"
+        font-size="${boyut || 18}" fill="${renk || '#6b5f4a'}" text-anchor="${hiza || 'middle'}" stroke="none">${metin}</text>`;
+    },
+    /* Her sahne SVG'sinin başına konan tanımlar. */
+    tanimlar() {
+      return `<defs>
+        <filter id="kalem" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" result="g"/>
+          <feDisplacementMap in="SourceGraphic" in2="g" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="yumusakGolge" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+        <radialGradient id="ahsapRenk" cx="35%" cy="30%">
+          <stop offset="0" stop-color="#f0c285"/><stop offset="1" stop-color="#cf9048"/></radialGradient>
+        <linearGradient id="yaprakRenk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9ec77f"/><stop offset="1" stop-color="#6d9e55"/></linearGradient>
+        <linearGradient id="catiRenk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f3c46b"/><stop offset="1" stop-color="#dfa23f"/></linearGradient>
+        <radialGradient id="suRenk" cx="35%" cy="28%">
+          <stop offset="0" stop-color="#cdeaf6"/><stop offset="1" stop-color="#6fb3d2"/></radialGradient>
+        <linearGradient id="alevRenk" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#f2c14e"/><stop offset="1" stop-color="#d8572a"/></linearGradient>
+      </defs>`;
+    }
+  };
+
+  /* ---------- çerçeve ---------- */
+  let A, defter, gorevler, sira = 0, can = 3, ilkDeneme = true, kilit = false, bitti = false, anlatildi = false;
+  let eKagit, eCan, eSerit, eNo, eAd, eSoru, eAlan, eDugme, eSonuc, eKarne;
+
+  function seritCiz(oran) {
+    const d = Math.max(0, Math.min(1, oran));
+    let s = `<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true">`;
+    s += `<rect x="2" y="3" width="296" height="20" rx="10" fill="#fffdf6" stroke="${Ciz.KAHVE}" stroke-width="2.5"/>`;
+    s += `<clipPath id="seritKes"><rect x="4" y="5" width="${292 * d}" height="16" rx="8"/></clipPath>`;
+    s += `<g clip-path="url(#seritKes)"><rect x="4" y="5" width="292" height="16" fill="#ffd98a"/>`;
+    for (let i = -2; i < 34; i++) s += `<path d="M${i * 10} 23 L${i * 10 + 12} 3" stroke="#e0a86a" stroke-width="4"/>`;
+    s += `</g></svg>`;
+    eSerit.innerHTML = s;
+  }
+  function canCiz() { eCan.textContent = '❤️'.repeat(can) + '🤍'.repeat(Math.max(0, 3 - can)); }
+
+  function konfeti() {
+    const renk = ['#e0a86a', '#ffd98a', '#1f6b3a', '#c25b4a', '#3a3226'];
+    for (let i = 0; i < 70; i++) {
+      const d = document.createElement('div');
+      d.className = 'konfeti';
+      d.style.background = renk[i % renk.length];
+      d.style.left = (30 + Math.random() * 40) + '%';
+      d.style.top = '40%';
+      eKagit.append(d);
+      const dx = (Math.random() - .5) * 760, dy = 180 + Math.random() * 280, dr = Math.random() * 900;
+      d.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 },
+                 { transform: `translate(${dx}px,${dy}px) rotate(${dr}deg)`, opacity: 0 }],
+                { duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => d.remove();
+    }
+  }
+
+  /* ---------- görev bağlamı: sahne yazarının kullandığı API ---------- */
+  function baglam(gorev) {
+    let svg = null;
+    const s = {
+      gorev,
+      /* Sahneyi çiz. icerik: SVG parçaları (Ciz.kalem / Ciz.hareketli ile sarılmış). */
+      ciz(icerik, en, boy) {
+        eAlan.innerHTML = `<svg viewBox="0 0 ${en || 700} ${boy || 280}" width="${en || 700}" height="${boy || 280}"
+          role="img" aria-label="${(gorev.resimAciklama || gorev.soru || '').replace(/"/g, '')}">
+          ${Ciz.tanimlar()}${icerik}</svg>`;
+        svg = eAlan.querySelector('svg');
+        return svg;
+      },
+      el(secici) { return svg ? svg.querySelector(secici) : null; },
+      eller(secici) { return svg ? [...svg.querySelectorAll(secici)] : []; },
+
+      /* Oyun düğmeleri (Paylaştır, Isıt…). */
+      dugmeler(liste) {
+        eDugme.innerHTML = '';
+        liste.forEach(d => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dg' + (d.ikincil ? ' ikinci' : '');
+          b.textContent = d.yazi;
+          b.onclick = () => d.tik(s, b);
+          eDugme.append(b);
+        });
+      },
+      /* Cevap şıkları. o.tik(s, dugme) verilirse önce o çalışır (sahne hareketi),
+       * cevap ancak hareket bitince kaydedilir — çocuk sonucu gözüyle görür. */
+      secenekler(liste) {
+        const k = document.createElement('div');
+        k.className = 'secenekler';
+        let mesgul = false;
+        liste.forEach(o => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'sec'; b.textContent = o.yazi;
+          b.onclick = async () => {
+            if (kilit || mesgul) return;
+            mesgul = true; anlatildi = false;
+            try { if (o.tik) await o.tik(s, b); } finally { mesgul = false; }
+            if (kilit) return;
+            if (o.dogru) { b.classList.add('dogru'); s.cevapla(true, o.yazi); }
+            else {
+              b.classList.remove('yanlis'); void b.offsetWidth; b.classList.add('yanlis');
+              s.cevapla(false, o.yazi);
+            }
+          };
+          k.append(b);
+        });
+        eDugme.append(k);
+      },
+      anlat(metin, hataMi) {
+        anlatildi = true;
+        eSonuc.textContent = metin;
+        eSonuc.classList.toggle('hata', !!hataMi);
+        eSonuc.classList.add('gor');
+      },
+      kutla: konfeti,
+      bekle(ms) { return new Promise(r => setTimeout(r, ms)); },
+
+      /* Cevabı bildir. Doğruda görev kilitlenir ve "Devam" çıkar; yanlışta bir can gider. */
+      cevapla(dogruMu, yanit) {
+        if (kilit) return;
+        if (!dogruMu) {
+          can = Math.max(0, can - 1); canCiz(); ilkDeneme = false;
+          if (A.tur === 'degerlendirme' || can === 0) { kaydet(gorev, false, yanit); return; }
+          /* Sahne zaten "neden olmadı"yı gösterdiyse onun sözünü kesme. */
+          if (!anlatildi) s.anlat('Olmadı, bir daha dene.', true);
+          anlatildi = false;
+          return;
+        }
+        kaydet(gorev, true, yanit);
+      }
+    };
+    return s;
+  }
+
+  function kaydet(gorev, dogruMu, yanit) {
+    kilit = true;
+    yazdir(gorev.id, dogruMu, dogruMu && ilkDeneme, String(yanit ?? ''));
+    seritCiz((sira + 1) / gorevler.length);
+    if (dogruMu && sira === gorevler.length - 1) konfeti();
+    devamDugmesi();
+  }
+
+  /* Portal kayıtları henüz yüklenmediyse defter cevabı almaz; kaybolmasın diye yüklenene kadar denenir. */
+  function yazdir(id, dogruMu, ilk, yanit) {
+    if (defter.save(id, dogruMu, ilk, yanit)) return;
+    if (defter.has(id) || defter.finished) return;
+    setTimeout(() => yazdir(id, dogruMu, ilk, yanit), 600);
+  }
+
+  function devamDugmesi() {
+    const sonMu = sira >= gorevler.length - 1;
+    eDugme.innerHTML = '';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dg';
+    b.textContent = sonMu ? 'Bitir / karnemi gör' : 'Devam';
+    b.onclick = () => { if (sonMu) karne(); else { sira++; gorevKur(); } };
+    eDugme.append(b);
+  }
+
+  function gorevKur() {
+    const g = gorevler[sira];
+    kilit = false; ilkDeneme = true; anlatildi = false;
+    eNo.textContent = (sira + 1) + '. görev / ' + gorevler.length;
+    eSoru.textContent = g.soru || '';
+    eSonuc.textContent = ''; eSonuc.classList.remove('gor', 'hata');
+    eDugme.innerHTML = ''; eAlan.innerHTML = '';
+    seritCiz(sira / gorevler.length);
+    if (eKarne) { eKarne.remove(); eKarne = null; }
+    g.kur(baglam(g));
+    /* Daha önce kaydedilmiş cevap varsa görev kilitli açılır (portal kaydı değiştirilemez). */
+    if (defter.has(g.id)) {
+      kilit = true;
+      const r = defter.get(g.id);
+      eSonuc.textContent = (r.correct ? '✓ Bu görevi daha önce doğru yapmıştın.' : '✗ Bu görevin cevabı kayıtlı.');
+      eSonuc.classList.add('gor'); eSonuc.classList.toggle('hata', !r.correct);
+      devamDugmesi();
+    }
+  }
+
+  function karne() {
+    const o = defter.end() || defter.summary();
+    bitti = true;
+    eAlan.innerHTML = ''; eDugme.innerHTML = ''; eSoru.textContent = '';
+    eNo.textContent = 'bitti';
+    seritCiz(1);
+    if (eKarne) eKarne.remove();
+    eKarne = document.createElement('section');
+    eKarne.className = 'karne';
+    eKarne.innerHTML = `<h2>Karnen</h2>
+      <p>Doğru: <b>${o.correct}</b> / ${o.total}</p>
+      <p>İlk denemede doğru: <b>${o.firstTry}</b></p>
+      <p>Boş kalan: <b>${o.blank}</b></p>
+      <p>${o.correct === o.total ? 'Hepsini bildin, helal olsun!' : 'Yanlışlara bir daha bak, tekrar deneyebilirsin.'}</p>`;
+    eKarne.setAttribute('role', 'status');
+    document.querySelector('.ic').append(eKarne);
+    eKarne.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  function cerceveKur() {
+    /* body'yi silmiyoruz: cevap defteri alt şeridini kendi ekliyor. */
+    const kap = document.createElement('div');
+    kap.innerHTML = `<div class="kagit"><div class="ic">
+      <div class="ust">
+        <span class="canlar"></span>
+        <span class="serit"></span>
+        <span class="soru-no"></span>
+      </div>
+      <h1 class="ad"></h1>
+      <p class="alt-bilgi"></p>
+      <p class="soru"></p>
+      <div class="alan"></div>
+      <div class="dugmeler"></div>
+      <p class="sonuc" role="status" aria-live="polite"></p>
+    </div></div>`;
+    document.body.prepend(kap.firstElementChild);
+    eKagit = document.querySelector('.kagit');
+    eCan = document.querySelector('.canlar');
+    eSerit = document.querySelector('.serit');
+    eNo = document.querySelector('.soru-no');
+    eAd = document.querySelector('.ad');
+    eSoru = document.querySelector('.soru');
+    eAlan = document.querySelector('.alan');
+    eDugme = document.querySelector('.dugmeler');
+    eSonuc = document.querySelector('.sonuc');
+    eAd.textContent = A.ad;
+    document.querySelector('.alt-bilgi').textContent = A.giris || '';
+  }
+
+  const Sahne = {
+    Ciz,
+    baslat(ayar) {
+      A = ayar;
+      gorevler = ayar.gorevler || [];
+      if (!A.id || !gorevler.length) throw new Error('Sahne: id ve gorevler gerekli.');
+      defter = createResultBook(A.id, gorevler.map(g => g.id));
+      defter.configure(
+        () => { if (!bitti) gorevKur(); },          // portaldan eski cevaplar geldi
+        () => karne()                                // alt şeritteki "Bitir / karnemi gör"
+      );
+      document.addEventListener('DOMContentLoaded', () => {
+        cerceveKur(); canCiz(); gorevKur();
+      });
+    }
+  };
+
+  global.Sahne = Sahne;
+  global.Ciz = Ciz;
+})(window);
+</script>
+<script>// @hedef Matematik/bolme-pastanesi.html
+// @ad Pastanede Paylaştırma
+// @id mat-bolme-pastanesi
+// Sahne dili örneği (2026-12-22, pedagojik denetim sonrası genişletildi).
+// Mekanik: çocuk bir sayı seçer, usta o sayıyı uygular. Yanlışsa sonucu görür —
+// tezgâhta kurabiye kalır ya da son tabağa yetmez. İki ayrı soru biçimi var:
+//   'adet'  → her tabağa kaç tane?        'tabak' → kaç tabak gerekir?
+(function () {
+  const { kalem, golge, yazi, KAHVE, TEN, BEYAZ } = Ciz;
+
+  const ARALIK = adet => Math.min(125, 560 / adet);
+  const TABAK = (t, adet) => 460 - (adet - 1) * ARALIK(adet) / 2 + t * ARALIK(adet);
+  const TABAK_R = adet => Math.max(22, Math.min(50, ARALIK(adet) / 2 - 6));
+
+  /* ---------- pastacı ---------- */
+  function usta(sevinc) {
+    const kol = sevinc
+      ? `<path d="M57 118 q-17 -13 -19 -31" stroke-width="4"/><circle cx="37" cy="84" r="7.5" fill="${TEN}" stroke-width="3"/>
+         <path d="M93 118 q18 -11 20 -29" stroke-width="4"/><circle cx="114" cy="86" r="7.5" fill="${TEN}" stroke-width="3"/>`
+      : `<path d="M56 116 q-24 14 -27 34" stroke-width="4"/><circle cx="28" cy="155" r="7.5" fill="${TEN}" stroke-width="3"/>
+         <path d="M94 116 q22 8 26 22" stroke-width="4"/><circle cx="121" cy="142" r="7.5" fill="${TEN}" stroke-width="3"/>`;
+    const goz = sevinc
+      ? `<path d="M62 80 q5 -6 10 0M79 80 q5 -6 10 0" stroke-width="2.6"/>`
+      : `<circle cx="67" cy="79" r="2.8" fill="${KAHVE}" stroke="none"/><circle cx="84" cy="79" r="2.8" fill="${KAHVE}" stroke="none"/>
+         <path d="M62 71 q5 -4 10 -1M79 70 q5 -3 10 1" stroke-width="2.2"/>`;
+    const agiz = sevinc
+      ? `<path d="M64 88 q11 14 22 0 q-11 5 -22 0z" fill="#c9705f" stroke-width="2.6"/>`
+      : `<path d="M67 90 q8 7 16 0" stroke-width="2.6"/>`;
+    return `<g id="usta" transform="translate(6,118)">
+      ${golge(75, 179, 40, 7)}
+      ${kalem(`
+        <path d="M54 108 q21 -7 42 0 l10 64 q-31 8 -62 0z" fill="${BEYAZ}" stroke-width="4.2"/>
+        <path d="M96 112 l10 60 q-11 3 -22 3 l8 -63z" fill="#e7d7b8" stroke="none"/>
+        <path d="M61 120 h28 v32 q-14 6 -28 0z" fill="#fbf6ea" stroke-width="2.6"/>
+        <path d="M61 120 q14 7 28 0" stroke-width="2.2"/>
+        <g opacity=".4" stroke-width="1.6"><path d="M64 130 l8 -8M64 140 l10 -10M66 150 l9 -9"/></g>
+        ${kol}
+        <circle cx="53" cy="82" r="5.5" fill="${TEN}" stroke-width="2.6"/>
+        <circle cx="97" cy="82" r="5.5" fill="${TEN}" stroke-width="2.6"/>
+        <circle cx="75" cy="80" r="23.5" fill="${TEN}" stroke-width="4.2"/>
+        <ellipse cx="62" cy="88" rx="5.5" ry="3.6" fill="#e2967a" opacity=".5" stroke="none"/>
+        <ellipse cx="88" cy="88" rx="5.5" ry="3.6" fill="#e2967a" opacity=".5" stroke="none"/>
+        ${goz}${agiz}
+        <path d="M53 58 q-4 -10 4 -14 q-2 -13 12 -13 q6 -8 14 -2 q14 -4 14 10 q10 5 4 19z" fill="${BEYAZ}" stroke-width="4.2"/>
+        <path d="M51 57 h48 v9 q-24 5 -48 0z" fill="${BEYAZ}" stroke-width="3.4"/>
+        <path d="M58 60 v5M70 61 v5M82 61 v5M92 60 v5" stroke-width="1.8" opacity=".45"/>`)}
+    </g>`;
+  }
+
+  /* ---------- tezgâh ---------- */
+  function tezgah() {
+    return golge(460, 304, 290, 8) + kalem(`
+      <path d="M174 150 h576 q8 0 8 8 v6 q0 8 -8 8 H174 q-8 0 -8 -8 v-6 q0 -8 8 -8z" fill="#e9d3ae" stroke-width="4"/>
+      <g opacity=".45" stroke-width="1.6">
+        <path d="M200 158 q60 4 120 0M340 165 q70 -5 140 0M500 158 q80 5 150 0"/>
+      </g>
+      <path d="M194 172 v126M730 172 v126" stroke-width="5"/>
+      <path d="M194 262 h536" stroke-width="2.4" opacity=".5"/>`);
+  }
+
+  /* ---------- kutular (çok adımlı soruda: "3 kutu, her birinde 15") ---------- */
+  function kutular(k) {
+    if (!k) return '';
+    let s = '';
+    for (let i = 0; i < k.adet; i++) {
+      const x = 196 + i * 186;
+      s += kalem(`<path d="M${x} 108 h150 v40 h-150z" fill="#d9bb8c" stroke-width="3.6"/>
+        <path d="M${x} 122 h150M${x + 50} 108 v40M${x + 100} 108 v40" stroke-width="2" opacity=".55"/>`);
+      s += yazi(x + 75, 146, k.icinde + ' tane', 15, '#5d5141');
+    }
+    return s;
+  }
+
+  /* ---------- tabaklar ---------- */
+  function tabaklar(adet) {
+    const rx = TABAK_R(adet);
+    let s = '';
+    for (let t = 0; t < adet; t++) {
+      const cx = TABAK(t, adet);
+      s += `<g class="tabak" data-t="${t}" style="transform-origin:${cx}px 256px">
+        ${golge(cx, 263, rx - 5, 6)}
+        ${kalem(`<ellipse cx="${cx}" cy="256" rx="${rx}" ry="${Math.max(7, rx / 4)}" fill="${BEYAZ}" stroke-width="3.4"/>
+                 <ellipse cx="${cx}" cy="254" rx="${rx * .7}" ry="${Math.max(4, rx / 7)}" stroke-width="1.8" opacity=".5"/>`)}
+        ${adet <= 6 ? yazi(cx, 288, (t + 1) + '. tabak', 16) : yazi(cx, 288, (t + 1), 16)}
+      </g>`;
+    }
+    return s;
+  }
+
+  /* ---------- kurabiyeler (filtresiz: akıcı hareket) ---------- */
+  function ev(i, kutu) {
+    if (kutu) {                                   // kutulara bölünmüş diziliş
+      const k = Math.floor(i / kutu.icinde), j = i % kutu.icinde;
+      const sut = 5;
+      return { x: 196 + k * 186 + 26 + (j % sut) * 25, y: 132 - Math.floor(j / sut) * 12 };
+    }
+    return { x: 200 + (i % 16) * 14, y: 140 - Math.floor(i / 16) * 12 };
+  }
+  function kurabiyeler(toplam, kutu) {
+    let s = '<g id="kurabiyeler">';
+    for (let i = 0; i < toplam; i++) {
+      const p = ev(i, kutu), d = (i * 37) % 360;
+      s += `<g class="kur" data-cx="${p.x}" data-cy="${p.y}">
+        <circle cx="${p.x}" cy="${p.y}" r="6" fill="url(#ahsapRenk)" stroke="${KAHVE}" stroke-width="1.9"/>
+        <g fill="#6b4426" stroke="none" opacity=".85" transform="rotate(${d} ${p.x} ${p.y})">
+          <circle cx="${p.x - 2.3}" cy="${p.y - 1.9}" r="1.3"/><circle cx="${p.x + 2.5}" cy="${p.y + .4}" r="1.1"/>
+          <circle cx="${p.x - .6}" cy="${p.y + 2.7}" r="1"/>
+        </g></g>`;
+    }
+    return s + '</g>';
+  }
+
+  function sahneCiz(s, toplam, tabakAdet, kutu, sevincMi) {
+    s.ciz(usta(!!sevincMi) + tezgah() + kutular(kutu) + tabaklar(tabakAdet) + kurabiyeler(toplam, kutu), 760, 320);
+  }
+
+  /* Seçilen sayıyı uygula. Döner: {konan, kalan, eksikTabak} */
+  async function dagit(s, toplam, tabakAdet, herBiri) {
+    const kur = s.eller('.kur'), tabak = s.eller('.tabak');
+    const rx = TABAK_R(tabakAdet);
+    const sut = Math.max(3, Math.min(8, Math.ceil(herBiri / 2)));
+    const adim = herBiri * tabakAdet > 60 ? 18 : 30;
+    let indis = 0, eksikTabak = -1, eksikteKonan = 0;
+    for (let t = 0; t < tabakAdet && eksikTabak < 0; t++) {
+      for (let j = 0; j < herBiri; j++) {
+        if (indis >= toplam) { eksikTabak = t; eksikteKonan = j; break; }
+        const k = kur[indis++];
+        const genis = Math.min(rx * 1.5, (sut - 1) * 12);
+        const hx = TABAK(t, tabakAdet) - genis / 2 + (j % sut) * (sut > 1 ? genis / (sut - 1) : 0);
+        const hy = 250 - Math.floor(j / sut) * 10;
+        const dx = hx - (+k.dataset.cx), dy = hy - (+k.dataset.cy);
+        setTimeout(() => {
+          k.animate([
+            { transform: 'translate(0,0)' },
+            { transform: `translate(${dx * .55}px,${dy - 44}px)`, offset: .55 },
+            { transform: `translate(${dx}px,${dy + 6}px)`, offset: .86 },
+            { transform: `translate(${dx}px,${dy}px)` }
+          ], { duration: 520, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
+          const tb = tabak[t];
+          if (tb) setTimeout(() => tb.animate(
+            [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.86)' }, { transform: 'scaleY(1)' }],
+            { duration: 220, easing: 'ease-out' }), 430);
+        }, 40 + (indis - 1) * adim);
+      }
+    }
+    await s.bekle(40 + indis * adim + 600);
+    return { konan: indis, kalan: toplam - indis, eksikTabak, eksikteKonan };
+  }
+
+  function sevin(s) {
+    const u = s.el('#usta');
+    if (u) u.outerHTML = usta(true).replace('<g id="usta"', '<g id="usta" class="zipla"');
+  }
+
+  /* ---------- şık üretimi ---------- */
+  // g: görev tanımı {toplam, tabak, kutu, kalanli, biçim:'adet'|'tabak', herBiri, onSoz, kontrol}
+  function sik(g, n) {
+    const adetSorusu = g.bicim !== 'tabak';
+    const tamBolum = Math.floor(g.toplam / g.tabak);
+    const kalanDogru = g.toplam % g.tabak;
+    const dogru = adetSorusu
+      ? (g.kalanli ? n === tamBolum : n * g.tabak === g.toplam)
+      : n * g.herBiri === g.toplam;
+    const ons = g.onSoz ? g.onSoz + ' ' : '';
+    return {
+      yazi: adetSorusu ? n + ' tane' : n + ' tabak',
+      dogru,
+      async tik(s) {
+        const tabakAdet = adetSorusu ? g.tabak : n;
+        const herBiri = adetSorusu ? n : g.herBiri;
+        sahneCiz(s, g.toplam, tabakAdet, g.kutu);
+        await s.bekle(80);
+        const o = await dagit(s, g.toplam, tabakAdet, herBiri);
+
+        if (o.eksikTabak >= 0) {
+          // Son tabak boş da kalabilir, yarım da: ikisini ayır, yoksa çocuk ekranda gördüğüyle çelişir.
+          const durum = o.eksikteKonan === 0
+            ? `${o.eksikTabak + 1}. tabağa hiç kalmadı`
+            : `${o.eksikTabak + 1}. tabağa ${herBiri} yerine yalnız ${o.eksikteKonan} tane düştü`;
+          s.anlat(`${ons}Kurabiye yetmedi: ${durum}. ` +
+            (adetSorusu ? `Her tabağa ${n} koymak çok fazla.` : `${n} tabağın hepsini dolduramadık.`), true);
+          return;
+        }
+        if (dogru) {
+          sevin(s);
+          if (adetSorusu && g.kalanli) {
+            s.anlat(`${ons}Doğru! Her tabağa ${n} düştü, ${o.kalan} kurabiye arttı. ` +
+              `${g.toplam} ÷ ${g.tabak} = ${n}, kalan ${o.kalan}.`);
+          } else if (adetSorusu) {
+            s.anlat(`${ons}Doğru! Hepsi eşit dağıldı: ${g.toplam} ÷ ${g.tabak} = ${n}. ` +
+              `Kontrol: ${n} × ${g.tabak} = ${g.toplam}.`);
+          } else {
+            s.anlat(`${ons}Doğru! Her tabakta ${g.herBiri} varken ${n} tabak doldu: ` +
+              `${g.toplam} ÷ ${g.herBiri} = ${n}. Kontrol: ${g.herBiri} × ${n} = ${g.toplam}.`);
+          }
+          return;
+        }
+        // kurabiye arttı
+        if (adetSorusu) {
+          const fazlaTur = g.kalanli && o.kalan >= g.tabak;
+          s.anlat(`${ons}Tezgâhta ${o.kalan} kurabiye kaldı. ` +
+            (fazlaTur ? `Bu kadarla her tabağa bir tane daha düşer, demek ki ${n} az.`
+                      : `Hepsi dağılmadı, demek ki ${n} az.`), true);
+        } else {
+          s.anlat(`${ons}Tezgâhta ${o.kalan} kurabiye kaldı, ${n} tabak yetmedi.`, true);
+        }
+      }
+    };
+  }
+
+  function gorev(id, g) {
+    return {
+      id,
+      soru: g.soru,
+      ozet: g.ozet,
+      kazanim: g.kazanim,
+      resimAciklama: 'Pastane tezgâhı, kurabiyeler ve tabaklar',
+      kur(s) {
+        sahneCiz(s, g.toplam, g.bicim === 'tabak' ? (g.baslangicTabak || 4) : g.tabak, g.kutu);
+        s.secenekler(g.siklar.map(n => sik(g, n)));
+      }
+    };
+  }
+
+  const M6 = 'M.4.1.5.6. Doğal sayılarla en az bir bölme işlemi gerektiren problemleri çözer.';
+  const M5 = 'M.4.1.5.5. Çarpma ve bölme arasındaki ilişkiyi fark eder.';
+
+  Sahne.baslat({
+    id: 'mat-bolme-pastanesi',
+    ad: 'Pastanede Paylaştırma',
+    ders: 'Matematik',
+    tur: 'etkinlik',
+    giris: 'Pastanenin ustası kurabiyeleri tabaklara paylaştıracak. Sayıyı sen seç, sonra tezgâha bak.',
+    gorevler: [
+      gorev('b1', {
+        soru: 'Tezgâhta 84 kurabiye var, 6 tabağa eşit paylaştırılacak. Her tabağa kaç tane koyalım?',
+        ozet: '84 ÷ 6 = 14', kazanim: M6,
+        toplam: 84, tabak: 6, siklar: [6, 12, 14, 16]
+      }),
+      gorev('b2', {
+        soru: 'Usta 3 kutu getirdi, her kutuda 15 kurabiye var. Hepsini 5 tabağa eşit paylaştıracak. Her tabağa kaç tane düşer?',
+        ozet: '3 × 15 = 45, sonra 45 ÷ 5 = 9 (iki adımlı)', kazanim: M6,
+        toplam: 45, tabak: 5, kutu: { adet: 3, icinde: 15 },
+        onSoz: 'Önce kutuları say: 3 × 15 = 45 kurabiye.',
+        siklar: [9, 3, 15, 12]
+      }),
+      gorev('b3', {
+        soru: 'Tezgâhta 50 kurabiye var, 6 tabağa paylaştırılacak. Her tabağa en çok kaç tane koyabiliriz? (Artan olabilir.)',
+        ozet: '50 ÷ 6 = 8, kalan 2 (kalanlı bölme)', kazanim: M6,
+        toplam: 50, tabak: 6, kalanli: true, siklar: [6, 7, 8, 9]
+      }),
+      gorev('b4', {
+        soru: 'Tezgâhta 72 kurabiye var. Usta her tabağa 8 tane koyacak. Kaç tabak gerekir?',
+        ozet: '72 ÷ 8 = 9 tabak (çarpma-bölme ilişkisi)', kazanim: M5,
+        toplam: 72, tabak: 9, bicim: 'tabak', herBiri: 8, baslangicTabak: 4,
+        siklar: [7, 9, 8, 10]
+      }),
+      gorev('b5', {
+        soru: 'Usta "60 kurabiyeyi 5 tabağa paylaştırdım, her tabağa 15 koydum" dedi. Ama bir yanlışlık var. Doğrusu kaç olmalı?',
+        ozet: '60 ÷ 5 = 12; ustanın söylediği 15 yanlış (hata bulma)', kazanim: M6,
+        toplam: 60, tabak: 5, siklar: [15, 10, 12, 11]
+      })
+    ]
+  });
+})();
+</script>
+</body></html>
