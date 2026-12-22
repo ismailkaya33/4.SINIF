@@ -195,7 +195,8 @@ const paths = {
     'sos-milli-mucadele':'Sosyal/millimucadele.html',
     'insan-hak-cocuk-yetiskin':'Insanhaklari/cocukveyetiskinfarklar.html',
     'insan-hak-ozgurluk-sorumluluk':'Insanhaklari/hakozgurluksorumluluk.html',
-    'trafik-temel-kavramlar':'Trafik/temelkavramlar.html'
+    'trafik-temel-kavramlar':'Trafik/temelkavramlar.html',
+    'mat-zihinden-bolme-tahmin':'Matematik/zihindenbolmetahmin.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

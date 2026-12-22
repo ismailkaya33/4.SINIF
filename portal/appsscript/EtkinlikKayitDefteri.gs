@@ -103,7 +103,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'sos-milli-mucadele': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.2.4 Millî Mücadele kahramanlarının hayatlarından hareketle Millî Mücadele’nin önemini kavrar.',maxTotal:40,tur:'etkinlik',soruSayisi:40}),
   'insan-hak-cocuk-yetiskin': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.1.4 Çocuk ile yetişkin arasındaki farkları açıklar.',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'insan-hak-ozgurluk-sorumluluk': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.2.1 Hak, özgürlük ve sorumluluk arasındaki ilişkiyi fark eder.',maxTotal:15,tur:'etkinlik',soruSayisi:15}),
-  'trafik-temel-kavramlar': Object.freeze({konu:'Trafik Güvenliği',kazanim:'TG.4.1.2 Trafikle ilgili temel kavramları açıklar. (doğrulanmalı: dosyada TG.4.1.1 de geçiyor)',maxTotal:14,tur:'etkinlik',soruSayisi:14})
+  'trafik-temel-kavramlar': Object.freeze({konu:'Trafik Güvenliği',kazanim:'TG.4.1.2 Trafikle ilgili temel kavramları açıklar. (doğrulanmalı: dosyada TG.4.1.1 de geçiyor)',maxTotal:14,tur:'etkinlik',soruSayisi:14}),
+  'mat-zihinden-bolme-tahmin': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.3 10, 100 ve 1000\'e zihinden bölme; M.4.1.5.4 Bölme sonucunu tahmin etme',maxTotal:16,tur:'etkinlik',soruSayisi:16})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
