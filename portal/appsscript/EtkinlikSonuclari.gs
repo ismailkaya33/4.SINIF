@@ -197,7 +197,8 @@ const paths = {
     'insan-hak-ozgurluk-sorumluluk':'Insanhaklari/hakozgurluksorumluluk.html',
     'trafik-temel-kavramlar':'Trafik/temelkavramlar.html',
     'mat-zihinden-bolme-tahmin':'Matematik/zihindenbolmetahmin.html',
-    'fen-madde-ozellikleri':'Fen/maddeozellikleri.html'
+    'fen-madde-ozellikleri':'Fen/maddeozellikleri.html',
+    'mat-bolme-pastanesi':'Matematik/bolme-pastanesi.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

@@ -105,7 +105,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'insan-hak-ozgurluk-sorumluluk': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.2.1 Hak, özgürlük ve sorumluluk arasındaki ilişkiyi fark eder.',maxTotal:15,tur:'etkinlik',soruSayisi:15}),
   'trafik-temel-kavramlar': Object.freeze({konu:'Trafik Güvenliği',kazanim:'TG.4.1.2 Trafikle ilgili temel kavramları açıklar. (doğrulanmalı: dosyada TG.4.1.1 de geçiyor)',maxTotal:14,tur:'etkinlik',soruSayisi:14}),
   'mat-zihinden-bolme-tahmin': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.3 10, 100 ve 1000\'e zihinden bölme; M.4.1.5.4 Bölme sonucunu tahmin etme',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
-  'fen-madde-ozellikleri': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.1.1 Beş duyu organını kullanarak maddeyi niteleyen temel özellikleri açıklar',maxTotal:16,tur:'etkinlik',soruSayisi:16})
+  'fen-madde-ozellikleri': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.1.1 Beş duyu organını kullanarak maddeyi niteleyen temel özellikleri açıklar',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'mat-bolme-pastanesi': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.6. Dogal sayilarla en az bir bolme islemi gerektiren problemleri cozer; M.4.1.5.5. Carpma ve bolme arasindaki iliskiyi fark eder.',maxTotal:5,tur:'etkinlik',soruSayisi:5})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

@@ -189,7 +189,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Insanhaklari/hakozgurluksorumluluk.html',
  'Trafik/temelkavramlar.html',
  'Matematik/zihindenbolmetahmin.html',
- 'Fen/maddeozellikleri.html'
+ 'Fen/maddeozellikleri.html',
+ 'Matematik/bolme-pastanesi.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';
