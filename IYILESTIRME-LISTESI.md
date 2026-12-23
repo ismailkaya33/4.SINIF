@@ -191,6 +191,13 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T80. (2026-12-23, hazır, denenmedi) **Teknoloji Müzesi: Ürünleri Sınıflandır** `Sosyal/teknolojikurunler.html` (`sos-teknolojik-urunler`, 11 soru): TEST40 ile portaldan Sosyal Bilgiler listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
+- [ ] T79. (2026-12-23, hazır, denenmedi) **Toplu Taşıma Takımı** `Trafik/toplutasima.html` (`trafik-toplu-tasima`, 9 soru): TEST40 ile portaldan Trafik Güvenliği listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
+- [ ] T78. (2026-12-23, hazır, denenmedi) **Adalet Terazisi: Eşitlik ve Adalet** `Insanhaklari/adaletesitlik.html` (`ih-adalet-esitlik`, 10 soru): TEST40 ile portaldan İnsan Hakları, Yurttaşlık ve Demokrasi listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
+- [ ] T77. (2026-12-23, hazır, denenmedi) **Fırın Kardeşler: Çarpma, Bölme ve Problemler** `Matematik/bolmeproblemleri.html` (`mat-bolme-problemleri`, 12 soru): TEST40 ile portaldan Matematik listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
+- [ ] T76. (2026-12-23, hazır, denenmedi) **Mıknatıs Dedektifleri: Kullanım Alanları** `Fen/miknatiskullanim.html` (`fen-miknatis-kullanim`, 10 soru): TEST40 ile portaldan Fen Bilimleri listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
+- [ ] T75. (2026-12-23, hazır, denenmedi) **Ölçüm Laboratuvarı: Kütle ve Hacim** `Fen/kutlehacim.html` (`fen-kutle-hacim`, 12 soru): TEST40 ile portaldan Fen Bilimleri listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
+- [ ] T74. (2026-12-23, hazır, denenmedi) **Denge Atölyesi: Eşitlik** `Matematik/esitlik.html` (`mat-esitlik`, 12 soru): TEST40 ile portaldan Matematik listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T73. (2026-12-22, hazır, denenmedi) **Pastanede Paylaştırma** `Matematik/bolme-pastanesi.html` (`mat-bolme-pastanesi`, 5 soru): TEST40 ile portaldan Matematik listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T70. (2026-12-22, hazır, denenmedi) **Madde Dedektifleri: Özellikleri Keşfet** `Fen/maddeozellikleri.html` (`fen-madde-ozellikleri`, 16 soru): TEST40 ile portaldan Fen Bilimleri listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T69. (2026-12-22, hazır, denenmedi) **Portakal Deposu: Zihinden Bölme ve Tahmin** `Matematik/zihindenbolmetahmin.html` (`mat-zihinden-bolme-tahmin`, 16 soru): TEST40 ile portaldan Matematik listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
@@ -277,6 +284,17 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   "bitirdim" bildirimi, puan yok). Deneme: T64. İlk dosya `Atolye/notaatolyesi.html` (öğretmenin sınıfta kullandığı Nota Atölyesi). 2026-12-20: ikinci dosya `Atolye/ritimadimi.html` (Ritim Adımı, Mü.4.C.2; Codex üretti, 2 düzeltme turu, pedagojik denetim; test `tools/ritim-adimi-test.cjs`), deneme T66. Sıradaki: ~~Ritim Adımı~~, Gürlük
   Ustası (Mü.4.B.5, 14. hafta), Renk Laboratuvarı (G.4.1.7, 15. hafta). Sınıfta öğretilen şarkılar ("Dizek" ritim çalışması,
   "Do Bir Külah Dondurma") telifli: etkinliğe söz/ezgi kopyalanmaz, yalnız bağlantı. Hazır, canlıda denenmedi.
+- [ ] A37. (YENİ 2026-12-23) **16. ve 17. hafta materyalleri tek seferde hazırlandı (gönderilmedi).** Yedi yeni portal
+  etkinliği: Matematik `esitlik` (M.4.1.5.7–5.8, 17. hf) ve `bolmeproblemleri` (M.4.1.5.5–5.6, 16. hf); Fen `kutlehacim`
+  (F.4.4.2.1–2.2, 17. hf) ve `miknatiskullanim` (F.4.3.2.3–2.4, 16. hf); Sosyal `teknolojikurunler` (SB.4.4.1, 17. hf);
+  İnsan Hakları `adaletesitlik` (Y.4.3.2); Trafik `toplutasima` (TG.4.1.10). Hepsi `etkinlik-yap.mjs` ortak düzeniyle
+  kuruldu, takip satırları `Yerel/portal-yayin`'da yerel commit olarak hazır (T74–T80), portal sonuç testi TAMAM.
+  17. haftanın üç konusunda basılı etkinlik kâğıdı + cevap anahtarı + tahta sürümü de üretildi (yeni tasarım, 12 pt).
+  `pedagojik-denetci` denetimi yapıldı; engelleyici 5 bulgu ve düzeltmelerin tamamı uygulandı.
+  **Bekleyen:** (1) yayın onayı → önce portal kaydı, sonra main; (2) üç kâğıttaki 6 soru resmi Codex'e çizdirilecek
+  (şimdilik yer tutucu), (3) 17. haftanın üç defter notu (Matematik Eşitlik, Fen Kütle-Hacim, Sosyal Teknolojik Ürünler)
+  Yol A ile çizilecek. İkisinin de istemleri `docs/codex-brif-hafta17.md` dosyasında hazır. Türkçe 16.–17. hafta
+  (Bayram Sabahı, dinleme metni) için yeni içerik yapılmadı: dil bilgisi Avcı sırasına bağlı, öğretmen söylemeli.
 - 2026-12-19 (öğretmen): bölme defter notunun ilk sayfası yazıldı (kaç sayfa olacağı ve hangi alt konu belirsiz, doğrulanmalı).
 - Not (2026-12-13): A28'in Matematik kâğıdı için defter notu da hazır (`Baski/Matematik/Çarpma Problemleri/defter notu/`); M.4.1.4.6 tarafı kapsanmış görünüyor. TEST40 denenene kadar [~] kalır.
 

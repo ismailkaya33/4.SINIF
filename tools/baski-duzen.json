@@ -1,7 +1,16 @@
 {
-  "yerelKonular": ["Türkçe/Karşılaştırma, Benzetme ve Örneklendirme"],
+  "yerelKonular": [
+    "Türkçe/Karşılaştırma, Benzetme ve Örneklendirme"
+  ],
   "aciklama": "Portal etkinliklerinin ve defter notlarının Baski/<Ders adı>/<Konu>/ içindeki kopyalarının yeri (öğretmenin isteği 2026-12-13: tahtada telefonsuz açmak, Drive'da paylaşmak). Yeni etkinlik/defter notu eklenince buraya bir satır yazılır, sonra: node tools/baski-duzenle.mjs. Değer: <Ders adı>/<Konu> (Baski klasöründeki adla).",
-  "yolASayfasiPortalda": ["Matematik/Bölme İşlemi", "Fen Bilimleri/Mıknatıslar", "Fen Bilimleri/Kuvvetin Etkileri", "Sosyal Bilgiler/Doğal ve Beşerî Unsurlar", "Sosyal Bilgiler/Hava Olayları ve Gözlem", "Türkçe/Karşılaştırma Cümleleri"],
+  "yolASayfasiPortalda": [
+    "Matematik/Bölme İşlemi",
+    "Fen Bilimleri/Mıknatıslar",
+    "Fen Bilimleri/Kuvvetin Etkileri",
+    "Sosyal Bilgiler/Doğal ve Beşerî Unsurlar",
+    "Sosyal Bilgiler/Hava Olayları ve Gözlem",
+    "Türkçe/Karşılaştırma Cümleleri"
+  ],
   "etkinlikler": {
     "Matematik/mat-carpma-bolme-sinav.html": "Matematik/Çarpma ve Bölme Ünite Değerlendirmesi",
     "Turkce/anafikiranaduygu.html": "Türkçe/Metnin Konusu, Ana Fikri ve Ana Duygusu",
@@ -29,7 +38,6 @@
     "Turkce/gercekmihayalmi.html": "Türkçe/Gerçek ve Hayalî Ögeler, Kahramanlar",
     "Turkce/cumlekasabasi.html": "Türkçe/Cümle Bilgisi",
     "Turkce/karsilastirmacumleleri.html": "Türkçe/Karşılaştırma Cümleleri",
-
     "Matematik/cikarmaislemi.html": "Matematik/Çıkarma İşlemi",
     "Matematik/dogalsayilardegerlendirme.html": "Matematik/Doğal Sayılar Okuma, Yazma, Basamak",
     "Matematik/kayipsayilar.html": "Matematik/Çıkarma İşleminde Verilmeyenleri Bulma",
@@ -53,7 +61,6 @@
     "Matematik/carpmatahmin.html": "Matematik/Çarpımı Tahmin Etme",
     "Matematik/carpmaproblemleri.html": "Matematik/Çarpma Problemleri",
     "Matematik/bolmeustalari.html": "Matematik/Bölme İşlemi",
-
     "Fen/besinakademisi.html": "Fen Bilimleri/Besinler ve Besin İçerikleri",
     "Fen/besinkasifleri.html": "Fen Bilimleri/Besinler ve Besin İçerikleri",
     "Fen/besinlerdegerlendirme.html": "Fen Bilimleri/Ünite Değerlendirmeleri",
@@ -78,7 +85,6 @@
     "Trafik/trafikmeslekleri.html": "Trafik Güvenliği/Trafikle İlgili Meslekler ve Kurumlar",
     "Turkce/benzetmeorneklendirme.html": "Türkçe/Karşılaştırma, Benzetme ve Örneklendirme",
     "Fen/maddeatolyesi.html": "Fen Bilimleri/Maddenin Özellikleri",
-
     "Sosyal/ailetarihi.html": "Sosyal Bilgiler/Aile Tarihim",
     "Sosyal/ilgiihtiyacyetenek.html": "Sosyal Bilgiler/İlgi, İhtiyaç, Yetenek ve Empati",
     "Sosyal/kendinionunyerinekoy.html": "Sosyal Bilgiler/İlgi, İhtiyaç, Yetenek ve Empati",
@@ -92,8 +98,7 @@
     "Sosyal/dogalbeseri.html": "Sosyal Bilgiler/Doğal ve Beşerî Unsurlar",
     "Sosyal/havagozlem.html": "Sosyal Bilgiler/Hava Olayları ve Gözlem",
     "Sosyal/yersekillerinufus.html": "Sosyal Bilgiler/Yer Şekilleri ve Nüfus",
-      "Sosyal/afethazirlik.html": "Sosyal Bilgiler/Afetlere Hazırlık",
-
+    "Sosyal/afethazirlik.html": "Sosyal Bilgiler/Afetlere Hazırlık",
     "Insanhaklari/cocukveyetiskinfarklar.html": "İnsan Hakları/Yetişkinler ve Çocuklar",
     "Insanhaklari/hakozgurluksorumluluk.html": "İnsan Hakları/Hak, Özgürlük ve Sorumluluk",
     "Insanhaklari/hakozgurluksorumluluk2.html": "İnsan Hakları/Hak, Özgürlük ve Sorumluluk",
@@ -102,17 +107,23 @@
     "Insanhaklari/haklarimizinpesinde.html": "İnsan Hakları/Haklarım Kısıtlanırsa",
     "Insanhaklari/saygiyolu.html": "İnsan Hakları/Hak ve Özgürlüklere Saygı",
     "Insanhaklari/birlikteyasam.html": "İnsan Hakları/Birlikte Yaşam",
-
     "Trafik/temelkavramlar.html": "Trafik Güvenliği/Trafikle İlgili Temel Kavramlar",
     "Trafik/yayaolaraktrafikkurallarietkinligi.html": "Trafik Güvenliği/Yaya Olarak Trafik Kuralları",
     "Trafik/oyunaraclari.html": "Trafik Güvenliği/Oyun Araçlarıyla Güvenli Sürüş",
     "Trafik/ulasimaraclari.html": "Trafik Güvenliği/Ulaşım Araçlarını Karşılaştıralım",
     "Trafik/gecisustunlugu.html": "Trafik Güvenliği/Geçiş Üstünlüğü Olan Araçlar",
-
     "Oyunlar/carpmakahramanlari.html": "Oyunlar",
     "Oyunlar/carpmaordekvurma.html": "Oyunlar",
     "Oyunlar/madenkasifi.html": "Oyunlar",
-    "Oyunlar/toplamaoyun.html": "Oyunlar"
+    "Oyunlar/toplamaoyun.html": "Oyunlar",
+    "Matematik/esitlik.html": "Matematik/EÅŸitlik",
+    "Matematik/bolmeproblemleri.html": "Matematik/BÃ¶lme Problemleri",
+    "Fen/kutlehacim.html": "Fen Bilimleri/KÃ¼tle ve Hacim Ã–lÃ§me",
+    "Fen/miknatiskullanim.html": "Fen Bilimleri/MÄ±knatÄ±slarÄ±n KullanÄ±m AlanlarÄ±",
+    "Sosyal/teknolojikurunler.html": "Sosyal Bilgiler/Teknolojik ÃœrÃ¼nleri SÄ±nÄ±flandÄ±rma",
+    "Insanhaklari/adaletesitlik.html": "Ä°nsan HaklarÄ±/Adalet ve EÅŸitlik",
+    "Trafik/toplutasima.html": "Trafik GÃ¼venliÄŸi/Toplu TaÅŸÄ±ma",
+    "Matematik/bolme-pastanesi.html": "Matematik/Bölme İşlemi"
   },
   "defterNotlari": {
     "Turkce/atasozleri.png": "Türkçe/Atasözleri",
@@ -183,8 +194,8 @@
     "Sosyal/sos-hava-olaylari.jpg": "Sosyal Bilgiler/Hava Olayları ve Gözlem",
     "Sosyal/sos-yer-sekilleri-nufus-1.jpg": "Sosyal Bilgiler/Yer Şekilleri ve Nüfus",
     "Sosyal/sos-yer-sekilleri-nufus-2.jpg": "Sosyal Bilgiler/Yer Şekilleri ve Nüfus",
-      "Sosyal/sos-afetlere-hazirlik-1.jpg": "Sosyal Bilgiler/Afetlere Hazırlık",
-      "Sosyal/sos-afetlere-hazirlik-2.jpg": "Sosyal Bilgiler/Afetlere Hazırlık",
+    "Sosyal/sos-afetlere-hazirlik-1.jpg": "Sosyal Bilgiler/Afetlere Hazırlık",
+    "Sosyal/sos-afetlere-hazirlik-2.jpg": "Sosyal Bilgiler/Afetlere Hazırlık",
     "Insanhaklari/ih-hak-ihlali-1.png": "İnsan Hakları/Haklarım Kısıtlanırsa",
     "Insanhaklari/ih-hak-ihlali-2.png": "İnsan Hakları/Haklarım Kısıtlanırsa"
   }
