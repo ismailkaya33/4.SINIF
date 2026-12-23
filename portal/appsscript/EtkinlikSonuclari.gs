@@ -200,7 +200,8 @@ const paths = {
     'fen-madde-ozellikleri':'Fen/maddeozellikleri.html',
     'mat-bolme-pastanesi':'Matematik/bolme-pastanesi.html',
     'mat-esitlik':'Matematik/esitlik.html',
-    'fen-kutle-hacim':'Fen/kutlehacim.html'
+    'fen-kutle-hacim':'Fen/kutlehacim.html',
+    'fen-miknatis-kullanim':'Fen/miknatiskullanim.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
