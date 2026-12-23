@@ -204,7 +204,8 @@ const paths = {
     'fen-miknatis-kullanim':'Fen/miknatiskullanim.html',
     'mat-bolme-problemleri':'Matematik/bolmeproblemleri.html',
     'ih-adalet-esitlik':'Insanhaklari/adaletesitlik.html',
-    'trafik-toplu-tasima':'Trafik/toplutasima.html'
+    'trafik-toplu-tasima':'Trafik/toplutasima.html',
+    'sos-teknolojik-urunler':'Sosyal/teknolojikurunler.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
