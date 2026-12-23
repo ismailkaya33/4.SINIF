@@ -105,7 +105,8 @@
     {"id":"mat-zihinden-bolme-tahmin","yol":"Matematik/zihindenbolmetahmin.html","ad":"Matematik • Portakal Deposu: Zihinden Bölme ve Tahmin","konu":"Matematik","kazanim":"M.4.1.5.3 10, 100 ve 1000'e zihinden bölme; M.4.1.5.4 Bölme sonucunu tahmin etme","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"fen-madde-ozellikleri","yol":"Fen/maddeozellikleri.html","ad":"Fen Bilimleri • Madde Dedektifleri: Özellikleri Keşfet","konu":"Fen Bilimleri","kazanim":"F.4.4.1.1 Beş duyu organını kullanarak maddeyi niteleyen temel özellikleri açıklar","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"mat-bolme-pastanesi","yol":"Matematik/bolme-pastanesi.html","ad":"Matematik • Pastanede Paylaştırma","konu":"Matematik","kazanim":"M.4.1.5.6. Dogal sayilarla en az bir bolme islemi gerektiren problemleri cozer; M.4.1.5.5. Carpma ve bolme arasindaki iliskiyi fark eder.","maxTotal":5,"dersListesinde":true,"tur":"etkinlik","soruSayisi":5},
-    {"id":"mat-esitlik","yol":"Matematik/esitlik.html","ad":"Matematik • Denge Atölyesi: Eşitlik","konu":"Matematik","kazanim":"M.4.1.5.7 Eşitlikte verilmeyen değeri belirler; M.4.1.5.8 Eşit olmayan ifadeleri eşitlemek için gereken işlemleri açıklar","maxTotal":12,"dersListesinde":true,"tur":"etkinlik","soruSayisi":12}
+    {"id":"mat-esitlik","yol":"Matematik/esitlik.html","ad":"Matematik • Denge Atölyesi: Eşitlik","konu":"Matematik","kazanim":"M.4.1.5.7 Eşitlikte verilmeyen değeri belirler; M.4.1.5.8 Eşit olmayan ifadeleri eşitlemek için gereken işlemleri açıklar","maxTotal":12,"dersListesinde":true,"tur":"etkinlik","soruSayisi":12},
+    {"id":"fen-kutle-hacim","yol":"Fen/kutlehacim.html","ad":"Fen Bilimleri • Ölçüm Laboratuvarı: Kütle ve Hacim","konu":"Fen Bilimleri","kazanim":"F.4.4.2.1 Farklı maddelerin kütle ve hacimlerini ölçerek karşılaştırır; F.4.4.2.2 Ölçülebilir özellikleriyle maddeyi tanımlar","maxTotal":12,"dersListesinde":true,"tur":"etkinlik","soruSayisi":12}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -209,6 +210,7 @@
     {"yol":"Matematik/zihindenbolmetahmin.html","ad":"Matematik • Portakal Deposu: Zihinden Bölme ve Tahmin"},
     {"yol":"Fen/maddeozellikleri.html","ad":"Fen Bilimleri • Madde Dedektifleri: Özellikleri Keşfet"},
     {"yol":"Matematik/bolme-pastanesi.html","ad":"Matematik • Pastanede Paylaştırma"},
-    {"yol":"Matematik/esitlik.html","ad":"Matematik • Denge Atölyesi: Eşitlik"}
+    {"yol":"Matematik/esitlik.html","ad":"Matematik • Denge Atölyesi: Eşitlik"},
+    {"yol":"Fen/kutlehacim.html","ad":"Fen Bilimleri • Ölçüm Laboratuvarı: Kütle ve Hacim"}
   ]
 }

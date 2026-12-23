@@ -107,7 +107,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-zihinden-bolme-tahmin': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.3 10, 100 ve 1000\'e zihinden bölme; M.4.1.5.4 Bölme sonucunu tahmin etme',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'fen-madde-ozellikleri': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.1.1 Beş duyu organını kullanarak maddeyi niteleyen temel özellikleri açıklar',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'mat-bolme-pastanesi': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.6. Dogal sayilarla en az bir bolme islemi gerektiren problemleri cozer; M.4.1.5.5. Carpma ve bolme arasindaki iliskiyi fark eder.',maxTotal:5,tur:'etkinlik',soruSayisi:5}),
-  'mat-esitlik': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.7 Eşitlikte verilmeyen değeri belirler; M.4.1.5.8 Eşit olmayan ifadeleri eşitlemek için gereken işlemleri açıklar',maxTotal:12,tur:'etkinlik',soruSayisi:12})
+  'mat-esitlik': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.7 Eşitlikte verilmeyen değeri belirler; M.4.1.5.8 Eşit olmayan ifadeleri eşitlemek için gereken işlemleri açıklar',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
+  'fen-kutle-hacim': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.2.1 Farklı maddelerin kütle ve hacimlerini ölçerek karşılaştırır; F.4.4.2.2 Ölçülebilir özellikleriyle maddeyi tanımlar',maxTotal:12,tur:'etkinlik',soruSayisi:12})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
