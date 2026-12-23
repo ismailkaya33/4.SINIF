@@ -195,7 +195,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Fen/kutlehacim.html',
  'Fen/miknatiskullanim.html',
  'Matematik/bolmeproblemleri.html',
- 'Insanhaklari/adaletesitlik.html'
+ 'Insanhaklari/adaletesitlik.html',
+ 'Trafik/toplutasima.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

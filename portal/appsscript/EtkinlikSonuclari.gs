@@ -203,7 +203,8 @@ const paths = {
     'fen-kutle-hacim':'Fen/kutlehacim.html',
     'fen-miknatis-kullanim':'Fen/miknatiskullanim.html',
     'mat-bolme-problemleri':'Matematik/bolmeproblemleri.html',
-    'ih-adalet-esitlik':'Insanhaklari/adaletesitlik.html'
+    'ih-adalet-esitlik':'Insanhaklari/adaletesitlik.html',
+    'trafik-toplu-tasima':'Trafik/toplutasima.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
