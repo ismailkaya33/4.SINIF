@@ -87,7 +87,23 @@ Sayfa metni (Claude yazdı, harfi harfine kullanılacak):
 
 ---
 
-## Sıra
-1. A bölümündeki 6 soru resmi (kâğıtlar şu an yer tutucuyla basılı, resim gelince yeniden basılır).
-2. B bölümündeki üç defter notu sayfası + her birinin kes-yapıştır resimleri.
-3. Öğretmen onayı → sayfa PNG'si `<Ders>/DefterNotlari/` + `defter-notlari.json` satırı → portal.
+## Durum (2026-12-23, akşam)
+
+**Bitti:**
+- A bölümündeki 6 soru resmi çizildi; ayrıca Türkçe'nin iki yeni konusu için `bahce-agac.png` (Şiir ve Ana Duygu) ve
+  `gazete-muhabiri.png` (5N 1K) çizildi. Beş kâğıt (3 + 2 Türkçe) resimlerle yeniden basıldı, tahta sürümleri yenilendi.
+- B1 Matematik "Eşitlik" defter notu sayfası + iki kes-yapıştır resmi çizildi; kes-yapıştır PDF'i basıldı
+  (`tools/kes-yapistir/mat-esitlik.json`).
+- B2 Fen "Kütle ve Hacim" defter notu sayfası çizildi.
+
+**Kalan (Codex'in görsel kotası doldu, 12:27'de yenileniyor):**
+1. Fen "Kütle ve Hacim" kes-yapıştır resimleri → istem hazır, `sayfa.png` ile birlikte verilecek; sonra
+   `node tools/kes-yapistir-yap.mjs tools/kes-yapistir/fen-kutle-hacim.json`.
+2. B3 Sosyal "Teknolojik Ürünleri Sınıflandırma" defter notu sayfası + kes resimleri + kes JSON'u.
+3. Türkçe "Şiir ve Ana Duygu" ve "5N 1K" defter notu sayfaları + kes resimleri + kes JSON'ları (17. hafta Türkçe
+   konuları; etkinlikleri ve kâğıtları hazır).
+4. Hepsi için öğretmen onayı → sayfa PNG'si `<Ders>/DefterNotlari/` + `defter-notlari.json` satırı → portal.
+
+Çalıştırma biçimi (işe yarayan): istem bir dosyaya yazılır ve
+`Get-Content -Raw <istem.txt> | codex exec --skip-git-repo-check -C <depo> --sandbox workspace-write -i <örnekler>`
+ile verilir. Aynı anda ikiden çok iş başlatmak kotayı hızlı tüketiyor.

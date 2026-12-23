@@ -293,10 +293,16 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   kuruldu, takip satırları `Yerel/portal-yayin`'da yerel commit olarak hazır (T74–T80), portal sonuç testi TAMAM.
   17. haftanın üç konusunda basılı etkinlik kâğıdı + cevap anahtarı + tahta sürümü de üretildi (yeni tasarım, 12 pt).
   `pedagojik-denetci` denetimi yapıldı; engelleyici 5 bulgu ve düzeltmelerin tamamı uygulandı.
-  **Bekleyen:** (1) yayın onayı → önce portal kaydı, sonra main; (2) üç kâğıttaki 6 soru resmi Codex'e çizdirilecek
-  (şimdilik yer tutucu), (3) 17. haftanın üç defter notu (Matematik Eşitlik, Fen Kütle-Hacim, Sosyal Teknolojik Ürünler)
-  Yol A ile çizilecek. İkisinin de istemleri `docs/codex-brif-hafta17.md` dosyasında hazır. Türkçe 16.–17. hafta
-  (Bayram Sabahı, dinleme metni) için yeni içerik yapılmadı: dil bilgisi Avcı sırasına bağlı, öğretmen söylemeli.
+  **2026-12-23 akşamı tamamlananlar:** yedi etkinlik yayına gitti (portal kaydı + main, Actions yeşil, canlı katalogda
+  doğrulandı). Öğretmen Avcı içindekilerini gönderdi: `kaynak-kitap/kitaplar.json` birebir doğru, kalınan yer s. 112 →
+  16. hafta s. 113–122 (içerik zaten var), 17. hafta s. 123–134. Buna göre iki Türkçe etkinliği daha üretilip yayınlandı:
+  `siiranaduygu` (T.4.3.17, T81) ve `besnbirk` (T.4.3.18, T82); ikisinin basılı kâğıdı + cevap anahtarı + tahta sürümü de
+  hazır. Altı soru resmi ve iki Türkçe soru resmi Codex'e çizdirildi, beş kâğıt resimlerle yeniden basıldı.
+  Defter notu (Yol A): **Matematik Eşitlik** sayfası + kes-yapıştır PDF'i, **Fen Kütle ve Hacim** sayfası çizildi;
+  ikisi de öğretmenin onayını bekliyor (onaysız portala girmez).
+  **Bekleyen:** (1) T74–T82'nin TEST40 ile denenmesi; (2) iki defter notuna öğretmen onayı → `<Ders>/DefterNotlari/` +
+  `defter-notlari.json`; (3) Codex'in görsel kotası 12:27'de yenilenince: Fen kes resimleri, Sosyal Teknolojik Ürünler
+  defter notu, Türkçe Şiir ve Ana Duygu + 5N 1K defter notları. Hepsinin istemi `docs/codex-brif-hafta17.md`'de hazır.
 - 2026-12-19 (öğretmen): bölme defter notunun ilk sayfası yazıldı (kaç sayfa olacağı ve hangi alt konu belirsiz, doğrulanmalı).
 - Not (2026-12-13): A28'in Matematik kâğıdı için defter notu da hazır (`Baski/Matematik/Çarpma Problemleri/defter notu/`); M.4.1.4.6 tarafı kapsanmış görünüyor. TEST40 denenene kadar [~] kalır.
 
