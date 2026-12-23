@@ -147,6 +147,10 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   nüfusa etkileri. + etkinlik.
 
 ## Sırada (2026-11-29, öğretmen "sıraya koyup yapalım" dedi)
+- [ ] (2026-12-23) **Deprem Okulu** (`Baski/Sosyal Bilgiler/Afetlere Hazırlık/Deprem_Simulasyonu.html`) portala alınamadı:
+  sonuç kodu (rapor motoru v3) yok, 10 soruluk bilgi testi var. Codex rapor motorunu ekleyecek (`sos-deprem-okulu`,
+  10 soru), Claude denetleyip `Sosyal/depremokulu.html` olarak yayınlayacak; sonra takip listesi + TEST40.
+
 - [ ] 12 eski sonuç kodlu etkinliğe cevap defteri (soru soru kayıt + kalan yerden devam + her zaman "Bitir"): İkilemeler, Pekiştirme,
   Atasözleri ve Deyimler, Çıkarma Dedektifleri, Doğal Sayılar Değ., Toplama-Çıkarma Problemleri 1–2, Çocuk Oyunları, Bilinçli Vatandaş,
   İnsan Olma Sorumluluğu, Yaya Kuralları, Farklı Yaşamlar. Codex yazar (`docs/codex-brif-cevap-defteri.md` B), Claude denetler;
@@ -191,6 +195,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T83. (2026-12-23, hazır, denenmedi) **Türkiye 3B Coğrafya Atlası · v21** `Sosyal/cografyaatlasi.html` (`turkiye-mersin-cografya-3b`, 20 soru): TEST40 ile portaldan Sosyal Bilgiler listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T82. (2026-12-23, hazır, denenmedi) **Haber Masası: 5N 1K** `Turkce/besnbirk.html` (`tr-5n1k`, 10 soru): TEST40 ile portaldan Türkçe listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T81. (2026-12-23, hazır, denenmedi) **Şiir Defteri: Ana Duyguyu Bul** `Turkce/siiranaduygu.html` (`tr-siir-ana-duygu`, 10 soru): TEST40 ile portaldan Türkçe listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T80. (2026-12-23, hazır, denenmedi) **Teknoloji Müzesi: Ürünleri Sınıflandır** `Sosyal/teknolojikurunler.html` (`sos-teknolojik-urunler`, 11 soru): TEST40 ile portaldan Sosyal Bilgiler listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
