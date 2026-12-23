@@ -205,7 +205,8 @@ const paths = {
     'mat-bolme-problemleri':'Matematik/bolmeproblemleri.html',
     'ih-adalet-esitlik':'Insanhaklari/adaletesitlik.html',
     'trafik-toplu-tasima':'Trafik/toplutasima.html',
-    'sos-teknolojik-urunler':'Sosyal/teknolojikurunler.html'
+    'sos-teknolojik-urunler':'Sosyal/teknolojikurunler.html',
+    'tr-siir-ana-duygu':'Turkce/siiranaduygu.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

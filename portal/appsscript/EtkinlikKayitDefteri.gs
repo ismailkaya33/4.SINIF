@@ -113,7 +113,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-bolme-problemleri': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.5 Çarpma ve bölme arasındaki ilişkiyi fark eder; M.4.1.5.6 En az bir bölme işlemi gerektiren problemleri çözer',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
   'ih-adalet-esitlik': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.3.2 Adalet ve eşitlik kavramlarını birbiriyle ilişkili olarak açıklar',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
   'trafik-toplu-tasima': Object.freeze({konu:'Trafik Güvenliği',kazanim:'TG.4.1.10 Trafikte toplu taşıma araçlarını kullanmanın önemini kavrar',maxTotal:9,tur:'etkinlik',soruSayisi:9}),
-  'sos-teknolojik-urunler': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.4.1 Çevresindeki teknolojik ürünleri kullanım alanlarına göre sınıflandırır',maxTotal:11,tur:'etkinlik',soruSayisi:11})
+  'sos-teknolojik-urunler': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.4.1 Çevresindeki teknolojik ürünleri kullanım alanlarına göre sınıflandırır',maxTotal:11,tur:'etkinlik',soruSayisi:11}),
+  'tr-siir-ana-duygu': Object.freeze({konu:'Türkçe',kazanim:'T.4.3.17 Metnin ana fikrini/ana duygusunu belirler.',maxTotal:10,tur:'etkinlik',soruSayisi:10})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
