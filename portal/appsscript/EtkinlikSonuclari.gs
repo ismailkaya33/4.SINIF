@@ -206,7 +206,8 @@ const paths = {
     'ih-adalet-esitlik':'Insanhaklari/adaletesitlik.html',
     'trafik-toplu-tasima':'Trafik/toplutasima.html',
     'sos-teknolojik-urunler':'Sosyal/teknolojikurunler.html',
-    'tr-siir-ana-duygu':'Turkce/siiranaduygu.html'
+    'tr-siir-ana-duygu':'Turkce/siiranaduygu.html',
+    'tr-5n1k':'Turkce/besnbirk.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

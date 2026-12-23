@@ -112,7 +112,8 @@
     {"id":"ih-adalet-esitlik","yol":"Insanhaklari/adaletesitlik.html","ad":"İnsan Hakları, Yurttaşlık ve Demokrasi • Adalet Terazisi: Eşitlik ve Adalet","konu":"İnsan Hakları, Yurttaşlık ve Demokrasi","kazanim":"Y.4.3.2 Adalet ve eşitlik kavramlarını birbiriyle ilişkili olarak açıklar","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
     {"id":"trafik-toplu-tasima","yol":"Trafik/toplutasima.html","ad":"Trafik Güvenliği • Toplu Taşıma Takımı","konu":"Trafik Güvenliği","kazanim":"TG.4.1.10 Trafikte toplu taşıma araçlarını kullanmanın önemini kavrar","maxTotal":9,"dersListesinde":true,"tur":"etkinlik","soruSayisi":9},
     {"id":"sos-teknolojik-urunler","yol":"Sosyal/teknolojikurunler.html","ad":"Sosyal Bilgiler • Teknoloji Müzesi: Ürünleri Sınıflandır","konu":"Sosyal Bilgiler","kazanim":"SB.4.4.1 Çevresindeki teknolojik ürünleri kullanım alanlarına göre sınıflandırır","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11},
-    {"id":"tr-siir-ana-duygu","yol":"Turkce/siiranaduygu.html","ad":"Türkçe • Şiir Defteri: Ana Duyguyu Bul","konu":"Türkçe","kazanim":"T.4.3.17 Metnin ana fikrini/ana duygusunu belirler.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10}
+    {"id":"tr-siir-ana-duygu","yol":"Turkce/siiranaduygu.html","ad":"Türkçe • Şiir Defteri: Ana Duyguyu Bul","konu":"Türkçe","kazanim":"T.4.3.17 Metnin ana fikrini/ana duygusunu belirler.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
+    {"id":"tr-5n1k","yol":"Turkce/besnbirk.html","ad":"Türkçe • Haber Masası: 5N 1K","konu":"Türkçe","kazanim":"T.4.3.18 Okuduğu metinle ilgili soruları cevaplar.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -223,6 +224,7 @@
     {"yol":"Insanhaklari/adaletesitlik.html","ad":"İnsan Hakları, Yurttaşlık ve Demokrasi • Adalet Terazisi: Eşitlik ve Adalet"},
     {"yol":"Trafik/toplutasima.html","ad":"Trafik Güvenliği • Toplu Taşıma Takımı"},
     {"yol":"Sosyal/teknolojikurunler.html","ad":"Sosyal Bilgiler • Teknoloji Müzesi: Ürünleri Sınıflandır"},
-    {"yol":"Turkce/siiranaduygu.html","ad":"Türkçe • Şiir Defteri: Ana Duyguyu Bul"}
+    {"yol":"Turkce/siiranaduygu.html","ad":"Türkçe • Şiir Defteri: Ana Duyguyu Bul"},
+    {"yol":"Turkce/besnbirk.html","ad":"Türkçe • Haber Masası: 5N 1K"}
   ]
 }
