@@ -110,7 +110,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-esitlik': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.7 Eşitlikte verilmeyen değeri belirler; M.4.1.5.8 Eşit olmayan ifadeleri eşitlemek için gereken işlemleri açıklar',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
   'fen-kutle-hacim': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.2.1 Farklı maddelerin kütle ve hacimlerini ölçerek karşılaştırır; F.4.4.2.2 Ölçülebilir özellikleriyle maddeyi tanımlar',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
   'fen-miknatis-kullanim': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.3.2.3 Mıknatısların günlük yaşamdaki kullanım alanlarına örnekler verir; F.4.3.2.4 Yeni kullanım alanları konusunda fikirlerini açıklar',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
-  'mat-bolme-problemleri': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.5 Çarpma ve bölme arasındaki ilişkiyi fark eder; M.4.1.5.6 En az bir bölme işlemi gerektiren problemleri çözer',maxTotal:12,tur:'etkinlik',soruSayisi:12})
+  'mat-bolme-problemleri': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.5 Çarpma ve bölme arasındaki ilişkiyi fark eder; M.4.1.5.6 En az bir bölme işlemi gerektiren problemleri çözer',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
+  'ih-adalet-esitlik': Object.freeze({konu:'İnsan Hakları, Yurttaşlık ve Demokrasi',kazanim:'Y.4.3.2 Adalet ve eşitlik kavramlarını birbiriyle ilişkili olarak açıklar',maxTotal:10,tur:'etkinlik',soruSayisi:10})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
