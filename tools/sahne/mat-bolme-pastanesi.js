@@ -1,208 +1,391 @@
 // @hedef Matematik/bolme-pastanesi.html
 // @ad Pastanede Paylaştırma
 // @id mat-bolme-pastanesi
-// Sahne dili örneği (2026-12-22, pedagojik denetim sonrası genişletildi).
-// Mekanik: çocuk bir sayı seçer, usta o sayıyı uygular. Yanlışsa sonucu görür —
-// tezgâhta kurabiye kalır ya da son tabağa yetmez. İki ayrı soru biçimi var:
-//   'adet'  → her tabağa kaç tane?        'tabak' → kaç tabak gerekir?
 (function () {
-  const { kalem, golge, yazi, KAHVE, TEN, BEYAZ } = Ciz;
+  const { kalem, hareketli, golge, yazi, KAHVE, TEN } = Ciz;
+  const darEkran = matchMedia('(max-width: 620px)');
+  const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
+  const sayi = n => n.toLocaleString('tr-TR');
+  const basamaklar = [
+    { deger: 1000, ad: 'binlik kasa', baslik: 'Binlikleri paylaştır', sonraki: 'yüzlük koli' },
+    { deger: 100, ad: 'yüzlük koli', baslik: 'Yüzlükleri paylaştır', sonraki: 'onluk tepsi' },
+    { deger: 10, ad: 'onluk tepsi', baslik: 'Onlukları paylaştır', sonraki: 'tek kurabiye' },
+    { deger: 1, ad: 'tek kurabiye', baslik: 'Tekleri paylaştır' }
+  ];
+  const masaustu = { en: 760, boy: 384, x: 229, y: 66, rafEn: 510, ustaX: 34, ustaY: 49,
+    ustaOlcek: 1.08, baslikX: 484, baslikY: 29, altBaslikY: 51, tabakBaslikY: 302 };
+  const telefon = { en: 396, boy: 652, x: 14, y: 169, rafEn: 368, ustaX: 21, ustaY: 11,
+    ustaOlcek: .76, baslikX: 259, baslikY: 67, altBaslikY: 99, tabakBaslikY: 403 };
 
-  const ARALIK = adet => Math.min(125, 560 / adet);
-  const TABAK = (t, adet) => 460 - (adet - 1) * ARALIK(adet) / 2 + t * ARALIK(adet);
-  const TABAK_R = adet => Math.max(22, Math.min(50, ARALIK(adet) / 2 - 6));
+  const sayfaStili = document.createElement('style');
+  sayfaStili.textContent = `
+    .dugmeler > .secenekler {
+      width: 100%;
+      min-width: 0;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    }
+    @media (max-width: 620px) {
+      .dugmeler > .secenekler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ust { gap: 8px 14px; }
+    }
+  `;
+  document.head.append(sayfaStili);
 
-  /* ---------- pastacı ---------- */
-  function usta(sevinc) {
-    const kol = sevinc
-      ? `<path d="M57 118 q-17 -13 -19 -31" stroke-width="4"/><circle cx="37" cy="84" r="7.5" fill="${TEN}" stroke-width="3"/>
-         <path d="M93 118 q18 -11 20 -29" stroke-width="4"/><circle cx="114" cy="86" r="7.5" fill="${TEN}" stroke-width="3"/>`
-      : `<path d="M56 116 q-24 14 -27 34" stroke-width="4"/><circle cx="28" cy="155" r="7.5" fill="${TEN}" stroke-width="3"/>
-         <path d="M94 116 q22 8 26 22" stroke-width="4"/><circle cx="121" cy="142" r="7.5" fill="${TEN}" stroke-width="3"/>`;
-    const goz = sevinc
-      ? `<path d="M62 80 q5 -6 10 0M79 80 q5 -6 10 0" stroke-width="2.6"/>`
-      : `<circle cx="67" cy="79" r="2.8" fill="${KAHVE}" stroke="none"/><circle cx="84" cy="79" r="2.8" fill="${KAHVE}" stroke="none"/>
-         <path d="M62 71 q5 -4 10 -1M79 70 q5 -3 10 1" stroke-width="2.2"/>`;
-    const agiz = sevinc
-      ? `<path d="M64 88 q11 14 22 0 q-11 5 -22 0z" fill="#c9705f" stroke-width="2.6"/>`
-      : `<path d="M67 90 q8 7 16 0" stroke-width="2.6"/>`;
-    return `<g id="usta" transform="translate(6,118)">
-      ${golge(75, 179, 40, 7)}
+  const gecisler = `<defs>
+    <linearGradient id="pastaneOnluk" x2="0" y2="1">
+      <stop stop-color="#fff8e9"/><stop offset="1" stop-color="#e9cca6"/>
+    </linearGradient>
+    <linearGradient id="pastaneTezgah" x2="0" y2="1">
+      <stop stop-color="#397b70"/><stop offset="1" stop-color="#275a53"/>
+    </linearGradient>
+    <linearGradient id="pastaneBosluk" x2="0" y2="1">
+      <stop stop-color="#fff7e4"/><stop offset="1" stop-color="#f3dfb8"/>
+    </linearGradient>
+    <linearGradient id="pastanePorselen" x2="0" y2="1">
+      <stop stop-color="#fffdf5"/><stop offset="1" stop-color="#eaddc8"/>
+    </linearGradient>
+  </defs>`;
+
+  function usta(p, sevinc) {
+    const yuz = sevinc
+      ? `<path d="M57 74q6-7 12 0m14 0q6-7 12 0" stroke-width="2.6"/>
+         <path d="M62 88q14 17 28 0q-14 5-28 0z" fill="#c9705f" stroke-width="2.6"/>`
+      : `<circle cx="63" cy="74" r="3.4" fill="${KAHVE}" stroke="none"/>
+         <circle cx="89" cy="74" r="3.4" fill="${KAHVE}" stroke="none"/>
+         <path d="M58 65q6-4 11-1m14 0q6-3 11 1M64 88q12 10 24 0" stroke-width="2.6"/>`;
+    return `<g data-kume="usta" transform="translate(${p.ustaX} ${p.ustaY}) scale(${p.ustaOlcek})">
+      ${golge(79, 187, 58, 7)}
       ${kalem(`
-        <path d="M54 108 q21 -7 42 0 l10 64 q-31 8 -62 0z" fill="${BEYAZ}" stroke-width="4.2"/>
-        <path d="M96 112 l10 60 q-11 3 -22 3 l8 -63z" fill="#e7d7b8" stroke="none"/>
-        <path d="M61 120 h28 v32 q-14 6 -28 0z" fill="#fbf6ea" stroke-width="2.6"/>
-        <path d="M61 120 q14 7 28 0" stroke-width="2.2"/>
-        <g opacity=".4" stroke-width="1.6"><path d="M64 130 l8 -8M64 140 l10 -10M66 150 l9 -9"/></g>
-        ${kol}
-        <circle cx="53" cy="82" r="5.5" fill="${TEN}" stroke-width="2.6"/>
-        <circle cx="97" cy="82" r="5.5" fill="${TEN}" stroke-width="2.6"/>
-        <circle cx="75" cy="80" r="23.5" fill="${TEN}" stroke-width="4.2"/>
-        <ellipse cx="62" cy="88" rx="5.5" ry="3.6" fill="#e2967a" opacity=".5" stroke="none"/>
-        <ellipse cx="88" cy="88" rx="5.5" ry="3.6" fill="#e2967a" opacity=".5" stroke="none"/>
-        ${goz}${agiz}
-        <path d="M53 58 q-4 -10 4 -14 q-2 -13 12 -13 q6 -8 14 -2 q14 -4 14 10 q10 5 4 19z" fill="${BEYAZ}" stroke-width="4.2"/>
-        <path d="M51 57 h48 v9 q-24 5 -48 0z" fill="${BEYAZ}" stroke-width="3.4"/>
-        <path d="M58 60 v5M70 61 v5M82 61 v5M92 60 v5" stroke-width="1.8" opacity=".45"/>`)}
+        <path d="M42 129q-14 10-16 29l14 5m70-33q22 5 27-19l7 5" stroke-width="4.2"/>
+        <circle cx="39" cy="163" r="8" fill="${TEN}" stroke-width="4"/>
+        <circle cx="141" cy="110" r="8" fill="${TEN}" stroke-width="4"/>
+        <path d="M42 122q33-20 68 0l11 54q-44 21-88 0z" fill="url(#pastaneTezgah)" stroke-width="4.2"/>
+        <path d="M57 121h38l11 57q-29 10-59 0z" fill="url(#pastaneOnluk)" stroke-width="4"/>
+        <path d="M60 148h33v16q-16 8-33 0zM61 151q16 5 32 0" stroke-width="2.6"/>
+        <path d="M65 158l6-4m-3 9l11-7m1 7l8-5" stroke-width="1.8" opacity=".45"/>
+        <path d="M62 107l14 9 14-9-4 16-10-5-11 5z" fill="#df8a6a" stroke-width="2.6"/>
+        <circle cx="44" cy="80" r="8" fill="${TEN}" stroke-width="4"/>
+        <circle cx="108" cy="80" r="8" fill="${TEN}" stroke-width="4"/>
+        <circle cx="76" cy="76" r="32" fill="${TEN}" stroke-width="4.2"/>
+        <ellipse cx="54" cy="86" rx="6.5" ry="4" fill="#dd906f" stroke="none"/>
+        <ellipse cx="98" cy="86" rx="6.5" ry="4" fill="#dd906f" stroke="none"/>
+        ${yuz}
+        <path d="M46 50q-20-7-10-23q6-9 17-8q1-15 16-16q13-2 20 8q18-7 25 7q15 2 14 14q-1 12-22 18z"
+          fill="url(#pastaneOnluk)" stroke-width="4.2"/>
+        <path d="M46 47q28 6 61 0l-3 12q-27 8-56 0z" fill="url(#pastaneOnluk)" stroke-width="4"/>
+        <path d="M55 36q7 4 14 3m21-4q7 3 12 0" stroke-width="2.6" opacity=".55"/>`)}
     </g>`;
   }
 
-  /* ---------- tezgâh ---------- */
-  function tezgah() {
-    return golge(460, 304, 290, 8) + kalem(`
-      <path d="M174 150 h576 q8 0 8 8 v6 q0 8 -8 8 H174 q-8 0 -8 -8 v-6 q0 -8 8 -8z" fill="#e9d3ae" stroke-width="4"/>
-      <g opacity=".45" stroke-width="1.6">
-        <path d="M200 158 q60 4 120 0M340 165 q70 -5 140 0M500 158 q80 5 150 0"/>
-      </g>
-      <path d="M194 172 v126M730 172 v126" stroke-width="5"/>
-      <path d="M194 262 h536" stroke-width="2.4" opacity=".5"/>`);
+  function tezgah(p, rafIcerigi, not) {
+    const { x, y, rafEn: en } = p;
+    return `<g data-kume="tezgâh">
+      ${golge(x + en / 2, y + 207, en / 2 - 19, 6)}
+      ${kalem(`<rect x="${x}" y="${y}" width="${en}" height="201" rx="19"
+          fill="url(#pastaneTezgah)" stroke-width="4.2"/>
+        <rect x="${x + 10}" y="${y + 10}" width="${en - 20}" height="151" rx="12"
+          fill="url(#pastaneBosluk)" stroke-width="4"/>
+        <path d="M${x + 18} ${y + 166}h${en - 36}" stroke="#a0c0a6" stroke-width="1.8"/>`)}
+      ${rafIcerigi}
+      ${yazi(x + en / 2, y + 189, not, 20, '#fff6e2')}
+    </g>`;
   }
 
-  /* ---------- kutular (çok adımlı soruda: "3 kutu, her birinde 15") ---------- */
-  function kutular(k) {
-    if (!k) return '';
-    let s = '';
-    for (let i = 0; i < k.adet; i++) {
-      const x = 196 + i * 186;
-      s += kalem(`<path d="M${x} 108 h150 v40 h-150z" fill="#d9bb8c" stroke-width="3.6"/>
-        <path d="M${x} 122 h150M${x + 50} 108 v40M${x + 100} 108 v40" stroke-width="2" opacity=".55"/>`);
-      s += yazi(x + 75, 146, k.icinde + ' tane', 15, '#5d5141');
+  // Tepsinin gözleri bir onluğu gösterir. Tek kurabiyeler ayrı ve 10 birim yarıçaplıdır.
+  function simge(deger, x, y) {
+    if (deger === 1) {
+      return `<circle cx="${x}" cy="${y}" r="10" fill="url(#ahsapRenk)" stroke-width="4"/>
+        <path d="M${x - 3} ${y - 3}h.1m6 1h.1m-3 6h.1" stroke-width="2.6"/>`;
     }
-    return s;
-  }
-
-  /* ---------- tabaklar ---------- */
-  function tabaklar(adet) {
-    const rx = TABAK_R(adet);
-    let s = '';
-    for (let t = 0; t < adet; t++) {
-      const cx = TABAK(t, adet);
-      s += `<g class="tabak" data-t="${t}" style="transform-origin:${cx}px 256px">
-        ${golge(cx, 263, rx - 5, 6)}
-        ${kalem(`<ellipse cx="${cx}" cy="256" rx="${rx}" ry="${Math.max(7, rx / 4)}" fill="${BEYAZ}" stroke-width="3.4"/>
-                 <ellipse cx="${cx}" cy="254" rx="${rx * .7}" ry="${Math.max(4, rx / 7)}" stroke-width="1.8" opacity=".5"/>`)}
-        ${adet <= 6 ? yazi(cx, 288, (t + 1) + '. tabak', 16) : yazi(cx, 288, (t + 1), 16)}
-      </g>`;
+    if (deger === 10) {
+      const gozler = Array.from({ length: 10 }, (_, i) =>
+        `<circle cx="${x + (i % 5 - 2) * 8.5}" cy="${y - 5 + Math.floor(i / 5) * 10}"
+          r="3.4" fill="url(#ahsapRenk)" stroke-width="1.6"/>`).join('');
+      return `<rect x="${x - 24}" y="${y - 14}" width="48" height="28" rx="7"
+        fill="url(#pastaneOnluk)" stroke-width="4"/>${gozler}`;
     }
-    return s;
+    const dolgu = deger === 100 ? 'catiRenk' : 'yaprakRenk';
+    return `<rect x="${x - 23}" y="${y - 15}" width="46" height="30" rx="5"
+        fill="url(#${dolgu})" stroke-width="4"/>
+      <path d="M${x - 22} ${y - 5}h44m-26-9v23h8v-23" stroke-width="2.6" opacity=".62"/>`;
   }
 
-  /* ---------- kurabiyeler (filtresiz: akıcı hareket) ---------- */
-  function ev(i, kutu) {
-    if (kutu) {                                   // kutulara bölünmüş diziliş
-      const k = Math.floor(i / kutu.icinde), j = i % kutu.icinde;
-      const sut = 5;
-      return { x: 196 + k * 186 + 26 + (j % sut) * 25, y: 132 - Math.floor(j / sut) * 12 };
-    }
-    return { x: 200 + (i % 16) * 14, y: 140 - Math.floor(i / 16) * 12 };
-  }
-  function kurabiyeler(toplam, kutu) {
-    let s = '<g id="kurabiyeler">';
-    for (let i = 0; i < toplam; i++) {
-      const p = ev(i, kutu), d = (i * 37) % 360;
-      s += `<g class="kur" data-cx="${p.x}" data-cy="${p.y}">
-        <circle cx="${p.x}" cy="${p.y}" r="6" fill="url(#ahsapRenk)" stroke="${KAHVE}" stroke-width="1.9"/>
-        <g fill="#6b4426" stroke="none" opacity=".85" transform="rotate(${d} ${p.x} ${p.y})">
-          <circle cx="${p.x - 2.3}" cy="${p.y - 1.9}" r="1.3"/><circle cx="${p.x + 2.5}" cy="${p.y + .4}" r="1.1"/>
-          <circle cx="${p.x - .6}" cy="${p.y + 2.7}" r="1"/>
-        </g></g>`;
-    }
-    return s + '</g>';
+  function duranSimge(deger, x, y) {
+    const tek = deger === 1;
+    return golge(x, y + (tek ? 9 : 14), tek ? 8 : 20, tek ? 3 : 4)
+      + kalem(simge(deger, x, y));
   }
 
-  function sahneCiz(s, toplam, tabakAdet, kutu, sevincMi) {
-    s.ciz(usta(!!sevincMi) + tezgah() + kutular(kutu) + tabaklar(tabakAdet) + kurabiyeler(toplam, kutu), 760, 320);
-  }
-
-  /* Seçilen sayıyı uygula. Döner: {konan, kalan, eksikTabak} */
-  async function dagit(s, toplam, tabakAdet, herBiri) {
-    const kur = s.eller('.kur'), tabak = s.eller('.tabak');
-    const rx = TABAK_R(tabakAdet);
-    const sut = Math.max(3, Math.min(8, Math.ceil(herBiri / 2)));
-    const adim = herBiri * tabakAdet > 60 ? 18 : 30;
-    let indis = 0, eksikTabak = -1, eksikteKonan = 0;
-    for (let t = 0; t < tabakAdet && eksikTabak < 0; t++) {
-      for (let j = 0; j < herBiri; j++) {
-        if (indis >= toplam) { eksikTabak = t; eksikteKonan = j; break; }
-        const k = kur[indis++];
-        const genis = Math.min(rx * 1.5, (sut - 1) * 12);
-        const hx = TABAK(t, tabakAdet) - genis / 2 + (j % sut) * (sut > 1 ? genis / (sut - 1) : 0);
-        const hy = 250 - Math.floor(j / sut) * 10;
-        const dx = hx - (+k.dataset.cx), dy = hy - (+k.dataset.cy);
-        setTimeout(() => {
-          k.animate([
-            { transform: 'translate(0,0)' },
-            { transform: `translate(${dx * .55}px,${dy - 44}px)`, offset: .55 },
-            { transform: `translate(${dx}px,${dy + 6}px)`, offset: .86 },
-            { transform: `translate(${dx}px,${dy}px)` }
-          ], { duration: 520, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
-          const tb = tabak[t];
-          if (tb) setTimeout(() => tb.animate(
-            [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.86)' }, { transform: 'scaleY(1)' }],
-            { duration: 220, easing: 'ease-out' }), 430);
-        }, 40 + (indis - 1) * adim);
+  function simgeSirasi(deger, adet, x, y, aralik, sutun = 5) {
+    let icerik = '';
+    for (let bas = 0; bas < adet; bas += sutun) {
+      const boyut = Math.min(sutun, adet - bas);
+      for (let i = 0; i < boyut; i++) {
+        icerik += duranSimge(deger, x + (i - (boyut - 1) / 2) * aralik, y + bas / sutun * (deger === 1 ? 24 : 37));
       }
     }
-    await s.bekle(40 + indis * adim + 600);
-    return { konan: indis, kalan: toplam - indis, eksikTabak, eksikteKonan };
+    return icerik;
   }
 
-  function sevin(s) {
-    const u = s.el('#usta');
-    if (u) u.outerHTML = usta(true).replace('<g id="usta"', '<g id="usta" class="zipla"');
+  function teklerGozu(adet, ort, y) {
+    const satir = Math.ceil(adet / 10);
+    let icerik = '';
+    for (let bas = 0; bas < adet; bas += 5) {
+      const sira = Math.floor(bas / 10);
+      const ikiGrup = bas - bas % 10 + 5 < adet;
+      const x = ort + (ikiGrup ? (bas % 10 ? 76 : -76) : 0);
+      icerik += simgeSirasi(1, Math.min(5, adet - bas), x, y + (sira - (satir - 1) / 2) * 24, 24);
+    }
+    return icerik;
   }
 
-  /* ---------- şık üretimi ---------- */
-  // g: görev tanımı {toplam, tabak, kutu, kalanli, biçim:'adet'|'tabak', herBiri, onSoz, kontrol}
-  function sik(g, n) {
-    const adetSorusu = g.bicim !== 'tabak';
-    const tamBolum = Math.floor(g.toplam / g.tabak);
-    const kalanDogru = g.toplam % g.tabak;
-    const dogru = adetSorusu
-      ? (g.kalanli ? n === tamBolum : n * g.tabak === g.toplam)
-      : n * g.herBiri === g.toplam;
-    const ons = g.onSoz ? g.onSoz + ' ' : '';
+  function stokCiz(p, basamak, adet, ilk) {
+    const { x, y, rafEn: en } = p;
+    const ort = x + en / 2;
+    if (ilk?.kutular) {
+      const enler = en / ilk.kutular.length;
+      return ilk.kutular.map((metin, i) => {
+        const merkez = x + enler * (i + .5);
+        return `<g data-kume="kutu">${duranSimge(100, merkez, y + 64)}
+          ${yazi(merkez, y + 117, metin, 21, KAHVE)}</g>`;
+      }).join('');
+    }
+    if (ilk?.birlik && ilk.onluk) {
+      const sol = x + en * .35, sag = x + en * .82;
+      return `<g data-kume="tepsi gözü">
+        ${yazi(sol, y + 39, ilk.onluk + ' onluk tepsi', 21, KAHVE)}
+        ${simgeSirasi(10, ilk.onluk, sol, y + 70, 56, 4)}</g>
+        <g data-kume="tek gözü">
+        ${yazi(sag, y + 39, ilk.birlik + ' tek', 21, KAHVE)}
+        ${simgeSirasi(1, ilk.birlik, sag, y + 75, 24, 2)}</g>`;
+    }
+    if (!basamak) return yazi(ort, y + 86, 'Toplamı seçip kontrol et.', 23, KAHVE);
+    const { deger, ad } = basamak;
+    // Raftaki tek göz 5'erli iki sıraya kadar açılır. Daha büyük sayıyı çarpanla gösterir.
+    const sinir = deger === 1 ? 50 : 8;
+    const cok = adet > sinir;
+    const gorunen = cok ? 1 : adet;
+    const tekler = deger === 1 && !cok && adet;
+    return `<g data-kume="stok gözü">
+      ${yazi(ort, y + (tekler ? 35 : adet ? 41 : 92), adet ? sayi(adet) + ' ' + ad : 'Tezgâh boş', 23, KAHVE)}
+      ${tekler ? teklerGozu(adet, ort, y + 99)
+        : simgeSirasi(deger, gorunen, ort - (cok ? 37 : 0), y + (gorunen > 4 ? 73 : 100), 58, 4)}
+      ${cok ? yazi(ort + 34, y + 108, '× ' + sayi(adet), 26, KAHVE) : ''}
+    </g>`;
+  }
+
+  function yerlesim(p, adet) {
+    if (adet <= 6) {
+      const sutun = p === telefon ? Math.min(3, adet) : adet;
+      return [Array.from({ length: adet }, (_, i) => ({
+        x: p.en / 2 + (i % sutun - (Math.min(sutun, adet - Math.floor(i / sutun) * sutun) - 1) / 2) * (p === telefon ? 125 : 92),
+        y: p === telefon ? 480 + Math.floor(i / sutun) * 120 : 339
+      }))];
+    }
+    const rafSayisi = Math.ceil(adet / 5);
+    return Array.from({ length: rafSayisi }, (_, r) => {
+      const boyut = Math.min(5, adet - r * 5);
+      const ort = p === telefon ? p.en / 2 : (r + .5) * p.en / rafSayisi;
+      const aralik = p === telefon ? 63 : Math.min(53, (p.en / rafSayisi - 20) / 5);
+      return Array.from({ length: boyut }, (_, i) => ({
+        x: ort + (i - (boyut - 1) / 2) * aralik,
+        y: p === telefon ? 454 + r * 73 : 339
+      }));
+    });
+  }
+
+  function tabakIci(adet, deger, x, y, kucuk) {
+    if (!adet) return '';
+    if (kucuk) return yazi(x, y + 6, sayi(adet), adet > 999 ? 12 : 17, KAHVE);
+    // Raftaki simgeleri olduğu gibi kullan, tabakta içeriği kenara sığdır.
+    const sigdir = (olcek, icerik) =>
+      `<g transform="translate(${x} ${y}) scale(${olcek})">${icerik}</g>`;
+    if ((deger === 1 && adet <= 10) || (!deger && adet < 10)) {
+      const olcekler = [1, .78, .55, .42, .34];
+      return sigdir(olcekler[Math.min(adet, 5) - 1],
+        simgeSirasi(1, adet, 0, adet > 5 ? -12 : 0, 22));
+    }
+    if (!deger && adet < 20) {
+      const tek = adet % 10;
+      return sigdir(tek ? .32 : .64, duranSimge(10, 0, tek ? -23 : 0)
+        + simgeSirasi(1, tek, 0, tek > 5 ? 0 : 13, 22));
+    }
+    if (deger && adet <= 2) return sigdir(adet === 1 ? .64 : .36, simgeSirasi(deger, adet, 0, 0, 53));
+    if (deger) return sigdir(.42, duranSimge(deger, -21, 0) + yazi(26, 7, '× ' + sayi(adet), 19, KAHVE));
+    return yazi(x, y + 6, sayi(adet), adet > 99 ? 17 : 21, KAHVE);
+  }
+
+  function tabakCiz(x, y, adet, deger, kucuk, kume) {
+    const rx = kucuk ? 20 : 24, ry = kucuk ? 15 : 16;
+    return `<g ${kume ? 'data-kume="tabak"' : ''} data-tabak data-adet="${adet}">
+      ${golge(x, y + ry + 3, rx - 4, kucuk ? 3 : 4)}
+      ${kalem(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"
+        fill="url(#pastanePorselen)" stroke="#87796a" stroke-width="1.8"/>
+      <ellipse cx="${x}" cy="${y}" rx="${rx - 3}" ry="${ry - 3}"
+        stroke="#87796a" stroke-width="1.1" opacity=".62"/>`)}
+      ${tabakIci(adet, deger, x, y, kucuk)}
+    </g>`;
+  }
+
+  function tabaklarCiz(raflar, adetler, deger) {
+    const kucuk = adetler.length > 6;
+    let i = 0;
+    return raflar.map(raf => {
+      const tabaklar = raf.map(({ x, y }) => tabakCiz(x, y, adetler[i++], deger, kucuk, !kucuk)).join('');
+      if (!kucuk) return tabaklar;
+      const { x, y } = raf[0];
+      const en = raf.at(-1).x - x + 50;
+      return `<g data-kume="servis rafı">
+        ${golge(x - 25 + en / 2, y + 28, en / 2, 5)}
+        ${kalem(`<rect x="${x - 25}" y="${y - 28}" width="${en}" height="56" rx="13"
+          fill="url(#pastaneBosluk)" stroke-width="4"/>`)}
+        ${tabaklar}</g>`;
+    }).join('');
+  }
+
+  let guncel;
+  darEkran.addEventListener('change', () => guncel?.yenile());
+
+  function gorunum(s) {
+    let svg, durum;
+    function yenile(yeni = durum) {
+      if (guncel !== goruntu || (svg && !svg.isConnected)) return false;
+      durum = yeni;
+      const p = darEkran.matches ? telefon : masaustu;
+      const { ust, alt, not, basamak, stok, ilk, paylar, son, sevinc } = durum;
+      const raflar = yerlesim(p, paylar.length);
+      const aciklama = [ust, alt, not, ...paylar.map((n, i) => (i + 1) + '. tabak ' + sayi(n))].join('. ');
+      svg = s.ciz(gecisler + usta(p, sevinc)
+        + yazi(p.baslikX, p.baslikY, ust, p === telefon ? 25 : 28, KAHVE)
+        + yazi(p.baslikX, p.altBaslikY, alt, 21, '#315f54')
+        + tezgah(p, stokCiz(p, basamak, stok, ilk), not)
+        + yazi(p.en / 2, p.tabakBaslikY, paylar.length + ' tabak'
+          + (!son && !durum.baslangic && basamak ? ' · ' + basamak.ad : ''), 23, KAHVE)
+        + tabaklarCiz(raflar, paylar, son ? 0 : basamak?.deger), p.en, p.boy);
+      svg.setAttribute('aria-label', aciklama);
+      return true;
+    }
+    async function ucur(basamak, adet, i) {
+      if (azHareket.matches) return;
+      const p = darEkran.matches ? telefon : masaustu;
+      const hedef = yerlesim(p, durum.paylar.length).flat()[i];
+      const x = p.x + p.rafEn / 2, y = p.y + 104;
+      svg.insertAdjacentHTML('beforeend', `<g data-kume="hareketli pay" aria-hidden="true">
+        ${hareketli(simge(basamak.deger, x, y))}
+        ${adet > 1 ? yazi(x + 30, y - 13, '× ' + sayi(adet), 20, KAHVE, 'start') : ''}</g>`);
+      const pay = svg.lastElementChild;
+      const dx = hedef.x - x, dy = hedef.y - y;
+      const animasyon = pay.animate([
+        { transform: 'translate(0,0)' },
+        { transform: `translate(${dx * .5}px,${dy * .45 - 34}px)`, offset: .55 },
+        { transform: `translate(${dx}px,${dy}px)` }
+      ], { duration: 157, easing: 'ease-out', fill: 'forwards' });
+      await animasyon.finished;
+      pay.remove();
+    }
+    const goruntu = { yenile, ucur };
+    return goruntu;
+  }
+
+  function ilkDurum(g) {
+    const paylar = Array(g.baslangicTabak || g.tabak).fill(g.bicim === 'toplam' ? g.herBiri : 0);
+    if (g.bicim === 'toplam') return { ust: 'Her tabakta', alt: sayi(g.herBiri) + ' kurabiye',
+      not: 'Toplam kurabiye aranıyor', paylar, son: true };
+    const kutular = g.kutu ? Array(g.kutu.adet).fill(g.kutu.icinde + ' kurabiye') : g.partiler;
+    if (kutular) return { ust: 'Yeni gelenler', alt: 'Beraber sayalım', not: 'Önce toplamı bul', ilk: { kutular }, paylar };
+    const basamak = basamaklar.find(b => g.toplam >= b.deger);
+    const onluk = Math.floor(g.toplam / 10), birlik = g.toplam % 10;
+    return { ust: 'Tezgâhta', alt: sayi(g.toplam) + ' kurabiye', not: 'Payını seç, tezgâha bak',
+      basamak, stok: Math.floor(g.toplam / basamak.deger), paylar, baslangic: true,
+      ilk: g.toplam < 100 ? { onluk, birlik } : null };
+  }
+
+  async function dagit(s, goruntu, toplam, tabak, herBiri, onSoz, kalanBeklenen) {
+    const bekle = ms => s.bekle(azHareket.matches ? Math.min(ms, 95) : ms);
+    const dagilan = Array(tabak).fill(0);
+    const alt = sayi(toplam) + ' kurabiye · ' + tabak + ' tabak';
+    let stok = 0, elde = 0;
+    if (onSoz) {
+      const basamak = basamaklar.find(b => toplam >= b.deger);
+      if (!goruntu.yenile({ ust: 'Toplam', alt, not: onSoz, basamak,
+        stok: Math.floor(toplam / basamak.deger), paylar: dagilan })) return;
+      await bekle(950);
+    }
+    for (const basamak of basamaklar.filter(b => toplam >= b.deger)) {
+      const { deger, ad, sonraki } = basamak;
+      const rakam = Math.floor(toplam / deger) % 10;
+      stok = elde + rakam;
+      const durum = { ust: basamak.baslik, alt, basamak, stok, paylar: Array(tabak).fill(0),
+        not: elde ? sayi(elde) + ' + ' + rakam + ' = ' + sayi(stok) + ' ' + ad : 'Tezgâhtan tabaklara' };
+      if (!goruntu.yenile(durum)) return;
+      await bekle(620);
+      durum.not = 'Her tabak için seçilen pay: ' + sayi(herBiri);
+      for (let i = 0; stok > 0 && i < tabak; i++) {
+        const adet = Math.min(stok, Math.floor((herBiri - dagilan[i]) / deger));
+        if (!adet) continue;
+        durum.stok = stok -= adet;
+        if (!goruntu.yenile(durum)) return;
+        await goruntu.ucur(basamak, adet, i);
+        dagilan[i] += adet * deger;
+        durum.paylar[i] = adet;
+        if (!goruntu.yenile(durum)) return;
+      }
+      const kalanDonusur = sonraki && stok;
+      elde = stok * 10;
+      durum.not = kalanDonusur
+        ? sayi(stok) + ' ' + ad + ' → ' + sayi(elde) + ' ' + sonraki
+        : (stok ? sayi(stok) + ' tek kurabiye tezgâhta kaldı' : 'Bu basamak paylaştırıldı');
+      if (!goruntu.yenile(durum)) return;
+      await bekle(kalanDonusur ? 1250 : 470);
+    }
+    const eksik = dagilan.some(n => n < herBiri);
+    const butunPaylarDogru = !eksik && stok === kalanBeklenen;
+    const not = eksik ? 'Kurabiye bütün tabaklara yetmedi'
+      : stok ? sayi(stok) + ' kurabiye tezgâhta kaldı' : 'Bütün tabakların payı eşit';
+    if (!goruntu.yenile({ ust: 'Dağıtım tamamlandı', alt, not, stok, basamak: basamaklar.at(-1),
+      paylar: dagilan, son: true, sevinc: butunPaylarDogru })) return;
+    return { stok, eksik };
+  }
+
+  function sik(g, secim) {
+    const { toplam, tabak, bicim, herBiri } = g;
+    const bolum = Math.floor(toplam / tabak), kalan = toplam % tabak;
+    const [n, artan] = Array.isArray(secim) ? secim : [secim, undefined];
+    const ters = bicim === 'toplam', tabakSorusu = bicim === 'tabak';
+    const dogru = ters ? n === toplam : tabakSorusu ? n === tabak
+      : n === bolum && (artan === undefined || artan === kalan);
+    const etiket = tabakSorusu ? n + ' tabak'
+      : ters ? sayi(n) + ' kurabiye'
+      : artan === undefined ? n + ' tane' : n + ' düşer, ' + artan + ' artar';
     return {
-      yazi: adetSorusu ? n + ' tane' : n + ' tabak',
-      dogru,
+      yazi: etiket, dogru,
       async tik(s) {
-        const tabakAdet = adetSorusu ? g.tabak : n;
-        const herBiri = adetSorusu ? n : g.herBiri;
-        sahneCiz(s, g.toplam, tabakAdet, g.kutu);
-        await s.bekle(80);
-        const o = await dagit(s, g.toplam, tabakAdet, herBiri);
-
-        if (o.eksikTabak >= 0) {
-          // Son tabak boş da kalabilir, yarım da: ikisini ayır, yoksa çocuk ekranda gördüğüyle çelişir.
-          const durum = o.eksikteKonan === 0
-            ? `${o.eksikTabak + 1}. tabağa hiç kalmadı`
-            : `${o.eksikTabak + 1}. tabağa ${herBiri} yerine yalnız ${o.eksikteKonan} tane düştü`;
-          s.anlat(`${ons}Kurabiye yetmedi: ${durum}. ` +
-            (adetSorusu ? `Her tabağa ${n} koymak çok fazla.` : `${n} tabağın hepsini dolduramadık.`), true);
-          return;
+        if (darEkran.matches) {
+          s.el('[data-kume="tezgâh"]')?.ownerSVGElement.scrollIntoView({ block: 'center' });
         }
-        if (dogru) {
-          sevin(s);
-          if (adetSorusu && g.kalanli) {
-            s.anlat(`${ons}Doğru! Her tabağa ${n} düştü, ${o.kalan} kurabiye arttı. ` +
-              `${g.toplam} ÷ ${g.tabak} = ${n}, kalan ${o.kalan}.`);
-          } else if (adetSorusu) {
-            s.anlat(`${ons}Doğru! Hepsi eşit dağıldı: ${g.toplam} ÷ ${g.tabak} = ${n}. ` +
-              `Kontrol: ${n} × ${g.tabak} = ${g.toplam}.`);
-          } else {
-            s.anlat(`${ons}Doğru! Her tabakta ${g.herBiri} varken ${n} tabak doldu: ` +
-              `${g.toplam} ÷ ${g.herBiri} = ${n}. Kontrol: ${g.herBiri} × ${n} = ${g.toplam}.`);
-          }
-          return;
-        }
-        // kurabiye arttı
-        if (adetSorusu) {
-          const fazlaTur = g.kalanli && o.kalan >= g.tabak;
-          s.anlat(`${ons}Tezgâhta ${o.kalan} kurabiye kaldı. ` +
-            (fazlaTur ? `Bu kadarla her tabağa bir tane daha düşer, demek ki ${n} az.`
-                      : `Hepsi dağılmadı, demek ki ${n} az.`), true);
+        const eldeki = ters ? n : toplam;
+        const hedefTabak = tabakSorusu ? n : tabak;
+        const hedefPay = ters || tabakSorusu ? herBiri : n;
+        const sonuc = await dagit(s, guncel, eldeki, hedefTabak, hedefPay, g.islem, dogru ? kalan : -1);
+        if (!sonuc) return;
+        const { stok, eksik } = sonuc;
+        const onSoz = g.onSoz ? g.onSoz + ' ' : '';
+        if (eksik) {
+          const eksikAdet = sayi(hedefTabak * hedefPay - eldeki);
+          s.anlat(onSoz + `Her tabağa ${sayi(hedefPay)} koymaya ${eksikAdet} kurabiye yetmedi.`, true);
+        } else if (!dogru) {
+          const durum = artan !== undefined && n === bolum
+            ? `Tabak başına ${n} doğru. Tezgâhta ${artan} yerine ${stok} kurabiye kaldı.`
+            : `Tezgâhta ${sayi(stok)} kurabiye kaldı.` + (g.kalanli && stok >= hedefTabak
+              ? ' Her tabağa bir tane daha koyabiliriz.' : ' Seçtiğimiz sayıyla paylaşım tamamlanmadı.');
+          s.anlat(onSoz + durum, true);
         } else {
-          s.anlat(`${ons}Tezgâhta ${o.kalan} kurabiye kaldı, ${n} tabak yetmedi.`, true);
+          const kontrol = `${sayi(hedefPay)} × ${hedefTabak}${stok ? ' + ' + stok : ''} = ${sayi(eldeki)}`;
+          const durum = ters ? 'Çırağın yazdığı toplam yanlıştı. Doğru toplam '
+            + sayi(eldeki) + ' kurabiye.'
+            : `${hedefTabak} tabağın her birine ${sayi(hedefPay)} kurabiye düştü.`
+              + (stok ? ` Kalan ${stok} kurabiye tezgâhta kaldı.` : '');
+          s.anlat(onSoz + `Doğru! ${durum} ${kontrol}.`);
         }
       }
     };
@@ -216,7 +399,8 @@
       kazanim: g.kazanim,
       resimAciklama: 'Pastane tezgâhı, kurabiyeler ve tabaklar',
       kur(s) {
-        sahneCiz(s, g.toplam, g.bicim === 'tabak' ? (g.baslangicTabak || 4) : g.tabak, g.kutu);
+        guncel = gorunum(s);
+        guncel.yenile(ilkDurum(g));
         s.secenekler(g.siklar.map(n => sik(g, n)));
       }
     };
@@ -224,6 +408,9 @@
 
   const M6 = 'M.4.1.5.6. Doğal sayılarla en az bir bölme işlemi gerektiren problemleri çözer.';
   const M5 = 'M.4.1.5.5. Çarpma ve bölme arasındaki ilişkiyi fark eder.';
+  const M1 = 'M.4.1.5.1. Üç basamaklı doğal sayıları en çok iki basamaklı doğal sayılara böler.';
+  const M2 = 'M.4.1.5.2. En çok dört basamaklı bir sayıyı bir basamaklı bir sayıya böler.';
+  const M1M2 = M1 + ' ' + M2;
 
   Sahne.baslat({
     id: 'mat-bolme-pastanesi',
@@ -256,9 +443,47 @@
         siklar: [7, 9, 8, 10]
       }),
       gorev('b5', {
-        soru: 'Usta "60 kurabiyeyi 5 tabağa paylaştırdım, her tabağa 15 koydum" dedi. Ama bir yanlışlık var. Doğrusu kaç olmalı?',
-        ozet: '60 ÷ 5 = 12; ustanın söylediği 15 yanlış (hata bulma)', kazanim: M6,
+        soru: 'Usta "60 kurabiyeyi 5 tabağa paylaştırdım, her tabağa 10 koydum" dedi. Ama bir yanlışlık var. Doğrusu kaç olmalı?',
+        ozet: '60 ÷ 5 = 12; ustanın söylediği 10 yanlış (hata bulma)', kazanim: M6,
         toplam: 60, tabak: 5, siklar: [15, 10, 12, 11]
+      }),
+      gorev('b6', {
+        soru: 'Usta 288 kurabiyeyi 12 tabağa eşit koyacak. Her tabağa kaç kurabiye düşer?',
+        ozet: '288 ÷ 12 = 24', kazanim: M1,
+        toplam: 288, tabak: 12, siklar: [22, 24, 26, 28]
+      }),
+      gorev('b7', {
+        soru: 'Usta 178 kurabiyeyi 12 tabağa eşit paylaştırıyor. Bir tabağa en çok kaç kurabiye düşer, tezgâhta kaç kurabiye kalır?',
+        ozet: '178 ÷ 12 = 14, kalan 10 (tezgâhta kalan kurabiyeler)', kazanim: M1,
+        toplam: 178, tabak: 12, kalanli: true, siklar: [[13, 22], [14, 8], [15, 0], [14, 10]]
+      }),
+      gorev('b8', {
+        soru: 'Usta 315 kurabiyeyi 5 tabağa eşit koyacak. Her tabağa kaç kurabiye düşer?',
+        ozet: '315 ÷ 5 = 63', kazanim: M1M2,
+        toplam: 315, tabak: 5, siklar: [63, 60, 65, 73]
+      }),
+      gorev('b9', {
+        soru: 'Her birinde 42 kurabiye olan 6 kutu açıldı. Hepsi 7 tabağa eşit paylaştırılırsa bir tabağa kaç kurabiye düşer?',
+        ozet: '6 × 42 = 252; 252 ÷ 7 = 36', kazanim: M1M2,
+        toplam: 252, tabak: 7, partiler: ['6 kutu × 42'], islem: '6 × 42 = 252 kurabiye',
+        siklar: [34, 42, 36, 30]
+      }),
+      gorev('b10', {
+        soru: 'Usta 4 kez, her seferinde 312 kurabiye pişirdi. Hepsini 6 tabağa eşit koyarsa bir tabağa kaç kurabiye düşer?',
+        ozet: '4 × 312 = 1.248; 1.248 ÷ 6 = 208', kazanim: M2,
+        toplam: 1248, tabak: 6, partiler: ['4 parti × 312'], islem: '4 × 312 = 1.248 kurabiye',
+        siklar: [280, 218, 206, 208]
+      }),
+      gorev('b11', {
+        soru: 'Pastanede sabah 1.235, öğleden sonra 402 kurabiye pişti. Usta hepsini 8 tabağa eşit koyacak. Bir tabağa en çok kaç kurabiye düşer, tezgâhta kaç kurabiye kalır?',
+        ozet: '1.235 + 402 = 1.637; 1.637 ÷ 8 = 204, kalan 5', kazanim: M2,
+        toplam: 1637, tabak: 8, kalanli: true, partiler: ['Sabah 1.235', 'Öğleden sonra 402'],
+        islem: '1.235 + 402 = 1.637 kurabiye', siklar: [[204, 5], [204, 3], [205, 0], [203, 13]]
+      }),
+      gorev('b12', {
+        soru: 'Usta 8 tabağın her birine 702 kurabiye koydu. Çırak toplamı 5.216 yazdı. Doğru toplam kaç kurabiye?',
+        ozet: '702 × 8 = 5.616; 5.616 ÷ 8 = 702 (ters işlem ve kayıt hatası)', kazanim: M2,
+        toplam: 5616, tabak: 8, herBiri: 702, bicim: 'toplam', siklar: [5216, 5616, 5600, 5816]
       })
     ]
   });

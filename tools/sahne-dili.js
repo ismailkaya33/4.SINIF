@@ -193,7 +193,9 @@
 
   function gorevKur() {
     const g = gorevler[sira];
-    kilit = false; ilkDeneme = true; anlatildi = false;
+    /* Canlar her görevde yenilenir: yoksa erken hata yapan öğrenci kalan görevlerde
+       ikinci şansını kaybeder ve öğretmen raporu haksız biçimde düşük çıkar. */
+    kilit = false; ilkDeneme = true; anlatildi = false; can = 3; canCiz();
     eNo.textContent = (sira + 1) + '. görev / ' + gorevler.length;
     eSoru.textContent = g.soru || '';
     eSonuc.textContent = ''; eSonuc.classList.remove('gor', 'hata');
