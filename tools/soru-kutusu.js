@@ -528,7 +528,7 @@ body{background:var(--sk-zemin,#f6f3ec);margin:0}
 .sk-soru.kutla{box-shadow:0 6px 0 #b2f2bb,0 0 0 4px #8ce99a}.sk-soru.titre,.titre{animation:sk-titre .45s}
 .sk-ust{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sk-etiket{background:color-mix(in srgb,var(--sk-ana) 14%,#fff);color:var(--sk-ana);font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px}
 .sk-kazanim{font-size:12px;color:#8a8478}
-.sk-soru h2{font-size:clamp(20px,2.6vw,27px);margin:12px 0 4px;line-height:1.3}.sk-yonerge{margin:0 0 12px;color:#6b6457;font-size:15px}
+.sk-soru h2{font-size:clamp(20px,2.6vw,27px);margin:12px 0 4px;line-height:1.3;white-space:pre-line}.sk-yonerge{margin:0 0 12px;color:#6b6457;font-size:15px}
 .sk-gorsel{display:flex;justify-content:center;margin:8px 0}.sk-gorsel svg,.sk-gorsel img{max-width:100%;max-height:220px}
 .sk-alt{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
 .sk-alt button{border:0;border-radius:16px;padding:14px 26px;font-size:19px;font-weight:800;background:var(--sk-ana);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--sk-ana) 65%,#000)}
