@@ -216,7 +216,8 @@ const paths = {
     'mat-kesirleri-tanima':'Matematik/kesirleritani.html',
     'fen-maddenin-halleri':'Fen/maddeninhalleri.html',
     'sos-teknoloji-dun-bugun':'Sosyal/teknolojidunbugun.html',
-    'tr-turemis-sozcukler':'Turkce/turemissozcukler.html'
+    'tr-turemis-sozcukler':'Turkce/turemissozcukler.html',
+    'mat-kesir-karsilastirma':'Matematik/kesirkarsilastirma.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
