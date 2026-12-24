@@ -212,7 +212,8 @@ const paths = {
     'turkiye-mersin-cografya-3b':'Sosyal/cografyaatlasi.html',
     'sos-deprem-okulu':'Sosyal/depremokulu.html',
     'tr-baglaclar':'Turkce/baglaclar.html',
-    'tr-olay-sirasi':'Turkce/olaysirasi.html'
+    'tr-olay-sirasi':'Turkce/olaysirasi.html',
+    'mat-kesirleri-tanima':'Matematik/kesirleritani.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

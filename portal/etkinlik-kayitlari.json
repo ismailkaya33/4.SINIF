@@ -118,7 +118,8 @@
     {"id":"turkiye-mersin-cografya-3b","yol":"Sosyal/cografyaatlasi.html","ad":"Sosyal Bilgiler • Türkiye 3B Coğrafya Atlası · v21","konu":"Sosyal Bilgiler","kazanim":"SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
     {"id":"sos-deprem-okulu","yol":"Sosyal/depremokulu.html","ad":"Deprem Okulu • Etkileşimli tatbikat","konu":"Sosyal Bilgiler","kazanim":"SB.4.3.6 Doğal afetlerden korunmak için alınabilecek önlemleri açıklar.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
     {"id":"tr-baglaclar","yol":"Turkce/baglaclar.html","ad":"Türkçe • Köprü Ustaları: Bağlaçlar","konu":"Türkçe","kazanim":"T.4.4.18 Yazılarında bağlaçları kuralına uygun kullanır.","maxTotal":12,"dersListesinde":true,"tur":"etkinlik","soruSayisi":12},
-    {"id":"tr-olay-sirasi","yol":"Turkce/olaysirasi.html","ad":"Türkçe • Zaman Şeridi Atölyesi","konu":"Türkçe","kazanim":"T.4.3 Okuduğu metindeki olayların oluş sırasını belirler (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10}
+    {"id":"tr-olay-sirasi","yol":"Turkce/olaysirasi.html","ad":"Türkçe • Zaman Şeridi Atölyesi","konu":"Türkçe","kazanim":"T.4.3 Okuduğu metindeki olayların oluş sırasını belirler (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
+    {"id":"mat-kesirleri-tanima","yol":"Matematik/kesirleritani.html","ad":"Matematik • Kesir Pastanesi: Tanı ve Oku","konu":"Matematik","kazanim":"M.4.1.6 Basit, bileşik ve tam sayılı kesirleri tanır, okur, modelle gösterir (doğrulanmalı)","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -235,6 +236,7 @@
     {"yol":"Sosyal/cografyaatlasi.html","ad":"Sosyal Bilgiler • Türkiye 3B Coğrafya Atlası · v21"},
     {"yol":"Sosyal/depremokulu.html","ad":"Deprem Okulu • Etkileşimli tatbikat"},
     {"yol":"Turkce/baglaclar.html","ad":"Türkçe • Köprü Ustaları: Bağlaçlar"},
-    {"yol":"Turkce/olaysirasi.html","ad":"Türkçe • Zaman Şeridi Atölyesi"}
+    {"yol":"Turkce/olaysirasi.html","ad":"Türkçe • Zaman Şeridi Atölyesi"},
+    {"yol":"Matematik/kesirleritani.html","ad":"Matematik • Kesir Pastanesi: Tanı ve Oku"}
   ]
 }
