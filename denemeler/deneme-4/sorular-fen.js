@@ -21,16 +21,24 @@ window.DENEME4_SORULAR.fen = [
     no: 62,
     kazanim: "F.4.1.1.2.",
     zorluk: "orta",
-    metin: "<p>Müze gezisinde Arda, mat görünümlü bir kayaçtan demir elde edildiğini öğreniyor. Sergide bu demirden yapılmış bir alet de var. Arda'nın arkadaşı, maden elde etmek için yalnızca parlak kayaçların kullanılabileceğini düşünüyor.</p>",
-    govde: "Sergideki hangi bilgi arkadaşının düşüncesinin yanlış olduğunu doğrudan gösterir?",
+    metin: "<p>Arda, üç kayaç örneğini inceliyor. Örneklerin görünüşü ve onlardan elde edilen madenler tabloda verilmiştir.</p>",
+    gorsel: `<table class="veri" role="img" aria-label="K kayacı koyu renkli ve mat. K'den demir elde edildi. L kayacı koyu renkli ve mat. L'den bakır elde edildi. M kayacı açık renkli ve parlak. M'den demir elde edildi.">
+      <thead><tr><th scope="col">Kayaç</th><th scope="col">Görünüşü</th><th scope="col">Elde edilen maden</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">K</th><td>Koyu renkli, mat</td><td>Demir</td></tr>
+        <tr><th scope="row">L</th><td>Koyu renkli, mat</td><td>Bakır</td></tr>
+        <tr><th scope="row">M</th><td>Açık renkli, parlak</td><td>Demir</td></tr>
+      </tbody>
+    </table>`,
+    govde: "Arda, tabloya bakarak kayaçlarla ilgili hangi sonuca ulaşabilir?",
     siklar: [
-      "Sergilenen aletin demiri işlenince parlak görünebilir.",
-      "Mat görünümlü kayaç, sergideki aletle aynı yerde durmaktadır.",
-      "Sergi, demirden yapılmış aletin ne işe yaradığını gösterir.",
-      "Demir elde etmek için kullanılan kayaç mat görünümlüdür."
+      "Benzer görünen kayaçlardan aynı maden elde edilir.",
+      "Bir madenin elde edildiği kayaçlar aynı renkte olur.",
+      "Bir kayacın parlaklığı, ondan hangi madenin elde edileceğini tek başına gösterir.",
+      "Görünüşleri farklı olan kayaçlardan aynı maden elde edilebilir."
     ],
     dogru: "D",
-    cozum: "Sergideki mat kayaçtan demir elde edilmiş, bu demir alet yapımında ham madde olarak kullanılmıştır."
+    cozum: "K koyu renkli ve mat, M açık renkli ve parlaktır. Görünüşleri farklı olsa da iki kayaçtan da demir elde edilmiştir."
   },
   {
     no: 63,
@@ -52,8 +60,8 @@ window.DENEME4_SORULAR.fen = [
     no: 64,
     kazanim: "F.4.1.2.1.",
     zorluk: "orta",
-    metin: "<p>Bir gözlem defterine pazartesi öğle vakti ilk not yazılıyor. Gündüzü gece izliyor. Ertesi gün öğle vakti ikinci not yazılıyor. İlk notun yazıldığı takvim tarihi ertesi yıl yeniden geliyor.</p>",
-    govde: "Dünya, ilk nottan ikinci nota kadar ve ilk notun tarihi ertesi yıl yeniden gelene kadar sırasıyla hangi hareketlerini birer tur tamamlar?",
+    metin: "<p>Pazartesi öğle vaktinden salı öğle vaktine bir gün geçer. Bir tarihten ertesi yıl aynı tarihe bir yıl geçer.</p>",
+    govde: "Dünya bu iki sürede sırasıyla hangi hareketini birer kez tamamlar?",
     siklar: [
       "Her iki sürede de Güneş'in çevresinde birer kez dolanır.",
       "İlk sürede Güneş'in çevresinde dolanır, ikinci sürede kendi çevresinde döner.",
@@ -61,28 +69,28 @@ window.DENEME4_SORULAR.fen = [
       "Her iki sürede de kendi çevresinde birer kez döner."
     ],
     dogru: "C",
-    cozum: "Dünya kendi çevresinde döndüğü için gece ve gündüz birbirini izler. Dünya bir günde kendi çevresinde, bir yılda Güneş'in çevresinde bir tur tamamlar."
+    cozum: "Dünya bir günde kendi çevresinde bir tur döner. Bir yılda Güneş'in çevresinde bir tur dolanır."
   },
   {
     no: 65,
     kazanim: "F.4.1.2.2.",
     zorluk: "zor",
-    metin: "<p>Bora, Dünya'nın hareketlerini göstermek için bir lamba ve bir küre kullanıyor. Küreyi dik tutarak hem kendi çevresinde döndürüyor hem de lambanın çevresinde dolandırıyor. Küre her konumdayken lambanın kürenin kuzey ve güney yarılarını aynı biçimde aydınlattığını görüyor.</p>",
-    govde: "Bora, modelde mevsimlerin oluşumunu göstermek için hangi değişikliği yapmalıdır?",
+    metin: "<p>Bora, Dünya'nın hareketleriyle mevsimlerin sırasını bir modelde gösterecek. Bir Güneş resmi ve Dünya'yı gösteren bir top kullanıyor. Gösteri ilkbaharla başlayacak. İkinci ve dördüncü mevsim kartları eksik.</p>",
+    govde: "Bora ikinci ve dördüncü kartlara sırasıyla ne yazmalı? Kartları sırayla gösterirken topu nasıl hareket ettirmeli?",
     siklar: [
-      "Küreyi dik tutup kendi çevresinde daha hızlı döndürmelidir.",
-      "Küreyi eğik tutup yalnızca kendi çevresinde döndürmelidir.",
-      "Küreyi dik tutup lambanın çevresinde daha yavaş dolandırmalıdır.",
-      "Kürenin eğikliğini ve eğildiği yönü koruyarak onu lambanın çevresinde dolandırmalıdır."
+      "Yaz ve kış yazmalı. Topu olduğu yerde kendi çevresinde döndürmeli.",
+      "Kış ve yaz yazmalı. Topu Güneş resminin çevresinde dolandırmalı.",
+      "Kış ve yaz yazmalı. Topu olduğu yerde kendi çevresinde döndürmeli.",
+      "Yaz ve kış yazmalı. Topu Güneş resminin çevresinde dolandırmalı."
     ],
     dogru: "D",
-    cozum: "Dünya, ekseni eğik olarak Güneş'in çevresinde dolanır. Dolanma sırasında Güneş'e doğru eğilen yarı değişir ve Dünya'nın iki yarısında farklı mevsimler yaşanır."
+    cozum: "İlkbaharı yaz, sonbahar ve kış izler. Bu mevsim sırası, Dünya'nın Güneş çevresindeki dolanma hareketi boyunca tamamlanır."
   },
   {
     no: 66,
     kazanim: "F.4.1.2.2.",
     zorluk: "zor",
-    metin: "<p>Asya, güneşli bir günde bahçedeki dik çubuğun gölgesini iki saatte bir ölçüyor. Ölçümler grafikte verilmiştir.</p>",
+    metin: "<p>Asya, güneşli bir günde bahçedeki dik çubuğun gölgesini iki saatte bir ölçüyor. Defterine, bir ölçümde gölgenin önceki ölçüme göre 16 cm kısaldığını yazıyor. Daha sonraki bir ölçümde ise gölgenin önceki ölçüme göre 24 cm uzadığını yazıyor.</p>",
     gorsel: `<svg viewBox="0 0 460 245" role="img" aria-label="Gölge boyu 08.00'de 56 cm, 10.00'da 32 cm, 12.00'de 16 cm, 14.00'te 24 cm ve 16.00'da 48 cm.">
       <path d="M52 28h382 M52 68h382 M52 108h382 M52 148h382" stroke="#cbd5e1"/>
       <path d="M52 28v160h382" fill="none" stroke="#334155" stroke-width="2"/>
@@ -110,15 +118,15 @@ window.DENEME4_SORULAR.fen = [
         </g>
       </g>
     </svg>`,
-    govde: "Ardışık ölçümler karşılaştırıldığında en büyük kısalma ve en büyük uzama için ne söylenebilir?",
+    govde: "Grafiğe göre gölge boyu bu kısalmadan önce ve bu uzamadan önce sırasıyla kaç santimetredir?",
     siklar: [
-      "İkisi de 16 cm'dir.",
-      "İkisi de 24 cm'dir.",
-      "En büyük kısalma, en büyük uzamadan 8 cm fazladır.",
-      "En büyük uzama, en büyük kısalmadan 8 cm fazladır."
+      "16 cm ve 48 cm",
+      "32 cm ve 24 cm",
+      "56 cm ve 24 cm",
+      "32 cm ve 48 cm"
     ],
     dogru: "B",
-    cozum: "En büyük kısalma 08.00 ile 10.00 arasında 56 − 32 = 24 cm'dir. En büyük uzama 14.00 ile 16.00 arasında 48 − 24 = 24 cm'dir."
+    cozum: "Gölge 10.00 ile 12.00 arasında 32 cm'den 16 cm'ye inerek 16 cm kısalmıştır. 14.00 ile 16.00 arasında 24 cm'den 48 cm'ye çıkarak 24 cm uzamıştır."
   },
   {
     no: 67,
@@ -145,7 +153,7 @@ window.DENEME4_SORULAR.fen = [
     no: 68,
     kazanim: "F.4.2.1.3.",
     zorluk: "orta",
-    metin: "<p>Bugün 14 Kasım. Üç süt kutusu da buzdolabında saklanmış. Etikete göre açılan süt, açıldığı gün veya ertesi gün tüketilmeli. Son kullanma tarihi geçmiş sütler tüketilmemeli.</p>",
+    metin: "<p>Bugün 14 Kasım. Üç süt kutusu da buzdolabında saklanmış. Etikette şu yazıyor: Açılan süt, açıldığı gün veya ertesi gün tüketilmelidir. Son kullanma tarihi geçmiş sütler tüketilmemelidir.</p>",
     gorsel: `<table class="veri" role="img" aria-label="K: son kullanma tarihi 15 Kasım, açılış 12 Kasım. L: son kullanma tarihi 13 Kasım, açılmadı. M: son kullanma tarihi 16 Kasım, açılış 13 Kasım.">
       <thead><tr><th scope="col">Kutu</th><th scope="col">Son kullanma tarihi</th><th scope="col">Açılış</th></tr></thead>
       <tbody>
@@ -164,8 +172,8 @@ window.DENEME4_SORULAR.fen = [
     kazanim: "F.4.2.1.4.",
     zorluk: "orta",
     resim: "../deneme-3/resimler/pazar-sepeti.jpg",
-    metin: "<p>Deniz, beslenme günlüğüne bir gün boyunca yediklerini yazıyor. Kahvaltıda ekmek, öğle yemeğinde pilav, akşam yemeğinde makarna yemiş. Öğünlerinde su içmiş. Üç farklı yemek yediği için dengeli beslendiğini düşünüyor.</p>",
-    govde: "Resimdeki besinler de düşünülürse Deniz'in günlüğü nasıl değerlendirilmelidir?",
+    metin: "<p>Deniz, beslenme günlüğüne bir gün boyunca yediklerini yazıyor. Kahvaltıda ekmek, öğle yemeğinde pilav, akşam yemeğinde makarna yemiş. Öğünlerinde su içmiş. Üç farklı yemek yediği için dengeli beslendiğini düşünüyor. Resimde evdeki sepet var. Deniz, sonraki öğünleri için bu sepetten yiyecek seçebilir.</p>",
+    govde: "Deniz'in günlüğü nasıl değerlendirilmelidir?",
     siklar: [
       "Üçü de farklı yemekler olduğu için gün boyu gereken besin çeşitliliğini sağlamıştır.",
       "Yedikleri tahıl ağırlıklıdır. Öğünlere yumurta, sebze ve meyve eklemek çeşitliliği artırır.",
@@ -179,22 +187,22 @@ window.DENEME4_SORULAR.fen = [
     no: 70,
     kazanim: "F.4.2.1.5.",
     zorluk: "orta",
-    metin: "<p>Bir sınıf, sağlık panosuna asılacak iki cümleyi inceliyor. Birinci cümle: “Sigara dumanı yalnızca sigara içen kişiye zarar verir.” İkinci cümle: “Alkol kullanımı karaciğere zarar verebilir.”</p>",
-    govde: "Öğrenciler hangi cümleyi nasıl düzeltmelidir?",
+    metin: "<p>Öğrenciler, sigara ve alkolün sağlığa etkileriyle ilgili bir pano hazırlıyor.</p>",
+    govde: "Öğrenciler panoya hangi bilgiyi yazmalıdır?",
     siklar: [
-      "İkinci cümleyi, alkolün yalnızca akciğerlere zarar verdiğini söyleyerek düzeltmelidir.",
-      "Birinci cümleyi, sigara dumanının açık havada kimseye zarar vermediğini söyleyerek düzeltmelidir.",
-      "İkinci cümleyi, alkolün karaciğerin çalışmasını kolaylaştırdığını söyleyerek düzeltmelidir.",
-      "Birinci cümleyi, dumanı soluyan sigara içmeyen kişilerin de zarar görebileceğini söyleyerek düzeltmelidir."
+      "Pencere açılırsa odadaki sigara dumanı kimseye zarar vermez.",
+      "Az miktarda alkol içmek sağlığa zarar vermez.",
+      "Sigara içen kişiden uzakta oturan biri dumanı solusa da etkilenmez.",
+      "Sigara içmeyen biri başkasının sigara dumanını soluduğunda zarar görebilir."
     ],
     dogru: "D",
-    cozum: "Sigara içmeyen biri de başkasının dumanını soluyunca zarar görebilir. Bu durum pasif içiciliktir. Alkolün karaciğere zarar verebileceğini belirten cümle doğrudur."
+    cozum: "Başkasının sigara dumanını solumaya pasif içicilik denir. Pencerenin açık olması veya sigara içen kişiden uzakta oturmak, solunan dumanın zararını ortadan kaldırmaz."
   },
   {
     no: 71,
     kazanim: "F.4.3.1.1.",
     zorluk: "zor",
-    metin: "<p>Bir öğrenci, kuvvetin topun şeklini değiştirebilmesi için topu durdurması gerektiğini düşünüyor. Arkadaşları dört yuvarlak topun her birine hareket hâlindeyken kuvvet uyguluyor. Sonuçları tabloya yazıyorlar.</p>",
+    metin: "<p>Öğrenciler hareket eden toplara kuvvet uyguluyor. Ece, “Şekli değişen top mutlaka durur.” diyor. Mert ise “Duran topun şekli mutlaka değişir.” diyor. Deneyin sonuçları tabloda verilmiştir.</p>",
     gorsel: `<table class="veri" role="img" aria-label="Birinci denemede top durdu ve yassılaştı. İkinci denemede top yön değiştirdi ve yuvarlak kaldı. Üçüncü denemede top hızlandı ve yassılaştı. Dördüncü denemede top durdu ve yuvarlak kaldı.">
       <thead><tr><th scope="col">Deneme</th><th scope="col">Topun hareketi</th><th scope="col">Topun şekli</th></tr></thead>
       <tbody>
@@ -204,15 +212,15 @@ window.DENEME4_SORULAR.fen = [
         <tr><th scope="row">4</th><td>Durdu.</td><td>Yuvarlak kaldı.</td></tr>
       </tbody>
     </table>`,
-    govde: "Hangi gözlem, öğrencinin düşüncesinin yanlış olduğunu gösterir?",
+    govde: "Ece'nin ve Mert'in düşüncesini çürüten denemeler sırasıyla hangileridir?",
     siklar: [
-      "1. denemedeki topun dururken yassılaşması",
-      "2. denemedeki topun yuvarlak kalırken yön değiştirmesi",
-      "3. denemedeki topun hızlanırken yassılaşması",
-      "4. denemedeki topun dururken yuvarlak kalması"
+      "1. ve 4. denemeler",
+      "2. ve 1. denemeler",
+      "3. ve 4. denemeler",
+      "4. ve 3. denemeler"
     ],
     dogru: "C",
-    cozum: "3. denemede top yassılaşırken hızlanmıştır. Bu gözlem, bir topun durmadan da şekil değiştirebildiğini gösterir."
+    cozum: "3. denemede top durmadan yassılaştı. 4. denemede top durdu ama yuvarlak kaldı."
   },
   {
     no: 72,
@@ -261,7 +269,7 @@ window.DENEME4_SORULAR.fen = [
     no: 74,
     kazanim: "F.4.3.2.2.",
     zorluk: "zor",
-    metin: "<p>Öğrenciler örnekleri sırayla masada aynı noktaya koyuyor. Aynı mıknatısın aynı ucunu önce 4 cm, sonra 1 cm uzakta tutuyorlar. İkinci denemeden önce örneği başlangıç noktasına geri koyuyorlar.</p>",
+    metin: "<p>Öğrenciler aynı mıknatısın aynı ucunu kullanarak örnekleri iki uzaklıkta deniyor. Sonuçları tabloya yazıyorlar. Başka bir grup, aynı deneyi tablodan seçilen iki örnekle tekrarlıyor. Bu grup örneklerin adını bilmiyor. X örneği 4 cm'de yaklaşmıyor ama 1 cm'de yaklaşıyor. Y örneği 4 cm'de yaklaşıyor.</p>",
     gorsel: `<table class="veri" role="img" aria-label="Demir parça ve çelik ataş 1 cm ile 4 cm'de mıknatısa yaklaştı. Nikel parça yalnızca 1 cm'de yaklaştı. Plastik, tahta, cam, kâğıt, alüminyum folyo ve bakır iki uzaklıkta da yaklaşmadı.">
       <thead><tr><th scope="col">Örnek</th><th scope="col">1 cm</th><th scope="col">4 cm</th></tr></thead>
       <tbody>
@@ -271,21 +279,21 @@ window.DENEME4_SORULAR.fen = [
         <tr><th scope="row">Plastik, tahta, cam, kâğıt, alüminyum folyo ve bakır<br>(ayrı ayrı denendi)</th><td>Yaklaşmadı</td><td>Yaklaşmadı</td></tr>
       </tbody>
     </table>`,
-    govde: "Bir öğrenci, yalnızca 4 cm'deki sonuçlara bakarak mıknatısın nikel parçayı çekemediğini söylüyor. Hangi değerlendirme doğrudur?",
+    govde: "Tabloya göre X ve Y için hangi yorum doğrudur?",
     siklar: [
-      "Öğrenci haklıdır. Bir maddenin çekildiğini söylemek için iki uzaklıkta da yaklaşması gerekir.",
-      "Öğrencinin yorumu eksiktir. Mıknatısın nikeli çekebildiğini 1 cm'deki sonuç gösterir.",
-      "Öğrencinin yorumu eksiktir. Nikel 1 cm'de yaklaştığı için bakır da 1 cm'de çekilmiştir.",
-      "Öğrenci haklıdır. Nikelin 1 cm'de yaklaşması, ancak mıknatısa değerse çekileceğini gösterir."
+      "X nikel parçadır. Y kesinlikle demir parçadır.",
+      "X nikel parçadır. Y demir parça veya çelik ataş olabilir.",
+      "X nikel parçadır. Y kesinlikle çelik ataştır.",
+      "X bakır parça olabilir. Y demir parça veya çelik ataş olabilir."
     ],
     dogru: "B",
-    cozum: "Nikel parça 4 cm'de hareket etmemiştir. Mıknatıs 1 cm uzağa getirildiğinde nikel parça ona doğru hareket etmiştir. Bu gözlem, mıknatısın nikeli uzaktan çekebildiğini gösterir."
+    cozum: "Tabloda 4 cm'de yaklaşmayıp 1 cm'de yaklaşan tek örnek nikeldir. Demir parça da çelik ataş da 4 cm'de yaklaştığı için bu sonuç Y'yi ayırt etmeye yetmez."
   },
   {
     no: 75,
     kazanim: "F.4.3.2.2.",
     zorluk: "zor",
-    metin: "<p>Bir öğrenci, aynı çelik ataşı sırayla üç levhanın üstüne koyuyor. Plastik levhaların üst yüzeyleri birbirinin aynısı. Öğrenci her denemede aynı mıknatısın aynı ucunu levhanın alt yüzüne dayayıp ataşın altından kaydırıyor.</p>",
+    metin: "<p>Bir öğrenci, aynı çelik ataşı sırayla üç levhanın üstüne koyuyor. İki levha aynı plastikten yapılmıştır. Bu iki levhanın yalnızca kalınlıkları farklıdır. Öğrenci her denemede aynı mıknatısın aynı ucunu levhanın alt yüzüne dayayıp ataşın altından kaydırıyor.</p>",
     gorsel: `<table class="veri" role="img" aria-label="İnce plastik levhada ataş mıknatısı izledi. Kalın plastik levhada ataş yerinde kaldı. İnce cam levhada ataş mıknatısı izledi.">
       <thead><tr><th scope="col">Levha</th><th scope="col">Ataşa ne oldu?</th></tr></thead>
       <tbody>
@@ -323,8 +331,8 @@ window.DENEME4_SORULAR.fen = [
     no: 77,
     kazanim: "F.4.3.2.4.",
     zorluk: "orta",
-    metin: "<p>Sınıf sergisinde ince plastik bir cebin içindeki resimler sık sık değiştirilecek. Öğrenciler cebin önüne bir mıknatıs koyup arkadaki parçayla cebi delmeden tutturmak istiyor.</p>",
-    govde: "Mıknatısın cebi arada tutması için öğrenciler cebin arkasına ne yerleştirmelidir?",
+    metin: "<p>Öğrenciler bir resmi ince plastik cebe koyuyor. Mıknatıs cebin önünde duracak.</p>",
+    govde: "Mıknatısın çekmesi için cebin arkasına ne koymalılar?",
     siklar: [
       "Bakır bir şerit",
       "Kalın bir karton parçası",
@@ -332,33 +340,38 @@ window.DENEME4_SORULAR.fen = [
       "Demirden ince bir plaka"
     ],
     dogru: "D",
-    cozum: "Mıknatıs ince plastiğin arkasındaki demir plakayı çeker. Plastik cep iki parça arasında kalır ve resimler gerektiğinde değiştirilebilir."
+    cozum: "Mıknatıs, ince plastik arada olsa da demir plakayı çeker."
   },
   {
     no: 78,
     kazanim: "F.4.4.1.1.",
     zorluk: "zor",
-    metin: "<p>Bir öğrenci, kitap ayracı için arkasındaki yazı okunabilen, yüzeyi pürüzsüz olan ve bükülüp bırakıldığında eski biçimine dönen bir parça arıyor.</p>",
-    gorsel: `<table class="veri" role="img" aria-label="K: yazı okunur, pürüzlü, eski biçimine döner. L: yazı okunmaz, pürüzsüz, eski biçimine döner. M: yazı okunur, pürüzsüz, eski biçimine döner. N: yazı okunur, pürüzsüz, eski biçimine dönmez.">
+    metin: "<p>Bir öğrenci kitap ayracı yapacak. Saydam, pürüzsüz ve esnek bir parça arıyor. Bazı denemeleri henüz yapmadı.</p>",
+    gorsel: `<table class="veri" role="img" aria-label="K: yazı okunur, yüzeyi pürüzlü, bükme denemesi yapılmadı. L: yazı okunmaz, yüzeyi pürüzsüz, eski biçimine döner. M: yazı okunur, yüzeyi pürüzsüz, bükme denemesi yapılmadı. N: yazı okuma denemesi yapılmadı, yüzeyi pürüzsüz, eski biçimine dönmez.">
       <thead><tr><th scope="col">Parça</th><th scope="col">Arkasındaki yazı</th><th scope="col">Yüzeyi</th><th scope="col">Bükülüp bırakılınca</th></tr></thead>
       <tbody>
-        <tr><th scope="row">K</th><td>Okunur</td><td>Pürüzlü</td><td>Eski biçimine döner.</td></tr>
+        <tr><th scope="row">K</th><td>Okunur</td><td>Pürüzlü</td><td>Denenmedi.</td></tr>
         <tr><th scope="row">L</th><td>Okunmaz</td><td>Pürüzsüz</td><td>Eski biçimine döner.</td></tr>
-        <tr><th scope="row">M</th><td>Okunur</td><td>Pürüzsüz</td><td>Eski biçimine döner.</td></tr>
-        <tr><th scope="row">N</th><td>Okunur</td><td>Pürüzsüz</td><td>Eski biçimine dönmez.</td></tr>
+        <tr><th scope="row">M</th><td>Okunur</td><td>Pürüzsüz</td><td>Denenmedi.</td></tr>
+        <tr><th scope="row">N</th><td>Denenmedi.</td><td>Pürüzsüz</td><td>Eski biçimine dönmez.</td></tr>
       </tbody>
     </table>`,
-    govde: "Öğrenci tablodaki hangi parçayı seçmelidir?",
-    siklar: ["K", "L", "M", "N"],
+    govde: "Öğrenci, uygun bir parça olup olmadığını anlamak için tek bir deneme daha yapacak. Hangi denemeyi yapmalı?",
+    siklar: [
+      "K'yi büküp bırakmalı. Eski biçimine dönüp dönmediğine bakmalı.",
+      "M'yi bükmeli. Büküldüğü sırada biçiminin değişip değişmediğine bakmalı.",
+      "M'yi büküp bırakmalı. Eski biçimine dönüp dönmediğine bakmalı.",
+      "N'nin arkasına bir yazı koymalı. Yazının okunup okunmadığına bakmalı."
+    ],
     dogru: "C",
-    cozum: "M'nin arkasındaki yazı okunabildiği için M saydamdır ve yüzeyi pürüzsüzdür. Bükülüp bırakılınca eski biçimine dönmesi esnek olduğunu gösterir."
+    cozum: "K pürüzlü, L saydam değil, N ise esnek değildir. M saydam ve pürüzsüzdür. M'nin esnek olup olmadığını anlamak için bükülüp bırakıldığında eski biçimine dönüp dönmediğine bakılır."
   },
   {
     no: 79,
     kazanim: "F.4.4.1.1.",
     zorluk: "kolay",
     metin: "<p>Gizem mutfakta etiketsiz bir kabın içinde beyaz taneler görüyor. Taneler şekere benziyor ama kapta ne olduğunu bilmiyor.</p>",
-    govde: "Gizem hangi davranışta bulunmalıdır?",
+    govde: "Gizem ne yapmalıdır?",
     siklar: [
       "Taneler beyaz göründüğü için az miktarda tatmalıdır.",
       "Tanelerin tadına bakmadan güvendiği bir yetişkine haber vermelidir.",
