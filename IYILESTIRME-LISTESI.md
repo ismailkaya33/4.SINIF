@@ -8,6 +8,7 @@ Son tarama: 2026-12-13 (pazar gecesi; dosya/katalog okuma + `haftalik-hatirlatma
 Arşiv: `IYILESTIRME-ARSIV.md` (eski tarama notları, 3 Aralık eki, denenmiş TEST40 maddeleri, C-arşiv, 2026-12-19'a kadarki tamamlananlar ve ajan günlüğü). Yeni kayıtlar yine bu dosyaya yazılır.
 
 ## Öğretmen kararları (ajan bunlara uyar)
+- 2026-12-24: **Deneme-4 onaylandı:** 4 Ocak 2027 Pazartesi 16:00–21:00, kapsam yıllık planın **1–15. haftası**, biçim deneme-3 ile aynı (80 yazılı soru). İlk kez sorulacak konular: Matematik **bölme** (6–8 soru, kalanlı + 10/100/1000'e zihinden + tahmin + tersine düşünme), Fen **mıknatıslar** ve **maddeyi niteleyen temel özellikler**, Sosyal **doğal afetlere hazırlık**, Türkçe **gerçek/hayal ürünü ögeler + örneklendirme cümlesi**. Yeni resim çizdirilmez; deneme-3'ün 12 resmi farklı sorularla yeniden kullanılır. Brif `denemeler/deneme-4/BRIF.md`, Codex istemleri `denemeler/deneme-4/CODEX-ISTEM.md` (dört ders ayrı ayrı, her biri Claude denetiminden geçer). Ana sayfa ve portal bağlantısı sorular hazır olunca eklenir.
 - 2026-12-22: **Basılı kâğıt tasarımı değişti** (etkinlik + ev ödevi + değerlendirme): gövde puntosu bir derece büyüdü (11 → 12 pt); kâğıtlarda somutlaştırıcı görsel (kavram haritası `kavram`, akış şeması `sema`, sütun grafiği `grafik`, tablo, şekil) bol kullanılır; soru ve problemler kestirme değil **açıklayıcı** cümlelerle yazılır (ipucu vermeden); problem ve işlem blokları tek sütuna yayılır, çözüm alanı 34 mm ve çizgili. **Sayfa yine 2 A4 kalır, soru sayısı azalır** (öğretmen seçti). 2026-12-22 öncesi konu dosyalarında `tasarim: 1` yazar, eski kâğıt aynen korunur. İlk deneme 16. haftada: `mat-carpma-bolme-iliskisi`, `fen-miknatis-kullanim`. Ayrıca **her problem ve sorunun yanında soruyu somutlaştıran küçük resim** olur (siyah-beyaz PNG çizgi resim, Codex çizer, öğretmen onaylamadan baskıya gitmez; süs resmi konmaz). Kurallar `4d-icerik-uret` 6.0a ve `tools/etkinlik-sayfasi/OKU-BENI.md`. 16. haftanın 5 soru resmi Codex'e çizdirildi ve kâğıtlara kondu (istemler `Baski/_Kaynaklar/<Ders>/<Konu>/resim/istem-*.txt`, brif `docs/codex-brif-hafta16-soru-resimleri.md`); **öğretmen 2026-12-22'de beşini de onayladı.** Codex çağrısında istem komut satırı yerine stdin ile verilir, yoksa yalnız ilk satır gider. Soru resimlerinin beyaz kenarı basımda kendiliğinden kırpılır (`tools/resim-kirp.mjs`).
 - 2026-12-22: **Türkçe'nin eski tip dört defter notu** (Gerçek ve Hayalî Ögeler, Kahramanları Karşılaştırma, Çıkarım Yapma, Başlık Bulma) öğretmenin isteğiyle Yol A tarzında yenilendi ve yayınlandı; dosya adları aynı kaldı.
 - 2026-12-22: **15. hafta (28-31 Aralık, 1 Ocak tatil) kararları:** Fen'de yıllık plandan önce Maddeyi Niteleyen Özellikler'e (F.4.4.1.1, Avcı 43-46) geçilir; Türkçe Avcı 113-122'den devam eder. Fen Madde 1 ve 2 defter notları 22 Aralık'ta onaylandı ve yayınlandı. Bekleyen: kaynak kitap ödev listesi `Yerel/hafta15-odev/` içinde hazır, 14. haftanın ödevi bitince (25 Aralık akşamı veya hafta sonu) yayınlanır.
@@ -160,14 +161,19 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   — 2026-11-29: Codex yazdı; Claude denetledi (sonuc-takip-kontrol: cevap defteri YOK kalmadı; sahte portalda 12/12 "2 kayıtlı soru kilitli";
   portal-sonuc-testi 47/47). Soru sayıları takip listesinde. **3 Aralık: öğretmen denedi, sorun yok** → T7 kapandı.
 
-- [ ] (2026-12-02, öğretmen istedi) Eksik kâğıt/tahta + 43 eski etkinliğe sonuç kodu: plan `docs/HAZIRLAMA-PLANI-2026-12-02.md`
+- [x] (2026-12-02, öğretmen istedi) Eksik kâğıt/tahta + 43 eski etkinliğe sonuç kodu: plan `docs/HAZIRLAMA-PLANI-2026-12-02.md`
   (15 kâğıt 3 partide; R1–R4 dönüşüm dalgaları). Parti 1 (Fen 3 + Mat 3) , Parti 2 (Sosyal 3 + Türkçe 2) ve Parti 3 (Türkçe 4) basıldı + tahta, 2026-12-02 — 15 konu kapandı.
   **R1–R4 bitti (2026-12-24 sayımı):** tablodaki 42 dönüşüm adayının hepsi takip listesinde; dalgalar 2026-12-03/04'te
   yayınlanmıştı, bu satır güncellenmemiş kalmış. 43'üncü, planın "simülasyon hariç" dediği `Fen/gecegunduz3d.html`:
   2026-12-24'te ona da sonuç kodu verildi (Uzay Görevleri 10 + Bilgi Yarışı 15 = 25 soru; laboratuvar soruları
   her seferinde üretildiği için takip dışı, serbest alıştırma kaldı). `node tools/sonuc-takip-kontrol.mjs` artık
   113 etkinliğin hepsine TAMAM diyor.
-  **Kalan: elle kâğıtların tahtası.**
+  **Elle kâğıtların tahtası bitti (2026-12-24).** Planın saydığı dört kâğıdın dördü de tahtasızdı; dördüne de konu
+  dosyası yazıldı (`tools/tahta-sunum/`): `mat-carpma-atolyesi`, `mat-carpma-ev-odevi`,
+  `mat-problem-atolyesi-semayla-coz`, `tur-atasozu-deyim-degerlendirme`. Çıktılar kâğıdın yanında, `Baski/` içinde
+  (depoya gitmez). Her biri kâğıtla soru soru karşılaştırıldı: sayılar, şıklar, cevap anahtarı birebir aynı
+  (ör. Çarpma Atölyesi kutu toplamı 17 316; Şemayla Çöz 2 103 / 3 648 / 2 752; Atasözleri çoktan seçmeli C-A-C-D-B-D).
+  Edge taşma denetimi dördünde de temiz. **Bu madde kapandı.**
 
 - [ ] (2026-12-07, öğretmen istedi) **Fen deney sırası** — Kuvvet Deney Atölyesi gibi kendi çizdiğimiz simülasyonlar
   (PhET yok; tahmin → dene → gözle → seç; üst sınıf kavramı yok). Codex üretir, Claude denetler, yayın onaylı. Konu adları
@@ -219,6 +225,14 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Resim yoksa eskisi gibi kodla çizilmiş simge görünür.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T95. (2026-12-24, hazır, sınıfta denenmedi) **Elle kâğıtların tahta sürümü** — portal işi değil, akıllı tahta işi.
+  Dört yeni dosya bilgisayarınızda `Baski/` içinde, kâğıdın yanında duruyor:
+  Matematik → Çarpma Problemleri → "Çarpma Atölyesi (etkinlik - tahta).html";
+  Matematik → Çarpma İşlemi → "Çarpma İşlemi Ev Ödevi (ödev - tahta).html";
+  Matematik → Toplama ve Çıkarma Problemleri → "Problem Atölyesi Şemayla Çöz (etkinlik - tahta).html";
+  Türkçe → Atasözleri → "Atasözleri ve Deyimler Değerlendirme (değerlendirme - tahta).html".
+  Tahtada birini açıp bir bölüme girin; boşluk tuşuna basınca cevaplar tek tek açılmalı, H hepsini açmalı.
+  Yazılar uzaktan okunuyor mu, bir ekrana sığıyor mu — asıl bakılacak yer bu.
 - [ ] T94. (2026-12-24, yayında, canlıda denenmedi) **Gece, Gündüz ve Saatler (3B) artık takipte** — R1–R4'ün son
   etkinliği: TEST40 ile portala gir → Fen → Gece, Gündüz ve Saatler. Üst şeritte her ekranda **🏁 Bitir / karnemi gör**
   düğmesi durmalı. Uzay Görevleri'nden birkaç soru cevapla (bilerek biri yanlış olsun), sonra Bitir'e bas; alttaki
