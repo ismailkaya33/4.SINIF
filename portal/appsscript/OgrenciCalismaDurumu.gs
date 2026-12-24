@@ -194,6 +194,7 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Matematik/esitlik.html',
  'Fen/kutlehacim.html',
  'Fen/miknatiskullanim.html',
+ 'Fen/gecegunduz3d.html',
  'Matematik/bolmeproblemleri.html',
  'Insanhaklari/adaletesitlik.html',
  'Trafik/toplutasima.html',

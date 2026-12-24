@@ -202,6 +202,7 @@ const paths = {
     'mat-esitlik':'Matematik/esitlik.html',
     'fen-kutle-hacim':'Fen/kutlehacim.html',
     'fen-miknatis-kullanim':'Fen/miknatiskullanim.html',
+    'fen-gece-gunduz-3d':'Fen/gecegunduz3d.html',
     'mat-bolme-problemleri':'Matematik/bolmeproblemleri.html',
     'ih-adalet-esitlik':'Insanhaklari/adaletesitlik.html',
     'trafik-toplu-tasima':'Trafik/toplutasima.html',
