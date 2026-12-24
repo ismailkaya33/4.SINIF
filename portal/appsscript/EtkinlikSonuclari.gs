@@ -213,7 +213,8 @@ const paths = {
     'sos-deprem-okulu':'Sosyal/depremokulu.html',
     'tr-baglaclar':'Turkce/baglaclar.html',
     'tr-olay-sirasi':'Turkce/olaysirasi.html',
-    'mat-kesirleri-tanima':'Matematik/kesirleritani.html'
+    'mat-kesirleri-tanima':'Matematik/kesirleritani.html',
+    'fen-maddenin-halleri':'Fen/maddeninhalleri.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
