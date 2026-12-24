@@ -201,6 +201,13 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T91. (2026-12-24, yayında, canlıda denenmedi) **Görsel Sanatlar: toplu çizim kitabı** (17,8 MB tek dosya):
+  `GorselSanatlar/adimadimcizim.html` — 35 konu, 9 bölüm (Çizim atölyesi, Doğayı çiz, Işık/gölge/ton, İnsan ve
+  portre, Anadolu ve Türk motifleri, Perspektif ve manzara, Yapılar, Doğayı koru, Belirli Gün ve Haftalar +
+  "Kendi fotoğrafından çiz"). TEST40 ile portalda aç → menüden bir konu seç → seviye düğmeleri, Kara kalem/Boya
+  kalemi, Tam ekran, İleri/Geri ve «◀ Menü» çalışmalı → «Portala Dön» → "Çalışmayı bitirdim — bildir" çalışmalı.
+  **Dikkat:** dosya büyük, okul internetinde ilk açılış yavaş olabilir — akıllı tahtada süreyi ölç; yavaşsa
+  bölünür ya da gizlenir (ayrı ayrı 13 etkinlik zaten yayında, bkz. T90).
 - [ ] T90. (2026-12-24, yayında, canlıda denenmedi) **Görsel Sanatlar: 12 yeni adım adım çizim** (main 22253b4,
   Pages yeşil): 23 Nisan, Ağaçlar, Çömlek Ustası, Dağlar Arasında Köy, Hatayi Çiçeği, Hayat Ağacı Motifi,
   İki Kaçış Noktası, Isınma (Çizgi/Ton/Doku), Nasrettin Hoca, Portre (Yüz Oranları), Şekilden Forma,
