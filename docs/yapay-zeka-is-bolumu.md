@@ -14,6 +14,7 @@ Hazırlanma: 2026-11-20. Neden: 7 paralel Opus alt ajanı 5 saatlik Claude kotas
 | ChatGPT Plus | ChatGPT web (Chrome) | Görsel üretimi | Sahne/nesne resmi | Görsel başına birkaç dakika |
 | Gemini Pro | **Antigravity CLI (`agy`)** — 2026-11-21 kuruldu, öğretmenin Google AI Pro girişiyle | Gemini 4 Neon (high) | Türkçe dil/yazım denetimi, uzun okuma, metin/soru üretimi | Abonelik kotası |
 | ~~Gemini (ücretsiz anahtar)~~ | ~~Gemini CLI~~ | — | **Emekli (öğretmenin kararı 2026-11-27)**; kullanılmaz | — |
+| Canva (bağlı araç) | `generate-image` (Claude'un içinden) | Canva resim modeli | Yazısız çizgi resim, kes-yapıştır görseli; tarayıcı gerekmez, saniyeler sürer | Yazılı/el yazısı sayfa çizdirilmez |
 | Gemini Pro | Gemini web (Chrome) | Görsel (yedek) | ChatGPT kotası bitince | — |
 | — | Komutlar (node/python) | Model yok | Test, sayı doğrulama, katalog, baskı | — |
 
@@ -60,6 +61,26 @@ Hazırlanma: 2026-11-20. Neden: 7 paralel Opus alt ajanı 5 saatlik Claude kotas
 
 Etkinlik yazımı: Codex → (Codex bitti) Antigravity → Claude Sonnet alt ajanı → Claude Opus (son çare).
 İnceleme: Antigravity → Claude Sonnet. Görsel: ChatGPT web → Gemini web.
+
+## 5b. Resim üretiminde görev paylaşımı (öğretmenin kararı, 2026-12-24)
+
+**Ayrım:** Canva ve Gemini **resim** üretir, **kod yazmaz**. Etkinlik HTML'i ve etkinlik sayfası kodu Codex'te kalır;
+Codex kotası bitince kod işi yine Antigravity → Claude sırasıyla gider (§5). Aşağıdaki sıra yalnız resim içindir.
+
+**Resim sırası (yazısız resim: kâğıt görseli, kes-yapıştır, sahne/nesne):**
+1. **Canva** (`generate-image`, Claude'un içinden) — kota yok sayılır, tarayıcı açılmaz, saniyeler sürer.
+   2026-12-24 denemesi: pazar tezgâhı çizgi resmi tek seferde temiz, yazısız, boyama kitabı tarzında geldi.
+2. **Codex** (`codex exec … -i`) — örnek resimle tarz tutturulacaksa ve kota varsa.
+3. **ChatGPT web** (Chrome) → 4. **Gemini web** (Chrome) — öğretmenin hesapları; Canva ve Codex çalışmazsa.
+
+**Aynı anda çalıştırma (hız için):** Codex uzun HTML'i arka planda yazarken Claude aynı anda Canva'dan resimleri ister;
+iki iş birbirini beklemez. Çok resimli bir işte resimler Canva'ya, tam sayfa defter notu Codex'e aynı anda verilir.
+
+**Canva'ya verilmeyecek iş:** içinde Türkçe yazı/el yazısı geçen sayfa (defter notu tam sayfası) — yazı hatası riski
+yüksek. Bu Codex'te kalır; Codex yoksa öğretmene söylenir, sessizce Canva'ya kaydırılmaz.
+
+Canva resmi de **yapay görsel** sayılır: öğretmene gösterilmeden baskıya/portala gitmez. İstemde okul/öğretmen/öğrenci
+adı, öğrenci verisi geçmez.
 
 **Dört rol (öğretmenin kararı 2026-11-27):** Claude = karar, denetim, portal kodu, yayın · Codex = uzun HTML ·
 Antigravity = Türkçe dil denetimi, uzun okuma, küçük düzeltme dalları · ChatGPT web = resim (Gemini web yedek).
