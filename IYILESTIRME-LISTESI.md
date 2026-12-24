@@ -196,11 +196,21 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   (Etkinlikler / Defter notları / Değerlendirme), resimli etkinlik kartları, ders içinde sade "yarım kalanlar"
   (yalnız cevap defterli etkinliklerde). ~~Öğretmen ayrıca **maskot etkinliğini** bu kurtlara göre yeniden
   hazırlatacak.~~ — 2026-12-24, öğretmen iptal etti: "etkinlik zamanı geçti".
-- [ ] (2026-12-13, öğretmen: "bir boşlukta yapalım") **Her etkinliğe Canva tarzı mini resim** (~96 + yeni gelenler):
-  Codex arka planda tek seferde çizer, tarz örneği `Yerel/taslaklar/2026-12-19-temizlik/docs/portal-tasarim/gorsel/` (bilgi-dedektifi, besin-kasifleri,
-  kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
+- [x] (2026-12-24 tamam: katalogdaki **134 etkinliğin hepsine** mini resim çizildi, Codex 5 turda yaptı,
+  her tur Claude'un göz denetiminden geçti, 12 resim konuyu anlatmadığı için yeniden çizildi.)
+  ~~(2026-12-13, öğretmen: "bir boşlukta yapalım") **Her etkinliğe Canva tarzı mini resim**~~
+  Nasıl çalışıyor: sahneler `tools/etkinlik-gorsel/sahneler.mjs`, çerçeve `tools/etkinlik-gorsel/cerceve.mjs`,
+  üretim `node tools/etkinlik-gorsel-yap.mjs`, denetim `node tools/etkinlik-gorsel-kontrol.mjs`.
+  Resim **etkinliğin yoluna göre** bulunur: `Turkce/x.html` → `gorseller/etkinlik/Turkce/x.png` (202×110).
+  Yeni etkinlik eklenince portal kodu değişmez; sahneyi `sahneler.mjs`'e ekleyip üretim aracını çalıştırmak yeter.
+  Resim yoksa eskisi gibi kodla çizilmiş simge görünür.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T92. (2026-12-24, yayında, canlıda denenmedi) **Etkinlik kartlarında mini resimler** (134 etkinlik):
+  TEST40 ile portala gir → Ana sayfadaki etkinlik kartlarının üstünde ve ders sayfalarındaki etkinlik
+  satırlarının solunda artık tek renkli simge değil, konuya uygun renkli küçük resim görünmeli. Telefonda da
+  bakılmalı. Resmi yüklenmeyen varsa orada eski simge çıkar, sayfa bozulmaz. Göze batan ya da konuya
+  uymayan bir resim görürseniz adını söyleyin, yeniden çizdiririm.
 - [ ] T91. (2026-12-24, yayında, canlıda denenmedi) **Görsel Sanatlar: toplu çizim kitabı** (17,8 MB tek dosya):
   `GorselSanatlar/adimadimcizim.html` — 35 konu, 9 bölüm (Çizim atölyesi, Doğayı çiz, Işık/gölge/ton, İnsan ve
   portre, Anadolu ve Türk motifleri, Perspektif ve manzara, Yapılar, Doğayı koru, Belirli Gün ve Haftalar +
