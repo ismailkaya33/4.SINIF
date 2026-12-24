@@ -1827,7 +1827,7 @@ function anaEtiketler_(o){
 }
 function anaKart_(o){
  const k=anaEl_("article","anaKart resimli ders-"+anaKisa_(o.ders)+(o.bitti?" tamam":""));
- k.append(anaKapak_(o.ad,anaKisa_(o.ders)));
+ k.append(anaKapak_(o.ad,anaKisa_(o.ders),o.yol));
  const d=anaEl_("div","anaKartDers");d.append(anaIkon_(o.card),anaEl_("span","",o.ders));
  const b=anaEl_("button","anaBasla",o.bitti?"Tekrar aç":o.yarim?"Devam et →":"Başla →");b.type="button";b.setAttribute("aria-label",o.ad+" etkinliğini aç");
  b.addEventListener("click",function(){anaAc_(o)});
@@ -1896,12 +1896,17 @@ const ANA_KURAL_=[[/nota|müzik|ritim|ezgi/,'nota'],[/uzay|roket/,'roket'],[/ded
 [/kahraman|avcı/,'carp'],[/değerlendirme|test/,'hedef']];
 const ANA_VARS_={TR:'kitap',MAT:'sayi',FEN:'beher',SOS:'harita',HAK:'terazi',TRF:'isik',OYN:'oyun',GRS:'kalem',MZK:'nota'};
 const ANA_RESIM_ADRESI_="https://ismailkaya33.github.io/4.SINIF/gorseller/etkinlik/";
-const ANA_RESIM_={"Bilgi Dedektifi":"bilgi-dedektifi","Besin Kaşifleri":"besin-kasifleri","Kroki Atölyesi":"kroki-atolyesi"};
+/* Resim etkinliğin yoluna göre bulunur: Turkce/anafikiranaduygu.html -> .../etkinlik/Turkce/anafikiranaduygu.png
+   Böylece yeni etkinlik eklenince burada kod değiştirmek gerekmez. Resim yoksa koddaki simge çizilir. */
+function anaResimAdresi_(yol){
+ const temiz=String(yol||"").replace(/\.html?$/i,"");
+ return temiz?ANA_RESIM_ADRESI_+encodeURI(temiz)+".png":"";
+}
 const ANA_SVG_NS_="http://www.w3.org/2000/svg";
-function anaKapak_(ad,kisa){
+function anaKapak_(ad,kisa,yol){
  const k=anaEl_("span","ogeKapak");k.setAttribute("aria-hidden","true");
- const r=Object.keys(ANA_RESIM_).find(x=>ad.startsWith(x));
- if(r){const img=document.createElement("img");img.alt="";img.loading="lazy";img.src=ANA_RESIM_ADRESI_+ANA_RESIM_[r]+".png";img.onerror=function(){img.remove();k.append(anaSimge_(ad,kisa))};k.append(img);return k}
+ const adres=anaResimAdresi_(yol);
+ if(adres){const img=document.createElement("img");img.alt="";img.loading="lazy";img.src=adres;img.onerror=function(){img.remove();k.append(anaSimge_(ad,kisa))};k.append(img);return k}
  k.append(anaSimge_(ad,kisa));return k;
 }
 function anaSimge_(ad,kisa){
@@ -1916,7 +1921,8 @@ function anaKapaklar_(){
   const kisa=anaKisa_(card.querySelector("summary strong").textContent.trim());
   card.querySelectorAll(".courseLinks>li:not(.resimli)").forEach(li=>{
    const el=li.querySelector("a[href], .trackedLessonLink");if(!el)return;
-   li.classList.add("resimli");li.prepend(anaKapak_(anaAd_(el),kisa));
+   const yol=el.matches("a[href]")?siteYolu_(el.href):(ANA_SABIT_YOL_[el.id]||"");
+   li.classList.add("resimli");li.prepend(anaKapak_(anaAd_(el),kisa,yol));
   });
  });
 }
