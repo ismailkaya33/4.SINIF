@@ -6,16 +6,16 @@ window.DENEME4_SORULAR.fen = [
     kazanim: "F.4.1.1.1.",
     zorluk: "kolay",
     resim: "../deneme-3/resimler/kayaclar.jpg",
-    metin: "<p>Ekin, yol açılırken toprağın altındaki sert bir tabakanın ortaya çıktığını görüyor. Tabakadan kopan parçalar resimdeki kayaç örneklerine benziyor.</p>",
-    govde: "Ekin'in gözlemi hangi bilgiyi destekler?",
+    metin: "<p>Resimdeki kayaç örneklerinin ikisi bir tepeden, biri bir gölün tabanından alınmıştır. Ekin, yer kabuğunun suyla örtülen yerlerde de devam ettiğini göstermek istiyor.</p>",
+    govde: "Ekin, düşüncesini desteklemek için örneklerle ilgili hangi bilgiyi kullanmalıdır?",
     siklar: [
-      "Kayaçlar yalnızca toprağın üstünde bulunur.",
-      "Yer kabuğunda toprağın altında da kayaçlar bulunur.",
-      "Toprağın altından çıkan her sert parça fosildir.",
-      "Toprağın altındaki kayaçların görünüşü birbirinin aynısıdır."
+      "Tepeden iki ayrı kayaç örneği alınmıştır.",
+      "Gölün tabanında da kayaç bulunmuştur.",
+      "Gölden alınan örnek ötekilerden farklı görünebilir.",
+      "Tepedeki örneklerden biri iri tanelidir."
     ],
     dogru: "B",
-    cozum: "Yol açılırken toprağın altında kayaçlardan oluşan bir tabaka görülmüştür. Kayaçlar yer kabuğunun bir parçasıdır."
+    cozum: "Gölün tabanında kayaç bulunması, yer kabuğunun suyun altında da devam ettiğini destekler."
   },
   {
     no: 62,
@@ -26,7 +26,7 @@ window.DENEME4_SORULAR.fen = [
     siklar: [
       "Sergilenen aletin demiri işlenince parlak görünebilir.",
       "Mat görünümlü kayaç, sergideki aletle aynı yerde durmaktadır.",
-      "Aletin yapımında kullanılan demirin görünüşü kayacınkinden farklıdır.",
+      "Sergi, demirden yapılmış aletin ne işe yaradığını gösterir.",
       "Demir elde etmek için kullanılan kayaç mat görünümlüdür."
     ],
     dogru: "D",
@@ -52,16 +52,16 @@ window.DENEME4_SORULAR.fen = [
     no: 64,
     kazanim: "F.4.1.2.1.",
     zorluk: "orta",
-    metin: "<p>Bir sınıf Dünya'nın iki hareketini canlandırıyor. İlk canlandırmada Dünya kendi çevresinde bir tur atıyor ve bir şehirde gündüzü gece izliyor. İkinci canlandırmada Dünya Güneş'in çevresinde bir tur atıp başladığı yere dönüyor.</p>",
-    govde: "Canlandırmalardaki hareketler ve birer turun süreleri nasıl eşleştirilir?",
+    metin: "<p>Bir gözlem defterine pazartesi öğle vakti ilk not yazılıyor. Gündüzü gece izliyor. Ertesi gün öğle vakti ikinci not yazılıyor. İlk notun yazıldığı takvim tarihi ertesi yıl yeniden geliyor.</p>",
+    govde: "Dünya, ilk nottan ikinci nota kadar ve ilk notun tarihi ertesi yıl yeniden gelene kadar sırasıyla hangi hareketlerini birer tur tamamlar?",
     siklar: [
-      "İlkinde dolanma ve bir gün, ikincisinde dönme ve bir yıl",
-      "İlkinde dönme ve bir yıl, ikincisinde dolanma ve bir gün",
-      "İlkinde dönme ve bir gün, ikincisinde dolanma ve bir yıl",
-      "İlkinde dolanma ve bir yıl, ikincisinde dönme ve bir gün"
+      "Her iki sürede de Güneş'in çevresinde birer kez dolanır.",
+      "İlk sürede Güneş'in çevresinde dolanır, ikinci sürede kendi çevresinde döner.",
+      "İlk sürede kendi çevresinde döner, ikinci sürede Güneş'in çevresinde dolanır.",
+      "Her iki sürede de kendi çevresinde birer kez döner."
     ],
     dogru: "C",
-    cozum: "Dünya kendi çevresindeki bir dönüşünü bir günde tamamlar. Güneş çevresindeki bir dolanması bir yıl sürer."
+    cozum: "Dünya kendi çevresinde döndüğü için gece ve gündüz birbirini izler. Dünya bir günde kendi çevresinde, bir yılda Güneş'in çevresinde bir tur tamamlar."
   },
   {
     no: 65,
@@ -131,21 +131,21 @@ window.DENEME4_SORULAR.fen = [
         <tr><th scope="row">Besin içeriği</th><td>Karbonhidrat, protein, yağ, vitamin, mineral ve su</td></tr>
       </tbody>
     </table>`,
-    govde: "Öğrenci etiketten üç içerik seçecek. Hangi sıralamada ilk iki içerik vücuda enerji sağlar, üçüncü içerik büyüme ve onarımda görev alır?",
+    govde: "Öğrenci enerji veren iki içeriği, büyüme ve onarıma yardım eden bir içeriği ve vücudun düzenli çalışmasına yardımcı olan üç içeriği hangi seçenekte doğru sıralamıştır?",
     siklar: [
-      "Karbonhidrat, yağ, protein",
-      "Karbonhidrat, mineral, protein",
-      "Su, yağ, protein",
-      "Karbonhidrat, yağ, vitamin"
+      "Karbonhidrat ve yağ / Protein / Su, vitamin ve mineral",
+      "Karbonhidrat ve mineral / Protein / Su, vitamin ve yağ",
+      "Karbonhidrat ve yağ / Vitamin / Su, protein ve mineral",
+      "Protein ve yağ / Karbonhidrat / Su, vitamin ve mineral"
     ],
     dogru: "A",
-    cozum: "Karbonhidratlar ve yağlar vücuda enerji sağlar. Proteinler büyüme ve onarımda görev alır."
+    cozum: "Karbonhidrat ve yağ enerji sağlar. Protein büyüme ve onarıma yardım eder. Su, vitamin ve mineral vücudun düzenli çalışmasına yardımcı olur."
   },
   {
     no: 68,
     kazanim: "F.4.2.1.3.",
     zorluk: "orta",
-    metin: "<p>Bugün 14 Kasım. Üç süt kutusu da buzdolabında saklanmış. Etikete göre kutu açıldıysa süt, açıldığı gün veya ertesi gün tüketilmeli. Son kullanma tarihi geçmiş sütler tüketilmemeli.</p>",
+    metin: "<p>Bugün 14 Kasım. Üç süt kutusu da buzdolabında saklanmış. Etikete göre açılan süt, açıldığı gün veya ertesi gün tüketilmeli. Son kullanma tarihi geçmiş sütler tüketilmemeli.</p>",
     gorsel: `<table class="veri" role="img" aria-label="K: son kullanma tarihi 15 Kasım, açılış 12 Kasım. L: son kullanma tarihi 13 Kasım, açılmadı. M: son kullanma tarihi 16 Kasım, açılış 13 Kasım.">
       <thead><tr><th scope="col">Kutu</th><th scope="col">Son kullanma tarihi</th><th scope="col">Açılış</th></tr></thead>
       <tbody>
@@ -164,16 +164,16 @@ window.DENEME4_SORULAR.fen = [
     kazanim: "F.4.2.1.4.",
     zorluk: "orta",
     resim: "../deneme-3/resimler/pazar-sepeti.jpg",
-    metin: "<p>Deniz ile Ela'nın kahvaltısında ekmek, yumurta ve su var. Deniz tabağına resimdeki elma ile havucu, Ela ise bir yumurta daha ekliyor.</p>",
-    govde: "İki kahvaltı karşılaştırıldığında hangisi söylenebilir?",
+    metin: "<p>Deniz, beslenme günlüğüne bir gün boyunca yediklerini yazıyor. Kahvaltıda ekmek, öğle yemeğinde pilav, akşam yemeğinde makarna yemiş. Öğünlerinde su içmiş. Üç farklı yemek yediği için dengeli beslendiğini düşünüyor.</p>",
+    govde: "Resimdeki besinler de düşünülürse Deniz'in günlüğü nasıl değerlendirilmelidir?",
     siklar: [
-      "Ela'nın kahvaltısı daha çeşitlidir çünkü daha çok yumurta içerir.",
-      "Deniz'in kahvaltısı daha çeşitlidir çünkü meyve ve sebze de içerir.",
-      "İki kahvaltı eşit çeşitliliktedir çünkü ikisinde de yumurta vardır.",
-      "İki kahvaltı eşit çeşitliliktedir çünkü eklenen her besin aynı görevi görür."
+      "Üçü de farklı yemekler olduğu için gün boyu gereken besin çeşitliliğini sağlamıştır.",
+      "Yedikleri tahıl ağırlıklıdır. Öğünlere yumurta, sebze ve meyve eklemek çeşitliliği artırır.",
+      "Yedikleri farklı öğünlere dağıldığı için sebze ve meyvenin sağladığı çeşitliliği de karşılamıştır.",
+      "Yedikleri tahıl ağırlıklıdır. Her öğünde ekmek de yerse yeterli çeşitliliği sağlar."
     ],
     dogru: "B",
-    cozum: "Deniz, kahvaltısına elma ve havuç ekleyerek daha farklı besinler tüketir. Ela aynı besinden bir tane daha eklediği için öğünündeki besin çeşitliliği artmaz."
+    cozum: "Deniz'in öğünlerinde tahıllar ağırlıktadır. Yumurta, sebze ve meyve de tüketmek besin çeşitliliğini artırır."
   },
   {
     no: 70,
@@ -194,20 +194,25 @@ window.DENEME4_SORULAR.fen = [
     no: 71,
     kazanim: "F.4.3.1.1.",
     zorluk: "zor",
-    metin: "<p>Öğrenciler bir gösteri için oyun hamurundan aynı biçimde dört top hazırlıyor. Başlangıçta dört top da ileri doğru gidiyor. Öğrenciler toplara kuvvet uygulayınca tablodaki sonuçları gözlüyor.</p>",
-    gorsel: `<table class="veri" role="img" aria-label="K ileri gitti, hızlandı, şekli değişti. L yana gitti, yavaşladı, şekli değişti. M yana gitti, hızı değişmedi, şekli değişti. N yana gitti, hızı ve şekli değişmedi.">
-      <thead><tr><th scope="col">Top</th><th scope="col">Hareket yönü</th><th scope="col">Hız</th><th scope="col">Şekil</th></tr></thead>
+    metin: "<p>Bir öğrenci, kuvvetin topun şeklini değiştirebilmesi için topu durdurması gerektiğini düşünüyor. Arkadaşları dört yuvarlak topun her birine hareket hâlindeyken kuvvet uyguluyor. Sonuçları tabloya yazıyorlar.</p>",
+    gorsel: `<table class="veri" role="img" aria-label="Birinci denemede top durdu ve yassılaştı. İkinci denemede top yön değiştirdi ve yuvarlak kaldı. Üçüncü denemede top hızlandı ve yassılaştı. Dördüncü denemede top durdu ve yuvarlak kaldı.">
+      <thead><tr><th scope="col">Deneme</th><th scope="col">Topun hareketi</th><th scope="col">Topun şekli</th></tr></thead>
       <tbody>
-        <tr><th scope="row">K</th><td>İleri</td><td>Arttı</td><td>Değişti</td></tr>
-        <tr><th scope="row">L</th><td>Yana</td><td>Azaldı</td><td>Değişti</td></tr>
-        <tr><th scope="row">M</th><td>Yana</td><td>Değişmedi</td><td>Değişti</td></tr>
-        <tr><th scope="row">N</th><td>Yana</td><td>Değişmedi</td><td>Değişmedi</td></tr>
+        <tr><th scope="row">1</th><td>Durdu.</td><td>Yassılaştı.</td></tr>
+        <tr><th scope="row">2</th><td>Yön değiştirdi.</td><td>Yuvarlak kaldı.</td></tr>
+        <tr><th scope="row">3</th><td>Hızlandı.</td><td>Yassılaştı.</td></tr>
+        <tr><th scope="row">4</th><td>Durdu.</td><td>Yuvarlak kaldı.</td></tr>
       </tbody>
     </table>`,
-    govde: "Hız değişmeden hem yönün hem de şeklin değişebildiğini göstermek için hangi topun sonucu kullanılmalıdır?",
-    siklar: ["K", "L", "M", "N"],
+    govde: "Hangi gözlem, öğrencinin düşüncesinin yanlış olduğunu gösterir?",
+    siklar: [
+      "1. denemedeki topun dururken yassılaşması",
+      "2. denemedeki topun yuvarlak kalırken yön değiştirmesi",
+      "3. denemedeki topun hızlanırken yassılaşması",
+      "4. denemedeki topun dururken yuvarlak kalması"
+    ],
     dogru: "C",
-    cozum: "M ileri giderken yana yönelmiş ve şekli değişmiştir. Hızı ise aynı kalmıştır."
+    cozum: "3. denemede top yassılaşırken hızlanmıştır. Bu gözlem, bir topun durmadan da şekil değiştirebildiğini gösterir."
   },
   {
     no: 72,
@@ -256,7 +261,7 @@ window.DENEME4_SORULAR.fen = [
     no: 74,
     kazanim: "F.4.3.2.2.",
     zorluk: "zor",
-    metin: "<p>Öğrenciler her örneği sırayla masaya koyuyor. Aynı mıknatısın aynı ucunu önce 4 cm, sonra 1 cm uzağa getiriyorlar. Her denemenin başında örneği yerine koyuyor ve mıknatısa doğru hareket edip etmediğini kaydediyorlar.</p>",
+    metin: "<p>Öğrenciler örnekleri sırayla masada aynı noktaya koyuyor. Aynı mıknatısın aynı ucunu önce 4 cm, sonra 1 cm uzakta tutuyorlar. İkinci denemeden önce örneği başlangıç noktasına geri koyuyorlar.</p>",
     gorsel: `<table class="veri" role="img" aria-label="Demir parça ve çelik ataş 1 cm ile 4 cm'de mıknatısa yaklaştı. Nikel parça yalnızca 1 cm'de yaklaştı. Plastik, tahta, cam, kâğıt, alüminyum folyo ve bakır iki uzaklıkta da yaklaşmadı.">
       <thead><tr><th scope="col">Örnek</th><th scope="col">1 cm</th><th scope="col">4 cm</th></tr></thead>
       <tbody>
@@ -280,7 +285,7 @@ window.DENEME4_SORULAR.fen = [
     no: 75,
     kazanim: "F.4.3.2.2.",
     zorluk: "zor",
-    metin: "<p>Bir öğrenci, aynı çelik ataşı sırayla üç levhanın üstüne koyuyor. Aynı mıknatısın aynı ucunu her seferinde levhanın alt yüzüne dayayıp ataşın altından kaydırıyor.</p>",
+    metin: "<p>Bir öğrenci, aynı çelik ataşı sırayla üç levhanın üstüne koyuyor. Plastik levhaların üst yüzeyleri birbirinin aynısı. Öğrenci her denemede aynı mıknatısın aynı ucunu levhanın alt yüzüne dayayıp ataşın altından kaydırıyor.</p>",
     gorsel: `<table class="veri" role="img" aria-label="İnce plastik levhada ataş mıknatısı izledi. Kalın plastik levhada ataş yerinde kaldı. İnce cam levhada ataş mıknatısı izledi.">
       <thead><tr><th scope="col">Levha</th><th scope="col">Ataşa ne oldu?</th></tr></thead>
       <tbody>
