@@ -211,7 +211,8 @@ const paths = {
     'tr-5n1k':'Turkce/besnbirk.html',
     'turkiye-mersin-cografya-3b':'Sosyal/cografyaatlasi.html',
     'sos-deprem-okulu':'Sosyal/depremokulu.html',
-    'tr-baglaclar':'Turkce/baglaclar.html'
+    'tr-baglaclar':'Turkce/baglaclar.html',
+    'tr-olay-sirasi':'Turkce/olaysirasi.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

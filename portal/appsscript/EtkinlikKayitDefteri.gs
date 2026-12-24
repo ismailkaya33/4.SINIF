@@ -119,7 +119,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'tr-5n1k': Object.freeze({konu:'Türkçe',kazanim:'T.4.3.18 Okuduğu metinle ilgili soruları cevaplar.',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
   'turkiye-mersin-cografya-3b': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
   'sos-deprem-okulu': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.6 Doğal afetlerden korunmak için alınabilecek önlemleri açıklar.',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
-  'tr-baglaclar': Object.freeze({konu:'Türkçe',kazanim:'T.4.4.18 Yazılarında bağlaçları kuralına uygun kullanır.',maxTotal:12,tur:'etkinlik',soruSayisi:12})
+  'tr-baglaclar': Object.freeze({konu:'Türkçe',kazanim:'T.4.4.18 Yazılarında bağlaçları kuralına uygun kullanır.',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
+  'tr-olay-sirasi': Object.freeze({konu:'Türkçe',kazanim:'T.4.3 Okuduğu metindeki olayların oluş sırasını belirler (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
