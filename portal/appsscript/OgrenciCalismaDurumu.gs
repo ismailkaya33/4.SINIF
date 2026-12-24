@@ -200,7 +200,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Sosyal/teknolojikurunler.html',
  'Turkce/siiranaduygu.html',
  'Turkce/besnbirk.html',
- 'Sosyal/cografyaatlasi.html'
+ 'Sosyal/cografyaatlasi.html',
+ 'Sosyal/depremokulu.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

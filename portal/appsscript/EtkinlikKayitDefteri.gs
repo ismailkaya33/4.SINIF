@@ -116,7 +116,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'sos-teknolojik-urunler': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.4.1 Çevresindeki teknolojik ürünleri kullanım alanlarına göre sınıflandırır',maxTotal:11,tur:'etkinlik',soruSayisi:11}),
   'tr-siir-ana-duygu': Object.freeze({konu:'Türkçe',kazanim:'T.4.3.17 Metnin ana fikrini/ana duygusunu belirler.',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
   'tr-5n1k': Object.freeze({konu:'Türkçe',kazanim:'T.4.3.18 Okuduğu metinle ilgili soruları cevaplar.',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
-  'turkiye-mersin-cografya-3b': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur',maxTotal:20,tur:'etkinlik',soruSayisi:20})
+  'turkiye-mersin-cografya-3b': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur',maxTotal:20,tur:'etkinlik',soruSayisi:20}),
+  'sos-deprem-okulu': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.3.6 Doğal afetlerden korunmak için alınabilecek önlemleri açıklar.',maxTotal:10,tur:'etkinlik',soruSayisi:10})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

@@ -114,7 +114,8 @@
     {"id":"sos-teknolojik-urunler","yol":"Sosyal/teknolojikurunler.html","ad":"Sosyal Bilgiler • Teknoloji Müzesi: Ürünleri Sınıflandır","konu":"Sosyal Bilgiler","kazanim":"SB.4.4.1 Çevresindeki teknolojik ürünleri kullanım alanlarına göre sınıflandırır","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11},
     {"id":"tr-siir-ana-duygu","yol":"Turkce/siiranaduygu.html","ad":"Türkçe • Şiir Defteri: Ana Duyguyu Bul","konu":"Türkçe","kazanim":"T.4.3.17 Metnin ana fikrini/ana duygusunu belirler.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
     {"id":"tr-5n1k","yol":"Turkce/besnbirk.html","ad":"Türkçe • Haber Masası: 5N 1K","konu":"Türkçe","kazanim":"T.4.3.18 Okuduğu metinle ilgili soruları cevaplar.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
-    {"id":"turkiye-mersin-cografya-3b","yol":"Sosyal/cografyaatlasi.html","ad":"Sosyal Bilgiler • Türkiye 3B Coğrafya Atlası · v21","konu":"Sosyal Bilgiler","kazanim":"SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20}
+    {"id":"turkiye-mersin-cografya-3b","yol":"Sosyal/cografyaatlasi.html","ad":"Sosyal Bilgiler • Türkiye 3B Coğrafya Atlası · v21","konu":"Sosyal Bilgiler","kazanim":"SB.4.3.5 Yaşadığı yer ve çevresindeki yer şekilleri ve nüfus özellikleri hakkında çıkarımlarda bulunur","maxTotal":20,"dersListesinde":true,"tur":"etkinlik","soruSayisi":20},
+    {"id":"sos-deprem-okulu","yol":"Sosyal/depremokulu.html","ad":"Deprem Okulu • Etkileşimli tatbikat","konu":"Sosyal Bilgiler","kazanim":"SB.4.3.6 Doğal afetlerden korunmak için alınabilecek önlemleri açıklar.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -227,6 +228,7 @@
     {"yol":"Sosyal/teknolojikurunler.html","ad":"Sosyal Bilgiler • Teknoloji Müzesi: Ürünleri Sınıflandır"},
     {"yol":"Turkce/siiranaduygu.html","ad":"Türkçe • Şiir Defteri: Ana Duyguyu Bul"},
     {"yol":"Turkce/besnbirk.html","ad":"Türkçe • Haber Masası: 5N 1K"},
-    {"yol":"Sosyal/cografyaatlasi.html","ad":"Sosyal Bilgiler • Türkiye 3B Coğrafya Atlası · v21"}
+    {"yol":"Sosyal/cografyaatlasi.html","ad":"Sosyal Bilgiler • Türkiye 3B Coğrafya Atlası · v21"},
+    {"yol":"Sosyal/depremokulu.html","ad":"Deprem Okulu • Etkileşimli tatbikat"}
   ]
 }
