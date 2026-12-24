@@ -133,12 +133,13 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - [x] (2026-12-19 tarama: defter notu `tr-karsilastirma-cumleleri.jpg` + "Karşılaştırma Dedektifi" portalda; Baski klasör adları
   Türkçe kaldı, taşıma gereksiz) Türkçe — **Karşılaştırma Cümlesi** (Avcı 101–106).
 - [ ] Türkçe — **Karşılaştırma, Benzetme ve Örneklendirme** (Avcı 107–112): defter notu + etkinlik (kaynak ödevde 28 Aralık haftası).
-- [ ] (2026-12-19 öğretmen onayladı; **Codex brifleri yazıldı, öğretmen yapıştıracak**) **15. hafta (28 Ara) paketi:**
+- [x] (2026-12-24 tarama: kâğıtlar, tahta sürümleri, Türkçe defter notu + kes-yapıştır hepsi yerinde; etkinlikler
+  T54–T56 olarak yayında) **15. hafta (28 Ara) paketi:**
   `docs/codex-brif-hafta15-etkinlikler.md` (Trafik TG.4.1.9 meslekler ve kurumlar, İH Y.4.3.1 farklılıklara saygı, Türkçe
   benzetme-örneklendirme portal etkinlikleri) ve `docs/codex-brif-hafta15-kagitlar.md` (Afetlere Hazırlık kâğıdı + tahta;
   Türkçe defter notu + kes-yapıştır + kâğıt + tahta; istemler `Baski/Türkçe/Karşılaştırma, Benzetme ve Örneklendirme/defter notu/`).
   Sonra Claude: denetçi + `etkinlik-yayina-hazirla.mjs` + yayın onayı.
-- [ ] (2026-12-19 öğretmen onayladı; brif yazıldı) **Matematik 3. ünite değerlendirmesi** (çarpma-bölme, 24 madde, gizli başlar):
+- [x] (2026-12-24 tarama: `Matematik/mat-carpma-bolme-sinav.html` portalda, T57) **Matematik 3. ünite değerlendirmesi** (çarpma-bölme, 24 madde, gizli başlar):
   `docs/codex-brif-mat-unite3-degerlendirme.md` (A10'un Matematik parçası).
 - [x] (2026-12-19 tarama: 4 defter notu `mat-bolme-1..4` + Bölme Ustaları + Bölme Atölyesi portalda) Matematik — **Bölme**: alt konuların **her biri için ayrı defter notu** (M.4.1.5.1 üç basamaklı ÷ en çok iki basamaklı;
   M.4.1.5.2 en çok dört basamaklı ÷ bir basamaklı; M.4.1.5.3 10/100/1000'e zihinden bölme; M.4.1.5.4 bölmede tahmin) + etkinlik.
@@ -147,9 +148,10 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   nüfusa etkileri. + etkinlik.
 
 ## Sırada (2026-11-29, öğretmen "sıraya koyup yapalım" dedi)
-- [ ] (2026-12-23) **Deprem Okulu** (`Baski/Sosyal Bilgiler/Afetlere Hazırlık/Deprem_Simulasyonu.html`) portala alınamadı:
-  sonuç kodu (rapor motoru v3) yok, 10 soruluk bilgi testi var. Codex rapor motorunu ekleyecek (`sos-deprem-okulu`,
-  10 soru), Claude denetleyip `Sosyal/depremokulu.html` olarak yayınlayacak; sonra takip listesi + TEST40.
+- [x] (2026-12-24 yayında) **Deprem Okulu** → `Sosyal/depremokulu.html` (`sos-deprem-okulu`, 10 soru). Codex cevap
+  defterini ekledi (`dep-q01`–`dep-q10`, satır 2176–2509; gömülü resimler bozulmadı, 2.027.151 → 2.037.286 bayt).
+  Claude denetledi: sonuç-takip-kontrol TAMAM, portal sonuç testi 111/111, portal bütünlük denetimi geçti.
+  Cevap defteri testi (Playwright) yalnız Codex tarafında çalıştı — bu bilgisayarda Playwright yok. TEST40: T84.
 
 - [ ] 12 eski sonuç kodlu etkinliğe cevap defteri (soru soru kayıt + kalan yerden devam + her zaman "Bitir"): İkilemeler, Pekiştirme,
   Atasözleri ve Deyimler, Çıkarma Dedektifleri, Doğal Sayılar Değ., Toplama-Çıkarma Problemleri 1–2, Çocuk Oyunları, Bilinçli Vatandaş,
@@ -195,6 +197,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T85. (2026-12-24, hazır, denenmedi) **Köprü Ustaları: Bağlaçlar** `Turkce/baglaclar.html` (`tr-baglaclar`, 12 soru): TEST40 ile portaldan Türkçe listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T84. (2026-12-24, hazır, denenmedi) **Etkileşimli tatbikat** `Sosyal/depremokulu.html` (`sos-deprem-okulu`, 10 soru): TEST40 ile portaldan Sosyal Bilgiler listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T83. (2026-12-23, hazır, denenmedi) **Türkiye 3B Coğrafya Atlası · v21** `Sosyal/cografyaatlasi.html` (`turkiye-mersin-cografya-3b`, 20 soru): TEST40 ile portaldan Sosyal Bilgiler listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T82. (2026-12-23, hazır, denenmedi) **Haber Masası: 5N 1K** `Turkce/besnbirk.html` (`tr-5n1k`, 10 soru): TEST40 ile portaldan Türkçe listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
