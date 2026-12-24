@@ -201,9 +201,17 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T90. (2026-12-24, yayında, canlıda denenmedi) **Görsel Sanatlar: 12 yeni adım adım çizim** (main 22253b4,
+  Pages yeşil): 23 Nisan, Ağaçlar, Çömlek Ustası, Dağlar Arasında Köy, Hatayi Çiçeği, Hayat Ağacı Motifi,
+  İki Kaçış Noktası, Isınma (Çizgi/Ton/Doku), Nasrettin Hoca, Portre (Yüz Oranları), Şekilden Forma,
+  Uzayıp Giden Sokak + Dokulu Baykuş 2. sürümle güncellendi. TEST40 ile portala gir → "Görsel Sanatlar" kartı
+  **13 etkinlik** göstermeli, hepsi listede olmalı → birkaçını aç: seviye düğmeleri, Kara kalem/Boya kalemi,
+  Tam ekran ve İleri/Geri çalışmalı → «Portala Dön» → "Çalışmayı bitirdim — bildir" çalışmalı; puan beklenmez.
+  Akıllı tahtada da dene (asıl kullanım yeri orası). Sitede `kutuphane.html` → Görsel Sanatlar'da 13 kart görünmeli.
 - [ ] T89. (2026-12-24, hazır, denenmedi) **"Sanat ve Müzik" ikiye ayrıldı: Görsel Sanatlar + Müzik** (A36):
   TEST40 ile portala gir → Derslerim'de **iki ayrı kart** görünmeli: mor "Görsel Sanatlar" (1 etkinlik: Dokulu
-  Baykuş ✏️) ve turkuaz "Müzik" (2 etkinlik: Nota Atölyesi 🎵, Ritim Adımı 🥁) → her üçü de portal içinde açılmalı,
+  Baykuş ✏️ — 2026-12-24'te 12 çizim daha eklendi, bkz. T90) ve turkuaz "Müzik" (2 etkinlik: Nota Atölyesi 🎵,
+  Ritim Adımı 🥁) → hepsi portal içinde açılmalı,
   ses/çizim çalışmalı → «Portala Dön» → "Çalışmayı bitirdim — bildir" çalışmalı; puan satırı beklenmez. Ana sayfada
   ders süzgecinde "Görsel Sanatlar" ve "Müzik" ayrı ayrı çıkmalı. Sitede `kutuphane.html` ve `materyaller.html`
   sayfalarında da iki ayrı bölüm olmalı. Bu madde T64 ve T66'nın yerine geçer (yollar değişti).
