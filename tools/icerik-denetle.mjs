@@ -16,8 +16,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const KOK = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DERSLER = { Turkce: 'Türkçe', Matematik: 'Matematik', Fen: 'Fen Bilimleri', Sosyal: 'Sosyal Bilgiler', Insanhaklari: 'İnsan Hakları', Trafik: 'Trafik Güvenliği', Oyunlar: 'Oyunlar', Atolye: 'Sanat ve Müzik' };
-const PUANSIZ = new Set(['Oyunlar', 'Atolye']); // takip, defter notu, değerlendirme yok (öğretmen kararı)
+const DERSLER = { Turkce: 'Türkçe', Matematik: 'Matematik', Fen: 'Fen Bilimleri', Sosyal: 'Sosyal Bilgiler', Insanhaklari: 'İnsan Hakları', Trafik: 'Trafik Güvenliği', Oyunlar: 'Oyunlar', GorselSanatlar: 'Görsel Sanatlar', Muzik: 'Müzik' };
+const PUANSIZ = new Set(['Oyunlar', 'GorselSanatlar', 'Muzik']); // takip, defter notu, değerlendirme yok (öğretmen kararı)
 const KOD_ONEKI = { Turkce: 'T', Matematik: 'M', Fen: 'F', Sosyal: 'SB', Insanhaklari: 'Y', Trafik: 'TG' };
 const bulgular = [];
 const ekle = (duzey, konu, ileti) => bulgular.push({ duzey, konu, ileti });
@@ -104,7 +104,7 @@ if (var_('bu-hafta.json')) {
         if (!var_(y)) ekle('HATA', 'bu-hafta.json', `Listedeki etkinliğin dosyası yok: ${y}`);
         else if (!kayit.has(y)) ekle('UYARI', 'bu-hafta.json', `İçerik listesinde olmayan etkinlik: ${y}`);
         else if (kayit.get(y).gizli) ekle('UYARI', 'bu-hafta.json', `Gizli etkinlik haftalık şeritte: ${y}`);
-        if (PUANSIZ.has(String(y).split('/')[0])) ekle('UYARI', 'bu-hafta.json', `Oyunlar/Atolye klasörü haftalık şeride girmez: ${y}`);
+        if (PUANSIZ.has(String(y).split('/')[0])) ekle('UYARI', 'bu-hafta.json', `Oyunlar/GorselSanatlar/Muzik klasörü haftalık şeride girmez: ${y}`);
       }
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(h.bitis || ''))) ekle('UYARI', 'bu-hafta.json', '"bitis" tarihi YYYY-AA-GG biçiminde değil.');

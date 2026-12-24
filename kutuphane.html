@@ -267,7 +267,7 @@
   <script>
     'use strict';
     // Yalnızca herkese açık içerik alanları kullanılır; katalog üst bilgileri okunmaz.
-    const SUBJECT_ORDER = ['Türkçe','Matematik','Fen Bilimleri','Sosyal Bilgiler','İnsan Hakları','Trafik Güvenliği','Oyunlar','Sanat ve Müzik'];
+    const SUBJECT_ORDER = ['Türkçe','Matematik','Fen Bilimleri','Sosyal Bilgiler','İnsan Hakları','Trafik Güvenliği','Oyunlar','Görsel Sanatlar','Müzik'];
     const $ = id => document.getElementById(id);
     const state = { items:[], subjects:[], selected:'', view:'home', ready:false };
     const collapsedUnits = new Set();
@@ -372,7 +372,7 @@
     }
     function emojiFor(subject) {
       const index = SUBJECT_ORDER.indexOf(subject);
-      return ['📖','🔢','🔬','🌍','🤝','🚦','🎮','🎨'][index] || '📚';
+      return ['📖','🔢','🔬','🌍','🤝','🚦','🎮','🎨','🎵'][index] || '📚';
     }
     function routeTo(hash) {
       $('search').value = '';

@@ -15,7 +15,10 @@ const DOSYA = join(KOK, 'icerik-katalogu.json');
 export const DERSLER = {
   Turkce: 'Türkçe', Matematik: 'Matematik', Fen: 'Fen Bilimleri', Sosyal: 'Sosyal Bilgiler',
   Insanhaklari: 'İnsan Hakları', Trafik: 'Trafik Güvenliği', Oyunlar: 'Oyunlar',
-  Atolye: 'Sanat ve Müzik' // puansız atölye: sonuç kaydı, defter notu, değerlendirme yok (öğretmen kararı 2026-12-19)
+  // Puansız atölyeler: sonuç kaydı, defter notu, değerlendirme yok (öğretmen kararı 2026-12-19).
+  // 2026-12-24: tek "Sanat ve Müzik" bölümü ikiye ayrıldı (öğretmen kararı).
+  GorselSanatlar: 'Görsel Sanatlar',
+  Muzik: 'Müzik'
 };
 
 function bugun() {

@@ -12,7 +12,8 @@ on:
       - 'Insanhaklari/*.html'
       - 'Trafik/*.html'
       - 'Oyunlar/*.html'
-      - 'Atolye/*.html'
+      - 'GorselSanatlar/*.html'
+      - 'Muzik/*.html'
   workflow_dispatch:
 concurrency:
   group: icerik-katalogu

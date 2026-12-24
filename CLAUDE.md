@@ -36,15 +36,16 @@ burada ve `.claude/skills/` altında durur; başka kopya tutma.
 
 ## Parçalar (ayrıntı: `MIMARI.md`)
 - **Etkinlik sitesi:** `main` → GitHub Pages `https://ismailkaya33.github.io/4.SINIF/`. Ders klasörleri:
-  `Turkce, Matematik, Fen, Sosyal, Insanhaklari, Trafik, Oyunlar, Atolye`.
+  `Turkce, Matematik, Fen, Sosyal, Insanhaklari, Trafik, Oyunlar, GorselSanatlar, Muzik`.
 - **İçerik listesi:** `icerik-katalogu.json`; ders klasörüne `.html` gelince GitHub Actions ekler. Gizlemek: `"gizli": true`.
   Açık kütüphane `kutuphane.html` aynı listeden `"unite"`'a göre gruplar; yeni etkinliğin `"unite"`'ını Claude yıllık plana
   göre ekler. Etkinliklerde okul/öğretmen/öğrenci adı geçmez.
 - **Öğrenci portalı + öğretmen raporu:** Google Apps Script; kaynak `hazirlik/kazanim-takibi-20261101` dalında `portal/`.
   Bu dala `portal/appsscript/**` veya `portal/ogretmen-rapor/**` gönderimi **anında canlıya** çıkar → önce öğretmenin onayı.
 - **Takipli etkinlik listesi:** `portal/etkinlik-kayitlari.json` (portal dalı) → `node tools/katalog-esitle.mjs`.
-- **Oyunlar** ve **Atolye** ("Sanat ve Müzik", görsel sanatlar + müzik atölyesi) klasörleri: sonuç kaydı, defter notu,
-  değerlendirme yok. Atolye portalda "Sanat ve Müzik" kartı; takip politikasında `ogrenci_beyani`.
+- **Oyunlar**, **GorselSanatlar** ve **Muzik** klasörleri: sonuç kaydı, defter notu, değerlendirme yok. Portalda ayrı
+  "Görsel Sanatlar" ve "Müzik" kartları (2026-12-24'te tek "Sanat ve Müzik" kartından ayrıldı); takip politikasında
+  `ogrenci_beyani`.
 - Yıllık plan: `node tools/yillik-plan-oku.mjs` → `YillikPlan/yillik-plan.json`.
 - `IYILESTIRME-LISTESI.md`: bekleyenler, TEST40 deneme listesi ve **öğretmen kararlarının tek yeri** (yeni karar tarihle
   yazılır, eskisi `~~üstü çizilir~~`). Bulut otonom ajanı yalnız okur.

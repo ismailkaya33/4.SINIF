@@ -143,7 +143,8 @@
     .btn-insan { border-color: var(--insan); }
     .btn-trafik { border-color: var(--trafik); }
     .btn-oyunlar { border-color: var(--oyunlar); }
-    .btn-atolye { border-color: var(--atolye); }
+    .btn-gorsel { border-color: var(--gorsel); }
+        .btn-muzik { border-color: var(--muzik); }
 
     .subject-page {
         display: none;
@@ -247,8 +248,11 @@
     .page-oyunlar { border-color: var(--oyunlar); }
     .page-oyunlar .game-list li a:hover { border-color: var(--oyunlar); background: #FDEDF3; transform: scale(1.03); }
 
-    .page-atolye { border-color: var(--atolye); }
-    .page-atolye .game-list li a:hover { border-color: var(--atolye); background: #F3EAFB; transform: scale(1.03); }
+    .page-gorsel { border-color: var(--gorsel); }
+    .page-gorsel .game-list li a:hover { border-color: var(--gorsel); background: #F3EAFB; transform: scale(1.03); }
+
+    .page-muzik { border-color: var(--muzik); }
+    .page-muzik .game-list li a:hover { border-color: var(--muzik); background: #E4F3F6; transform: scale(1.03); }
 
 
     /* Duyurular: ana sayfanın mevcut ders menüsünü değiştirmez */
@@ -264,7 +268,7 @@
     /* C – Akıllı Sınıf ile uyumlu, mobil dostu ana sayfa görünümü */
     :root {
       --turkce:#cf3551; --matematik:#3e78bf; --fen:#2797a7; --sosyal:#c38b2d;
-      --insan:#7860a8; --trafik:#d77a38; --oyunlar:#5776ad; --atolye:#9a5fc4; --bg-color:#eef4fb;
+      --insan:#7860a8; --trafik:#d77a38; --oyunlar:#5776ad; --gorsel:#9a5fc4; --muzik:#1f7a8c; --bg-color:#eef4fb;
     }
     body {
       background:
@@ -375,9 +379,13 @@
                 <span class="subject-icon">🎮</span>
                 <span class="subject-name">OYUNLAR</span>
             </button>
-            <button id="btn-atolye" class="subject-btn btn-atolye" onclick="openSubject('atolye')">
+            <button id="btn-gorsel" class="subject-btn btn-gorsel" onclick="openSubject('gorsel')">
                 <span class="subject-icon">🎨</span>
-                <span class="subject-name">SANAT VE MÜZİK</span>
+                <span class="subject-name">GÖRSEL SANATLAR</span>
+            </button>
+            <button id="btn-muzik" class="subject-btn btn-muzik" onclick="openSubject('muzik')">
+                <span class="subject-icon">🎵</span>
+                <span class="subject-name">MÜZİK</span>
             </button>
         </div>
 
@@ -563,10 +571,20 @@
             </ul>
         </div>
 
-        <!-- SANAT VE MÜZİK ATÖLYESİ (puansız: sonuç kaydı, defter notu, değerlendirme yok) -->
-        <div id="atolye" class="subject-page page-atolye">
+        <!-- GÖRSEL SANATLAR ATÖLYESİ (puansız: sonuç kaydı, defter notu, değerlendirme yok) -->
+        <div id="gorsel" class="subject-page page-gorsel">
             <div class="page-header">
-                <h2 class="page-title"><span style="font-size:2.5rem">🎨</span> Sanat ve Müzik Atölyesi</h2>
+                <h2 class="page-title"><span style="font-size:2.5rem">🎨</span> Görsel Sanatlar Atölyesi</h2>
+                <button class="back-btn" onclick="goBack()">🏠 Menüye Dön</button>
+            </div>
+            <ul class="game-list">
+            </ul>
+        </div>
+
+        <!-- MÜZİK ATÖLYESİ (puansız: sonuç kaydı, defter notu, değerlendirme yok) -->
+        <div id="muzik" class="subject-page page-muzik">
+            <div class="page-header">
+                <h2 class="page-title"><span style="font-size:2.5rem">🎵</span> Müzik Atölyesi</h2>
                 <button class="back-btn" onclick="goBack()">🏠 Menüye Dön</button>
             </div>
             <ul class="game-list">
@@ -800,7 +818,7 @@
         // Ortak içerik listesi (icerik-katalogu.json): ders klasörüne yüklenen yeni etkinlikler
         // bu sayfaya kendiliğinden eklenir. Liste okunamazsa sayfa eskisi gibi çalışır.
         (function () {
-            var SAYFA = {Turkce:'turkce', Matematik:'matematik', Fen:'fen', Sosyal:'sosyal', Insanhaklari:'insan', Trafik:'trafik', Oyunlar:'oyunlar', Atolye:'atolye'};
+            var SAYFA = {Turkce:'turkce', Matematik:'matematik', Fen:'fen', Sosyal:'sosyal', Insanhaklari:'insan', Trafik:'trafik', Oyunlar:'oyunlar', GorselSanatlar:'gorsel', Muzik:'muzik'};
             function uygula(k) {
                 if (!k || !Array.isArray(k.icerikler)) return;
                 var mevcut = {};

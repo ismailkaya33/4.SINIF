@@ -14,7 +14,7 @@ import { DERS_AD, dosyaAdi } from './baski-yolu.mjs';
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HEDEF = path.join(KOK, 'Paylasim');
 const DENE = process.argv.includes('--dene');
-const KLASOR = { ...DERS_AD, Atolye: 'Sanat ve Müzik', Oyunlar: 'Oyunlar' };
+const KLASOR = { ...DERS_AD, GorselSanatlar: 'Görsel Sanatlar', Muzik: 'Müzik', Oyunlar: 'Oyunlar' };
 
 // [aranan, yerine]. Sıra önemli: uzun cümleler önce.
 const DEGIS = [
