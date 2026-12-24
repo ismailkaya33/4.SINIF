@@ -122,7 +122,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'tr-baglaclar': Object.freeze({konu:'Türkçe',kazanim:'T.4.4.18 Yazılarında bağlaçları kuralına uygun kullanır.',maxTotal:12,tur:'etkinlik',soruSayisi:12}),
   'tr-olay-sirasi': Object.freeze({konu:'Türkçe',kazanim:'T.4.3 Okuduğu metindeki olayların oluş sırasını belirler (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
   'mat-kesirleri-tanima': Object.freeze({konu:'Matematik',kazanim:'M.4.1.6 Basit, bileşik ve tam sayılı kesirleri tanır, okur, modelle gösterir (doğrulanmalı)',maxTotal:11,tur:'etkinlik',soruSayisi:11}),
-  'fen-maddenin-halleri': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.3 Maddenin katı, sıvı ve gaz hâllerini örneklerle açıklar (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10})
+  'fen-maddenin-halleri': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.3 Maddenin katı, sıvı ve gaz hâllerini örneklerle açıklar (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
+  'sos-teknoloji-dun-bugun': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.4.2 Teknolojik ürünlerin geçmişteki ve bugünkü kullanımlarını karşılaştırır (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
