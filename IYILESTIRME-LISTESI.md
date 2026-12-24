@@ -162,7 +162,12 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 
 - [ ] (2026-12-02, öğretmen istedi) Eksik kâğıt/tahta + 43 eski etkinliğe sonuç kodu: plan `docs/HAZIRLAMA-PLANI-2026-12-02.md`
   (15 kâğıt 3 partide; R1–R4 dönüşüm dalgaları). Parti 1 (Fen 3 + Mat 3) , Parti 2 (Sosyal 3 + Türkçe 2) ve Parti 3 (Türkçe 4) basıldı + tahta, 2026-12-02 — 15 konu kapandı.
-  Kalan: elle kâğıtların tahtası, R1–R4 sonuç kodu dalgaları.
+  **R1–R4 bitti (2026-12-24 sayımı):** tablodaki 42 dönüşüm adayının hepsi takip listesinde; dalgalar 2026-12-03/04'te
+  yayınlanmıştı, bu satır güncellenmemiş kalmış. 43'üncü, planın "simülasyon hariç" dediği `Fen/gecegunduz3d.html`:
+  2026-12-24'te ona da sonuç kodu verildi (Uzay Görevleri 10 + Bilgi Yarışı 15 = 25 soru; laboratuvar soruları
+  her seferinde üretildiği için takip dışı, serbest alıştırma kaldı). `node tools/sonuc-takip-kontrol.mjs` artık
+  113 etkinliğin hepsine TAMAM diyor.
+  **Kalan: elle kâğıtların tahtası.**
 
 - [ ] (2026-12-07, öğretmen istedi) **Fen deney sırası** — Kuvvet Deney Atölyesi gibi kendi çizdiğimiz simülasyonlar
   (PhET yok; tahmin → dene → gözle → seç; üst sınıf kavramı yok). Codex üretir, Claude denetler, yayın onaylı. Konu adları
@@ -214,6 +219,12 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Resim yoksa eskisi gibi kodla çizilmiş simge görünür.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T94. (2026-12-24, yayında, canlıda denenmedi) **Gece, Gündüz ve Saatler (3B) artık takipte** — R1–R4'ün son
+  etkinliği: TEST40 ile portala gir → Fen → Gece, Gündüz ve Saatler. Üst şeritte her ekranda **🏁 Bitir / karnemi gör**
+  düğmesi durmalı. Uzay Görevleri'nden birkaç soru cevapla (bilerek biri yanlış olsun), sonra Bitir'e bas; alttaki
+  "Kazanım Karnem" doğru/yanlış/boş sayısını göstermeli. Öğretmen panelinde sonuç **25 soru üzerinden** düşmeli ve
+  yanlış cevap doğru sayılmamalı (bu hata bulunup düzeltildi). Sayfayı kapatıp yeniden aç: cevapladığın sorular
+  kilitli gelmeli. 3B Dünya hâlâ parmakla döndürülebilmeli — asıl bakılacak yer burası, simülasyon bozulmasın.
 - [ ] T93. (2026-12-24, yayında, canlıda denenmedi) **Mıknatıs Deney Atölyesi'ne "Engel Deneyi"** (8 → 12 deney):
   TEST40 ile portala gir → Fen → Mıknatıs Deney Atölyesi. Girişte artık dört istasyon olmalı, sonuncusu 🚧 **Engel
   Deneyi**. Dört deneyi de yap: ince kâğıt, plastik tabak, su dolu cam bardak (ataş suyun içinde, mıknatıs dışarıda),
