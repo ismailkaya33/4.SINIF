@@ -186,12 +186,16 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Kararlar tamam: doğruluk yüzde + söz; öğretmen notu yok. Yapıma hazır.
   — 2026-12-13: yeni ana sayfada "Benim İlerlemem" kartının içine düğme olarak girer (Aylık Davranış Raporum'un yanına).
 
-- [ ] (2026-12-13, öğretmen istedi) **Portal ana sayfa yenileme**: taslak `Yerel/taslaklar/2026-12-19-temizlik/docs/portal-tasarim/birlesik-taslak.html`.
+- [x] (2026-12-24 tamam: dalın tamamı yayın dalına girmiş; yan menü, kurt maskot, sekmeli ders sayfası,
+  "Bu Haftanın Etkinlikleri" kalkması, iki çubuklu haftalık sayfalar, Yıldızlar 3 gün üstte hepsi canlıda.
+  Karne, 13 Aralık'ta denildiği gibi İlerlemem kartının içine değil, kendi bölümü olan Raporlarım'a girdi.)
+  ~~(2026-12-13, öğretmen istedi) **Portal ana sayfa yenileme**~~: taslak `Yerel/taslaklar/2026-12-19-temizlik/docs/portal-tasarim/birlesik-taslak.html`.
   Benim İlerlemem en üstte (Canva tarzı beyaz kart; Aylık Davranış Raporum + Aylık Portal Karnem kartın içinde), "Bu Haftanın
   Etkinlikleri" kalkar, ders programı tek yerde, karşılamada **kurt maskot** (öğretmenin 6 resmi: 3 erkek, 3 fiyonklu kız
   kıyafeti; `Yerel/taslaklar/2026-12-19-temizlik/docs/portal-tasarim/gorsel/maskot/`; öğrenci kendisi seçer, cinsiyet sorulmaz). Ders sayfası sekmeli
   (Etkinlikler / Defter notları / Değerlendirme), resimli etkinlik kartları, ders içinde sade "yarım kalanlar"
-  (yalnız cevap defterli etkinliklerde). Öğretmen ayrıca **maskot etkinliğini** bu kurtlara göre yeniden hazırlatacak.
+  (yalnız cevap defterli etkinliklerde). ~~Öğretmen ayrıca **maskot etkinliğini** bu kurtlara göre yeniden
+  hazırlatacak.~~ — 2026-12-24, öğretmen iptal etti: "etkinlik zamanı geçti".
 - [ ] (2026-12-13, öğretmen: "bir boşlukta yapalım") **Her etkinliğe Canva tarzı mini resim** (~96 + yeni gelenler):
   Codex arka planda tek seferde çizer, tarz örneği `Yerel/taslaklar/2026-12-19-temizlik/docs/portal-tasarim/gorsel/` (bilgi-dedektifi, besin-kasifleri,
   kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
@@ -205,7 +209,9 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   görünmeli, öbür derslerde görünmemeli. "Sınavı Bitir ve Gönder" → karne; sınav saati geçtikten sonra
   "yanlışlarıma bak"ta doğru şık yeşil, öğrencininki kırmızı ve altında **çözüm** yazmalı. **Telefonda da
   bakılmalı** (uzun okuma metinleri ve tablolar taşmamalı). Sınav 28 Aralık Pazar 16:00–21:00 arası açık;
-  kontrol modu randevu kilidini dinlemez. Not: cevaplar ve çözümler site dosyalarında açık duruyor
+  kontrol modu randevu kilidini dinlemez. Portalda da bakılmalı (portal 655adc5, aktarım yeşil): TEST40 ile gir →
+  ana sayfada "📝 Deneme Sınavları" → en üstte "4. Sınıf Genel Deneme Sınavı - 3 · 28 Aralık Pazar 16:00–21:00"
+  çıkmalı; sınav bittikten sonra "📊 Deneme Sonucum"da deneme-3 görünmeli. Not: cevaplar ve çözümler site dosyalarında açık duruyor
   (öğretmenin 2026-12-24 kararı: şifreleme yapılmadan yayınlandı).
 - [ ] T87. (2026-12-24, yayında, canlıda denenmedi) **Aylık Portal Karnem** (portal f586d26, aktarım yeşil):
   TEST40 ile portala gir → sol menüden **Raporlarım** → "📊 Aylık Portal Karnem" kartı görünmeli. Kontrol:
