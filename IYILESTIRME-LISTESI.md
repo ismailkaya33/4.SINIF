@@ -197,6 +197,16 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T88. (2026-12-24, yayında, canlıda denenmedi) **Deneme-3: 80 yazılı soru** (main 9e5e863, Pages yeşil):
+  `deneme.html?id=deneme-3` → "Öğretmen girişi" → kod `OGRETMEN2026` → "Kontrol Modunda Hemen Sınava Gir".
+  Kontrol: sorular resim değil **yazı** olarak gelmeli; şıkka dokununca şık mavi olmalı ve hem sağdaki optik
+  form hem alttaki A-B-C-D çubuğu aynı harfi göstermeli; tablo, grafik, kroki ve sayı doğrusu net çizilmeli;
+  12 resim (1, 4, 7, 41, 49, 51, 59, 61, 63, 74 gibi sorularda) açılmalı. Matematikte sağdaki karalama alanı
+  görünmeli, öbür derslerde görünmemeli. "Sınavı Bitir ve Gönder" → karne; sınav saati geçtikten sonra
+  "yanlışlarıma bak"ta doğru şık yeşil, öğrencininki kırmızı ve altında **çözüm** yazmalı. **Telefonda da
+  bakılmalı** (uzun okuma metinleri ve tablolar taşmamalı). Sınav 28 Aralık Pazar 16:00–21:00 arası açık;
+  kontrol modu randevu kilidini dinlemez. Not: cevaplar ve çözümler site dosyalarında açık duruyor
+  (öğretmenin 2026-12-24 kararı: şifreleme yapılmadan yayınlandı).
 - [ ] T87. (2026-12-24, yayında, canlıda denenmedi) **Aylık Portal Karnem** (portal f586d26, aktarım yeşil):
   TEST40 ile portala gir → sol menüden **Raporlarım** → "📊 Aylık Portal Karnem" kartı görünmeli. Kontrol:
   ay düğmeleri (Aralık / Kasım…) tıklanınca içerik değişmeli; "gün çalıştın / etkinlik bitirdin / defter notu
