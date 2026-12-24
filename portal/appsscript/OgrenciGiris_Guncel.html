@@ -261,7 +261,7 @@ body.loginView .kutu{min-height:min(640px,calc(100vh - 48px));display:flex;flex-
 .course>summary>strong{grid-area:ad;align-self:end;font-size:clamp(22px,2vw,26px);font-weight:900;overflow-wrap:anywhere}
 .course>summary>small{grid-area:sayi;align-self:start;color:var(--soluk);font-size:15px;font-weight:700}
 .course>summary>.newLight{grid-area:sayi;justify-self:end;align-self:start}
-.subject-TR{background:#e7efff}.subject-MAT{background:#dcf8ed}.subject-FEN{background:#e6f3ff}.subject-SOS{background:#e3f7fd}.subject-HAK{background:#fff2d9}.subject-TRF{background:#edf1ff}.subject-OYN{background:#eee6ff}.subject-SNT{background:#f6e9ff}
+.subject-TR{background:#e7efff}.subject-MAT{background:#dcf8ed}.subject-FEN{background:#e6f3ff}.subject-SOS{background:#e3f7fd}.subject-HAK{background:#fff2d9}.subject-TRF{background:#edf1ff}.subject-OYN{background:#eee6ff}.subject-GRS{background:#f6e9ff}.subject-MZK{background:#e2f4f7}
 
 /* ---------- Ders sayfası (bir ders açıldığında) ---------- */
 body.lessonView #dersIzgarasi{display:block}
@@ -366,7 +366,7 @@ body.lessonView :is(.dashboardTitle,#oturumAlani>.hint,.progressCompact,.starsCa
 }
 
 /* ===== Yeni ana sayfa (V3) ===== */
-.ders-TR{--renk:#3563c9}.ders-MAT{--renk:#14846a}.ders-FEN{--renk:#6a4fc6}.ders-SOS{--renk:#c4601a}.ders-HAK{--renk:#b83a62}.ders-TRF{--renk:#9a6a00}.ders-OYN{--renk:#4a58b8}.ders-SNT{--renk:#8a3fb8}
+.ders-TR{--renk:#3563c9}.ders-MAT{--renk:#14846a}.ders-FEN{--renk:#6a4fc6}.ders-SOS{--renk:#c4601a}.ders-HAK{--renk:#b83a62}.ders-TRF{--renk:#9a6a00}.ders-OYN{--renk:#4a58b8}.ders-GRS{--renk:#8a3fb8}.ders-MZK{--renk:#1f7a8c}
 .anaUst{margin:14px 0 4px}
 .anaKisayollar{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
 .anaKisayollar::-webkit-scrollbar{display:none}
@@ -801,7 +801,7 @@ body:not(.lessonView) #dersIzgarasi>.course>summary>.newLight{background:#fff;co
 <details class="course"><summary><span class="subjectIcon subject-TRF" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="21" y="6" width="22" height="51" rx="9" fill="#29385E"/><circle cx="32" cy="18" r="7" fill="#FF6975"/><circle cx="32" cy="32" r="7" fill="#FFD266"/><circle cx="32" cy="46" r="7" fill="#60D698"/><path d="M15 11v43m34-43v43" stroke="#88A5D0" stroke-width="3" stroke-linecap="round"/></svg></span> <strong>Trafik Güvenliği</strong> <small>2 etkinlik</small></summary><p class="hint linkReturnHint">Etkinlik bu sayfada açılır. Bitirince üstteki turuncu «Portala Dön» tuşuna bas.</p><ul class="courseLinks"><li><a href="https://ismailkaya33.github.io/4.SINIF/Trafik/temelkavramlar.html" target="_blank" rel="noopener noreferrer">Temel Kavramlar</a></li><li><a id="recent-activity-trafik-yaya" href="https://ismailkaya33.github.io/4.SINIF/Trafik/yayaolaraktrafikkurallarietkinligi.html" target="_blank" rel="noopener noreferrer">Yaya Olarak Trafik Kurallarına Uyarım</a></li></ul></details>
 <details class="course"><summary><span class="subjectIcon subject-OYN" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 24h30q8 0 11 13l2 11q1 8-7 8-4 0-9-7H20q-5 7-9 7-8 0-7-8l2-11q3-13 11-13z" fill="#AD92EF" stroke="#6453AD" stroke-width="3"/><path d="M16 37h14m-7-7v14" stroke="#F5F6FF" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="35" r="3.5" fill="#FFE9A1"/><circle cx="51" cy="42" r="3.5" fill="#74DBCA"/></svg></span> <strong>Oyunlar</strong> <small>4 etkinlik</small></summary><p class="hint linkReturnHint">Etkinlik bu sayfada açılır. Bitirince üstteki turuncu «Portala Dön» tuşuna bas.</p><ul class="courseLinks"><li><a href="https://ismailkaya33.github.io/4.SINIF/Oyunlar/toplamaoyun.html" target="_blank" rel="noopener noreferrer">Uzaylı Toplama Macerası 2D 🚀</a></li>
 <li><a href="https://ismailkaya33.github.io/4.SINIF/Oyunlar/madenkasifi.html" target="_blank" rel="noopener noreferrer">Maden Kâşifi 💎</a></li><li><a href="https://ismailkaya33.github.io/4.SINIF/Oyunlar/carpmakahramanlari.html" target="_blank" rel="noopener noreferrer">Çarpma Kahramanları</a></li><li><a id="recent-activity-carpmaordekvurma" href="https://ismailkaya33.github.io/4.SINIF/Oyunlar/carpmaordekvurma.html" target="_blank" rel="noopener noreferrer">Ördek Avcısı – Çarpım Tablosu Macerası 🦆</a></li></ul></details>
-<details class="course"><summary><span class="subjectIcon subject-SNT" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 8C17 8 7 19 7 32c0 12 9 22 21 22 4 0 6-2 6-5 0-4-3-5-3-8 0-3 2-5 6-5h7c7 0 13-5 13-13C57 15 46 8 32 8z" fill="#D9B8F5" stroke="#7442A0" stroke-width="3"/><circle cx="21" cy="27" r="4" fill="#F2784B"/><circle cx="31" cy="19" r="4" fill="#F9C23C"/><circle cx="43" cy="22" r="4" fill="#3DAA6E"/><path d="M44 34v12" stroke="#7442A0" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="46" r="4" fill="#7442A0"/></svg></span> <strong>Sanat ve Müzik</strong> <small>1 etkinlik</small></summary><p class="hint linkReturnHint">Etkinlik bu sayfada açılır. Bitirince üstteki turuncu «Portala Dön» tuşuna bas.</p><ul class="courseLinks"><li><a href="https://ismailkaya33.github.io/4.SINIF/Atolye/notaatolyesi.html" target="_blank" rel="noopener noreferrer">Nota Atölyesi 🎵</a></li></ul></details></div>
+<details class="course"><summary><span class="subjectIcon subject-GRS" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 8C17 8 7 19 7 32c0 12 9 22 21 22 4 0 6-2 6-5 0-4-3-5-3-8 0-3 2-5 6-5h7c7 0 13-5 13-13C57 15 46 8 32 8z" fill="#D9B8F5" stroke="#7442A0" stroke-width="3"/><circle cx="21" cy="27" r="4" fill="#F2784B"/><circle cx="31" cy="19" r="4" fill="#F9C23C"/><circle cx="43" cy="22" r="4" fill="#3DAA6E"/><path d="M44 34v12" stroke="#7442A0" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="46" r="4" fill="#7442A0"/></svg></span> <strong>Görsel Sanatlar</strong> <small>1 etkinlik</small></summary><p class="hint linkReturnHint">Etkinlik bu sayfada açılır. Bitirince üstteki turuncu «Portala Dön» tuşuna bas.</p><ul class="courseLinks"><li><a href="https://ismailkaya33.github.io/4.SINIF/GorselSanatlar/dokulubaykus.html" target="_blank" rel="noopener noreferrer">Dokulu Baykuş ✏️</a></li></ul></details><details class="course"><summary><span class="subjectIcon subject-MZK" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M26 44V14l24-5v30" stroke="#1F7A8C" stroke-width="3" stroke-linejoin="round" fill="none"/><path d="M26 22l24-5" stroke="#1F7A8C" stroke-width="3" stroke-linecap="round"/><ellipse cx="19" cy="45" rx="8" ry="6" fill="#7FD1DE" stroke="#1F7A8C" stroke-width="3"/><ellipse cx="43" cy="40" rx="8" ry="6" fill="#F9C23C" stroke="#1F7A8C" stroke-width="3"/></svg></span> <strong>Müzik</strong> <small>2 etkinlik</small></summary><p class="hint linkReturnHint">Etkinlik bu sayfada açılır. Bitirince üstteki turuncu «Portala Dön» tuşuna bas.</p><ul class="courseLinks"><li><a href="https://ismailkaya33.github.io/4.SINIF/Muzik/notaatolyesi.html" target="_blank" rel="noopener noreferrer">Nota Atölyesi 🎵</a></li><li><a href="https://ismailkaya33.github.io/4.SINIF/Muzik/ritimadimi.html" target="_blank" rel="noopener noreferrer">Ritim Adımı 🥁</a></li></ul></details></div>
 <section id="anaAlt" class="anaAlt" aria-label="Yeni eklenenler, kaynak kitap ödevleri ve ders programı">
  <details id="anaProgram" class="anaProgram" hidden><summary>🗓️ Ders Programım</summary><small id="anaProgramYazi"></small><div class="kkTabloKap"><table id="anaProgramTablo" class="kkTablo"></table></div></details>
 </section>
@@ -849,7 +849,7 @@ function yeniEtiketEkle_(hedef){
 function yeniIcerikleriGoster_(){
  const panel=document.getElementById("newContentPanel"),root=document.getElementById("newContentAlerts");
  const active=YENI_ICERIK_KATALOGU_.filter(yeniIcerikTarihiAktif_);
- const names={turkce:"Türkçe",matematik:"Matematik",fen:"Fen Bilimleri",sosyal:"Sosyal Bilgiler",insan:"İnsan Hakları",trafik:"Trafik Güvenliği",oyunlar:"Oyunlar",atolye:"Sanat ve Müzik"};
+ const names={turkce:"Türkçe",matematik:"Matematik",fen:"Fen Bilimleri",sosyal:"Sosyal Bilgiler",insan:"İnsan Hakları",trafik:"Trafik Güvenliği",oyunlar:"Oyunlar",gorsel:"Görsel Sanatlar",muzik:"Müzik"};
  const courseCards=[...document.querySelectorAll("#dersIzgarasi>.course")];
  const tabByType={activity:"etkinlik",evaluation:"degerlendirme",note:"defter"};
  function pathOf(a){try{return decodeURIComponent(new URL(a.href).pathname).replace(/^\/4\.SINIF\//,"")}catch(e){return""}}
@@ -1733,7 +1733,7 @@ yeniIcerikleriGoster_();
  * Öğretmen bir ders klasörüne yeni etkinlik yükleyince GitHub listeye ekler; portal bu listede olup
  * sayfada olmayan etkinlikleri ilgili dersin altına kendiliğinden ekler. Liste okunamazsa portal eskisi gibi çalışır. */
 const ICERIK_KATALOGU_ADRESI_="https://ismailkaya33.github.io/4.SINIF/icerik-katalogu.json";
-const KLASOR_DERS_={Turkce:["Türkçe","turkce"],Matematik:["Matematik","matematik"],Fen:["Fen Bilimleri","fen"],Sosyal:["Sosyal Bilgiler","sosyal"],Insanhaklari:["İnsan Hakları","insan"],Trafik:["Trafik Güvenliği","trafik"],Oyunlar:["Oyunlar","oyunlar"],Atolye:["Sanat ve Müzik","atolye"]};
+const KLASOR_DERS_={Turkce:["Türkçe","turkce"],Matematik:["Matematik","matematik"],Fen:["Fen Bilimleri","fen"],Sosyal:["Sosyal Bilgiler","sosyal"],Insanhaklari:["İnsan Hakları","insan"],Trafik:["Trafik Güvenliği","trafik"],Oyunlar:["Oyunlar","oyunlar"],GorselSanatlar:["Görsel Sanatlar","gorsel"],Muzik:["Müzik","muzik"]};
 function siteYolu_(adres){try{const u=new URL(adres,baseNotes);if(u.origin!=="https://ismailkaya33.github.io")return"";return decodeURIComponent(u.pathname).replace(/^\/4\.SINIF\//,"")}catch(e){return""}}
 function icerikKatalogunuUygula_(k){
  if(!k||!Array.isArray(k.icerikler))return;
@@ -1783,7 +1783,7 @@ if(mevcutToken){
  * yine portal içinde açılır, sonuç ve "bitirdim" bildirimi eskisi gibi çalışır.
  * Haftanın listesi sitedeki bu-hafta.json dosyasından gelir (portal dalına dokunmadan haftalık değişir). */
 var anaHazir_=false,anaBuHafta_=null,anaSecili_="Tümü";
-const ANA_DERSLER_=[["Türkçe","TR"],["Matematik","MAT"],["Fen Bilimleri","FEN"],["Sosyal Bilgiler","SOS"],["İnsan Hakları","HAK"],["Trafik Güvenliği","TRF"],["Oyunlar","OYN"],["Sanat ve Müzik","SNT"]];
+const ANA_DERSLER_=[["Türkçe","TR"],["Matematik","MAT"],["Fen Bilimleri","FEN"],["Sosyal Bilgiler","SOS"],["İnsan Hakları","HAK"],["Trafik Güvenliği","TRF"],["Oyunlar","OYN"],["Görsel Sanatlar","GRS"],["Müzik","MZK"]];
 const BU_HAFTA_ADRESI_="https://ismailkaya33.github.io/4.SINIF/bu-hafta.json";
 function anaKisa_(ders){const d=ANA_DERSLER_.find(x=>x[0]===ders);return d?d[1]:"OYN"}
 function anaKucuk_(s){return String(s||"").toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[̀-ͯ]/g,"")}
@@ -1894,7 +1894,7 @@ const ANA_KURAL_=[[/nota|müzik|ritim|ezgi/,'nota'],[/uzay|roket/,'roket'],[/ded
 [/yetişkin|çocuk/,'ikili'],[/saygı/,'el'],[/insan olma/,'kalp'],[/hak|vatandaş/,'terazi'],
 [/yaya|geçiş/,'yaya'],[/araç|sürüş|ulaşım/,'araba'],[/temel kavram/,'isik'],
 [/kahraman|avcı/,'carp'],[/değerlendirme|test/,'hedef']];
-const ANA_VARS_={TR:'kitap',MAT:'sayi',FEN:'beher',SOS:'harita',HAK:'terazi',TRF:'isik',OYN:'oyun',SNT:'nota'};
+const ANA_VARS_={TR:'kitap',MAT:'sayi',FEN:'beher',SOS:'harita',HAK:'terazi',TRF:'isik',OYN:'oyun',GRS:'kalem',MZK:'nota'};
 const ANA_RESIM_ADRESI_="https://ismailkaya33.github.io/4.SINIF/gorseller/etkinlik/";
 const ANA_RESIM_={"Bilgi Dedektifi":"bilgi-dedektifi","Besin Kaşifleri":"besin-kasifleri","Kroki Atölyesi":"kroki-atolyesi"};
 const ANA_SVG_NS_="http://www.w3.org/2000/svg";
