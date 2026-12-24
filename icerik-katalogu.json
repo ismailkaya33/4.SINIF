@@ -2,1075 +2,139 @@
   "aciklama": "Portalda görünen etkinliklerin listesi. Ders klasörüne yeni .html yüklenince GitHub bu listeye kendisi ekler. Adı düzeltmek için \"ad\" yazısını değiştirin; bir etkinliği öğrencilerden gizlemek için \"gizli\": true yapın. Değerlendirme sınavlarında \"degerlendirme\": \"konu\" veya \"unite\" yazın; portalda Konu Değerlendirme / Ünite Değerlendirme başlığı buna göre seçilir.",
   "siteAdresi": "https://ismailkaya33.github.io/4.SINIF/",
   "icerikler": [
-    {
-      "yol": "Turkce/anafikiranaduygu.html",
-      "ad": "Ana Fikir ve Ana Duygu Dedektifi",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Turkce/dilkoruyucusu.html",
-      "ad": "Dil Muhafızları",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-12",
-      "gizli": false,
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Turkce/dogrusunuyaz.html",
-      "ad": "Sözcüklerin Doğru Yazımı",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Ses, Yazım ve Noktalama"
-    },
-    {
-      "yol": "Turkce/essesli.html",
-      "ad": "Eş Sesli Sözcükler",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Turkce/essesli2.html",
-      "ad": "Eş Sesli Sözcükler 2",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Turkce/eszitanlam.html",
-      "ad": "Eş ve Zıt Anlamlılar",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Turkce/gercekmecazterim.html",
-      "ad": "Gerçek Mecaz ve Terim Anlam",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-12",
-      "gizli": false,
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Turkce/gercekmecazterim2.html",
-      "ad": "Gerçek Mecaz ve Terim Anlam 2",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-12",
-      "gizli": false,
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Turkce/harfhece.html",
-      "ad": "Harf ve Hece Bilgisi",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Ses, Yazım ve Noktalama"
-    },
-    {
-      "yol": "Turkce/hikayededektifi.html",
-      "ad": "Hikaye Dedektifi",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Turkce/ikilemeler.html",
-      "ad": "İkileme Dedektifi",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Turkce/metinmimarlari.html",
-      "ad": "Metnin Mimarları",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Turkce/metninbolumleri.html",
-      "ad": "Metnin Bölümleri",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Turkce/metninkonusu.html",
-      "ad": "Metnin Konusunu Bul",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Turkce/noktalamaisaretleri.html",
-      "ad": "Noktalama İşaretleri",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Ses, Yazım ve Noktalama"
-    },
-    {
-      "yol": "Turkce/pekistirme.html",
-      "ad": "Pekiştirme Dedektifi 1",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Turkce/sozavcıları.html",
-      "ad": "Atasözleri ve Deyimler",
-      "ders": "Türkçe",
-      "eklenme": "2026-10-31",
-      "gizli": false,
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Matematik/cikarmaislemi.html",
-      "ad": "Çıkarma Dedektifleri",
-      "ders": "Matematik",
-      "eklenme": "2026-10-18",
-      "gizli": false,
-      "unite": "1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"
-    },
-    {
-      "yol": "Matematik/dogalsayilardegerlendirme.html",
-      "ad": "Sayı Avcıları – Doğal Sayılar Değerlendirme",
-      "ders": "Matematik",
-      "eklenme": "2026-11-02",
-      "gizli": false,
-      "degerlendirme": "unite",
-      "unite": "1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"
-    },
-    {
-      "yol": "Matematik/kayipsayilar.html",
-      "ad": "Çıkarma İşleminde Verilmeyen Sayılar",
-      "ders": "Matematik",
-      "eklenme": "2026-10-25",
-      "gizli": false,
-      "unite": "2. Ünite: Tahmin, Zihinden İşlem ve Problemler"
-    },
-    {
-      "yol": "Matematik/oruntuler.html",
-      "ad": "Sayı Örüntüsü Laboratuvarı",
-      "ders": "Matematik",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"
-    },
-    {
-      "yol": "Matematik/sayilar.html",
-      "ad": "Sayılar",
-      "ders": "Matematik",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"
-    },
-    {
-      "yol": "Matematik/sayilarikarsilastirsirala.html",
-      "ad": "Sayıları Karşılaştırma ve Sıralama",
-      "ders": "Matematik",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"
-    },
-    {
-      "yol": "Matematik/sayiproblemleri.html",
-      "ad": "Sayı Problemleri Atölyesi",
-      "ders": "Matematik",
-      "eklenme": "2026-10-12",
-      "gizli": false,
-      "unite": "2. Ünite: Tahmin, Zihinden İşlem ve Problemler"
-    },
-    {
-      "yol": "Matematik/toplama.html",
-      "ad": "Toplama Yapalım",
-      "ders": "Matematik",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"
-    },
-    {
-      "yol": "Matematik/toplama2.html",
-      "ad": "Uzay Gemisi Tamiri - Matematik Operasyonu",
-      "ders": "Matematik",
-      "eklenme": "2026-11-08",
-      "gizli": false,
-      "unite": "1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"
-    },
-    {
-      "yol": "Matematik/toplamacikarmaproblem1.html",
-      "ad": "Toplama ve Çıkarma Problemleri 1",
-      "ders": "Matematik",
-      "eklenme": "2026-11-03",
-      "gizli": false,
-      "unite": "2. Ünite: Tahmin, Zihinden İşlem ve Problemler"
-    },
-    {
-      "yol": "Matematik/toplamacikarmaproblem2.html",
-      "ad": "Toplama ve Çıkarma Problemleri 2",
-      "ders": "Matematik",
-      "eklenme": "2026-11-03",
-      "gizli": false,
-      "unite": "2. Ünite: Tahmin, Zihinden İşlem ve Problemler"
-    },
-    {
-      "yol": "Matematik/yuvarlama.html",
-      "ad": "Yuvarlama Macerası 1",
-      "ders": "Matematik",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"
-    },
-    {
-      "yol": "Matematik/yuvarlama2.html",
-      "ad": "Yuvarlama Macerası 2",
-      "ders": "Matematik",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"
-    },
-    {
-      "yol": "Matematik/zihindencikarma.html",
-      "ad": "Zihinden Çıkarma Ustaları",
-      "ders": "Matematik",
-      "eklenme": "2026-10-18",
-      "gizli": false,
-      "unite": "2. Ünite: Tahmin, Zihinden İşlem ve Problemler"
-    },
-    {
-      "yol": "Matematik/zihindentoplama.html",
-      "ad": "Zihinden Toplama Ustaları",
-      "ders": "Matematik",
-      "eklenme": "2026-10-18",
-      "gizli": false,
-      "unite": "2. Ünite: Tahmin, Zihinden İşlem ve Problemler"
-    },
-    {
-      "yol": "Fen/besinakademisi.html",
-      "ad": "Besin Akademisi",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-18",
-      "gizli": false,
-      "unite": "2. Ünite: Besinlerimiz"
-    },
-    {
-      "yol": "Fen/besinkasifleri.html",
-      "ad": "Besin Kaşifleri: Görev Haritası",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-18",
-      "gizli": false,
-      "unite": "2. Ünite: Besinlerimiz"
-    },
-    {
-      "yol": "Fen/besinlerdegerlendirme.html",
-      "ad": "Besinler: Ünite Değerlendirme",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-11-04",
-      "gizli": false,
-      "degerlendirme": "unite",
-      "unite": "2. Ünite: Besinlerimiz"
-    },
-    {
-      "yol": "Fen/dunyaninhareketleri.html",
-      "ad": "Dünya'nın Hareketleri: Dönme ve Dolanma",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"
-    },
-    {
-      "yol": "Fen/dunyaninhareketleri2.html",
-      "ad": "Dünya'nın Hareketleri 1",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"
-    },
-    {
-      "yol": "Fen/dunyaninhareketleri3.html",
-      "ad": "Dünya'nın Hareketleri 2",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"
-    },
-    {
-      "yol": "Fen/fosiller.html",
-      "ad": "Fosil Keşfi 1",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"
-    },
-    {
-      "yol": "Fen/fosiller2.html",
-      "ad": "Fosil Keşfi 2",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"
-    },
-    {
-      "yol": "Fen/gecegunduz3d.html",
-      "ad": "🌍 Gece, Gündüz ve Saatler (3B Simülasyon)",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-07",
-      "gizli": false,
-      "unite": "1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"
-    },
-    {
-      "yol": "Fen/madenler.html",
-      "ad": "Madenler 1",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"
-    },
-    {
-      "yol": "Fen/madenler2.html",
-      "ad": "Madenler 2",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"
-    },
-    {
-      "yol": "Fen/unitedegerlendirme1.html",
-      "ad": "F.4.1 Ünite Değerlendirme Testi",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-10-12",
-      "gizli": false,
-      "degerlendirme": "unite",
-      "unite": "1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"
-    },
-    {
-      "yol": "Sosyal/ailetarihi.html",
-      "ad": "Aile Tarihi",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-10-12",
-      "gizli": false,
-      "unite": "2. Ünite: Geçmişte \"Biz\""
-    },
-    {
-      "yol": "Sosyal/ilgiihtiyacyetenek.html",
-      "ad": "İlgi, İhtiyaç ve Yeteneklerimiz",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Farklıyız, Arkadaşız"
-    },
-    {
-      "yol": "Sosyal/kendinionunyerinekoy.html",
-      "ad": "Kendini Onun Yerine Koy",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Farklıyız, Arkadaşız"
-    },
-    {
-      "yol": "Sosyal/kurtulus.html",
-      "ad": "Kurtuluş Yolu — Tarihin İzinde",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-11-08",
-      "gizli": false,
-      "unite": "2. Ünite: Geçmişte \"Biz\""
-    },
-    {
-      "yol": "Sosyal/millikultur.html",
-      "ad": "Milli Kültür Öğeleri",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-10-21",
-      "gizli": false,
-      "unite": "2. Ünite: Geçmişte \"Biz\""
-    },
-    {
-      "yol": "Sosyal/millimucadele.html",
-      "ad": "Milli Mücadele Dönemi",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-10-12",
-      "gizli": false,
-      "unite": "2. Ünite: Geçmişte \"Biz\""
-    },
-    {
-      "yol": "Sosyal/oyunzamani.html",
-      "ad": "Geçmişten Günümüze Çocuk Oyunları",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-10-26",
-      "gizli": false,
-      "unite": "2. Ünite: Geçmişte \"Biz\""
-    },
-    {
-      "yol": "Insanhaklari/cocukveyetiskinfarklar.html",
-      "ad": "Yetişkinler ve Çocuklar",
-      "ders": "İnsan Hakları",
-      "eklenme": "2026-10-11",
-      "gizli": false,
-      "unite": "1. Ünite: İnsan Olmak"
-    },
-    {
-      "yol": "Insanhaklari/hakozgurluksorumluluk.html",
-      "ad": "Hak Özgürlük ve Sorumluluk",
-      "ders": "İnsan Hakları",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "2. Ünite: Hak, Özgürlük ve Sorumluluk"
-    },
-    {
-      "yol": "Insanhaklari/hakozgurluksorumluluk2.html",
-      "ad": "Bilinçli Vatandaş Kasabası",
-      "ders": "İnsan Hakları",
-      "eklenme": "2026-10-18",
-      "gizli": false,
-      "unite": "2. Ünite: Hak, Özgürlük ve Sorumluluk"
-    },
-    {
-      "yol": "Insanhaklari/insanolmasorumlulugu.html",
-      "ad": "İnsan Olma Sorumluluğum",
-      "ders": "İnsan Hakları",
-      "eklenme": "2026-11-03",
-      "gizli": false,
-      "unite": "2. Ünite: Hak, Özgürlük ve Sorumluluk"
-    },
-    {
-      "yol": "Trafik/temelkavramlar.html",
-      "ad": "Temel Kavramlar",
-      "ders": "Trafik Güvenliği",
-      "eklenme": "2026-10-05",
-      "gizli": false,
-      "unite": "1. Ünite: Trafikte Güvenlik"
-    },
-    {
-      "yol": "Trafik/yayaolaraktrafikkurallarietkinligi.html",
-      "ad": "Yaya Olarak Trafik Kurallarına Uyarım",
-      "ders": "Trafik Güvenliği",
-      "eklenme": "2026-11-03",
-      "gizli": false,
-      "unite": "1. Ünite: Trafikte Güvenlik"
-    },
-    {
-      "yol": "Oyunlar/carpmakahramanlari.html",
-      "ad": "Çarpma Kahramanları",
-      "ders": "Oyunlar",
-      "eklenme": "2026-11-04",
-      "gizli": false,
-      "unite": "Matematik Oyunları"
-    },
-    {
-      "yol": "Oyunlar/carpmaordekvurma.html",
-      "ad": "Ördek Avcısı – Çarpım Tablosu Macerası 🦆",
-      "ders": "Oyunlar",
-      "eklenme": "2026-11-06",
-      "gizli": false,
-      "unite": "Matematik Oyunları"
-    },
-    {
-      "yol": "Oyunlar/madenkasifi.html",
-      "ad": "Maden Kâşifi 💎",
-      "ders": "Oyunlar",
-      "eklenme": "2026-10-06",
-      "gizli": false,
-      "unite": "Fen Oyunları"
-    },
-    {
-      "yol": "Oyunlar/toplamaoyun.html",
-      "ad": "Uzaylı Toplama Macerası 2D 🚀",
-      "ders": "Oyunlar",
-      "eklenme": "2026-10-06",
-      "gizli": false,
-      "unite": "Matematik Oyunları"
-    },
-    {
-      "yol": "Insanhaklari/farkliyasamlar.html",
-      "ad": "4. Sınıf İnsan Hakları: Çocuk Yaşantılarını Karşılaştırıyoruz (Y.4.2.3)",
-      "ders": "İnsan Hakları",
-      "eklenme": "2026-11-08",
-      "gizli": false,
-      "unite": "2. Ünite: Hak, Özgürlük ve Sorumluluk"
-    },
-    {
-      "yol": "Matematik/cikarmadatahmin.html",
-      "ad": "Tahmin Ustası: Çıkarmada Tahmin",
-      "ders": "Matematik",
-      "eklenme": "2026-11-10",
-      "gizli": false,
-      "unite": "2. Ünite: Tahmin, Zihinden İşlem ve Problemler"
-    },
-    {
-      "yol": "Matematik/mat-toplama-problemleri-sinav.html",
-      "ad": "Konu Değerlendirme: Toplama ve Çıkarma Problemleri",
-      "ders": "Matematik",
-      "eklenme": "2026-11-10",
-      "gizli": false,
-      "degerlendirme": "konu",
-      "unite": "2. Ünite: Tahmin, Zihinden İşlem ve Problemler"
-    },
-    {
-      "yol": "Sosyal/konumkasifi.html",
-      "ad": "Konum Kâşifi: Yönler ve Yer Tarifi",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-11-10",
-      "gizli": false,
-      "unite": "3. Ünite: Sosyal ve Doğal Çevremiz"
-    },
-    {
-      "yol": "Turkce/tur-atasozu-deyim-sinav.html",
-      "ad": "Konu Değerlendirme: Atasözleri ve Deyimler",
-      "ders": "Türkçe",
-      "eklenme": "2026-11-10",
-      "gizli": false,
-      "degerlendirme": "konu",
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Turkce/cikarimbaslik.html",
-      "ad": "Metin Dedektifi: Çıkarım ve Başlık",
-      "ders": "Türkçe",
-      "eklenme": "2026-11-10",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Trafik/oyunaraclari.html",
-      "ad": "Güvenli Sürüş: Oyun Araçları",
-      "ders": "Trafik Güvenliği",
-      "eklenme": "2026-11-10",
-      "gizli": false,
-      "unite": "1. Ünite: Trafikte Güvenlik"
-    },
-    {
-      "yol": "Sosyal/sos-gecmistebiz-sinav.html",
-      "ad": "Ünite Değerlendirme: Geçmişte Biz",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-11-12",
-      "gizli": false,
-      "degerlendirme": "unite",
-      "unite": "2. Ünite: Geçmişte \"Biz\""
-    },
-    {
-      "yol": "Turkce/kantindedektifi.html",
-      "ad": "Kantin Dedektifi: Tablo, Grafik ve Çizelge Okuma",
-      "ders": "Türkçe",
-      "eklenme": "2026-11-12",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Turkce/ozdeyisler.html",
-      "ad": "Sözler Müzesi: Özdeyişler",
-      "ders": "Türkçe",
-      "eklenme": "2026-11-13",
-      "gizli": false,
-      "unite": "Söz Varlığı"
-    },
-    {
-      "yol": "Fen/sagligimibenkorurum.html",
-      "ad": "Sağlığımı Ben Korurum – Sigara ve Alkolün Zararları",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-11-20",
-      "gizli": false,
-      "unite": "2. Ünite: Besinlerimiz"
-    },
-    {
-      "yol": "Insanhaklari/haklarimizinpesinde.html",
-      "ad": "Haklarımızın Peşinde",
-      "ders": "İnsan Hakları",
-      "eklenme": "2026-11-20",
-      "gizli": false,
-      "unite": "2. Ünite: Hak, Özgürlük ve Sorumluluk"
-    },
-    {
-      "yol": "Matematik/carpmaustalari.html",
-      "ad": "Çarpma Ustaları: Fabrika Görevi",
-      "ders": "Matematik",
-      "eklenme": "2026-11-20",
-      "gizli": false,
-      "unite": "3. Ünite: Çarpma ve Bölme"
-    },
-    {
-      "yol": "Sosyal/krokiatolyesi.html",
-      "ad": "Kroki Atölyesi",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-11-20",
-      "gizli": false,
-      "unite": "3. Ünite: Sosyal ve Doğal Çevremiz"
-    },
-    {
-      "yol": "Trafik/ulasimaraclari.html",
-      "ad": "Ulaşım Araçları Karşılaştırma",
-      "ders": "Trafik Güvenliği",
-      "eklenme": "2026-11-20",
-      "gizli": false,
-      "unite": "1. Ünite: Trafikte Güvenlik"
-    },
-    {
-      "yol": "Turkce/bilgidedektifi.html",
-      "ad": "Bilgi Dedektifi: Güvenilir Kaynak",
-      "ders": "Türkçe",
-      "eklenme": "2026-11-20",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Turkce/gercekmihayalmi.html",
-      "ad": "Gerçek mi Hayal mi? Hikâye Atölyesi",
-      "ders": "Türkçe",
-      "eklenme": "2026-11-20",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Matematik/carpmaatolyesi.html",
-      "ad": "Çarpma Atölyesi — Alt Alta Çarpma",
-      "ders": "Matematik",
-      "eklenme": "2026-11-26",
-      "gizli": false,
-      "unite": "3. Ünite: Çarpma ve Bölme"
-    },
-    {
-      "yol": "Matematik/kisayoldancarpma.html",
-      "ad": "Kısa Yoldan Çarpma: 5, 25 ve 50",
-      "ders": "Matematik",
-      "eklenme": "2026-11-27",
-      "gizli": false,
-      "unite": "3. Ünite: Çarpma ve Bölme"
-    },
-    {
-      "yol": "Turkce/cumlekasabasi.html",
-      "ad": "Cümle Kasabası: Cümle Bilgisi",
-      "ders": "Türkçe",
-      "eklenme": "2026-11-27",
-      "gizli": false,
-      "unite": "Cümle Bilgisi"
-    },
-    {
-      "yol": "Fen/kuvvetparki.html",
-      "ad": "Kuvvet Parkı: Kuvvetin Etkileri",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-11-27",
-      "gizli": false,
-      "unite": "3. Ünite: Kuvvetin Etkileri"
-    },
-    {
-      "yol": "Fen/miknatislaboratuvari.html",
-      "ad": "Mıknatıs Laboratuvarı",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-11-27",
-      "gizli": false,
-      "unite": "3. Ünite: Kuvvetin Etkileri"
-    },
-    {
-      "yol": "Fen/kuvvetatolyesi.html",
-      "ad": "Kuvvet Deney Atölyesi",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-12-06",
-      "gizli": false,
-      "unite": "3. Ünite: Kuvvetin Etkileri"
-    },
-    {
-      "yol": "Fen/miknatisatolyesi.html",
-      "ad": "Mıknatıs Deney Atölyesi",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-12-07",
-      "gizli": false,
-      "unite": "3. Ünite: Kuvvetin Etkileri"
-    },
-    {
-      "yol": "Fen/maddeatolyesi.html",
-      "ad": "Madde Deney Atölyesi",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-12-07",
-      "gizli": false,
-      "unite": "4. Ünite: Maddenin Özellikleri"
-    },
-    {
-      "yol": "Insanhaklari/saygiyolu.html",
-      "ad": "Saygı Yolu",
-      "ders": "İnsan Hakları",
-      "eklenme": "2026-12-02",
-      "gizli": false
-    },
-    {
-      "yol": "Matematik/carpmatahmin.html",
-      "ad": "Uzay Kargo: Çarp ve Tahmin Et",
-      "ders": "Matematik",
-      "eklenme": "2026-12-02",
-      "gizli": false
-    },
-    {
-      "yol": "Sosyal/dogalbeseri.html",
-      "ad": "Çevre Kâşifleri",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-12-02",
-      "gizli": false
-    },
-    {
-      "yol": "Insanhaklari/birlikteyasam.html",
-      "ad": "Birlikte Yaşam Bahçesi",
-      "ders": "İnsan Hakları",
-      "eklenme": "2026-12-08",
-      "gizli": false
-    },
-    {
-      "yol": "Matematik/carpmaproblemleri.html",
-      "ad": "Kargo Problem Atölyesi",
-      "ders": "Matematik",
-      "eklenme": "2026-12-08",
-      "gizli": false
-    },
-    {
-      "yol": "Sosyal/havagozlem.html",
-      "ad": "Hava Gözlem İstasyonu",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-12-08",
-      "gizli": false
-    },
-    {
-      "yol": "Trafik/gecisustunlugu.html",
-      "ad": "Güvenli Geçiş Ekibi",
-      "ders": "Trafik Güvenliği",
-      "eklenme": "2026-12-08",
-      "gizli": false
-    },
-    {
-      "yol": "Matematik/bolmeustalari.html",
-      "ad": "Bölme Ustaları: Hasat Pazarı",
-      "ders": "Matematik",
-      "eklenme": "2026-12-12",
-      "gizli": false,
-      "unite": "3. Ünite: Çarpma ve Bölme"
-    },
-    {
-      "yol": "Sosyal/yersekillerinufus.html",
-      "ad": "Yeryüzü Gezgini: Yer Şekilleri ve Nüfus",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-12-12",
-      "gizli": false,
-      "unite": "3. Ünite: Sosyal ve Doğal Çevremiz"
-    },
-    {
-      "yol": "Turkce/karsilastirmacumleleri.html",
-      "ad": "Karşılaştırma Dedektifi",
-      "ders": "Türkçe",
-      "eklenme": "2026-12-12",
-      "gizli": false,
-      "unite": "Cümle Bilgisi"
-    },
-    {
-      "yol": "Sosyal/afethazirlik.html",
-      "ad": "Hazır Ekip: Afetlere Hazırlık",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-12-17",
-      "gizli": false,
-      "unite": "3. Ünite: Sosyal ve Doğal Çevremiz"
-    },
-    {
-      "yol": "Sosyal/yeryuzumaketi.html",
-      "ad": "Yeryüzü Şekilleri Maketi (3B)",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-12-17",
-      "gizli": false,
-      "unite": "3. Ünite: Sosyal ve Doğal Çevremiz"
-    },
-    {
-      "yol": "Matematik/bolmeatolyesi.html",
-      "ad": "Matematik • Bölme Atölyesi",
-      "ders": "Matematik",
-      "eklenme": "2026-12-18",
-      "gizli": false,
-      "unite": "3. Ünite: Çarpma ve Bölme"
-    },
-    {
-      "yol": "Insanhaklari/farkliliklarasaygi.html",
-      "ad": "Renk Renk Sınıfımız: Farklılıklara Saygı",
-      "ders": "İnsan Hakları",
-      "eklenme": "2026-12-19",
-      "gizli": false,
-      "unite": "3. Ünite: Adalet ve Eşitlik"
-    },
-    {
-      "yol": "Matematik/mat-carpma-bolme-sinav.html",
-      "ad": "Ünite Değerlendirmesi: Çarpma ve Bölme",
-      "ders": "Matematik",
-      "eklenme": "2026-12-19",
-      "gizli": false,
-      "degerlendirme": "unite",
-      "unite": "3. Ünite: Çarpma ve Bölme"
-    },
-    {
-      "yol": "Trafik/trafikmeslekleri.html",
-      "ad": "Trafik Kahramanları: Meslekler ve Kurumlar",
-      "ders": "Trafik Güvenliği",
-      "eklenme": "2026-12-19",
-      "gizli": false,
-      "unite": "1. Ünite: Trafikte Güvenlik"
-    },
-    {
-      "yol": "Turkce/benzetmeorneklendirme.html",
-      "ad": "Anlatım Ustaları: Karşılaştır, Benzet, Örnek Ver",
-      "ders": "Türkçe",
-      "eklenme": "2026-12-19",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "GorselSanatlar/dokulubaykus.html",
-      "ad": "Dokulu Baykuş ✏️",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-20",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "Muzik/notaatolyesi.html",
-      "ad": "Nota Atölyesi 🎵",
-      "ders": "Müzik",
-      "eklenme": "2026-12-19",
-      "gizli": false,
-      "unite": "Müzik Atölyesi"
-    },
-    {
-      "yol": "Muzik/ritimadimi.html",
-      "ad": "Ritim Adımı 🥁",
-      "ders": "Müzik",
-      "eklenme": "2026-12-20",
-      "gizli": false,
-      "unite": "Müzik Atölyesi"
-    },
-    {
-      "yol": "Fen/maddeozellikleri.html",
-      "ad": "Madde Dedektifleri: Özellikleri Keşfet",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-12-22",
-      "gizli": false,
-      "unite": "4. Ünite: Maddenin Özellikleri"
-    },
-    {
-      "yol": "Matematik/zihindenbolmetahmin.html",
-      "ad": "Portakal Deposu: Zihinden Bölme ve Tahmin",
-      "ders": "Matematik",
-      "eklenme": "2026-12-22",
-      "gizli": false,
-      "unite": "3. Ünite: Çarpma ve Bölme"
-    },
-    {
-      "yol": "Matematik/bolme-pastanesi.html",
-      "ad": "Pastanede Paylaştırma: Bölme",
-      "ders": "Matematik",
-      "eklenme": "2026-12-22",
-      "gizli": false,
-      "unite": "3. Ünite: Çarpma ve Bölme"
-    },
-    {
-      "yol": "Fen/kutlehacim.html",
-      "ad": "Ölçüm Laboratuvarı: Kütle ve Hacim",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-12-23",
-      "gizli": false,
-      "unite": "4. Ünite: Maddenin Özellikleri"
-    },
-    {
-      "yol": "Fen/miknatiskullanim.html",
-      "ad": "Mıknatıs Dedektifleri: Kullanım Alanları",
-      "ders": "Fen Bilimleri",
-      "eklenme": "2026-12-23",
-      "gizli": false,
-      "unite": "3. Ünite: Kuvvetin Etkileri"
-    },
-    {
-      "yol": "Insanhaklari/adaletesitlik.html",
-      "ad": "Adalet Terazisi: Eşitlik ve Adalet",
-      "ders": "İnsan Hakları",
-      "eklenme": "2026-12-23",
-      "gizli": false,
-      "unite": "3. Ünite: Adalet ve Eşitlik"
-    },
-    {
-      "yol": "Matematik/bolmeproblemleri.html",
-      "ad": "Fırın Kardeşler: Çarpma, Bölme ve Problemler",
-      "ders": "Matematik",
-      "eklenme": "2026-12-23",
-      "gizli": false,
-      "unite": "3. Ünite: Çarpma ve Bölme"
-    },
-    {
-      "yol": "Matematik/esitlik.html",
-      "ad": "Denge Atölyesi: Eşitlik",
-      "ders": "Matematik",
-      "eklenme": "2026-12-23",
-      "gizli": false,
-      "unite": "3. Ünite: Çarpma ve Bölme"
-    },
-    {
-      "yol": "Sosyal/teknolojikurunler.html",
-      "ad": "Teknoloji Müzesi: Ürünleri Sınıflandır",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-12-23",
-      "gizli": false,
-      "unite": "4. Ünite: Zaman İçindeki Teknoloji"
-    },
-    {
-      "yol": "Sosyal/cografyaatlasi.html",
-      "ad": "Türkiye ve Mersin 3B Coğrafya Atlası",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-12-23",
-      "gizli": false,
-      "unite": "3. Ünite: Sosyal ve Doğal Çevremiz"
-    },
-    {
-      "yol": "Trafik/toplutasima.html",
-      "ad": "Toplu Taşıma Takımı",
-      "ders": "Trafik Güvenliği",
-      "eklenme": "2026-12-23",
-      "gizli": false,
-      "unite": "1. Ünite: Trafikte Güvenlik"
-    },
-    {
-      "yol": "Turkce/besnbirk.html",
-      "ad": "Haber Masası: 5N 1K",
-      "ders": "Türkçe",
-      "eklenme": "2026-12-23",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Turkce/siiranaduygu.html",
-      "ad": "Şiir Defteri: Ana Duyguyu Bul",
-      "ders": "Türkçe",
-      "eklenme": "2026-12-23",
-      "gizli": false,
-      "unite": "Okuma ve Anlama"
-    },
-    {
-      "yol": "Sosyal/depremokulu.html",
-      "ad": "Deprem Okulu • Etkileşimli tatbikat",
-      "ders": "Sosyal Bilgiler",
-      "eklenme": "2026-12-24",
-      "gizli": false
-    },
-    {
-      "yol": "Turkce/baglaclar.html",
-      "ad": "Köprü Ustaları: Bağlaçlar",
-      "ders": "Türkçe",
-      "eklenme": "2026-12-24",
-      "gizli": false
-    },
-    {
-      "yol": "GorselSanatlar/23nisan.html",
-      "ad": "23 Nisan 🇹🇷",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/agaclar.html",
-      "ad": "Ağaçlar 🌳",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/comlekustasi.html",
-      "ad": "Çömlek Ustası 🏺",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/daglararasindakoy.html",
-      "ad": "Dağlar Arasında Köy 🏔️",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/hatayicicegi.html",
-      "ad": "Hatayi Çiçeği 🌸",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/hayatagacimotifi.html",
-      "ad": "Hayat Ağacı Motifi 🌿",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/ikikacisnoktasi.html",
-      "ad": "İki Kaçış Noktası 📐",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/isinmacizgitondoku.html",
-      "ad": "Isınma: Çizgi, Ton, Doku 〰️",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/nasrettinhoca.html",
-      "ad": "Nasrettin Hoca 🫏",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/portreyuzoranlari.html",
-      "ad": "Portre: Yüz Oranları 🙂",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/sekildenforma.html",
-      "ad": "Şekilden Forma 🧊",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/uzayipgidensokak.html",
-      "ad": "Uzayıp Giden Sokak 🛣️",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    },
-    {
-      "yol": "GorselSanatlar/adimadimcizim.html",
-      "ad": "Adım Adım Çizim — Tüm Etkinlikler 🎨",
-      "ders": "Görsel Sanatlar",
-      "eklenme": "2026-12-24",
-      "gizli": false,
-      "unite": "Görsel Sanatlar Atölyesi"
-    }
+    {"yol":"Turkce/anafikiranaduygu.html","ad":"Ana Fikir ve Ana Duygu Dedektifi","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Turkce/dilkoruyucusu.html","ad":"Dil Muhafızları","ders":"Türkçe","eklenme":"2026-10-12","gizli":false,"unite":"Söz Varlığı"},
+    {"yol":"Turkce/dogrusunuyaz.html","ad":"Sözcüklerin Doğru Yazımı","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Ses, Yazım ve Noktalama"},
+    {"yol":"Turkce/essesli.html","ad":"Eş Sesli Sözcükler","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Söz Varlığı"},
+    {"yol":"Turkce/essesli2.html","ad":"Eş Sesli Sözcükler 2","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Söz Varlığı"},
+    {"yol":"Turkce/eszitanlam.html","ad":"Eş ve Zıt Anlamlılar","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Söz Varlığı"},
+    {"yol":"Turkce/gercekmecazterim.html","ad":"Gerçek Mecaz ve Terim Anlam","ders":"Türkçe","eklenme":"2026-10-12","gizli":false,"unite":"Söz Varlığı"},
+    {"yol":"Turkce/gercekmecazterim2.html","ad":"Gerçek Mecaz ve Terim Anlam 2","ders":"Türkçe","eklenme":"2026-10-12","gizli":false,"unite":"Söz Varlığı"},
+    {"yol":"Turkce/harfhece.html","ad":"Harf ve Hece Bilgisi","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Ses, Yazım ve Noktalama"},
+    {"yol":"Turkce/hikayededektifi.html","ad":"Hikaye Dedektifi","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Turkce/ikilemeler.html","ad":"İkileme Dedektifi","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Söz Varlığı"},
+    {"yol":"Turkce/metinmimarlari.html","ad":"Metnin Mimarları","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Turkce/metninbolumleri.html","ad":"Metnin Bölümleri","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Turkce/metninkonusu.html","ad":"Metnin Konusunu Bul","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Turkce/noktalamaisaretleri.html","ad":"Noktalama İşaretleri","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Ses, Yazım ve Noktalama"},
+    {"yol":"Turkce/pekistirme.html","ad":"Pekiştirme Dedektifi 1","ders":"Türkçe","eklenme":"2026-10-05","gizli":false,"unite":"Söz Varlığı"},
+    {"yol":"Turkce/sozavcıları.html","ad":"Atasözleri ve Deyimler","ders":"Türkçe","eklenme":"2026-10-31","gizli":false,"unite":"Söz Varlığı"},
+    {"yol":"Matematik/cikarmaislemi.html","ad":"Çıkarma Dedektifleri","ders":"Matematik","eklenme":"2026-10-18","gizli":false,"unite":"1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"},
+    {"yol":"Matematik/dogalsayilardegerlendirme.html","ad":"Sayı Avcıları – Doğal Sayılar Değerlendirme","ders":"Matematik","eklenme":"2026-11-02","gizli":false,"degerlendirme":"unite","unite":"1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"},
+    {"yol":"Matematik/kayipsayilar.html","ad":"Çıkarma İşleminde Verilmeyen Sayılar","ders":"Matematik","eklenme":"2026-10-25","gizli":false,"unite":"2. Ünite: Tahmin, Zihinden İşlem ve Problemler"},
+    {"yol":"Matematik/oruntuler.html","ad":"Sayı Örüntüsü Laboratuvarı","ders":"Matematik","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"},
+    {"yol":"Matematik/sayilar.html","ad":"Sayılar","ders":"Matematik","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"},
+    {"yol":"Matematik/sayilarikarsilastirsirala.html","ad":"Sayıları Karşılaştırma ve Sıralama","ders":"Matematik","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"},
+    {"yol":"Matematik/sayiproblemleri.html","ad":"Sayı Problemleri Atölyesi","ders":"Matematik","eklenme":"2026-10-12","gizli":false,"unite":"2. Ünite: Tahmin, Zihinden İşlem ve Problemler"},
+    {"yol":"Matematik/toplama.html","ad":"Toplama Yapalım","ders":"Matematik","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"},
+    {"yol":"Matematik/toplama2.html","ad":"Uzay Gemisi Tamiri - Matematik Operasyonu","ders":"Matematik","eklenme":"2026-11-08","gizli":false,"unite":"1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"},
+    {"yol":"Matematik/toplamacikarmaproblem1.html","ad":"Toplama ve Çıkarma Problemleri 1","ders":"Matematik","eklenme":"2026-11-03","gizli":false,"unite":"2. Ünite: Tahmin, Zihinden İşlem ve Problemler"},
+    {"yol":"Matematik/toplamacikarmaproblem2.html","ad":"Toplama ve Çıkarma Problemleri 2","ders":"Matematik","eklenme":"2026-11-03","gizli":false,"unite":"2. Ünite: Tahmin, Zihinden İşlem ve Problemler"},
+    {"yol":"Matematik/yuvarlama.html","ad":"Yuvarlama Macerası 1","ders":"Matematik","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"},
+    {"yol":"Matematik/yuvarlama2.html","ad":"Yuvarlama Macerası 2","ders":"Matematik","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Doğal Sayılar, Toplama ve Çıkarma"},
+    {"yol":"Matematik/zihindencikarma.html","ad":"Zihinden Çıkarma Ustaları","ders":"Matematik","eklenme":"2026-10-18","gizli":false,"unite":"2. Ünite: Tahmin, Zihinden İşlem ve Problemler"},
+    {"yol":"Matematik/zihindentoplama.html","ad":"Zihinden Toplama Ustaları","ders":"Matematik","eklenme":"2026-10-18","gizli":false,"unite":"2. Ünite: Tahmin, Zihinden İşlem ve Problemler"},
+    {"yol":"Fen/besinakademisi.html","ad":"Besin Akademisi","ders":"Fen Bilimleri","eklenme":"2026-10-18","gizli":false,"unite":"2. Ünite: Besinlerimiz"},
+    {"yol":"Fen/besinkasifleri.html","ad":"Besin Kaşifleri: Görev Haritası","ders":"Fen Bilimleri","eklenme":"2026-10-18","gizli":false,"unite":"2. Ünite: Besinlerimiz"},
+    {"yol":"Fen/besinlerdegerlendirme.html","ad":"Besinler: Ünite Değerlendirme","ders":"Fen Bilimleri","eklenme":"2026-11-04","gizli":false,"degerlendirme":"unite","unite":"2. Ünite: Besinlerimiz"},
+    {"yol":"Fen/dunyaninhareketleri.html","ad":"Dünya'nın Hareketleri: Dönme ve Dolanma","ders":"Fen Bilimleri","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"},
+    {"yol":"Fen/dunyaninhareketleri2.html","ad":"Dünya'nın Hareketleri 1","ders":"Fen Bilimleri","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"},
+    {"yol":"Fen/dunyaninhareketleri3.html","ad":"Dünya'nın Hareketleri 2","ders":"Fen Bilimleri","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"},
+    {"yol":"Fen/fosiller.html","ad":"Fosil Keşfi 1","ders":"Fen Bilimleri","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"},
+    {"yol":"Fen/fosiller2.html","ad":"Fosil Keşfi 2","ders":"Fen Bilimleri","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"},
+    {"yol":"Fen/gecegunduz3d.html","ad":"🌍 Gece, Gündüz ve Saatler (3B Simülasyon)","ders":"Fen Bilimleri","eklenme":"2026-10-07","gizli":false,"unite":"1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"},
+    {"yol":"Fen/madenler.html","ad":"Madenler 1","ders":"Fen Bilimleri","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"},
+    {"yol":"Fen/madenler2.html","ad":"Madenler 2","ders":"Fen Bilimleri","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"},
+    {"yol":"Fen/unitedegerlendirme1.html","ad":"F.4.1 Ünite Değerlendirme Testi","ders":"Fen Bilimleri","eklenme":"2026-10-12","gizli":false,"degerlendirme":"unite","unite":"1. Ünite: Yer Kabuğu ve Dünyamızın Hareketleri"},
+    {"yol":"Sosyal/ailetarihi.html","ad":"Aile Tarihi","ders":"Sosyal Bilgiler","eklenme":"2026-10-12","gizli":false,"unite":"2. Ünite: Geçmişte \"Biz\""},
+    {"yol":"Sosyal/ilgiihtiyacyetenek.html","ad":"İlgi, İhtiyaç ve Yeteneklerimiz","ders":"Sosyal Bilgiler","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Farklıyız, Arkadaşız"},
+    {"yol":"Sosyal/kendinionunyerinekoy.html","ad":"Kendini Onun Yerine Koy","ders":"Sosyal Bilgiler","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Farklıyız, Arkadaşız"},
+    {"yol":"Sosyal/kurtulus.html","ad":"Kurtuluş Yolu — Tarihin İzinde","ders":"Sosyal Bilgiler","eklenme":"2026-11-08","gizli":false,"unite":"2. Ünite: Geçmişte \"Biz\""},
+    {"yol":"Sosyal/millikultur.html","ad":"Milli Kültür Öğeleri","ders":"Sosyal Bilgiler","eklenme":"2026-10-21","gizli":false,"unite":"2. Ünite: Geçmişte \"Biz\""},
+    {"yol":"Sosyal/millimucadele.html","ad":"Milli Mücadele Dönemi","ders":"Sosyal Bilgiler","eklenme":"2026-10-12","gizli":false,"unite":"2. Ünite: Geçmişte \"Biz\""},
+    {"yol":"Sosyal/oyunzamani.html","ad":"Geçmişten Günümüze Çocuk Oyunları","ders":"Sosyal Bilgiler","eklenme":"2026-10-26","gizli":false,"unite":"2. Ünite: Geçmişte \"Biz\""},
+    {"yol":"Insanhaklari/cocukveyetiskinfarklar.html","ad":"Yetişkinler ve Çocuklar","ders":"İnsan Hakları","eklenme":"2026-10-11","gizli":false,"unite":"1. Ünite: İnsan Olmak"},
+    {"yol":"Insanhaklari/hakozgurluksorumluluk.html","ad":"Hak Özgürlük ve Sorumluluk","ders":"İnsan Hakları","eklenme":"2026-10-05","gizli":false,"unite":"2. Ünite: Hak, Özgürlük ve Sorumluluk"},
+    {"yol":"Insanhaklari/hakozgurluksorumluluk2.html","ad":"Bilinçli Vatandaş Kasabası","ders":"İnsan Hakları","eklenme":"2026-10-18","gizli":false,"unite":"2. Ünite: Hak, Özgürlük ve Sorumluluk"},
+    {"yol":"Insanhaklari/insanolmasorumlulugu.html","ad":"İnsan Olma Sorumluluğum","ders":"İnsan Hakları","eklenme":"2026-11-03","gizli":false,"unite":"2. Ünite: Hak, Özgürlük ve Sorumluluk"},
+    {"yol":"Trafik/temelkavramlar.html","ad":"Temel Kavramlar","ders":"Trafik Güvenliği","eklenme":"2026-10-05","gizli":false,"unite":"1. Ünite: Trafikte Güvenlik"},
+    {"yol":"Trafik/yayaolaraktrafikkurallarietkinligi.html","ad":"Yaya Olarak Trafik Kurallarına Uyarım","ders":"Trafik Güvenliği","eklenme":"2026-11-03","gizli":false,"unite":"1. Ünite: Trafikte Güvenlik"},
+    {"yol":"Oyunlar/carpmakahramanlari.html","ad":"Çarpma Kahramanları","ders":"Oyunlar","eklenme":"2026-11-04","gizli":false,"unite":"Matematik Oyunları"},
+    {"yol":"Oyunlar/carpmaordekvurma.html","ad":"Ördek Avcısı – Çarpım Tablosu Macerası 🦆","ders":"Oyunlar","eklenme":"2026-11-06","gizli":false,"unite":"Matematik Oyunları"},
+    {"yol":"Oyunlar/madenkasifi.html","ad":"Maden Kâşifi 💎","ders":"Oyunlar","eklenme":"2026-10-06","gizli":false,"unite":"Fen Oyunları"},
+    {"yol":"Oyunlar/toplamaoyun.html","ad":"Uzaylı Toplama Macerası 2D 🚀","ders":"Oyunlar","eklenme":"2026-10-06","gizli":false,"unite":"Matematik Oyunları"},
+    {"yol":"Insanhaklari/farkliyasamlar.html","ad":"4. Sınıf İnsan Hakları: Çocuk Yaşantılarını Karşılaştırıyoruz (Y.4.2.3)","ders":"İnsan Hakları","eklenme":"2026-11-08","gizli":false,"unite":"2. Ünite: Hak, Özgürlük ve Sorumluluk"},
+    {"yol":"Matematik/cikarmadatahmin.html","ad":"Tahmin Ustası: Çıkarmada Tahmin","ders":"Matematik","eklenme":"2026-11-10","gizli":false,"unite":"2. Ünite: Tahmin, Zihinden İşlem ve Problemler"},
+    {"yol":"Matematik/mat-toplama-problemleri-sinav.html","ad":"Konu Değerlendirme: Toplama ve Çıkarma Problemleri","ders":"Matematik","eklenme":"2026-11-10","gizli":false,"degerlendirme":"konu","unite":"2. Ünite: Tahmin, Zihinden İşlem ve Problemler"},
+    {"yol":"Sosyal/konumkasifi.html","ad":"Konum Kâşifi: Yönler ve Yer Tarifi","ders":"Sosyal Bilgiler","eklenme":"2026-11-10","gizli":false,"unite":"3. Ünite: Sosyal ve Doğal Çevremiz"},
+    {"yol":"Turkce/tur-atasozu-deyim-sinav.html","ad":"Konu Değerlendirme: Atasözleri ve Deyimler","ders":"Türkçe","eklenme":"2026-11-10","gizli":false,"degerlendirme":"konu","unite":"Söz Varlığı"},
+    {"yol":"Turkce/cikarimbaslik.html","ad":"Metin Dedektifi: Çıkarım ve Başlık","ders":"Türkçe","eklenme":"2026-11-10","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Trafik/oyunaraclari.html","ad":"Güvenli Sürüş: Oyun Araçları","ders":"Trafik Güvenliği","eklenme":"2026-11-10","gizli":false,"unite":"1. Ünite: Trafikte Güvenlik"},
+    {"yol":"Sosyal/sos-gecmistebiz-sinav.html","ad":"Ünite Değerlendirme: Geçmişte Biz","ders":"Sosyal Bilgiler","eklenme":"2026-11-12","gizli":false,"degerlendirme":"unite","unite":"2. Ünite: Geçmişte \"Biz\""},
+    {"yol":"Turkce/kantindedektifi.html","ad":"Kantin Dedektifi: Tablo, Grafik ve Çizelge Okuma","ders":"Türkçe","eklenme":"2026-11-12","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Turkce/ozdeyisler.html","ad":"Sözler Müzesi: Özdeyişler","ders":"Türkçe","eklenme":"2026-11-13","gizli":false,"unite":"Söz Varlığı"},
+    {"yol":"Fen/sagligimibenkorurum.html","ad":"Sağlığımı Ben Korurum – Sigara ve Alkolün Zararları","ders":"Fen Bilimleri","eklenme":"2026-11-20","gizli":false,"unite":"2. Ünite: Besinlerimiz"},
+    {"yol":"Insanhaklari/haklarimizinpesinde.html","ad":"Haklarımızın Peşinde","ders":"İnsan Hakları","eklenme":"2026-11-20","gizli":false,"unite":"2. Ünite: Hak, Özgürlük ve Sorumluluk"},
+    {"yol":"Matematik/carpmaustalari.html","ad":"Çarpma Ustaları: Fabrika Görevi","ders":"Matematik","eklenme":"2026-11-20","gizli":false,"unite":"3. Ünite: Çarpma ve Bölme"},
+    {"yol":"Sosyal/krokiatolyesi.html","ad":"Kroki Atölyesi","ders":"Sosyal Bilgiler","eklenme":"2026-11-20","gizli":false,"unite":"3. Ünite: Sosyal ve Doğal Çevremiz"},
+    {"yol":"Trafik/ulasimaraclari.html","ad":"Ulaşım Araçları Karşılaştırma","ders":"Trafik Güvenliği","eklenme":"2026-11-20","gizli":false,"unite":"1. Ünite: Trafikte Güvenlik"},
+    {"yol":"Turkce/bilgidedektifi.html","ad":"Bilgi Dedektifi: Güvenilir Kaynak","ders":"Türkçe","eklenme":"2026-11-20","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Turkce/gercekmihayalmi.html","ad":"Gerçek mi Hayal mi? Hikâye Atölyesi","ders":"Türkçe","eklenme":"2026-11-20","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Matematik/carpmaatolyesi.html","ad":"Çarpma Atölyesi — Alt Alta Çarpma","ders":"Matematik","eklenme":"2026-11-26","gizli":false,"unite":"3. Ünite: Çarpma ve Bölme"},
+    {"yol":"Matematik/kisayoldancarpma.html","ad":"Kısa Yoldan Çarpma: 5, 25 ve 50","ders":"Matematik","eklenme":"2026-11-27","gizli":false,"unite":"3. Ünite: Çarpma ve Bölme"},
+    {"yol":"Turkce/cumlekasabasi.html","ad":"Cümle Kasabası: Cümle Bilgisi","ders":"Türkçe","eklenme":"2026-11-27","gizli":false,"unite":"Cümle Bilgisi"},
+    {"yol":"Fen/kuvvetparki.html","ad":"Kuvvet Parkı: Kuvvetin Etkileri","ders":"Fen Bilimleri","eklenme":"2026-11-27","gizli":false,"unite":"3. Ünite: Kuvvetin Etkileri"},
+    {"yol":"Fen/miknatislaboratuvari.html","ad":"Mıknatıs Laboratuvarı","ders":"Fen Bilimleri","eklenme":"2026-11-27","gizli":false,"unite":"3. Ünite: Kuvvetin Etkileri"},
+    {"yol":"Fen/kuvvetatolyesi.html","ad":"Kuvvet Deney Atölyesi","ders":"Fen Bilimleri","eklenme":"2026-12-06","gizli":false,"unite":"3. Ünite: Kuvvetin Etkileri"},
+    {"yol":"Fen/miknatisatolyesi.html","ad":"Mıknatıs Deney Atölyesi","ders":"Fen Bilimleri","eklenme":"2026-12-07","gizli":false,"unite":"3. Ünite: Kuvvetin Etkileri"},
+    {"yol":"Fen/maddeatolyesi.html","ad":"Madde Deney Atölyesi","ders":"Fen Bilimleri","eklenme":"2026-12-07","gizli":false,"unite":"4. Ünite: Maddenin Özellikleri"},
+    {"yol":"Insanhaklari/saygiyolu.html","ad":"Saygı Yolu","ders":"İnsan Hakları","eklenme":"2026-12-02","gizli":false},
+    {"yol":"Matematik/carpmatahmin.html","ad":"Uzay Kargo: Çarp ve Tahmin Et","ders":"Matematik","eklenme":"2026-12-02","gizli":false},
+    {"yol":"Sosyal/dogalbeseri.html","ad":"Çevre Kâşifleri","ders":"Sosyal Bilgiler","eklenme":"2026-12-02","gizli":false},
+    {"yol":"Insanhaklari/birlikteyasam.html","ad":"Birlikte Yaşam Bahçesi","ders":"İnsan Hakları","eklenme":"2026-12-08","gizli":false},
+    {"yol":"Matematik/carpmaproblemleri.html","ad":"Kargo Problem Atölyesi","ders":"Matematik","eklenme":"2026-12-08","gizli":false},
+    {"yol":"Sosyal/havagozlem.html","ad":"Hava Gözlem İstasyonu","ders":"Sosyal Bilgiler","eklenme":"2026-12-08","gizli":false},
+    {"yol":"Trafik/gecisustunlugu.html","ad":"Güvenli Geçiş Ekibi","ders":"Trafik Güvenliği","eklenme":"2026-12-08","gizli":false},
+    {"yol":"Matematik/bolmeustalari.html","ad":"Bölme Ustaları: Hasat Pazarı","ders":"Matematik","eklenme":"2026-12-12","gizli":false,"unite":"3. Ünite: Çarpma ve Bölme"},
+    {"yol":"Sosyal/yersekillerinufus.html","ad":"Yeryüzü Gezgini: Yer Şekilleri ve Nüfus","ders":"Sosyal Bilgiler","eklenme":"2026-12-12","gizli":false,"unite":"3. Ünite: Sosyal ve Doğal Çevremiz"},
+    {"yol":"Turkce/karsilastirmacumleleri.html","ad":"Karşılaştırma Dedektifi","ders":"Türkçe","eklenme":"2026-12-12","gizli":false,"unite":"Cümle Bilgisi"},
+    {"yol":"Sosyal/afethazirlik.html","ad":"Hazır Ekip: Afetlere Hazırlık","ders":"Sosyal Bilgiler","eklenme":"2026-12-17","gizli":false,"unite":"3. Ünite: Sosyal ve Doğal Çevremiz"},
+    {"yol":"Sosyal/yeryuzumaketi.html","ad":"Yeryüzü Şekilleri Maketi (3B)","ders":"Sosyal Bilgiler","eklenme":"2026-12-17","gizli":false,"unite":"3. Ünite: Sosyal ve Doğal Çevremiz"},
+    {"yol":"Matematik/bolmeatolyesi.html","ad":"Matematik • Bölme Atölyesi","ders":"Matematik","eklenme":"2026-12-18","gizli":false,"unite":"3. Ünite: Çarpma ve Bölme"},
+    {"yol":"Insanhaklari/farkliliklarasaygi.html","ad":"Renk Renk Sınıfımız: Farklılıklara Saygı","ders":"İnsan Hakları","eklenme":"2026-12-19","gizli":false,"unite":"3. Ünite: Adalet ve Eşitlik"},
+    {"yol":"Matematik/mat-carpma-bolme-sinav.html","ad":"Ünite Değerlendirmesi: Çarpma ve Bölme","ders":"Matematik","eklenme":"2026-12-19","gizli":false,"degerlendirme":"unite","unite":"3. Ünite: Çarpma ve Bölme"},
+    {"yol":"Trafik/trafikmeslekleri.html","ad":"Trafik Kahramanları: Meslekler ve Kurumlar","ders":"Trafik Güvenliği","eklenme":"2026-12-19","gizli":false,"unite":"1. Ünite: Trafikte Güvenlik"},
+    {"yol":"Turkce/benzetmeorneklendirme.html","ad":"Anlatım Ustaları: Karşılaştır, Benzet, Örnek Ver","ders":"Türkçe","eklenme":"2026-12-19","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"GorselSanatlar/dokulubaykus.html","ad":"Dokulu Baykuş ✏️","ders":"Görsel Sanatlar","eklenme":"2026-12-20","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"Muzik/notaatolyesi.html","ad":"Nota Atölyesi 🎵","ders":"Müzik","eklenme":"2026-12-19","gizli":false,"unite":"Müzik Atölyesi"},
+    {"yol":"Muzik/ritimadimi.html","ad":"Ritim Adımı 🥁","ders":"Müzik","eklenme":"2026-12-20","gizli":false,"unite":"Müzik Atölyesi"},
+    {"yol":"Fen/maddeozellikleri.html","ad":"Madde Dedektifleri: Özellikleri Keşfet","ders":"Fen Bilimleri","eklenme":"2026-12-22","gizli":false,"unite":"4. Ünite: Maddenin Özellikleri"},
+    {"yol":"Matematik/zihindenbolmetahmin.html","ad":"Portakal Deposu: Zihinden Bölme ve Tahmin","ders":"Matematik","eklenme":"2026-12-22","gizli":false,"unite":"3. Ünite: Çarpma ve Bölme"},
+    {"yol":"Matematik/bolme-pastanesi.html","ad":"Pastanede Paylaştırma: Bölme","ders":"Matematik","eklenme":"2026-12-22","gizli":false,"unite":"3. Ünite: Çarpma ve Bölme"},
+    {"yol":"Fen/kutlehacim.html","ad":"Ölçüm Laboratuvarı: Kütle ve Hacim","ders":"Fen Bilimleri","eklenme":"2026-12-23","gizli":false,"unite":"4. Ünite: Maddenin Özellikleri"},
+    {"yol":"Fen/miknatiskullanim.html","ad":"Mıknatıs Dedektifleri: Kullanım Alanları","ders":"Fen Bilimleri","eklenme":"2026-12-23","gizli":false,"unite":"3. Ünite: Kuvvetin Etkileri"},
+    {"yol":"Insanhaklari/adaletesitlik.html","ad":"Adalet Terazisi: Eşitlik ve Adalet","ders":"İnsan Hakları","eklenme":"2026-12-23","gizli":false,"unite":"3. Ünite: Adalet ve Eşitlik"},
+    {"yol":"Matematik/bolmeproblemleri.html","ad":"Fırın Kardeşler: Çarpma, Bölme ve Problemler","ders":"Matematik","eklenme":"2026-12-23","gizli":false,"unite":"3. Ünite: Çarpma ve Bölme"},
+    {"yol":"Matematik/esitlik.html","ad":"Denge Atölyesi: Eşitlik","ders":"Matematik","eklenme":"2026-12-23","gizli":false,"unite":"3. Ünite: Çarpma ve Bölme"},
+    {"yol":"Sosyal/teknolojikurunler.html","ad":"Teknoloji Müzesi: Ürünleri Sınıflandır","ders":"Sosyal Bilgiler","eklenme":"2026-12-23","gizli":false,"unite":"4. Ünite: Zaman İçindeki Teknoloji"},
+    {"yol":"Sosyal/cografyaatlasi.html","ad":"Türkiye ve Mersin 3B Coğrafya Atlası","ders":"Sosyal Bilgiler","eklenme":"2026-12-23","gizli":false,"unite":"3. Ünite: Sosyal ve Doğal Çevremiz"},
+    {"yol":"Trafik/toplutasima.html","ad":"Toplu Taşıma Takımı","ders":"Trafik Güvenliği","eklenme":"2026-12-23","gizli":false,"unite":"1. Ünite: Trafikte Güvenlik"},
+    {"yol":"Turkce/besnbirk.html","ad":"Haber Masası: 5N 1K","ders":"Türkçe","eklenme":"2026-12-23","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Turkce/siiranaduygu.html","ad":"Şiir Defteri: Ana Duyguyu Bul","ders":"Türkçe","eklenme":"2026-12-23","gizli":false,"unite":"Okuma ve Anlama"},
+    {"yol":"Sosyal/depremokulu.html","ad":"Deprem Okulu • Etkileşimli tatbikat","ders":"Sosyal Bilgiler","eklenme":"2026-12-24","gizli":false},
+    {"yol":"Turkce/baglaclar.html","ad":"Köprü Ustaları: Bağlaçlar","ders":"Türkçe","eklenme":"2026-12-24","gizli":false},
+    {"yol":"GorselSanatlar/23nisan.html","ad":"23 Nisan 🇹🇷","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/agaclar.html","ad":"Ağaçlar 🌳","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/comlekustasi.html","ad":"Çömlek Ustası 🏺","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/daglararasindakoy.html","ad":"Dağlar Arasında Köy 🏔️","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/hatayicicegi.html","ad":"Hatayi Çiçeği 🌸","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/hayatagacimotifi.html","ad":"Hayat Ağacı Motifi 🌿","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/ikikacisnoktasi.html","ad":"İki Kaçış Noktası 📐","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/isinmacizgitondoku.html","ad":"Isınma: Çizgi, Ton, Doku 〰️","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/nasrettinhoca.html","ad":"Nasrettin Hoca 🫏","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/portreyuzoranlari.html","ad":"Portre: Yüz Oranları 🙂","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/sekildenforma.html","ad":"Şekilden Forma 🧊","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/uzayipgidensokak.html","ad":"Uzayıp Giden Sokak 🛣️","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"},
+    {"yol":"GorselSanatlar/adimadimcizim.html","ad":"Adım Adım Çizim — Tüm Etkinlikler 🎨","ders":"Görsel Sanatlar","eklenme":"2026-12-24","gizli":false,"unite":"Görsel Sanatlar Atölyesi"}
   ]
 }
