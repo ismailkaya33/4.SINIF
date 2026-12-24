@@ -218,6 +218,7 @@ function dnmSonuclariOku_(e) {
  * Yalnız oturumu açık öğrencinin KENDİ sonucu döner; sıralama ve sınıf ortalaması gönderilmez.
  * Sonuç, sınavın bitiş saatinden sonra görünür. Yeni sınav eklenince bu listeye de yazılır. */
 const DNM_SINAVLAR_ = [
+  { id: 'deneme-3', baslik: 'Deneme Sınavı 3', bitis: '2026-12-28T21:00:00+03:00' },
   { id: 'deneme-2', baslik: 'Deneme Sınavı 2', bitis: '2026-12-20T21:00:00+03:00' },
   { id: 'deneme-1', baslik: 'Deneme Sınavı 1', bitis: '2026-12-13T21:00:00+03:00' }
 ];
