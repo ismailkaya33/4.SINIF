@@ -215,7 +215,8 @@ const paths = {
     'tr-olay-sirasi':'Turkce/olaysirasi.html',
     'mat-kesirleri-tanima':'Matematik/kesirleritani.html',
     'fen-maddenin-halleri':'Fen/maddeninhalleri.html',
-    'sos-teknoloji-dun-bugun':'Sosyal/teknolojidunbugun.html'
+    'sos-teknoloji-dun-bugun':'Sosyal/teknolojidunbugun.html',
+    'tr-turemis-sozcukler':'Turkce/turemissozcukler.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

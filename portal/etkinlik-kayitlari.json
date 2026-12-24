@@ -121,7 +121,8 @@
     {"id":"tr-olay-sirasi","yol":"Turkce/olaysirasi.html","ad":"Türkçe • Zaman Şeridi Atölyesi","konu":"Türkçe","kazanim":"T.4.3 Okuduğu metindeki olayların oluş sırasını belirler (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
     {"id":"mat-kesirleri-tanima","yol":"Matematik/kesirleritani.html","ad":"Matematik • Kesir Pastanesi: Tanı ve Oku","konu":"Matematik","kazanim":"M.4.1.6 Basit, bileşik ve tam sayılı kesirleri tanır, okur, modelle gösterir (doğrulanmalı)","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11},
     {"id":"fen-maddenin-halleri","yol":"Fen/maddeninhalleri.html","ad":"Fen Bilimleri • Tanecik Laboratuvarı: Maddenin Hâlleri","konu":"Fen Bilimleri","kazanim":"F.4.4.3 Maddenin katı, sıvı ve gaz hâllerini örneklerle açıklar (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
-    {"id":"sos-teknoloji-dun-bugun","yol":"Sosyal/teknolojidunbugun.html","ad":"Sosyal Bilgiler • Zaman Makinesi Müzesi: Dün ve Bugün","konu":"Sosyal Bilgiler","kazanim":"SB.4.4.2 Teknolojik ürünlerin geçmişteki ve bugünkü kullanımlarını karşılaştırır (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10}
+    {"id":"sos-teknoloji-dun-bugun","yol":"Sosyal/teknolojidunbugun.html","ad":"Sosyal Bilgiler • Zaman Makinesi Müzesi: Dün ve Bugün","konu":"Sosyal Bilgiler","kazanim":"SB.4.4.2 Teknolojik ürünlerin geçmişteki ve bugünkü kullanımlarını karşılaştırır (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
+    {"id":"tr-turemis-sozcukler","yol":"Turkce/turemissozcukler.html","ad":"Türkçe • Sözcük Fidanlığı: Türemiş Sözcükler","konu":"Türkçe","kazanim":"T.4.4 Kök ve ek kavramını bilir, türemiş sözcükleri ayırt eder (doğrulanmalı)","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -241,6 +242,7 @@
     {"yol":"Turkce/olaysirasi.html","ad":"Türkçe • Zaman Şeridi Atölyesi"},
     {"yol":"Matematik/kesirleritani.html","ad":"Matematik • Kesir Pastanesi: Tanı ve Oku"},
     {"yol":"Fen/maddeninhalleri.html","ad":"Fen Bilimleri • Tanecik Laboratuvarı: Maddenin Hâlleri"},
-    {"yol":"Sosyal/teknolojidunbugun.html","ad":"Sosyal Bilgiler • Zaman Makinesi Müzesi: Dün ve Bugün"}
+    {"yol":"Sosyal/teknolojidunbugun.html","ad":"Sosyal Bilgiler • Zaman Makinesi Müzesi: Dün ve Bugün"},
+    {"yol":"Turkce/turemissozcukler.html","ad":"Türkçe • Sözcük Fidanlığı: Türemiş Sözcükler"}
   ]
 }
