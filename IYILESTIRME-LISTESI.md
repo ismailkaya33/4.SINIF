@@ -226,6 +226,14 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Resim yoksa eskisi gibi kodla çizilmiş simge görünür.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T96. (2026-12-24, yayında, canlıda denenmedi) **Deneme-4: 80 yazılı soru** (main bad38ad, Pages yeşil):
+  `deneme.html?id=deneme-4` → "Öğretmen girişi" → kod `OGRETMEN2026` → "Kontrol Modunda Hemen Sınava Gir".
+  Kontrol: dört sekmede de 20 soru gelmeli (Fen dâhil); mıknatıs çizimi, afet krokisi, hava gözlem grafiği ve
+  bölme tabloları net okunmalı; 3. sınavdan devralınan resimler (`../deneme-3/resimler/...`) açılmalı.
+  **Telefonda da bakılmalı** (uzun okuma metinleri ve tablolar taşmamalı). Sınav 4 Ocak 2027 Pazartesi
+  16:00–21:00 arası açık; kontrol modu randevu kilidini dinlemez. **Ana sayfa bağlantısı ve portaldaki deneme
+  listesi henüz deneme-3'ü gösteriyor; 28 Aralık'taki sınav bitince deneme-4'e çevrilecek.**
+  Doğrulanması gereken iki kazanım kodu: 18. soru (sözlük sırası) ve 19. soru (birçok / her şey yazımı).
 - [ ] T95. (2026-12-24, hazır, sınıfta denenmedi) **Elle kâğıtların tahta sürümü** — portal işi değil, akıllı tahta işi.
   Dört yeni dosya bilgisayarınızda `Baski/` içinde, kâğıdın yanında duruyor:
   Matematik → Çarpma Problemleri → "Çarpma Atölyesi (etkinlik - tahta).html";
