@@ -197,6 +197,12 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T85. (2026-12-24, yayında, canlıda denenmedi) **17. hafta defter notları** (`Turkce/tr-siir-ana-duygu.png`,
+  `Turkce/tr-5n1k.png`, `Sosyal/sos-teknolojik-urunler.png`; main a53c863, portal 066fe0a, aktarımlar yeşil):
+  TEST40 ile portala gir → Defter Notlarım → Türkçe'de "Şiir ve Ana Duygu" ve "5N 1K", Sosyal Bilgiler'de
+  "Teknolojik Ürünler" görünmeli, "Henüz sınıfta işlenmedi" yazmalı, resme dokununca büyümeli. Sitede
+  `materyaller.html` içinde de görünmeli. Konu işlenince öğretmen panelinden 📍 İşlenen konulardan işaretle.
+  Basılı kes-yapıştır PDF'leri `Baski/` altında hazır (Türkçe iki konu, Sosyal bir konu, Fen Kütle ve Hacim).
 - [ ] T85. (2026-12-24, hazır, denenmedi) **Köprü Ustaları: Bağlaçlar** `Turkce/baglaclar.html` (`tr-baglaclar`, 12 soru): TEST40 ile portaldan Türkçe listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T84. (2026-12-24, hazır, denenmedi) **Etkileşimli tatbikat** `Sosyal/depremokulu.html` (`sos-deprem-okulu`, 10 soru): TEST40 ile portaldan Sosyal Bilgiler listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T83. (2026-12-23, hazır, denenmedi) **Türkiye 3B Coğrafya Atlası · v21** `Sosyal/cografyaatlasi.html` (`turkiye-mersin-cografya-3b`, 20 soru): TEST40 ile portaldan Sosyal Bilgiler listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
