@@ -138,7 +138,7 @@ window.DENEME4_SORULAR.sosyal = [
         <text x="112" y="179">Bora</text><text x="328" y="179">Nehir</text>
       </g>
     </svg>`,
-    govde: "Sayfada Bora ile anneannesi Sevil bulunacak. Ortadaki kişi Bora'nın annesinin kardeşi olacak. Hangi sıralama bu kurallara uyar?",
+    govde: "Sayfaya yukarıdan aşağıya sırayla Bora'nın anneannesi, teyzesi ve Bora'nın kendisi yazılacak. Hangi sıralama bu kurala uyar?",
     siklar: ["Sevil → Oya → Bora", "Sevil → Ekin → Bora", "Sevil → Oya → Nehir", "Bora → Oya → Sevil"],
     dogru: "A",
     cozum: "Bora'nın annesi Ekin'dir. Ekin'in kardeşi Oya, Sevil ile Bora arasındaki kuşakta yer alır."
@@ -163,7 +163,7 @@ window.DENEME4_SORULAR.sosyal = [
     kazanim: "SB.4.2.3.",
     zorluk: "orta",
     resim: "../deneme-3/resimler/geleneksel-oyunlar.jpg",
-    metin: "<p>Görseldeki oyunlardan biri çember çevirmedir. Deniz'in dedesi çocukken çemberini bir çubukla iterek bir çizgiye kadar yuvarlarmış. Deniz ve arkadaşları çemberlerini elleriyle itiyor ve bir bitiş çizgisine kadar yuvarlıyorlar.</p>",
+    metin: "<p>Resimde dedesinin çocukluğundaki sokak oyunları var; bunlardan biri çember çevirmedir. Deniz'in dedesi çocukken çemberini bir çubukla iterek bir çizgiye kadar yuvarlarmış. Deniz ve arkadaşları çemberlerini elleriyle itiyor ve bir bitiş çizgisine kadar yuvarlıyorlar.</p>",
     govde: "Deniz oyun kartına çemberi itme biçimi ve oyunun amacıyla ilgili hangi bilgileri yazmalıdır?",
     siklar: [
       "Çember yine çubukla itiliyor. Amaç çemberi havaya atmak.",
@@ -337,7 +337,7 @@ window.DENEME4_SORULAR.sosyal = [
         <tr><th scope="row" style="padding:6px">Haberleşme kişisi</th><td>Şehir dışında yaşayan teyze</td></tr>
       </tbody>
     </table>`,
-    govde: "Aile, plana uyarken acil yardım için gereken telefon hatlarını da boş bırakmak istiyor. Ne yapmalıdır?",
+    govde: "Aile, plana uymak ve telefon hatlarını gereksiz yere meşgul etmemek istiyor. Ne yapmalıdır?",
     siklar: [
       "Çınar Meydanı'na kapalı yoldan gitmeli ve teyzeye kısa mesaj göndermeli.",
       "Güneş Parkı'na açık yoldan gitmeli ve teyzeye kısa mesaj göndermeli.",

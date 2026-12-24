@@ -119,7 +119,7 @@ window.DENEME4_SORULAR.matematik = [
         <text x="107" y="225">Pazartesi</text><text x="230" y="225">Salı</text><text x="353" y="225">Çarşamba</text>
       </g>
     </svg>`,
-    govde: "Bir etkinlikte üç günün bilet satış sayıları 2 400, 3 000 ve 3 600'dür. Grafiğe göre pazartesi ve çarşamba satışlarının toplamı, salı satışından kaç fazladır?",
+    govde: "Grafikte üç günün bilet satış sayıları verilmiştir. Buna göre pazartesi ve çarşamba satışlarının toplamı, salı satışından kaç fazladır?",
     siklar: ["1 800", "1 200", "600", "5 400"],
     dogru: "A",
     cozum: "Pazartesi ve çarşamba toplam 2 400 + 3 000 = 5 400 bilet satılmıştır. Salı satılan 3 600 bilet çıkarılınca fark 1 800 olur."

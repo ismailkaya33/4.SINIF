@@ -10,7 +10,7 @@ window.DENEME4_SORULAR = window.DENEME4_SORULAR || {};
 
   const panoMetni = `
     <p>Çarşamba günü Deniz ile Selin, Millî Mücadele haftası için okulun girişine bir pano kurdu. Panoda o günlerde köyünden cepheye yiyecek gönderen insanların öyküsü vardı. Deniz metni küçük kartlara yazdı. Kendi çizdiği büyük haritayı ise herkes görsün diye panonun tam ortasına astı. Haritada yiyeceklerin köyden hangi yolla götürüldüğü gösteriliyordu.</p>
-    <p>Öğle arasında alt sınıflardan bir çocuk panonun önünde durdu. İlk kartı okudu ama sıradaki karta gözü yetişmedi. Geriye doğru iki adım atıp yeniden denedi. Yazılar uzaktan küçük göründüğü için bu kez hiçbirini okuyamadı. Deniz önce çocuğa kartları tek tek okumayı düşündü. Sonra teneffüste panoya tek başına bakacak başka çocuklar da olacağını fark etti.</p>
+    <p>Öğle arasında alt sınıflardan bir çocuk panonun önünde durdu. İlk kartı okudu ama sıradaki kart yukarıda kaldığı için onu okuyamadı. Geriye doğru iki adım atıp yeniden denedi. Yazılar uzaktan küçük göründüğü için bu kez hiçbirini okuyamadı. Deniz önce çocuğa kartları tek tek okumayı düşündü. Sonra teneffüste panoya tek başına bakacak başka çocuklar da olacağını fark etti.</p>
     <p>Deniz, saatlerdir üzerinde çalıştığı haritayı ortadan alıp panonun yanına astı. Selin’le birlikte kartları göz hizasına indirdiler. En alta da köyün adını büyük harflerle yazdılar. Ertesi sabah aynı çocuk bir arkadaşıyla geldi. İkisi önce kartları okudu, sonra haritaya dönüp yiyeceklerin gittiği yolu parmaklarıyla izledi.</p>`;
 
   const tasMetni = `
@@ -49,7 +49,7 @@ window.DENEME4_SORULAR = window.DENEME4_SORULAR || {};
       kazanim: "T.4.3.26.",
       zorluk: "zor",
       metin: golgeMetni,
-      govde: "Metin yeniden yazılırken gölgenin konuşması yerine Mina’nın sesli düşünmesi yazılıyor. Geriye kalan hayal ürünü olayı gidermek için ilk paragrafta başka hangi değişiklik yapılmalıdır?",
+      govde: "Birinci paragraftaki hangi değişiklik, tavşan gölgesinin hareketini gerçekte olabilecek bir olaya çevirir?",
       siklar: [
         "Gölge, Mina karton tavşanı yukarı kaldırınca saate doğru uzanmalı.",
         "Gölge, saate konmak yerine tek başına lamba düğmesine doğru yürümeli.",
@@ -64,7 +64,7 @@ window.DENEME4_SORULAR = window.DENEME4_SORULAR || {};
       kazanim: "T.4.3.28.",
       zorluk: "zor",
       metin: golgeMetni,
-      govde: "Ön sıradaki çocuğun fısıltısı, Mina’nın prova sonrasında yaptığı değişikliğin hangi işe yaradığını gösterir?",
+      govde: "Ön sıradaki çocuğun fısıltısından, Mina’nın oyundaki duraklamalarının ne işe yaradığı anlaşılıyor?",
       siklar: [
         "Çocukların oyundaki sesleri daha uzaktan duymasına",
         "Çocukların metindeki sözcükleri Mina’yla birlikte söylemesine",
@@ -122,7 +122,7 @@ window.DENEME4_SORULAR = window.DENEME4_SORULAR || {};
       siklar: [
         "İki çocuk haritada yolu izler. / Bir çocuk okumak için geriye çekilir.",
         "Çocuklar köyden cepheye yiyecek götürür. / Deniz haritayı panonun ortasına asar.",
-        "Deniz ile Selin panoya kartları yerleştirir. / Bir çocuk ikinci karta gözünün yetişmediğini fark eder.",
+        "Deniz ile Selin panoya kartları yerleştirir. / Bir çocuk ikinci kartın yukarıda kaldığını fark eder.",
         "Bir çocuk okumak için geriye çekilir. / İki çocuk haritada yolu izler."
       ],
       dogru: "D",
@@ -247,7 +247,7 @@ window.DENEME4_SORULAR = window.DENEME4_SORULAR || {};
       no: 15,
       kazanim: "T.4.3.9.",
       zorluk: "kolay",
-      govde: "Koyu yazılan hangi iki sözcük aynı yazıldığı hâlde farklı anlamlarda kullanılmıştır?",
+      govde: "Hangi seçenekte koyu yazılan sözcükler aynı yazıldığı hâlde farklı anlamlarda kullanılmıştır?",
       siklar: [
         "Penceredeki <b>cam</b> kırıldı. / Masada <b>cam</b> bir sürahi duruyor.",
         "Yol çok <b>dar</b>. / Evin <b>dar</b> koridoruna iki kişi sığmadı.",
