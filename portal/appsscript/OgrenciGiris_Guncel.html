@@ -491,12 +491,35 @@ body.studentView:not(.sekme-ev) :is(#ilerlemePanel,.noticeTopCard,.dashboardTitl
 body:not(.sekme-rapor) #raporBolum,body:not(.sekme-yildiz) #yildizBolum{display:none!important}
 #yildizPanel:not([hidden])+#yildizBos{display:none}
 .sekmeBolum details>summary{display:none}
+/* Raporlarım sekmesinde iki kart yan yana durduğu için her birinin başlığı görünür kalır
+   (bölüm başlığı tek kart varken yetiyordu). Kart hep açık; başlık tıklanmaz. */
+.sekmeBolum #veliRaporPanel>summary,.sekmeBolum #karnemPanel>summary{display:flex;align-items:center;gap:10px;padding:0 0 10px;border:0;background:none;box-shadow:none;pointer-events:none;list-style:none}
+.sekmeBolum #veliRaporPanel>summary::-webkit-details-marker,.sekmeBolum #karnemPanel>summary::-webkit-details-marker{display:none}
+.sekmeBolum #veliRaporPanel .progressCompactChevron,.sekmeBolum #karnemPanel .progressCompactChevron{display:none}
+.sekmeBolum #veliRaporPanel .progressCompactName,.sekmeBolum #karnemPanel .progressCompactName{font-size:21px;font-weight:900}
 .sekmeBolum .progressCompact{margin:0 0 14px}
 .sekmeBolum .progressCompactBody{border-top:0;padding-top:14px}
 .sekmeBaslik{margin:4px 0 14px;font-size:clamp(24px,2.6vw,30px);font-weight:900}
-.karnemKart{display:grid;gap:4px;padding:16px 18px;border:2px dashed #c9b8f2;border-radius:var(--r-orta);background:#faf7ff;font-size:19px}
-.karnemKart em{justify-self:start;padding:2px 10px;border-radius:99px;background:#ece4ff;color:var(--mor);font-size:13px;font-style:normal;font-weight:900}
-.karnemKart small{color:var(--soluk);font-size:15px}
+.karnem .monthlyReportBadge{background:var(--mor)}
+.karnemOzet{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.karnemOzet div{flex:1 1 130px;display:grid;gap:2px;padding:12px 14px;border-radius:var(--r-orta);background:#faf7ff;text-align:center}
+.karnemOzet b{font-size:28px;font-weight:900;color:var(--mor);line-height:1.1}
+.karnemOzet span{font-size:15px;color:var(--soluk)}
+.karnemSoz{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:12px 16px;border-radius:var(--r-orta);background:#faf7ff;font-size:20px;font-weight:900}
+.karnemYon{font-size:16px;font-weight:900;color:var(--soluk)}
+.karnemYon.yukari{color:#1f7a3d}
+.karnemYon.asagi{color:var(--mor)}
+.karnemBaslik{margin:18px 0 0;font-size:17px;font-weight:900;color:var(--soluk)}
+.karnemDers{display:grid;gap:10px;margin:10px 0 0}
+.karnemDers>div{display:grid;grid-template-columns:116px 1fr 46px;align-items:center;gap:10px;font-size:17px}
+.karnemCubuk{height:16px;border-radius:99px;background:#ece4ff;overflow:hidden}
+.karnemCubuk i{display:block;height:100%;border-radius:99px;background:#7c4dff}
+.karnemDers u{text-decoration:none;font-weight:900;text-align:right}
+.karnemTekrar{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.karnemTekrar a,.karnemTekrar span{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:10px 14px;border-radius:var(--r-orta);background:#fff3cf;color:var(--murekkep);font-size:17px;font-weight:700;text-decoration:none}
+.karnemTekrar b{white-space:nowrap;font-weight:900}
+.karnemBos{margin:14px 0 0;font-size:18px;color:var(--soluk)}
+@media(max-width:480px){.karnemDers>div{grid-template-columns:96px 1fr 42px;font-size:16px}.karnemOzet b{font-size:24px}}
 .portalMenu button{position:relative}
 .portalMenu b{font-weight:inherit}.pmKisa{display:none}
 @media(max-width:899px){.pmUzun{display:none}.pmKisa{display:inline}.portalMenu button.yeniVar::after{top:3px;left:auto;right:calc(50% - 18px)}}
@@ -707,7 +730,7 @@ body:not(.lessonView) #dersIzgarasi>.course>summary>.newLight{background:#fff;co
 <div class="welcomeBar"><div class="welcomeIdentity"><button id="maskotDug" class="maskotDug" type="button" aria-label="Kurdunu değiştir" aria-haspopup="dialog"><img id="maskotResim" src="https://ismailkaya33.github.io/4.SINIF/gorseller/maskot/erkek-kapusonlu.png" alt="" width="132" height="123"></button><div><span class="welcomeLabel">Hoş geldin,</span><strong id="welcomeName">Öğrenci</strong><small class="sessionActive">● Oturum açık</small></div></div><button id="cikis" type="button" hidden>Güvenli Çıkış Yap</button></div>
 <button type="button" id="sekmeGeri" class="sekmeGeri">← Ana sayfaya dön</button><section id="ilerlemePanel" class="ilerlemeKart" aria-labelledby="ilerlemeBaslik"><h3 id="ilerlemeBaslik">Benim İlerlemem</h3><div class="ilerIc"><div id="ilerlemeHalka" class="ilerHalka" role="img" aria-label="Çalışma tamamlama oranı"><span><b id="ilerlemeOran">–</b><small>Tamamlandı</small></span></div><div class="ilerSag"><p class="ilerAcik">Bu yüzdede şu çalışmaların sayısı dikkate alınır:</p><div class="ilerSayilar"><div class="ilerSayi ilerEt"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h11l5 5v15H9zM13 12h8M13 16h8M13 20h5"/></svg></i><div><small>Etkinlik:</small><strong id="ilerlemeEtkinlik">–</strong></div></div><div class="ilerSayi ilerDf"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7q5-2 9 1v15q-4-3-9-1zM23 7q-5-2-9 1v15q4-3 9-1z"/></svg></i><div><small>Defter notu:</small><strong id="ilerlemeDefter">–</strong></div></div><div class="ilerSayi ilerDn"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12v20H9zM12 3h6v4h-6zM12 12l2 2 4-4M12 19h6"/></svg></i><div><small>Deneme:</small><strong id="ilerlemeDeneme">–</strong></div></div><div class="ilerSayi ilerDg"><i aria-hidden="true"><svg viewBox="0 0 30 30" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="10"/><circle cx="15" cy="15" r="5"/><circle cx="15" cy="15" r="1.4"/></svg></i><div><small>Doğru yanıt:</small><strong id="ilerlemeDogru">–</strong></div></div></div></div></div><p id="ilerlemeDurum" class="ilerDurum" role="status">İlerleme bilgileri yükleniyor. Bu bir not değildir; yalnızca kaydedilen çalışmaları gösterir.</p><span id="ilerlemeBar" hidden></span></section>
 <div class="ustIkili"><details class="noticeTopCard ustKart" open><summary><span class="ustKartBas"><h3 id="notice-heading">📌 Günlük Görevler</h3><small id="duyuruOnizleme">Duyurular yükleniyor…</small></span><span class="acDug" aria-hidden="true">▾</span></summary><p class="hint" id="duyuruDurum">Duyurular girişten sonra yüklenir.</p><div id="duyuruListe"></div></details><section id="anaKaynak" class="anaKaynak ustKart" hidden aria-labelledby="anaKaynakBaslik"><div class="anaBolumBas"><h3 id="anaKaynakBaslik"><span class="evYazi">📚 Haftalık Çalışma Sayfaları</span><span class="odevYazi">📚 Kaynak Kitap Ödevlerim</span> <small id="anaKaynakYazi"></small></h3></div><div id="anaKaynakPaketBolum" hidden><h4 class="kkAlt"><span class="kkUzun">📎 Okula getir (ders ders zımbala, hafta boyunca ödev dosyanda olsun)</span><span class="kkKisa">📎 Sınıfa getir</span> <small id="anaKaynakGetir" class="kkGetirUyari" hidden>⚠️ Pazartesi getir!</small></h4><div id="anaKaynakPaket" class="kkGunler"></div></div><div id="anaKaynakEvBolum" hidden><h4 class="kkAlt"><span class="kkUzun">🏠 Evde (Ödev Yaprakları)</span><span class="kkKisa">🏠 Evde</span></h4><div id="anaKaynakGunler" class="kkGunler"></div></div><button type="button" id="anaKaynakHafta" class="kkHaftaDug">Haftanın tümü →</button></section></div>
-<section id="raporBolum" class="sekmeBolum" aria-labelledby="raporBaslik"><h2 id="raporBaslik" class="sekmeBaslik">🌟 Raporlarım</h2><details id="veliRaporPanel" class="progressCompact monthlyReport" open><summary><span class="progressCompactName">🌟 Aylık Davranış Raporum</span><span class="progressCompactLabel" id="veliRaporEtiket"></span><span class="monthlyReportBadge" id="veliRaporRozet"></span><span class="progressCompactChevron" aria-hidden="true">▾</span></summary><div class="progressCompactBody"><div id="veliRaporAylar" class="monthlyReportMonths" role="group" aria-label="Rapor ayı"></div><div id="veliRaporIcerik"></div></div></details><div class="karnemKart"><b>📊 Aylık Portal Karnem</b> <em>yakında</em><small>Portalda yaptığın çalışmaların aylık özeti burada olacak.</small></div></section><section id="yildizBolum" class="sekmeBolum" aria-label="Ayın Yıldızları"><details id="yildizPanel" class="progressCompact yildizDug" open hidden><summary><span class="progressCompactName">🏆 Ayın Yıldızları</span><span class="progressCompactChevron" aria-hidden="true">▾</span></summary><div class="starsCard" aria-labelledby="yildiz-baslik"><div class="starsHead"><h3 id="yildiz-baslik">🏆 Ayın Yıldızları</h3><div id="yildizAylar" class="starsMonths" role="group" aria-label="Ay seç"></div></div><p class="starsHint">Her ayın ilk üçü ve en çok gelişeni, istediği yemeği ısmarlama hakkı kazanır 🍽️</p><div id="yildizIcerik" class="starsGrid"></div></div></details><p id="yildizBos" class="hint">Bu ayın yıldızları henüz açıklanmadı.</p></section><div id="anketAlani" hidden></div>
+<section id="raporBolum" class="sekmeBolum" aria-labelledby="raporBaslik"><h2 id="raporBaslik" class="sekmeBaslik">🌟 Raporlarım</h2><details id="veliRaporPanel" class="progressCompact monthlyReport" open><summary><span class="progressCompactName">🌟 Aylık Davranış Raporum</span><span class="progressCompactLabel" id="veliRaporEtiket"></span><span class="monthlyReportBadge" id="veliRaporRozet"></span><span class="progressCompactChevron" aria-hidden="true">▾</span></summary><div class="progressCompactBody"><div id="veliRaporAylar" class="monthlyReportMonths" role="group" aria-label="Rapor ayı"></div><div id="veliRaporIcerik"></div></div></details><details id="karnemPanel" class="progressCompact monthlyReport karnem" open hidden><summary><span class="progressCompactName">📊 Aylık Portal Karnem</span><span class="progressCompactLabel" id="karnemEtiket"></span><span class="monthlyReportBadge" id="karnemRozet"></span><span class="progressCompactChevron" aria-hidden="true">▾</span></summary><div class="progressCompactBody"><div id="karnemAylar" class="monthlyReportMonths" role="group" aria-label="Karne ayı"></div><div id="karnemIcerik"></div></div></details></section><section id="yildizBolum" class="sekmeBolum" aria-label="Ayın Yıldızları"><details id="yildizPanel" class="progressCompact yildizDug" open hidden><summary><span class="progressCompactName">🏆 Ayın Yıldızları</span><span class="progressCompactChevron" aria-hidden="true">▾</span></summary><div class="starsCard" aria-labelledby="yildiz-baslik"><div class="starsHead"><h3 id="yildiz-baslik">🏆 Ayın Yıldızları</h3><div id="yildizAylar" class="starsMonths" role="group" aria-label="Ay seç"></div></div><p class="starsHint">Her ayın ilk üçü ve en çok gelişeni, istediği yemeği ısmarlama hakkı kazanır 🍽️</p><div id="yildizIcerik" class="starsGrid"></div></div></details><p id="yildizBos" class="hint">Bu ayın yıldızları henüz açıklanmadı.</p></section><div id="anketAlani" hidden></div>
 </div>
 <dialog id="newContentDialog" class="newContentDialog" aria-labelledby="newContentHeading">
  <div class="newContentDialogHead"><h3 id="newContentHeading">✨ Yeni İçerikler</h3><button id="newContentClose" class="newContentClose" type="button" aria-label="Kapat">×</button></div>
@@ -1070,6 +1093,100 @@ function veliRaporuYukle(){
   veliRaporGoster_(0);panel.hidden=false;
  }).withFailureHandler(function(){if(istek===veliRaporIstekSirasi)veliRaporBos_("Rapor şu an açılamadı. Sonra yeniden dene.")}).ogrenciAylikRaporlari(token);
 }
+/* 📊 Aylık Portal Karnem — yalnız öğrencinin kendi özeti; sıralama ya da kıyas yok. */
+let karnemIstekSirasi=0,karneAylari=[];
+function karnemTemizle_(){
+ karnemIstekSirasi++;karneAylari=[];
+ const panel=document.getElementById("karnemPanel");if(!panel)return;
+ panel.hidden=true;panel.open=true;
+ document.getElementById("karnemAylar").replaceChildren();document.getElementById("karnemIcerik").replaceChildren();
+ document.getElementById("karnemRozet").textContent="";document.getElementById("karnemEtiket").textContent="";
+}
+function karnemBos_(yazi){
+ const p=document.createElement("p");p.className="karnemBos";
+ p.textContent=yazi||"Bu ay henüz portalda çalışma yapmamışsın. Bir etkinlik bitirince karnen burada görünecek.";
+ document.getElementById("karnemIcerik").replaceChildren(p);
+ document.getElementById("karnemPanel").hidden=false;
+}
+function karnemKutu_(sayi,yazi){
+ const d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");
+ b.textContent=String(sayi);s.textContent=yazi;d.append(b,s);return d;
+}
+function karnemEtkinlikAdi_(t){
+ try{if(typeof trackedNames==="object"&&trackedNames&&trackedNames[t.id])return String(trackedNames[t.id])}catch(e){}
+ if(t.ders&&t.kazanim)return t.ders+" • "+t.kazanim;
+ if(t.ders)return t.ders;
+ return "Bir çalışman";
+}
+function karnemEtkinlikBagi_(id){
+ try{if(typeof takipliOyunlar==="object"&&takipliOyunlar&&takipliOyunlar[id])return String(takipliOyunlar[id])}catch(e){}
+ return "";
+}
+function karnemGoster_(i){
+ const r=karneAylari[i];if(!r)return;
+ document.querySelectorAll("#karnemAylar button").forEach(function(b,j){b.setAttribute("aria-pressed",String(j===i))});
+ const parcalar=[];
+ const ozet=document.createElement("div");ozet.className="karnemOzet";
+ ozet.append(karnemKutu_(r.gun,r.gun===1?"gün çalıştın":"gün çalıştın"),
+  karnemKutu_(r.etkinlik,"etkinlik bitirdin"),karnemKutu_(r.defter,"defter notu işaretledin"));
+ parcalar.push(ozet);
+ if(r.olcum>0){
+  const soz=document.createElement("p");soz.className="karnemSoz";
+  const yzd=document.createElement("span");yzd.textContent="Doğruluk: %"+r.yuzde+" — "+r.soz;
+  soz.appendChild(yzd);
+  if(r.yon==="yukari"||r.yon==="asagi"){
+   const y=document.createElement("span");y.className="karnemYon "+r.yon;
+   y.textContent=(r.yon==="yukari"?"▲ ":"▼ ")+"geçen aya göre "+r.fark+" puan";
+   soz.appendChild(y);
+  }else if(r.yon==="ayni"){
+   const y=document.createElement("span");y.className="karnemYon";y.textContent="• geçen ayla aynı";soz.appendChild(y);
+  }
+  parcalar.push(soz);
+ }
+ if(r.dersler&&r.dersler.length){
+  const bas=document.createElement("p");bas.className="karnemBaslik";bas.textContent="Ders ders doğruluğun";
+  const kutu=document.createElement("div");kutu.className="karnemDers";
+  r.dersler.forEach(function(d){
+   const satir=document.createElement("div"),ad=document.createElement("span"),
+    cubuk=document.createElement("div"),dolgu=document.createElement("i"),yzd=document.createElement("u");
+   ad.textContent=d.ders;cubuk.className="karnemCubuk";dolgu.style.width=d.yuzde+"%";
+   cubuk.appendChild(dolgu);yzd.textContent="%"+d.yuzde;
+   satir.append(ad,cubuk,yzd);kutu.appendChild(satir);
+  });
+  parcalar.push(bas,kutu);
+ }
+ if(r.tekrar&&r.tekrar.length){
+  const bas=document.createElement("p");bas.className="karnemBaslik";bas.textContent="Tekrar etmen iyi olur";
+  const liste=document.createElement("ul");liste.className="karnemTekrar";
+  r.tekrar.forEach(function(t){
+   const li=document.createElement("li"),bag=karnemEtkinlikBagi_(t.id),
+    kutu=document.createElement(bag?"a":"span"),ad=document.createElement("span"),yzd=document.createElement("b");
+   if(bag){kutu.href=bag;kutu.target="_blank";kutu.rel="noopener"}
+   ad.textContent=karnemEtkinlikAdi_(t);yzd.textContent="%"+t.yuzde;
+   kutu.append(ad,yzd);li.appendChild(kutu);liste.appendChild(li);
+  });
+  parcalar.push(bas,liste);
+ }
+ document.getElementById("karnemIcerik").replaceChildren(...parcalar);
+ document.getElementById("karnemRozet").textContent=r.olcum>0?("%"+r.yuzde+" doğru"):"";
+ document.getElementById("karnemEtiket").textContent=r.ayAdi||"";
+}
+function karnemYukle(){
+ const istek=++karnemIstekSirasi,token=sessionStorage.getItem(anahtarAdi);
+ if(!token){karnemTemizle_();return}
+ google.script.run.withSuccessHandler(function(cevap){
+  if(sessionStorage.getItem(anahtarAdi)!==token||istek!==karnemIstekSirasi)return;
+  karneAylari=cevap&&cevap.basarili===true&&Array.isArray(cevap.aylar)?cevap.aylar:[];
+  const panel=document.getElementById("karnemPanel"),aylar=document.getElementById("karnemAylar");
+  aylar.replaceChildren();
+  if(!karneAylari.length){karnemBos_();return}
+  if(karneAylari.length>1)karneAylari.forEach(function(r,i){
+   const b=document.createElement("button");b.type="button";b.textContent=String(r.ayAdi||r.ay||"");
+   b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){karnemGoster_(i)});aylar.appendChild(b);
+  });
+  karnemGoster_(0);panel.hidden=false;
+ }).withFailureHandler(function(){if(istek===karnemIstekSirasi)karnemBos_("Karnen şu an açılamadı. Sonra yeniden dene.")}).portalKarnem(token);
+}
 /* Duyuru metnini paragraf + numaralı/işaretli madde gruplarına ayırır.
    "1. ... 2. ..." aynı satıra yazılmışsa da ayrı maddelere böler. */
 function duyuruParcala_(metin){
@@ -1184,7 +1301,7 @@ function anketleriYukle(){
   alan.hidden=anketler.length===0;
  }).withFailureHandler(function(){}).ogrenciAnketleri(token);
 }
-function tokenTemizle(){menuyeDon();veliRaporTemizle_();denemeSonucTemizle_();yildizTemizle_();anketIstekSirasi++;document.getElementById("anketAlani").replaceChildren();document.getElementById("anketAlani").hidden=true;yazilanNotlar.clear();bitirilenEtkinlikler.clear();kaydedilenEtkinlikler.clear();yarimEtkinlikler.clear();baslatilanEtkinlikler.clear();seciliEtkinlikButonlariYenile();hosGeldinAdiGoster_("Öğrenci");oturumNesli++;sessionStorage.removeItem(anahtarAdi);document.getElementById("duyuruListe").replaceChildren();document.getElementById("duyuruDurum").textContent="Duyurular girişten sonra yüklenir.";ekranGoster(false);kodAlani.value=""}
+function tokenTemizle(){menuyeDon();veliRaporTemizle_();karnemTemizle_();denemeSonucTemizle_();yildizTemizle_();anketIstekSirasi++;document.getElementById("anketAlani").replaceChildren();document.getElementById("anketAlani").hidden=true;yazilanNotlar.clear();bitirilenEtkinlikler.clear();kaydedilenEtkinlikler.clear();yarimEtkinlikler.clear();baslatilanEtkinlikler.clear();seciliEtkinlikButonlariYenile();hosGeldinAdiGoster_("Öğrenci");oturumNesli++;sessionStorage.removeItem(anahtarAdi);document.getElementById("duyuruListe").replaceChildren();document.getElementById("duyuruDurum").textContent="Duyurular girişten sonra yüklenir.";ekranGoster(false);kodAlani.value=""}
 function girisYap(){
  if(buton.disabled)return;
  const kod=kodAlani.value.trim().toUpperCase();
@@ -1195,7 +1312,7 @@ function girisYap(){
   if(istekNesli!==oturumNesli)return;
   buton.disabled=false;
   if(cevap&&cevap.basarili===true&&typeof cevap.token==="string"&&tokenFormat.test(cevap.token)){
-   sessionStorage.setItem(anahtarAdi,cevap.token);kodAlani.value="";ekranGoster(true);hosGeldinAdiGoster_(cevap.ogrenciAdi);duyurulariYukle();anketleriYukle();ilerlemeYukle();veliRaporuYukle();yildizlariYukle();defterDurumYukle();islenisYukle();seciliEtkinlikDurumYukle();
+   sessionStorage.setItem(anahtarAdi,cevap.token);kodAlani.value="";ekranGoster(true);hosGeldinAdiGoster_(cevap.ogrenciAdi);duyurulariYukle();anketleriYukle();ilerlemeYukle();veliRaporuYukle();karnemYukle();yildizlariYukle();defterDurumYukle();islenisYukle();seciliEtkinlikDurumYukle();
    sonuc.textContent="";
   }else{sonuc.textContent=cevap&&cevap.mesaj?cevap.mesaj:"Giriş doğrulanamadı."}
  }).withFailureHandler(function(){if(istekNesli!==oturumNesli)return;buton.disabled=false;sonuc.textContent="Giriş sırasında hata oluştu. Tekrar dene."}).ogrenciGirisiYap(kod);
@@ -1654,7 +1771,7 @@ if(mevcutToken){
  google.script.run.withSuccessHandler(function(cevap){
   if(istekNesli!==oturumNesli||sessionStorage.getItem(anahtarAdi)!==mevcutToken)return;
   buton.disabled=false;
-  if(cevap&&cevap.basarili===true){ekranGoster(true);hosGeldinAdiGoster_(cevap.ogrenciAdi);duyurulariYukle();anketleriYukle();ilerlemeYukle();veliRaporuYukle();yildizlariYukle();defterDurumYukle();islenisYukle();seciliEtkinlikDurumYukle();sonuc.textContent=""}
+  if(cevap&&cevap.basarili===true){ekranGoster(true);hosGeldinAdiGoster_(cevap.ogrenciAdi);duyurulariYukle();anketleriYukle();ilerlemeYukle();veliRaporuYukle();karnemYukle();yildizlariYukle();defterDurumYukle();islenisYukle();seciliEtkinlikDurumYukle();sonuc.textContent=""}
   else{tokenTemizle();sonuc.textContent="Oturum süresi dolmuş. Yeniden giriş yap."}
  }).withFailureHandler(function(){if(istekNesli!==oturumNesli)return;buton.disabled=false;sonuc.textContent="Oturum kontrol edilemedi. Sayfayı yenile."}).oturumBilgisi(mevcutToken);
 }

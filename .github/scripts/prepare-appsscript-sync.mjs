@@ -19,6 +19,7 @@ const student=[
  ['portal/appsscript/VeliOnaylari.gs','VeliOnaylari'],
  ['portal/appsscript/DenemeSinavi.gs','DenemeSinavi'],
  ['portal/appsscript/IslenisDurumu.gs','IslenisDurumu'],
+ ['portal/appsscript/PortalKarnesi.gs','PortalKarnesi'],
  ['portal/appsscript/OgrenciGiris_Guncel.html','OgrenciGiris']
 ];
 const teacher=[
