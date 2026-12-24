@@ -197,6 +197,14 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   kroki-atolyesi). Resim yokken portal kodla çizilmiş simgeyi gösterir. Acil değil; boş bir zamanda.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T87. (2026-12-24, yayında, canlıda denenmedi) **Aylık Portal Karnem** (portal f586d26, aktarım yeşil):
+  TEST40 ile portala gir → sol menüden **Raporlarım** → "📊 Aylık Portal Karnem" kartı görünmeli. Kontrol:
+  ay düğmeleri (Aralık / Kasım…) tıklanınca içerik değişmeli; "gün çalıştın / etkinlik bitirdin / defter notu
+  işaretledin" sayıları TEST40'ın kendi kayıtlarıyla uyuşmalı; doğruluk yüzdesi yanında söz (Harika / İyi /
+  Biraz daha tekrar) yazmalı; ders çubukları yüksekten düşüğe sıralı olmalı; "Tekrar etmen iyi olur"da en çok
+  3 çalışma çıkmalı ve tıklayınca etkinlik açılmalı. Hiç kaydı olmayan bir ay seçilirse "Bu ay henüz kayıt
+  yok" gibi boş mesaj çıkmalı, hata değil. Telefonda da bakılmalı. Not: karne yeni veri toplamaz, var olan
+  tablolardan anlık hesaplanır; ay sonunda elle iş yoktur.
 - [ ] T85. (2026-12-24, yayında, canlıda denenmedi) **17. hafta defter notları** (`Turkce/tr-siir-ana-duygu.png`,
   `Turkce/tr-5n1k.png`, `Sosyal/sos-teknolojik-urunler.png`; main a53c863, portal 066fe0a, aktarımlar yeşil):
   TEST40 ile portala gir → Defter Notlarım → Türkçe'de "Şiir ve Ana Duygu" ve "5N 1K", Sosyal Bilgiler'de
