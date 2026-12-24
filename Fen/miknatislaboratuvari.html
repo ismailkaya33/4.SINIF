@@ -373,12 +373,12 @@ const OYUN = {
     yer: 'oda', yerIkon: '🧪', giris: 'Laboratuvara gir', haritaBaslik: 'Laboratuvar haritası', rozet: 'Mıknatıs Uzmanı',
     hikaye: 'Mıknatıs Laboratuvarı\'nda 4 oda var. Her odada mıknatısların bir sırrını keşfet, görevleri çöz ve ataş topla!' },
   kazanimlar: [
-    { kod: 'F.4.3.4.1', ad: 'Mıknatısı tanır; kutuplarını ve itme-çekme etkisini keşfeder (kod doğrulanmalı)' },
-    { kod: 'F.4.3.4.2', ad: 'Mıknatısın etkilediği maddeleri ayırt eder (kod doğrulanmalı)' },
-    { kod: 'F.4.3.4.3', ad: 'Mıknatısların günlük yaşamdaki kullanım alanlarına örnek verir (kod doğrulanmalı)' }
+    { kod: 'F.4.3.2.1', ad: 'Mıknatısı tanır ve kutupları olduğunu keşfeder' },
+    { kod: 'F.4.3.2.2', ad: 'Mıknatısın etki ettiği maddeleri deney yaparak keşfeder' },
+    { kod: 'F.4.3.2.3', ad: 'Mıknatısların günlük yaşamdaki kullanım alanlarına örnekler verir' }
   ],
   istasyonlar: [
-    { id: 'm1', ad: 'Çeker mi, çekmez mi?', kisa: 'Mıknatıs ve maddeler', ikon: '🧲', renk: '#c92a2a', kaz: 'F.4.3.4.2',
+    { id: 'm1', ad: 'Çeker mi, çekmez mi?', kisa: 'Mıknatıs ve maddeler', ikon: '🧲', renk: '#c92a2a', kaz: 'F.4.3.2.2',
       kategoriler: ['Çeker', 'Çekmez'],
       hatirla: '<ul><li>Bazı maddeleri <b>kendine çeken</b> cisimlere <b>mıknatıs</b> denir.</li>' +
         '<li>Mıknatıs <b>demir, nikel, kobalt</b> ve bunları içeren cisimleri çeker.</li></ul>' +
@@ -396,7 +396,7 @@ const OYUN = {
           yanlislar: [['bakır tel', 'her-metal-ceker'], ['cam bilye', 'her-seyi-ceker'], ['altın yüzük', 'her-metal-ceker']],
           ipucu: 'Demir ya da çelik içeren cisimleri düşün.', why: 'Ataş, çelik vida ve toplu iğne demir içerir. Bakır, altın ve cam mıknatısa yapışmaz.' }
       ] },
-    { id: 'm2', ad: 'Mıknatısın kutupları', kisa: 'N ve S: iter mi, çeker mi?', ikon: '🔴🔵', renk: '#1864ab', kaz: 'F.4.3.4.1',
+    { id: 'm2', ad: 'Mıknatısın kutupları', kisa: 'N ve S: iter mi, çeker mi?', ikon: '🔴🔵', renk: '#1864ab', kaz: 'F.4.3.2.1',
       kategoriler: ['İter', 'Çeker'],
       hatirla: '<ul><li>Mıknatısın iki ucuna <b>kutup</b> denir: <b>kuzey (N)</b> ve <b>güney (S)</b>.</li>' +
         '<li>Çekim etkisi <b>kutuplarda en güçlü</b>, ortada en zayıftır.</li>' +
@@ -413,7 +413,7 @@ const OYUN = {
           yanlislar: [['Tam ortasında', 'orta-guclu'], ['Her yerinde aynı miktarda', 'esit-guc'], ['Yalnız kırmızı ucunda', 'tek-kutup']],
           ipucu: 'Çekim etkisi nerede en güçlü?', why: 'Çekim kutuplarda en güçlüdür; ataşlar iki uçta toplanır, ortada çok az kalır.' }
       ] },
-    { id: 'm3', ad: 'Şekiller ve aradan etki', kisa: 'Çubuk, U, halka, disk', ikon: '🧲', renk: '#5f3dc4', kaz: 'F.4.3.4.1',
+    { id: 'm3', ad: 'Şekiller ve aradan etki', kisa: 'Çubuk, U, halka, disk', ikon: '🧲', renk: '#5f3dc4', kaz: 'F.4.3.2.1',
       hatirla: '<ul><li>Mıknatıslar farklı şekillerde olabilir: <b>çubuk</b>, <b>U (at nalı)</b>, <b>halka</b> ve <b>disk</b>.</li>' +
         '<li>Mıknatısın etkisi <b>kâğıt, karton, cam, su</b> ve <b>plastiğin</b> içinden geçer.</li></ul>' +
         '<div class="cip-satir"><span class="cip">📄 kâğıt</span><span class="cip">📦 karton</span><span class="cip">🥛 cam</span><span class="cip">💧 su</span><span class="cip">🧴 plastik</span></div>',
@@ -424,14 +424,14 @@ const OYUN = {
         { id: 'm3-2', tip: 'secim', svg: { tur: 'sekil', sekil: 'halka' }, yonerge: 'Resimdeki mıknatısın adı nedir?', dogru: 'Halka mıknatıs',
           yanlislar: [['Disk mıknatıs', 'sekil-karisti'], ['Çubuk mıknatıs', 'sekil-karisti'], ['U (at nalı) mıknatıs', 'sekil-karisti']],
           ipucu: 'Ortası boş mu, dolu mu?', why: 'Ortası delik, yuvarlak mıknatısa halka mıknatıs denir. Disk mıknatısın ortası doludur.' },
-        { id: 'm3-3', tip: 'secim', kaz: 'F.4.3.4.2', sahne: '📄📎 ⬆️ 🧲', yonerge: 'Kâğıdın üstünde bir ataş var. Mıknatısı kâğıdın altında gezdiriyoruz. Ataş ne olur?', dogru: 'Mıknatısla birlikte hareket eder.',
+        { id: 'm3-3', tip: 'secim', kaz: 'F.4.3.2.2', sahne: '📄📎 ⬆️ 🧲', yonerge: 'Kâğıdın üstünde bir ataş var. Mıknatısı kâğıdın altında gezdiriyoruz. Ataş ne olur?', dogru: 'Mıknatısla birlikte hareket eder.',
           yanlislar: [['Kıpırdamaz; kâğıt mıknatısın etkisini keser.', 'etki-gecmez'], ['Kâğıt mıknatısa yapışır.', 'kagit-ceker'], ['Ataş mıknatıstan uzağa kaçar.', 'iter-sanar']],
           ipucu: 'Mıknatısın etkisi kâğıdın içinden geçer mi?', why: 'Mıknatısın etkisi kâğıdın içinden geçer; ataş, altta gezen mıknatısı izler.' },
-        { id: 'm3-4', tip: 'secim', kaz: 'F.4.3.4.2', sahne: '🥛💧📎 🧲', yonerge: 'Su dolu cam bardağın dibinde bir ataş var. Mıknatısı bardağın dışından yukarı doğru kaydırıyoruz. Ne olur?', dogru: 'Ataş mıknatısı izleyerek yukarı çıkar.',
+        { id: 'm3-4', tip: 'secim', kaz: 'F.4.3.2.2', sahne: '🥛💧📎 🧲', yonerge: 'Su dolu cam bardağın dibinde bir ataş var. Mıknatısı bardağın dışından yukarı doğru kaydırıyoruz. Ne olur?', dogru: 'Ataş mıknatısı izleyerek yukarı çıkar.',
           yanlislar: [['Ataş kıpırdamaz; cam ve su etkiyi keser.', 'etki-gecmez'], ['Cam bardak mıknatısa yapışır.', 'cam-ceker'], ['Su mıknatısa doğru akar.', 'su-ceker']],
           ipucu: 'Mıknatısın etkisi cam ve sudan geçer mi?', why: 'Mıknatısın etkisi cam ve suyun içinden geçer; ataş bardağın içinde mıknatısla birlikte yukarı çıkar.' }
       ] },
-    { id: 'm4', ad: 'Mıknatıs nerede kullanılır?', kisa: 'Günlük yaşam ve güvenlik', ikon: '🧭', renk: '#2b8a3e', kaz: 'F.4.3.4.3',
+    { id: 'm4', ad: 'Mıknatıs nerede kullanılır?', kisa: 'Günlük yaşam ve güvenlik', ikon: '🧭', renk: '#2b8a3e', kaz: 'F.4.3.2.3',
       hatirla: '<div class="cip-satir"><span class="cip y">🧊 buzdolabı kapağı</span><span class="cip">🎒 çanta kapağı</span><span class="cip g">🧭 pusula</span><span class="cip p">🧸 oyuncaklar</span><span class="cip">✏️ kalemlik kapağı</span><span class="cip y">🏗️ hurda vinci</span></div>' +
         '<ul><li>Hurdalıklarda büyük <b>mıknatıslı vinçler</b> demir parçalarını öteki atıklardan ayırır.</li>' +
         '<li>⚠️ Küçük mıknatıslar <b>yutulursa çok tehlikelidir</b>. Mıknatısları <b>banka kartı</b> gibi manyetik şeritli kartlara yaklaştırmayız.</li></ul>',

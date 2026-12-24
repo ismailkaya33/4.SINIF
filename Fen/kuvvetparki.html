@@ -372,9 +372,7 @@ const OYUN = {
     yer: 'istasyon', yerIkon: '🎡', giris: 'Parka gir', haritaBaslik: 'Kuvvet Parkı haritası', rozet: 'Kuvvet Ustası',
     hikaye: 'Kuvvet Parkı\'nın pilleri bitti! Her istasyonda kuvvetin bir sırrını keşfet, görevleri çöz ve parka enerji topla. Oyuncak araba deneyini de kaçırma!' },
   kazanimlar: [
-    { kod: 'F.4.3.1.1', ad: 'Kuvvetin cisimleri hareket ettirmesine ve durdurmasına örnek verir (kod doğrulanmalı)' },
-    { kod: 'F.4.3.2.1', ad: 'Kuvvetin hareket eden cisimlerin hızını ve yönünü değiştirebileceğini keşfeder (kod doğrulanmalı)' },
-    { kod: 'F.4.3.3.1', ad: 'Kuvvetin cisimlerin şeklini değiştirebileceğini keşfeder (kod doğrulanmalı)' }
+    { kod: 'F.4.3.1.1', ad: 'Kuvvetin, cisimlere hareket kazandırmasına ve cisimlerin şekillerini değiştirmesine yönelik deneyler yapar' }
   ],
   istasyonlar: [
     { id: 'k1', ad: 'İtme mi, çekme mi?', kisa: 'Kuvvet nedir?', ikon: '🤜', renk: '#e8590c', kaz: 'F.4.3.1.1',
@@ -405,7 +403,7 @@ const OYUN = {
             { t: 'Hiçbir şey yapma, sadece bak', v1: 0, isaret: '', sonuc: 'Araba yerinden kıpırdamadı', yan: 'kuvvetsiz-hareket' },
             { t: 'Arabanın önüne elini koy', v1: 0, isaret: '✋', sonuc: 'Araba duruyordu, yine duruyor', yan: 'tutma-hareket-karisti' }
           ] },
-        { id: 'k2-2', tip: 'deney', kaz: 'F.4.3.2.1', sahne: '', yonerge: 'Görev: Yavaş giden arabayı HIZLANDIR!', v0: 50, x0: 20, durumMetni: '🚗 Araba yavaş yavaş gidiyor.',
+        { id: 'k2-2', tip: 'deney', kaz: 'F.4.3.1.1', sahne: '', yonerge: 'Görev: Yavaş giden arabayı HIZLANDIR!', v0: 50, x0: 20, durumMetni: '🚗 Araba yavaş yavaş gidiyor.',
           ipucu: 'Araba ilerlediği yöne doğru itilirse ne olur?', why: 'Hareket yönünde uygulanan kuvvet cismi hızlandırır.',
           secenekler: [
             { t: 'Arabayı arkasından it', v1: 210, isaret: '👉', sonuc: 'Araba hızlandı', dogru: true },
@@ -419,7 +417,7 @@ const OYUN = {
             { t: 'Arabayı arkasından it', v1: 260, isaret: '👉', sonuc: 'Araba daha da hızlandı', yan: 'hizlandirma-durdurma-karisti' },
             { t: 'Hiçbir şey yapma, sadece bak', v1: 165, isaret: '', sonuc: 'Araba gitmeye devam etti', yan: 'kuvvetsiz-durma' }
           ] },
-        { id: 'k2-4', tip: 'deney', kaz: 'F.4.3.2.1', sahne: '', yonerge: 'Görev: Gelen arabayı geldiği yöne GERİ GÖNDER (yönünü değiştir)!', v0: 110, x0: 150, durumMetni: '🚗 Araba sağa doğru gidiyor.',
+        { id: 'k2-4', tip: 'deney', kaz: 'F.4.3.1.1', sahne: '', yonerge: 'Görev: Gelen arabayı geldiği yöne GERİ GÖNDER (yönünü değiştir)!', v0: 110, x0: 150, durumMetni: '🚗 Araba sağa doğru gidiyor.',
           ipucu: 'Araba geri dönsün istiyorsak hangi taraftan, hangi yöne itmeliyiz?', why: 'Hareket eden cisme ters yönde uygulanan kuvvet, cismin yönünü değiştirebilir.',
           secenekler: [
             { t: 'Arabayı önünden geriye doğru güçlüce it', v1: -150, isaret: '👈', sonuc: 'Arabanın yönü değişti, geri gitti', dogru: true },
@@ -427,7 +425,7 @@ const OYUN = {
             { t: 'Arabanın önüne elini koy', v1: 0, isaret: '✋', sonuc: 'Araba durdu ama geri gitmedi', yan: 'durdurma-yon-karisti' }
           ] }
       ] },
-    { id: 'k3', ad: 'Kuvvet ve hareket', kisa: 'Başlatır, durdurur, hız, yön', ikon: '⚽', renk: '#2f9e44', kaz: 'F.4.3.2.1',
+    { id: 'k3', ad: 'Kuvvet ve hareket', kisa: 'Başlatır, durdurur, hız, yön', ikon: '⚽', renk: '#2f9e44', kaz: 'F.4.3.1.1',
       kategoriler: ['Hareket ettirir', 'Durdurur', 'Hızını değiştirir', 'Yönünü değiştirir'],
       hatirla: '<ul><li>Kuvvet <b>duran</b> cismi <b>hareket ettirir</b>; <b>hareket eden</b> cismi <b>durdurur</b>.</li>' +
         '<li>Kuvvet hareket eden cismi <b>hızlandırır</b> ya da <b>yavaşlatır</b>.</li><li>Kuvvet hareket eden cismin <b>yönünü değiştirir</b>.</li></ul>' +
@@ -435,14 +433,14 @@ const OYUN = {
       gorevler: [
         { id: 'k3-1', tip: 'kategori', kaz: 'F.4.3.1.1', sahne: '🔵👆', yonerge: 'Yerde duran bilyeye parmağımızla fiske vuruyoruz. Kuvvet bilyeye ne yapar?', dogru: 'Hareket ettirir', yanilgi: 'etki-karisti',
           ipucu: 'Bilye önce duruyor muydu, hareket mi ediyordu?', why: 'Bilye duruyordu; fiske ile hareket etmeye başladı → hareket ettirir.' },
-        { id: 'k3-2', tip: 'kategori', kaz: 'F.4.3.2.1', sahne: '🏐🙌', yonerge: 'Voleybolcu, fileden gelen topa vurup topu geldiği yöne, karşı sahaya geri gönderiyor. Topun gittiği yöne dikkat et: kuvvet topa ne yapar?', dogru: 'Yönünü değiştirir', yanilgi: 'etki-karisti',
+        { id: 'k3-2', tip: 'kategori', kaz: 'F.4.3.1.1', sahne: '🏐🙌', yonerge: 'Voleybolcu, fileden gelen topa vurup topu geldiği yöne, karşı sahaya geri gönderiyor. Topun gittiği yöne dikkat et: kuvvet topa ne yapar?', dogru: 'Yönünü değiştirir', yanilgi: 'etki-karisti',
           ipucu: 'Top hangi yönden geliyordu, hangi yöne gitti?', why: 'Top geldiği yöne geri gitti → kuvvet topun yönünü değiştirdi.' },
-        { id: 'k3-3', tip: 'kategori', kaz: 'F.4.3.2.1', sahne: '🛷❄️', yonerge: 'Kızakla kayarken ayaklarımızı yere sürtüyoruz, kızak gittikçe yavaşlıyor ama hâlâ gidiyor. Kuvvet kızağa ne yapar?', dogru: 'Hızını değiştirir', yanilgi: 'etki-karisti',
+        { id: 'k3-3', tip: 'kategori', kaz: 'F.4.3.1.1', sahne: '🛷❄️', yonerge: 'Kızakla kayarken ayaklarımızı yere sürtüyoruz, kızak gittikçe yavaşlıyor ama hâlâ gidiyor. Kuvvet kızağa ne yapar?', dogru: 'Hızını değiştirir', yanilgi: 'etki-karisti',
           ipucu: 'Kızak durdu mu, yoksa yalnız yavaşladı mı?', why: 'Kızak durmadı, yavaşladı → kuvvet kızağın hızını değiştirdi.' },
         { id: 'k3-4', tip: 'kategori', kaz: 'F.4.3.1.1', sahne: '🥛✋', yonerge: 'Masadan kaymaya başlayan bardağı elimizle tutuyoruz, bardak kıpırdamadan kalıyor. Kuvvet bardağa ne yapar?', dogru: 'Durdurur', yanilgi: 'etki-karisti',
           ipucu: 'Bardak hareket ediyordu; tuttuktan sonra ne oldu?', why: 'Kayan bardak tutulunca durdu → kuvvet hareket eden cismi durdurdu.' }
       ] },
-    { id: 'k4', ad: 'Kuvvet ve şekil', kisa: 'Eski şekline döner mi?', ikon: '🧽', renk: '#c2255c', kaz: 'F.4.3.3.1',
+    { id: 'k4', ad: 'Kuvvet ve şekil', kisa: 'Eski şekline döner mi?', ikon: '🧽', renk: '#c2255c', kaz: 'F.4.3.1.1',
       kategoriler: ['Eski şekline döner', 'Eski şekline dönmez'],
       hatirla: '<ul><li>Kuvvet bazı cisimlerin <b>şeklini değiştirir</b>: hamuru sıkmak, kâğıdı buruşturmak, süngeri sıkmak.</li></ul>' +
         '<table class="tbl"><tr><th>Kuvvet kalkınca eski şekline döner</th><th>Eski şekline dönmez</th></tr>' +
@@ -457,16 +455,16 @@ const OYUN = {
         { id: 'k4-4', tip: 'kategori', sahne: '✊💥', yonerge: 'Alüminyum folyoyu avucumuzda buruşturup top yapıyoruz. Folyo ne olur?', dogru: 'Eski şekline dönmez', yanilgi: 'kalici-gecici-karisti',
           ipucu: 'Buruşturulmuş kâğıt kendiliğinden düzelir mi?', why: 'Folyo, buruşturulmuş kâğıt gibi kendiliğinden düzelmez; şekli kalıcı olarak değişir.' }
       ] },
-    { id: 'k5', ad: 'Hepsi bir arada', kisa: 'Birden çok etki', ikon: '🏆', renk: '#7048e8', kaz: 'F.4.3.3.1',
+    { id: 'k5', ad: 'Hepsi bir arada', kisa: 'Birden çok etki', ikon: '🏆', renk: '#7048e8', kaz: 'F.4.3.1.1',
       hatirla: '<ul><li>Bir cisme kuvvet uygulanınca <b>birden fazla etki</b> görülebilir.</li>' +
         '<li>Futbol topuna vurunca top hem <b>hareket eder</b> hem de bir an <b>şekli değişir</b>.</li></ul>' +
         '<div class="cip-satir"><span class="cip y">☑ Birden çok doğru olabilir</span><span class="cip g">Hepsini seç, sonra "Kontrol et"</span></div>',
       gorevler: [
-        { id: 'k5-1', tip: 'coklu', kaz: 'F.4.3.3.1', sahne: '⚽🦶', yonerge: 'Yerde duran futbol topuna vurduk. Doğru olanların HEPSİNİ seç.',
+        { id: 'k5-1', tip: 'coklu', kaz: 'F.4.3.1.1', sahne: '⚽🦶', yonerge: 'Yerde duran futbol topuna vurduk. Doğru olanların HEPSİNİ seç.',
           dogrular: ['Top hareket etmeye başladı.', 'Topun şekli bir an değişti.'],
           yanlislar: [['Topa çekme kuvveti uyguladık.', 'itme-cekme-karisti'], ['Topun şekli kalıcı olarak değişti.', 'kalici-gecici-karisti']],
           ipucu: 'Top sonra eski şekline dönüyor mu? Vurmak itme midir, çekme mi?', why: 'Vuruş topu hareket ettirir ve topun şeklini bir an değiştirir; top sonra eski şekline döner. Vurmak itmedir.' },
-        { id: 'k5-2', tip: 'coklu', kaz: 'F.4.3.3.1', sahne: '🟠🙌', yonerge: 'Oyun hamurunu iki elimizle bastırıp yassı bir disk yaptık. Doğru olanların HEPSİNİ seç.',
+        { id: 'k5-2', tip: 'coklu', kaz: 'F.4.3.1.1', sahne: '🟠🙌', yonerge: 'Oyun hamurunu iki elimizle bastırıp yassı bir disk yaptık. Doğru olanların HEPSİNİ seç.',
           dogrular: ['Hamurun şekli değişti.', 'Hamur kendiliğinden eski şekline dönmez.'],
           yanlislar: [['Hamur kendiliğinden eski şekline döner.', 'kalici-gecici-karisti'], ['Kuvvet hamuru hiç etkilemedi.', 'etki-yok'], ['Hamur yuvarlanıp uzağa gitti.', 'etki-karisti']],
           ipucu: 'Ellerimizi çekince hamur kendiliğinden eski hâline gelir mi?', why: 'Kuvvet hamurun şeklini değiştirdi; hamur kendiliğinden eski şekline dönmez, yani değişiklik kalıcıdır.' },

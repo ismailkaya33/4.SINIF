@@ -169,10 +169,18 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   yıllık plandaki kodlardan çıkarıldı, kazanım metni **doğrulanmalı**. Sıra planın haftasına göre:
   1. ✅ (2026-12-19 tarama: `Fen/kuvvetatolyesi.html` içinde Halat Çekme istasyonu var) (13. hf, 14–18 Ara) Kuvvet Atölyesi 3. istasyon **Halat Çekme** c1–c3: eşit iki yan → kıpırdamaz; bir yan güçlü → o yana
      gider; hepsi aynı yana → daha kolay gider. Etkinlik 12 soruya çıkar.
-  2. (15–16. hf, 28 Ara–8 Oca) **Mıknatıs** F.4.3.2.x: mevcut `Fen/miknatislaboratuvari.html` var; yalnız eksik deney varsa
-     (hangi cisim çekilir, kutuplar iter/çeker, araya engel koyma) ek istasyon. Önce mevcut etkinlik incelenir.
-  3. (17. hf) **Maddeyi tanıyalım** F.4.4.1–2: sert/yumuşak, kırılır/bükülür, suda batar/yüzer, mıknatısa yapışır — nesneleri
-     deneyip sınıflandırma masası. (Bu ünitede ders kitabı "esnek" gibi sözcükleri kullanıyorsa yasak listesi o üniteye göre gözden geçirilir.)
+  2. ✅ (2026-12-24) (15–16. hf, 28 Ara–8 Oca) **Mıknatıs** F.4.3.2.x — üç deneyden ikisi (hangi cisim çekilir, kutuplar
+     iter/çeker) `Fen/miknatisatolyesi.html`'de zaten vardı; eksik olan **araya engel koyma** 4. bölüm olarak eklendi
+     ("Engel Deneyi": ince kâğıt, plastik tabak, su dolu cam bardak, kalın kitap yığını). Atölye 8 → **12 deney**.
+     Pedagojik denetim dört düzeltme istedi, hepsi yapıldı: e3 artık ders kitabındaki gerçek deney (ataş **suyun içinde**,
+     mıknatıs bardağın dışında — eskisi 7 cm uzaktan çekiyordu, evde denenince tutmazdı); e4'ün çeldiricileri asıl yanılgıyı
+     ("kalın şey etkiyi keser") soruyor; e4 ipucu cevabı ele vermiyor; tahmin şıkları kendi başına anlaşılıyor.
+     **Kazanım kodu düzeltmesi (yıllık plandan doğrulandı, artık "doğrulanmalı" değil):**
+     `miknatislaboratuvari.html` F.4.3.4.x → **F.4.3.2.1/.2/.3**; `kuvvetparki.html`'deki uydurma F.4.3.2.1 ve F.4.3.3.1
+     → tek doğru kod **F.4.3.1.1** (F.4.3.2.1 aslında mıknatısın kodu; Kuvvet Parkı'nın 5 sorusu öğretmen raporunda yanlış
+     kazanımın altına düşüyordu). Takip listesi ve üretilen `.gs` dosyaları da güncellendi.
+  3. (17. hf) **Maddeyi tanıyalım** F.4.4.1–2: `Fen/maddeatolyesi.html`, `maddeozellikleri.html` ve `kutlehacim.html`
+     F.4.4.1.1 / F.4.4.2.1–2'yi kapsıyor (2026-12-24 taraması) — yeni iş gerekirse öğretmen söyler.
   4. (19–20. hf) **Maddenin halleri** F.4.4.3.x: buz–su–buhar; kaba konunca şekil alır mı, yayılır mı.
   5. (21–22. hf) **Isının etkisi** F.4.4.4.x: buzu ısıt → erir, suyu ısıt → buharlaşır, soğut → donar; termometreye sayı koymadan "sıcak/soğuk".
   6. (23–24. hf) **Karışımlar** F.4.4.5.x: karıştır, sonra ayır (elek, süzgeç kâğıdı, mıknatıs, bekletme).
@@ -206,6 +214,12 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Resim yoksa eskisi gibi kodla çizilmiş simge görünür.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T93. (2026-12-24, yayında, canlıda denenmedi) **Mıknatıs Deney Atölyesi'ne "Engel Deneyi"** (8 → 12 deney):
+  TEST40 ile portala gir → Fen → Mıknatıs Deney Atölyesi. Girişte artık dört istasyon olmalı, sonuncusu 🚧 **Engel
+  Deneyi**. Dört deneyi de yap: ince kâğıt, plastik tabak, su dolu cam bardak (ataş suyun içinde, mıknatıs dışarıda),
+  kalın kitap yığını (ataş kıpırdamaz). Mıknatısı parmakla sürükleyerek de, "Düğmelerle oyna" altındaki düğmeyle de
+  çalışmalı. Sonunda "Karnemi gör" → 12 satır görünmeli ve öğretmen panelinde sonuç 12 üzerinden düşmeli.
+  Daha önce bu etkinliği bitirmiş öğrencinin eski 8 cevabı silinmez; yalnız yeni 4 deney açık kalır.
 - [ ] T92. (2026-12-24, yayında, canlıda denenmedi) **Etkinlik kartlarında mini resimler** (134 etkinlik):
   TEST40 ile portala gir → Ana sayfadaki etkinlik kartlarının üstünde ve ders sayfalarındaki etkinlik
   satırlarının solunda artık tek renkli simge değil, konuya uygun renkli küçük resim görünmeli. Telefonda da
