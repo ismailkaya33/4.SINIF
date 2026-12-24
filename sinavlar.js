@@ -199,5 +199,40 @@ const SINAVLAR = {
       const cevaplar = sorular.map((s) => String(s.dogru || "").trim()).join("");
       return { ...d, sorular, cevaplar };
     })
+  },
+
+  // --------------------------------------------------------------------------
+  // DENEME-4: deneme-3 ile aynı kipte (yazılı soru). Kapsam yıllık planın 1-15. haftası.
+  // Soru metinleri denemeler/deneme-4/sorular-<ders>.js dosyalarındadır (window.DENEME4_SORULAR).
+  // Soru yazım brifi: denemeler/deneme-4/BRIF.md
+  // --------------------------------------------------------------------------
+  "deneme-4": {
+    baslik: "4. Sınıf Genel Deneme Sınavı - 4",
+    aciklama: "Türkçe, Matematik, Sosyal Bilgiler ve Fen Bilimleri (Toplam 80 Soru)",
+    randevuAktif: true,
+    baslangicZamani: "2027-01-04T16:00:00+03:00",
+    bitisZamani: "2027-01-04T21:00:00+03:00",
+    sinavSuresiDakika: 120,
+    oturumSayisi: 2,
+    sunucuDevamKaydi: true,
+    ogretmenTestKodu: "OGRETMEN2026",
+    klasor: "denemeler/deneme-4",
+    kodZorunlu: false,
+    kodKurallari: {
+      "4D2026": "4/D",
+      "DENEME4": ""
+    },
+    sinifSecenekleri: ["4/A", "4/B", "4/C", "4/D", "4/E", "4/F", "Diğer Sınıf / Okul"],
+    dersler: [
+      { id: "turkce", ad: "Türkçe", baslangicSoru: 1, bitisSoru: 20 },
+      { id: "matematik", ad: "Matematik", baslangicSoru: 21, bitisSoru: 40 },
+      { id: "sosyal", ad: "Sosyal Bilgiler", baslangicSoru: 41, bitisSoru: 60 },
+      { id: "fen", ad: "Fen Bilimleri", baslangicSoru: 61, bitisSoru: 80 }
+    ].map((d) => {
+      const kaynak = (typeof window !== "undefined" && window.DENEME4_SORULAR) || {};
+      const sorular = Array.isArray(kaynak[d.id]) ? kaynak[d.id] : [];
+      const cevaplar = sorular.map((s) => String(s.dogru || "").trim()).join("");
+      return { ...d, sorular, cevaplar };
+    })
   }
 };
