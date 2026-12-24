@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>4. Sınıf Online Deneme Sınavı</title>
-  <script src="sinavlar.js"></script>
+  <!-- Yazılı sorular sinavlar.js'ten ÖNCE yüklenir (window.DENEME3_SORULAR) -->
+ <script src="denemeler/deneme-3/sorular-turkce.js"></script>
+ <script src="denemeler/deneme-3/sorular-matematik.js"></script>
+ <script src="denemeler/deneme-3/sorular-sosyal.js"></script>
+ <script src="denemeler/deneme-3/sorular-fen.js"></script>
+ <script src="sinavlar.js"></script>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -527,6 +532,57 @@
       cursor: crosshair;
       touch-action: none;
     }
+    /* Yazılı soru kipinde soru üzerine çizim yok; kalem araçları gizlenir, yakınlaştırma kalır */
+    .draw-toolbar.no-draw .tool-group:first-child { display: none; }
+    /* Yazılı soru kipi (deneme-3 ve sonrası): soru resim değil, metin olarak gelir */
+    .soru-kutu { display: none; padding: 22px 24px 26px; text-align: left; }
+    .canvas-stage.text-mode { touch-action: auto; }
+    .canvas-stage.text-mode .soru-kutu { display: block; }
+    .canvas-stage.text-mode img,
+    .canvas-stage.text-mode canvas { display: none; }
+    .soru-kutu .sk-metin {
+      background: #fff8e7; border: 1px solid #f3d591; border-left: 5px solid var(--warning);
+      border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; font-size: 1.02rem; line-height: 1.6;
+    }
+    .soru-kutu .sk-gorsel { margin: 0 0 18px; display: flex; justify-content: center; }
+    .soru-kutu .sk-gorsel svg { max-width: 100%; height: auto; }
+    .soru-kutu .sk-gorsel table {
+      border-collapse: collapse; width: 100%; font-size: 0.98rem;
+    }
+    .soru-kutu .sk-gorsel th,
+    .soru-kutu .sk-gorsel td { border: 1px solid var(--border); padding: 8px 10px; text-align: center; }
+    .soru-kutu .sk-gorsel thead th { background: var(--primary-soft); color: var(--primary-dark); }
+    .soru-kutu .sk-resim { margin: 0 0 18px; text-align: center; }
+    .soru-kutu .sk-resim img {
+      display: inline-block; width: auto; max-width: 100%; max-height: 320px;
+      border: 1px solid var(--border-soft); border-radius: 10px;
+    }
+    .soru-kutu .sk-govde { font-size: 1.08rem; line-height: 1.6; margin: 0 0 16px; font-weight: 600; }
+    .soru-kutu .sk-siklar { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .soru-kutu .sk-sik {
+      display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 14px; font: inherit; font-size: 1.02rem; color: var(--text); cursor: pointer;
+    }
+    .soru-kutu .sk-sik:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .soru-kutu .sk-sik.selected {
+      border-color: var(--primary); background: var(--primary-soft);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .soru-kutu .sk-harf {
+      flex: 0 0 auto; font-weight: 800; color: var(--primary-dark); min-width: 22px;
+    }
+    .soru-kutu .sk-sik.selected .sk-harf { color: var(--primary-dark); }
+    .review-text { text-align: left; }
+    .review-text .sk-sik { cursor: default; }
+    .review-text .sk-sik.sk-dogru { border-color: var(--success); background: var(--success-bg); }
+    .review-text .sk-sik.sk-secilen { border-color: var(--danger); background: var(--danger-bg); }
+    .review-cozum {
+      margin-top: 16px; background: var(--primary-soft); border: 1px solid var(--border);
+      border-left: 5px solid var(--primary); border-radius: 10px; padding: 12px 15px;
+      font-size: 0.99rem; line-height: 1.6; text-align: left;
+    }
+    .review-cozum b { color: var(--primary-dark); }
     .canvas-stage.pan-mode canvas {
       pointer-events: none;
       cursor: default;
@@ -1111,6 +1167,7 @@
           <div class="canvas-stage" id="canvasStage">
             <img id="pageImage" alt="Soru Görseli" />
             <canvas id="pageCanvas"></canvas>
+            <div id="soruKutu" class="soru-kutu"></div>
           </div>
         </div>
 
@@ -1225,6 +1282,7 @@
       <h3 id="reviewTitle" style="margin:0;"></h3>
       <p id="reviewAnswer" class="review-answer"></p>
       <img id="reviewImg" class="review-img" alt="">
+      <div id="reviewText" class="review-text hidden"></div>
       <div class="modal-actions">
         <span id="reviewCount" class="review-count"></span>
         <button type="button" id="reviewPrevBtn" class="btn btn-outline">◀ Önceki</button>
@@ -1608,19 +1666,38 @@
         return exam.dersler[state.currentSubjectIdx];
       }
 
+      // Yazılı soru kipi: ders nesnesinde `sorular` dizisi varsa sorular resim değil metindir.
+      function isTextQuestionMode(subj) {
+        return Boolean(subj && Array.isArray(subj.sorular) && subj.sorular.length > 0);
+      }
+
       function isSingleQuestionMode(subj) {
+        if (isTextQuestionMode(subj)) return true;
         return Boolean(subj && Array.isArray(subj.soruGorselleri) && subj.soruGorselleri.length > 0);
       }
 
       function getSubjectScreens(subj) {
         if (!subj) return [];
-        return isSingleQuestionMode(subj) ? subj.soruGorselleri : (subj.sayfalar || []);
+        if (isTextQuestionMode(subj)) return subj.sorular;
+        return Array.isArray(subj.soruGorselleri) && subj.soruGorselleri.length > 0
+          ? subj.soruGorselleri
+          : (subj.sayfalar || []);
       }
 
+      // Çizimlerin saklandığı anahtar: resim kipinde dosya adı, yazılı kipte "soru-<no>".
       function getCurrentPageFile() {
         const subj = getCurrentSubject();
+        if (isTextQuestionMode(subj)) {
+          return `soru-${subj.baslangicSoru + state.currentPageIdx}`;
+        }
         const screens = getSubjectScreens(subj);
         return screens[state.currentPageIdx] || "";
+      }
+
+      function getCurrentQuestionData() {
+        const subj = getCurrentSubject();
+        if (!isTextQuestionMode(subj)) return null;
+        return subj.sorular[state.currentPageIdx] || null;
       }
 
       function getCurrentGlobalQuestionNo() {
@@ -2509,6 +2586,7 @@
       // -----------------------------------------------------------------------
       function preloadNextPage() {
         const subj = getCurrentSubject();
+        if (isTextQuestionMode(subj)) return;
         const screens = getSubjectScreens(subj);
         let nextFile = null;
         if (state.currentPageIdx < screens.length - 1) {
@@ -2521,6 +2599,98 @@
           const img = new Image();
           img.src = `${exam.klasor}/${nextFile}`;
         }
+      }
+
+      // -----------------------------------------------------------------------
+      // Yazılı soru kipi: metin + kodla çizim + (varsa) resim + tıklanabilir şıklar
+      // -----------------------------------------------------------------------
+      const SIK_HARFLERI = ["A", "B", "C", "D", "E"];
+
+      function buildTextQuestionNode(soru, opts) {
+        const ayar = opts || {};
+        const frag = document.createDocumentFragment();
+
+        if (soru.metin) {
+          const m = document.createElement("div");
+          m.className = "sk-metin";
+          m.innerHTML = soru.metin;
+          frag.appendChild(m);
+        }
+        if (soru.resim) {
+          const wrap = document.createElement("div");
+          wrap.className = "sk-resim";
+          const im = document.createElement("img");
+          im.src = `${exam.klasor}/${soru.resim}`;
+          im.alt = soru.resimAciklama || "Soru resmi";
+          im.loading = "lazy";
+          wrap.appendChild(im);
+          frag.appendChild(wrap);
+        }
+        if (soru.gorsel) {
+          const g = document.createElement("div");
+          g.className = "sk-gorsel";
+          g.innerHTML = soru.gorsel;
+          frag.appendChild(g);
+        }
+        if (soru.govde) {
+          const gv = document.createElement("div");
+          gv.className = "sk-govde";
+          gv.innerHTML = soru.govde;
+          frag.appendChild(gv);
+        }
+
+        const list = document.createElement("div");
+        list.className = "sk-siklar";
+        (soru.siklar || []).forEach((metin, i) => {
+          const harf = SIK_HARFLERI[i] || String(i + 1);
+          const el = document.createElement(ayar.readOnly ? "div" : "button");
+          el.className = "sk-sik";
+          el.dataset.sik = harf;
+          if (!ayar.readOnly) {
+            el.type = "button";
+            el.setAttribute("aria-pressed", "false");
+            el.addEventListener("click", () => setQuestionAnswer(ayar.qNo, harf));
+          }
+          const h = document.createElement("span");
+          h.className = "sk-harf";
+          h.textContent = `${harf})`;
+          const t = document.createElement("span");
+          t.innerHTML = metin;
+          el.append(h, t);
+          list.appendChild(el);
+        });
+        frag.appendChild(list);
+        return frag;
+      }
+
+      function syncTextChoiceUI(qNo) {
+        const box = document.getElementById("soruKutu");
+        if (!box || getCurrentGlobalQuestionNo() !== qNo) return;
+        const secili = state.answers[qNo] || "";
+        box.querySelectorAll(".sk-sik").forEach((el) => {
+          const isSel = el.dataset.sik === secili;
+          el.classList.toggle("selected", isSel);
+          el.setAttribute("aria-pressed", isSel ? "true" : "false");
+        });
+      }
+
+      function renderTextQuestion() {
+        const soru = getCurrentQuestionData();
+        const box = document.getElementById("soruKutu");
+        const stage = document.getElementById("canvasStage");
+        if (!box || !stage) return;
+        stage.classList.add("text-mode");
+        const dt = document.getElementById("drawToolbar");
+        if (dt) dt.classList.add("no-draw");
+        stageStatus.classList.add("hidden");
+        box.innerHTML = "";
+        if (!soru) {
+          box.textContent = "Bu soru yüklenemedi.";
+          return;
+        }
+        const qNo = getCurrentGlobalQuestionNo();
+        box.appendChild(buildTextQuestionNode(soru, { qNo, readOnly: false }));
+        syncTextChoiceUI(qNo);
       }
 
       function renderQuickAnswerBar() {
@@ -2593,6 +2763,7 @@
         }
         saveCoreState();
         syncOptikRowUI(qNo);
+        syncTextChoiceUI(qNo);
         renderQuickAnswerBar();
         renderPageDots();
         updateProgress();
@@ -2686,6 +2857,16 @@
         renderQuickAnswerBar();
         highlightCurrentOptikRow();
 
+        // Yazılı soru kipi: resim beklenmez, soru doğrudan sayfaya yazılır.
+        if (isTextQuestionMode(subj)) {
+          renderTextQuestion();
+          document.getElementById("stageScrollWrap").scrollTop = 0;
+          return;
+        }
+
+        document.getElementById("canvasStage").classList.remove("text-mode");
+        const drawTb = document.getElementById("drawToolbar");
+        if (drawTb) drawTb.classList.remove("no-draw");
         stageStatus.textContent = singleMode ? "Soru yükleniyor..." : "Sayfa yükleniyor...";
         stageStatus.classList.remove("hidden");
 
@@ -3086,7 +3267,8 @@
               correctOpt,
               status,
               dersAd: ders.ad,
-              gorsel: Array.isArray(ders.soruGorselleri) ? ders.soruGorselleri[i] || "" : ""
+              gorsel: Array.isArray(ders.soruGorselleri) ? ders.soruGorselleri[i] || "" : "",
+              soru: Array.isArray(ders.sorular) ? ders.sorular[i] || null : null
             });
           }
 
@@ -3162,8 +3344,31 @@
         right.textContent = `Doğru cevap: ${item.correctOpt}`;
         ans.append(mine, document.createTextNode("  •  "), right);
         const img = document.getElementById("reviewImg");
-        img.src = `${exam.klasor}/${item.gorsel}`;
-        img.alt = `${item.dersAd} ${item.localNo}. soru`;
+        const txt = document.getElementById("reviewText");
+        if (item.soru) {
+          // Yazılı soru kipi: soruyu yeniden yaz, doğru şıkkı yeşil, öğrencininkini kırmızı göster
+          img.classList.add("hidden");
+          img.removeAttribute("src");
+          txt.classList.remove("hidden");
+          txt.innerHTML = "";
+          txt.appendChild(buildTextQuestionNode(item.soru, { readOnly: true }));
+          txt.querySelectorAll(".sk-sik").forEach((el) => {
+            if (el.dataset.sik === item.correctOpt) el.classList.add("sk-dogru");
+            else if (el.dataset.sik === item.studentOpt) el.classList.add("sk-secilen");
+          });
+          if (item.soru.cozum) {
+            const c = document.createElement("div");
+            c.className = "review-cozum";
+            c.innerHTML = `<b>Çözüm:</b> ${item.soru.cozum}`;
+            txt.appendChild(c);
+          }
+        } else {
+          txt.classList.add("hidden");
+          txt.innerHTML = "";
+          img.classList.remove("hidden");
+          img.src = `${exam.klasor}/${item.gorsel}`;
+          img.alt = `${item.dersAd} ${item.localNo}. soru`;
+        }
         document.getElementById("reviewCount").textContent = `${reviewIndex + 1} / ${reviewList.length}`;
         document.getElementById("reviewPrevBtn").disabled = reviewIndex === 0;
         document.getElementById("reviewNextBtn").disabled = reviewIndex === reviewList.length - 1;

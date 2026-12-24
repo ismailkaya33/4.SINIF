@@ -163,5 +163,41 @@ const SINAVLAR = {
       for (let q = d.baslangicSoru; q <= d.bitisSoru; q++) soruGorselleri.push("sorular/" + iki(q) + ".png");
       return { id: d.id, ad: d.ad, baslangicSoru: d.baslangicSoru, bitisSoru: d.bitisSoru, sayfalar, soruGorselleri, cevaplar: d.cevaplar };
     })
+  },
+
+  // --------------------------------------------------------------------------
+  // DENEME-3: sorular resim değil, YAZI olarak gelir (deneme.html "yazılı soru kipi").
+  // Soru metinleri denemeler/deneme-3/sorular-<ders>.js dosyalarındadır; o dosyalar
+  // deneme.html'in başında yüklenir ve window.DENEME3_SORULAR nesnesini doldurur.
+  // Cevap anahtarı sorulardan kendiliğinden çıkarılır; ayrıca yazılmaz.
+  // --------------------------------------------------------------------------
+  "deneme-3": {
+    baslik: "4. Sınıf Genel Deneme Sınavı - 3",
+    aciklama: "Türkçe, Matematik, Sosyal Bilgiler ve Fen Bilimleri (Toplam 80 Soru)",
+    randevuAktif: true,
+    baslangicZamani: "2026-12-28T16:00:00+03:00",
+    bitisZamani: "2026-12-28T21:00:00+03:00",
+    sinavSuresiDakika: 120,
+    oturumSayisi: 2,
+    sunucuDevamKaydi: true,
+    ogretmenTestKodu: "OGRETMEN2026",
+    klasor: "denemeler/deneme-3",
+    kodZorunlu: false,
+    kodKurallari: {
+      "4D2026": "4/D",
+      "DENEME3": ""
+    },
+    sinifSecenekleri: ["4/A", "4/B", "4/C", "4/D", "4/E", "4/F", "Diğer Sınıf / Okul"],
+    dersler: [
+      { id: "turkce", ad: "Türkçe", baslangicSoru: 1, bitisSoru: 20 },
+      { id: "matematik", ad: "Matematik", baslangicSoru: 21, bitisSoru: 40 },
+      { id: "sosyal", ad: "Sosyal Bilgiler", baslangicSoru: 41, bitisSoru: 60 },
+      { id: "fen", ad: "Fen Bilimleri", baslangicSoru: 61, bitisSoru: 80 }
+    ].map((d) => {
+      const kaynak = (typeof window !== "undefined" && window.DENEME3_SORULAR) || {};
+      const sorular = Array.isArray(kaynak[d.id]) ? kaynak[d.id] : [];
+      const cevaplar = sorular.map((s) => String(s.dogru || "").trim()).join("");
+      return { ...d, sorular, cevaplar };
+    })
   }
 };
