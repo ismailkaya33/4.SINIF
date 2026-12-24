@@ -125,7 +125,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'fen-maddenin-halleri': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.3 Maddenin katı, sıvı ve gaz hâllerini örneklerle açıklar (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
   'sos-teknoloji-dun-bugun': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.4.2 Teknolojik ürünlerin geçmişteki ve bugünkü kullanımlarını karşılaştırır (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
   'tr-turemis-sozcukler': Object.freeze({konu:'Türkçe',kazanim:'T.4.4 Kök ve ek kavramını bilir, türemiş sözcükleri ayırt eder (doğrulanmalı)',maxTotal:11,tur:'etkinlik',soruSayisi:11}),
-  'mat-kesir-karsilastirma': Object.freeze({konu:'Matematik',kazanim:'M.4.1.6 Birim kesirleri ve paydaları eşit kesirleri karşılaştırır, sıralar; bir çokluğun basit kesir kadarını bulur (doğrulanmalı)',maxTotal:11,tur:'etkinlik',soruSayisi:11})
+  'mat-kesir-karsilastirma': Object.freeze({konu:'Matematik',kazanim:'M.4.1.6 Birim kesirleri ve paydaları eşit kesirleri karşılaştırır, sıralar; bir çokluğun basit kesir kadarını bulur (doğrulanmalı)',maxTotal:11,tur:'etkinlik',soruSayisi:11}),
+  'fen-isi-ile-degisim': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.4 Maddenin ısı etkisiyle hâl değişimini (erime, donma, buharlaşma, yoğuşma) açıklar (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

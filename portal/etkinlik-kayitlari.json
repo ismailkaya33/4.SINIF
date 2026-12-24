@@ -123,7 +123,8 @@
     {"id":"fen-maddenin-halleri","yol":"Fen/maddeninhalleri.html","ad":"Fen Bilimleri • Tanecik Laboratuvarı: Maddenin Hâlleri","konu":"Fen Bilimleri","kazanim":"F.4.4.3 Maddenin katı, sıvı ve gaz hâllerini örneklerle açıklar (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
     {"id":"sos-teknoloji-dun-bugun","yol":"Sosyal/teknolojidunbugun.html","ad":"Sosyal Bilgiler • Zaman Makinesi Müzesi: Dün ve Bugün","konu":"Sosyal Bilgiler","kazanim":"SB.4.4.2 Teknolojik ürünlerin geçmişteki ve bugünkü kullanımlarını karşılaştırır (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
     {"id":"tr-turemis-sozcukler","yol":"Turkce/turemissozcukler.html","ad":"Türkçe • Sözcük Fidanlığı: Türemiş Sözcükler","konu":"Türkçe","kazanim":"T.4.4 Kök ve ek kavramını bilir, türemiş sözcükleri ayırt eder (doğrulanmalı)","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11},
-    {"id":"mat-kesir-karsilastirma","yol":"Matematik/kesirkarsilastirma.html","ad":"Matematik • Şerit Terazisi: Kesirleri Karşılaştır","konu":"Matematik","kazanim":"M.4.1.6 Birim kesirleri ve paydaları eşit kesirleri karşılaştırır, sıralar; bir çokluğun basit kesir kadarını bulur (doğrulanmalı)","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11}
+    {"id":"mat-kesir-karsilastirma","yol":"Matematik/kesirkarsilastirma.html","ad":"Matematik • Şerit Terazisi: Kesirleri Karşılaştır","konu":"Matematik","kazanim":"M.4.1.6 Birim kesirleri ve paydaları eşit kesirleri karşılaştırır, sıralar; bir çokluğun basit kesir kadarını bulur (doğrulanmalı)","maxTotal":11,"dersListesinde":true,"tur":"etkinlik","soruSayisi":11},
+    {"id":"fen-isi-ile-degisim","yol":"Fen/isiyladegisim.html","ad":"Fen Bilimleri • Isı Mutfağı: Hâl Değişimi","konu":"Fen Bilimleri","kazanim":"F.4.4.4 Maddenin ısı etkisiyle hâl değişimini (erime, donma, buharlaşma, yoğuşma) açıklar (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -245,6 +246,7 @@
     {"yol":"Fen/maddeninhalleri.html","ad":"Fen Bilimleri • Tanecik Laboratuvarı: Maddenin Hâlleri"},
     {"yol":"Sosyal/teknolojidunbugun.html","ad":"Sosyal Bilgiler • Zaman Makinesi Müzesi: Dün ve Bugün"},
     {"yol":"Turkce/turemissozcukler.html","ad":"Türkçe • Sözcük Fidanlığı: Türemiş Sözcükler"},
-    {"yol":"Matematik/kesirkarsilastirma.html","ad":"Matematik • Şerit Terazisi: Kesirleri Karşılaştır"}
+    {"yol":"Matematik/kesirkarsilastirma.html","ad":"Matematik • Şerit Terazisi: Kesirleri Karşılaştır"},
+    {"yol":"Fen/isiyladegisim.html","ad":"Fen Bilimleri • Isı Mutfağı: Hâl Değişimi"}
   ]
 }
