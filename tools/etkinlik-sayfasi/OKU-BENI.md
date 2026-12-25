@@ -57,6 +57,12 @@ sınıflandırma sırası kâğıttakiyle aynıdır (`karistir`/`kelimeAvi` iki 
 her soru ayrı ekrandır. `kaydırma gerekir` uyarısı hata değildir (tahtada kaydırılır). Şanslı numara listesi
 `Baski/Ayarlar/sinif-listesi.json` (yerel; depoya girmez). Konu dosyasına `tahtaCss` yazılırsa yalnız tahtaya eklenir.
 
+**Problem çözümü defterdeki gibi (öğretmenin isteği 2026-12-25):** `cozum` metni tahtada numaralı adımlara ayrılır
+(ayraçlar: `;`, nokta+boşluk, virgül+rakam; sayı içindeki nokta bölmez). Her adım ayrı açılır — "Sonraki cevap" bir adım
+ilerler. Adımın içindeki işlem **alt alta** (defterdeki gibi, basamaklar hizalı, binlik ayracı yok) basılır; yalnız iki
+terimi de 100'den küçük toplama/çıkarma yan yana kalır. Eşitlikten önceki açıklama adımın üstünde, sonrasındaki birim
+sonucun yanında durur. Konu dosyasında değişiklik gerekmez; `cozum`'u adım adım yazmak yeter.
+
 ## Kes-yapıştır sayfası (öğretmenin isteği 2026-12-13)
 
 Sabit "1 A4 = 4" yok: `node tools/kes-yapistir-yap.mjs tools/kes-yapistir/<ad>.json`. Her resme okunur kalacağı en
@@ -101,7 +107,7 @@ Her blok `{ tur, baslik, yonerge?, genis? }` alır (`genis: true` iki sütunu ka
 | `coktan` | `sorular: [{ s, sec: [A, B, C], d: doğruSıra, alt? }]` |
 | `tablo` | `basliklar`, `satirlar` (hücrede `[cevap]` boşluk; `?metin` öğrencide boş, anahtarda örnek), `genislik?`, `ortala?`, `satirYuk?` |
 | `yaz` | `sorular: [{ s, satir, cevap }]` (cevap anahtarda örnek olarak görünür) |
-| `problem` | `sorular: [{ s, yer (mm), cozum, cevap, verilen?, istenen?, islem?, yanYana? }]`. Tahtada sırayla açılır: verilenler → istenen → çözüm satırları tek tek → `islem` (ör. `'1260:6'`) kareli adım adım → cevap. Kâğıtta `islem` varsa çözüm yeri boş kareli alan olur |
+| `problem` | `sorular: [{ s, yer (mm), cozum, cevap, verilen?, istenen?, islem?, yanYana? }]`. Tahtada sırayla açılır: verilenler → istenen → çözüm adımları tek tek → `islem` (ör. `'1260:6'`) kareli adım adım → cevap. Kâğıtta `islem` varsa çözüm yeri boş kareli alan olur |
 | `islem` | `islemler: ['4678+2595', '608x43']` (alt alta; sonucu araç hesaplar; tahtada sonuç tek seferde açılır — eski konular) |
 | (her blokta) `gorsel` | **Yeni (2026-12-12).** `gorsel: 'Baski/<Ders adı>/<Konu>/resim/<ad>.png'`, `gorselGen?: '38mm'` — Codex'in çizdiği siyah-beyaz resim bloğun sağına gömülür (tahtada da). Dosya yoksa yer tutucu basılır |
 | `kareli` | **Yeni (2026-12-12), bölme/çarpma için bunu kullan.** `islemler: ['852:4', { s: 'Problem cümlesi', islem: '672:24' }]`, `yanYana?`, `sutun?` 3. Kâğıtta kareli defter kutusu (öğrencide yalnız işlem, anahtarda bütün çözüm); tahtada her işlem ayrı ekran, "Sonraki adım" her basışta **bir basamak** ilerler, maskot balonda açıklar, "Alt alta / Yan yana" düğmesi var. Bölen 1–2 basamak, çarpan 1–2 basamak |

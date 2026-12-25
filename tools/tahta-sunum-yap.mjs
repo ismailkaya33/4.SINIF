@@ -101,6 +101,51 @@ function satir(s) { // [cevap] → açılır boşluk, {7} → açılır kutucuk
 }
 const duz = s => bicim(kac(s)); // cevap içermeyen yazı
 
+function cozumAdimlari(metin) {
+  return metin.split(/;|\.\s+|,\s+(?=\d)/).map(p => p.trim().replace(/\.$/, '').trim()).filter(Boolean);
+}
+
+function cozumAdimi(parca, sira) {
+  const rozet = `<span class="no">${sira}</span>`;
+  const kutu = icerik => cvp(`${rozet}<span class="cadim-ic">${icerik}</span>`, 'cadim');
+  const sayi = String.raw`\d+(?:[. \u00a0\u202f]\d{3})*`;
+  const desen = new RegExp(`(${sayi})\\s*([+−–×x*:÷-])\\s*(${sayi})\\s*=\\s*(${sayi})`, 'g');
+  let esitlik;
+  for (let eslesme; (eslesme = desen.exec(parca));) {
+    esitlik = eslesme;
+    desen.lastIndex -= eslesme[4].length; // Sonuç, bir sonraki eşitliğin ilk terimi olabilir.
+  }
+  if (!esitlik) return kutu(duz(parca));
+
+  const [ifade, a, isaret, b, sonuc] = esitlik;
+  let onyazi = parca.slice(0, esitlik.index);
+  const sonyazi = parca.slice(esitlik.index + ifade.length).trim();
+  const rakamlar = n => n.replace(/\D/g, '');
+  // Defterde olduğu gibi: alt alta işlemde binlik ayracı yok, basamaklar birebir hizalanır.
+  const yaz = n => kac(rakamlar(n));
+  const simge = op => op.replace(/[-–]/, '−').replace(/[x*]/, '×').replace('÷', ':');
+  const op = simge(isaret);
+  const toplamsal = op === '+' || op === '−';
+  // Zincir toplamlarında ilk terimleri de aynı işlemin satırları olarak göster.
+  const onTerimler = toplamsal ? onyazi.match(new RegExp(`(?:${sayi}\\s*[+−–-]\\s*)+$`)) : null;
+  const terimler = (onTerimler?.[0] ?? '').concat(a).split(/\s*([+−–-])\s*/);
+  if (onTerimler) onyazi = onyazi.slice(0, onTerimler.index);
+  onyazi = onyazi.trim();
+  const ust = onyazi ? `<span class="onyazi">${duz(onyazi)}</span>` : '';
+  const ek = sonyazi ? `<span class="sonyazi">${duz(sonyazi)}</span>` : '';
+
+  if (toplamsal && !onTerimler && +rakamlar(a) < 100 && +rakamlar(b) < 100) {
+    return kutu(`${ust}<span class="cadim-islem"><span class="basit">${yaz(a)} ${op} ${yaz(b)} = ${yaz(sonuc)}</span>${ek}</span>`);
+  }
+
+  const satirlar = terimler.concat(op, b);
+  let dikey = `<span>${yaz(satirlar[0])}</span>`;
+  for (let i = 1; i < satirlar.length; i += 2) {
+    dikey += `<span><span class="op">${simge(satirlar[i])}</span>${yaz(satirlar[i + 1])}</span>`;
+  }
+  return kutu(`${ust}<span class="cadim-islem"><span class="islem">${dikey}<hr><span>${yaz(sonuc)}</span></span>${ek}</span>`);
+}
+
 // ---------- bloklar → ekranlar (çok sorulu bloklarda her soru ayrı ekran) ----------
 // Soru başına küçük resim (2026-12-22): kâğıttakiyle aynı dosya, tahtada sorunun üstünde görünür
 const soruGorsel = q => { if (!q.gorsel) return ''; const tam = kaynakYolu(KOK, q.gorsel);
@@ -142,7 +187,7 @@ const BLOK = {
   problem: b => b.sorular.map(q => soruGorsel(q) + `<p class="soru">${satir(q.s)}</p>` +
     (q.verilen ? `<div class="etiket">Verilenler</div>${cvp(satir(q.verilen), 'blok coz')}` : '') +
     (q.istenen ? `<div class="etiket">İstenen</div>${cvp(satir(q.istenen), 'blok coz')}` : '') +
-    (q.cozum ? `<div class="etiket">Çözüm</div>${q.cozum.split(/,\s+(?=\d)|\.\s+/).filter(Boolean).map(x => cvp(satir(x.trim()), 'blok coz')).join('')}` : '') +
+    (q.cozum ? `<div class="etiket">Çözüm</div>${cozumAdimlari(q.cozum).map((p, i) => cozumAdimi(p, i + 1)).join('')}` : '') +
     (q.islem ? `<div class="etiket">İşlem</div>${adimli(q.islem, q.yanYana)}` : '') +
     `<div class="etiket">Cevap</div>${cvp(duz(q.cevap), 'blok son')}`),
   siniflandir: b => {
@@ -265,7 +310,7 @@ h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.
 .sifrek{display:flex;align-items:center;gap:.4em;flex-wrap:wrap;margin-top:.8em}
 .takas.acik{background:none}.sh{display:block}
 .soru{margin:0 0 .6em;font-weight:700}
-.etiket{font-size:.62em;font-weight:900;color:var(--soluk);text-transform:uppercase;letter-spacing:.05em;margin-top:.5em}
+.etiket{font-size:.72em;font-weight:900;color:#5a6480;text-transform:uppercase;letter-spacing:.05em;margin-top:.5em}
 .liste{margin:0;padding-left:1.4em}.liste>li{margin:0 0 .5em}.liste.nosuz{list-style:none;padding-left:0}
 .havuz{display:flex;flex-wrap:wrap;gap:.35em .5em;margin:0 0 .7em;padding:.4em;border:.1em dashed #9aa6c4;border-radius:.5em}
 .havuz span{background:#f4f6fb;border:.06em solid #c5cde0;border-radius:.4em;padding:.05em .5em;font-size:.85em;font-weight:700}
@@ -302,6 +347,20 @@ h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.
 .perde>div{background:#fffdf7;border-radius:3vh;padding:3vh 3vw;width:min(90vw,1400px);max-height:88vh;overflow:auto;font-size:3.4vh;line-height:1.5;position:relative}
 .perde h3{margin:0 0 1vh;font-size:3.2vh}
 @media (prefers-reduced-motion:no-preference){.kutuk{animation:gir .25s ease-out}@keyframes gir{from{opacity:0;transform:translateY(1.5vh)}}}
+/* Adım kutusu em ile ölçülür ki ekrana sığdırma (--o) çalışsın; vh kullanılmaz. */
+.cadim{display:block;position:relative;margin:.35em 0;padding:.3em .6em .3em 2.9em;border-left:.3em solid var(--c);border-radius:.5em;background:#f4f6fb;font-weight:800}
+.cadim .no{position:absolute;top:.35em;left:.55em;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;color:#fff;font-weight:900}
+.cadim.acik .no{background:var(--c)}
+.cadim-ic{display:block;min-height:1.9em}
+.cadim .onyazi,.cadim .sonyazi{font-size:.78em;color:#3b4560}
+.cadim .onyazi{display:block;margin-bottom:.1em}
+.cadim-islem{display:inline-flex;gap:.4em;align-items:flex-end}
+.cadim .islem{font-size:1.5em;font-weight:800;line-height:1.15;color:#1b2430}
+.cadim.acik .islem{color:inherit}
+.cadim .islem>span{display:block;white-space:nowrap}
+.cadim .islem .op{margin-right:.4em}
+.cadim .islem hr{border-top:.12em solid currentColor}
+.cadim .basit{font-size:1.45em;font-weight:800;white-space:nowrap}
 `;
 
 const CSS_GORSEL = `
