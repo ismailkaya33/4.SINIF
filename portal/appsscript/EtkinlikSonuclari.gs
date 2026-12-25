@@ -220,7 +220,8 @@ const paths = {
     'mat-kesir-karsilastirma':'Matematik/kesirkarsilastirma.html',
     'fen-isi-ile-degisim':'Fen/isiyladegisim.html',
     'sos-teknoloji-guvenlik':'Sosyal/teknolojiguvenlik.html',
-    'tr-form-doldurma':'Turkce/formdoldurma.html'
+    'tr-form-doldurma':'Turkce/formdoldurma.html',
+    'mat-bolum-basamak':'Matematik/bolumbasamaksayisi.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
