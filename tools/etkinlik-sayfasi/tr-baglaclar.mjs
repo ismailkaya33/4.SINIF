@@ -1,5 +1,5 @@
 // Bağlaçlar: anlam ilişkisi ve yazımı.
-// Kazanım T.4.4.18 — DOĞRULANMALI (portal etkinliğinden alındı).
+// Kazanım T.4.4.18 — öğretmence onaylandı (2026-12-25).
 // Portal karşılığı: Turkce/baglaclar.html (Köprü Ustaları) — atölye/köprü temalı.
 // ÖRNEK AYRIMI: Portaldaki köprü cümleleri yerine okul bahçesi ve kütüphane cümleleri kullanıldı.
 // "yada / ya da" ve virgül yazımı portalda da var; burada farklı cümlelerle yineleniyor.

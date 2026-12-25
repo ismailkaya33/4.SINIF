@@ -1,5 +1,5 @@
 // Maddeyi niteleyen gözlemlenebilir özellikler.
-// Kazanım F.4.4.1.1 — DOĞRULANMALI (portal etkinliğinden alındı).
+// Kazanım F.4.4.1.1 — öğretmence onaylandı (2026-12-25).
 // Portal karşılığı: Fen/maddeozellikleri.html (Madde Dedektifleri).
 // ÖRNEK AYRIMI: Portal saydamlık, suda yüzme-batma ve su emmeyi işliyor. Bu kâğıt sertlik-kırılganlık,
 // esneklik, pürüzlülük ve sesle tanıma üzerinden gidiyor. Sünger, folyo, lastik ve cam portalda da

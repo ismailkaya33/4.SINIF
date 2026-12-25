@@ -1,5 +1,5 @@
 // Bölme işlemi, terimleri, sağlaması ve kalan koşulu.
-// Kazanım M.4.1.5.1 / M.4.1.5.2 — DOĞRULANMALI (portal etkinliğinden alındı).
+// Kazanım M.4.1.5.1 / M.4.1.5.2 — öğretmence onaylandı (2026-12-25).
 // Portal karşılığı: Matematik/bolmeustalari.html (Hasat Pazarı).
 // ÖRNEK AYRIMI: Portaldaki sayılar (2459:6, 4836:4, 2863:7, 864:24, 918:27, 3612:6, 957:31)
 // bu kâğıtta kullanılmadı; burada 936:4, 3745:6, 985:24, 7208:8 ve sağlama tablosu var.
