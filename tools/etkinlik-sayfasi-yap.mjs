@@ -382,7 +382,9 @@ function sayfaHtml(k, sayfa, i, toplam) {
   const dsim = GORSEL ? `<div class="dsim">${simge(DERS_SIMGE[k.ders])}</div>` : '';
   const mas = GORSEL && !ANAHTAR ? `<div class="mas">${kurt()}</div>` : '';
   const kd = GORSEL && !ANAHTAR ? `<span class="kd">Bu sayfa benim için: <i>${simge('gulen')} kolaydı</i><i>${simge('duz')} biraz zordu</i><i>${simge('uzgun')} zordu</i></span>` : `<span>${kac(k.baslik)} · ${i + 1}/${toplam}</span>`;
-  const ust = `<header class="ust${ANAHTAR ? ' anahtar' : ''}">${dsim}<div class="sol"><div class="ders">${kac(ders)} · Etkinlik sayfası ${i + 1}/${toplam}</div><h1>${kac(k.baslik)}${ANAHTAR ? ' — CEVAP ANAHTARI' : ''}</h1></div>` +
+  // Kâğıdın cinsi başlıkta doğru yazsın: ev ödevine "Etkinlik sayfası" demek şaşırtıyordu (2026-12-25).
+  const cins = { 'ödev': 'Ev ödevi', 'değerlendirme': 'Değerlendirme' }[k.tahtaTur] || 'Etkinlik sayfası';
+  const ust = `<header class="ust${ANAHTAR ? ' anahtar' : ''}">${dsim}<div class="sol"><div class="ders">${kac(ders)} · ${cins} ${i + 1}/${toplam}</div><h1>${kac(k.baslik)}${ANAHTAR ? ' — CEVAP ANAHTARI' : ''}</h1></div>` +
     (k.kimliksiz || ANAHTAR || (GORSEL && i > 0) ? '' : `<div class="kim"><b>Ad Soyad:</b><span></span><b>No / Tarih:</b><span></span></div>`) + `${mas}</header>`;
   return `<div class="sayfa">${ust}<main class="icerik">${sayfa.map(b => blokHtml(b, ++NO)).join('')}</main><footer class="alt"><span>${kac(ders)}${GORSEL ? ` · ${i + 1}/${toplam}` : ''}</span>${kd}</footer></div>`;
 }
