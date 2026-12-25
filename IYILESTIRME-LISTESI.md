@@ -138,7 +138,10 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Kurallı-devrik, sebep-sonuç / amaç-sonuç sınıfta işlendi; "Cümle Kasabası" etkinliğinde küçük bölümler olarak var → ayrıca yapılmaz.
 - [x] (2026-12-19 tarama: defter notu `tr-karsilastirma-cumleleri.jpg` + "Karşılaştırma Dedektifi" portalda; Baski klasör adları
   Türkçe kaldı, taşıma gereksiz) Türkçe — **Karşılaştırma Cümlesi** (Avcı 101–106).
-- [ ] Türkçe — **Karşılaştırma, Benzetme ve Örneklendirme** (Avcı 107–112): defter notu + etkinlik (kaynak ödevde 28 Aralık haftası).
+- [x] (2026-12-25 tarama: defter notu `Turkce/DefterNotlari/tr-benzetme-orneklendirme.jpg`, portal etkinliği
+  `Turkce/benzetmeorneklendirme.html` "Anlatım Ustaları", kâğıt + cevap anahtarı + tahta sürümü + kes-yapıştır
+  `Baski/Türkçe/Karşılaştırma, Benzetme ve Örneklendirme/` klasöründe; hepsi 15. hafta paketiyle yapılmış)
+  Türkçe — **Karşılaştırma, Benzetme ve Örneklendirme** (Avcı 107–112): defter notu + etkinlik (kaynak ödevde 28 Aralık haftası).
 - [x] (2026-12-24 tarama: kâğıtlar, tahta sürümleri, Türkçe defter notu + kes-yapıştır hepsi yerinde; etkinlikler
   T54–T56 olarak yayında) **15. hafta (28 Ara) paketi:**
   `docs/codex-brif-hafta15-etkinlikler.md` (Trafik TG.4.1.9 meslekler ve kurumlar, İH Y.4.3.1 farklılıklara saygı, Türkçe
