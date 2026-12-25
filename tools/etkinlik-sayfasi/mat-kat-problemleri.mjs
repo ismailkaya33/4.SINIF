@@ -123,4 +123,60 @@ export default {
       },
     ],
   ],
+  // Tahtada ders başında gösterilen somutlaştırılmış örnek çözümler (öğretmenin isteği 2026-12-25).
+  // Yalnız tahta sürümünde görünür; basılı kâğıda girmez.
+  tahtaAnlatim: [
+    {
+      baslik: '1) Toplam verilmişse',
+      s: 'Elif ile Mert\'in kavanozlarındaki bilyelerin toplamı 84 tanedir. Mert\'in bilye sayısı, Elif\'in bilye sayısının tam 3 katıdır. Elif\'in ve Mert\'in kaçar bilyesi vardır?',
+      serit: { birimAd: 'bilye', satirlar: [{ ad: 'Elif', birim: 1 }, { ad: 'Mert', birim: 3 }], toplam: 84 },
+      adimlar: [
+        { yazi: 'Elif\'in bilyelerini bir şeritle gösterelim. Bu şeridin kaç bilye olduğunu henüz bilmiyoruz.', goster: ['satir0'] },
+        { yazi: 'Mert\'inki Elif\'in 3 katı. Demek ki aynı şeritten üç tane çiziyoruz.', goster: ['satir0', 'satir1'] },
+        { yazi: 'İkisi birlikte 1 + 3 = 4 eşit şerit eder. Bu dört şerit hep birlikte 84 bilyedir.', goster: ['satir0', 'satir1', 'toplam'] },
+        { yazi: 'Bir şerit kaç bilye? 84 bilyeyi 4 eşit şeride paylaştırırız.', goster: ['satir0', 'satir1', 'toplam'], islem: '84:4' },
+        { yazi: 'Bir şerit 21 bilye. Elif\'in 21 bilyesi var. Mert\'inki üç şerit olduğu için 21 × 3 = 63 bilye.', goster: ['satir0', 'satir1', 'birim'], islem: '21x3' },
+      ],
+    },
+    {
+      baslik: '2) Fark verilmişse',
+      s: 'Bir kitaplığın alt rafındaki kitap sayısı, üst rafındaki kitap sayısının 5 katıdır. Alt rafta, üst raftan 96 kitap daha fazla vardır. Üst rafta ve alt rafta kaçar kitap vardır?',
+      serit: { birimAd: 'kitap', satirlar: [{ ad: 'Üst raf', birim: 1 }, { ad: 'Alt raf', birim: 5 }], fark: 96 },
+      adimlar: [
+        { yazi: 'Üst raftaki kitapları bir şeritle gösterelim.', goster: ['satir0'] },
+        { yazi: 'Alt raf üst rafın 5 katı. Aynı şeritten beş tane çiziyoruz.', goster: ['satir0', 'satir1'] },
+        { yazi: 'Burada toplam verilmemiş, FARK verilmiş. Alt rafın fazlası 5 − 1 = 4 şerittir. İşte bu 4 şerit 96 kitaptır.', goster: ['satir0', 'satir1', 'fark'] },
+        { yazi: 'Bir şerit kaç kitap? 96 kitabı 4 eşit şeride paylaştırırız.', goster: ['satir0', 'satir1', 'fark'], islem: '96:4' },
+        { yazi: 'Bir şerit 24 kitap. Üst rafta 24 kitap var. Alt raf beş şerit olduğu için 24 × 5 = 120 kitap.', goster: ['satir0', 'satir1', 'birim'], islem: '24x5' },
+      ],
+    },
+    {
+      baslik: '3) Katından FAZLA ise',
+      s: 'İki kumbarada toplam 158 lira birikmiştir. Büyük kumbaradaki para, küçük kumbaradaki paranın 3 katından 14 lira fazladır. Her iki kumbarada kaçar lira vardır?',
+      serit: { birimAd: 'lira', satirlar: [{ ad: 'Küçük', birim: 1 }, { ad: 'Büyük', birim: 3, ek: 14 }], toplam: 158 },
+      adimlar: [
+        { yazi: 'Küçük kumbaradaki parayı bir şeritle gösterelim.', goster: ['satir0'] },
+        { yazi: 'Büyük kumbara önce üç şerit: küçüğün 3 katı.', goster: ['satir0', 'satir1'] },
+        { yazi: 'Ama "3 katından 14 lira fazla" diyor. Üç şeridin sonuna 14 liralık küçük bir parça daha ekliyoruz.', goster: ['satir0', 'satir1', 'ek'] },
+        { yazi: 'Hepsi birlikte 158 lira. Şeritler eşit değil, çünkü arada fazladan 14 lira var.', goster: ['satir0', 'satir1', 'ek', 'toplam'] },
+        { yazi: 'Önce o fazlalığı ayıralım ki geriye yalnız eşit şeritler kalsın: 158 − 14 = 144 lira.', goster: ['satir0', 'satir1', 'ek', 'toplam'], islem: '158-14' },
+        { yazi: 'Geriye 1 + 3 = 4 eşit şerit kaldı. 144 lirayı dörde paylaştırırız.', goster: ['satir0', 'satir1', 'ek', 'toplam'], islem: '144:4' },
+        { yazi: 'Bir şerit 36 lira. Küçük kumbarada 36 lira var. Büyük kumbarada 36 × 3 = 108, üstüne 14 eklenince 122 lira.', goster: ['satir0', 'satir1', 'ek', 'birim'], islem: '36x3' },
+      ],
+    },
+    {
+      baslik: '4) Katından EKSİK ise',
+      s: 'Bir okulun iki sınıfı birlikte toplam 112 fidan dikmiştir. 4/D sınıfının diktiği fidan sayısı, 4/A sınıfının diktiği fidan sayısının 2 katından 8 eksiktir. Her iki sınıf kaçar fidan dikmiştir?',
+      serit: { birimAd: 'fidan', satirlar: [{ ad: '4/A', birim: 1 }, { ad: '4/D', birim: 2, ek: -8 }], toplam: 112 },
+      adimlar: [
+        { yazi: '4/A sınıfının fidanlarını bir şeritle gösterelim.', goster: ['satir0'] },
+        { yazi: '4/D önce iki şerit: 4/A\'nın 2 katı.', goster: ['satir0', 'satir1'] },
+        { yazi: 'Ama "2 katından 8 eksik" diyor. İkinci şeridin ucundan 8 fidanlık bir parça eksik; orayı kesik çizgiyle boş bırakıyoruz.', goster: ['satir0', 'satir1', 'ek'] },
+        { yazi: 'Elimizdeki 112 fidan, bu eksik hâlin toplamı.', goster: ['satir0', 'satir1', 'ek', 'toplam'] },
+        { yazi: 'Eksik parçayı tamamlarsak şeritler eşitlenir. Bu yüzden 8\'i toplama EKLERİZ: 112 + 8 = 120.', goster: ['satir0', 'satir1', 'ek', 'toplam'], islem: '112+8' },
+        { yazi: 'Artık 1 + 2 = 3 eşit şerit var. 120 fidanı üçe paylaştırırız.', goster: ['satir0', 'satir1', 'ek', 'toplam'], islem: '120:3' },
+        { yazi: 'Bir şerit 40 fidan. 4/A 40 fidan dikti. 4/D iki şerit eder 40 × 2 = 80, eksik 8 çıkınca 72 fidan.', goster: ['satir0', 'satir1', 'ek', 'birim'], islem: '40x2' },
+      ],
+    },
+  ],
 };
