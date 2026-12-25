@@ -123,4 +123,53 @@ export default {
       },
     ],
   ],
+  // Tahtada ders başında gösterilen somutlaştırılmış örnek çözümler (öğretmenin isteği 2026-12-25).
+  // Yalnız tahta sürümünde görünür; basılı kâğıda girmez.
+  tahtaAnlatim: [
+    {
+      baslik: '1) Yol isteniyorsa: hızı zamanla çarp',
+      s: 'Bir okul servisi saatte 60 kilometre hızla gitmektedir. Servis, aynı hızla 3 saat boyunca yol almıştır. Servisin bu sürede toplam kaç kilometre yol aldığını bulunuz.',
+      serit: { birimAd: 'km', satirlar: [{ ad: '3 saat', birim: 3 }], toplam: 180 },
+      adimlar: [
+        { yazi: '“Saatte 60 kilometre” demek, geçen her saatte 60 kilometrelik bir parça yol almak demektir.', goster: ['satir0', 'birim'] },
+        { yazi: 'Servis 3 saat gidiyor. Demek ki yan yana üç tane 60 kilometrelik parça var.', goster: ['satir0', 'birim'] },
+        { yazi: 'Toplam yolu bulmak için bu eşit parçaları birleştiririz; eşit parçaları birleştirmek ÇARPMAKTIR.', goster: ['satir0', 'birim'], islem: '60x3' },
+        { yazi: 'Servis 3 saatte 180 kilometre yol almış.', goster: ['satir0', 'birim', 'toplam'] },
+      ],
+    },
+    {
+      baslik: '2) Zaman isteniyorsa: yolu hıza böl',
+      s: 'Deniz, bisikletiyle bir parkurda saatte 15 kilometre hızla gitmektedir. Deniz’in gideceği parkurun uzunluğu 75 kilometredir. Deniz’in bu parkuru aynı hızla kaç saatte bitireceğini bulunuz.',
+      serit: { birimAd: 'km', satirlar: [{ ad: '1 saat', birim: 1 }], toplam: 15 },
+      adimlar: [
+        { yazi: 'Deniz saatte 15 kilometre gidiyor. Bir saatlik yolu bir parça olarak çizelim: 15 kilometre.', goster: ['satir0', 'toplam', 'birim'] },
+        { yazi: 'Parkurun tamamı 75 kilometre. Soru şu: 75 kilometrenin içinde böyle kaç tane 15 kilometrelik saat vardır?', goster: ['satir0', 'toplam', 'birim'] },
+        { yazi: 'Bir bütünün içinde eşit parçadan kaç tane olduğunu bulmak BÖLMEKTİR.', goster: ['satir0', 'toplam', 'birim'], islem: '75:15' },
+        { yazi: 'Deniz parkuru 5 saatte bitirir. Kontrol edelim: 5 saatte 15 × 5 = 75 kilometre gider.', goster: ['satir0', 'toplam', 'birim'], islem: '15x5' },
+      ],
+    },
+    {
+      baslik: '3) Hız isteniyorsa: yolu zamana böl',
+      s: 'Bir yolcu treni iki şehir arasındaki 480 kilometrelik yolu 6 saatte tamamlamıştır. Tren yol boyunca aynı hızla gitmiştir. Trenin saatteki hızının kaç kilometre olduğunu bulunuz.',
+      serit: { birimAd: 'km', satirlar: [{ ad: '6 saat', birim: 6 }], toplam: 480 },
+      adimlar: [
+        { yazi: 'Tren 480 kilometrelik yolu 6 saatte gitmiş. Yolu altı eşit saate bölelim; her parça bir saatte gidilen yol.', goster: ['satir0'] },
+        { yazi: 'Altı saatin parçaları hep birlikte 480 kilometre eder.', goster: ['satir0', 'toplam'] },
+        { yazi: 'HIZ demek, bir saatte gidilen yol demektir. Yani bize bir parçanın uzunluğu lazım: 480’i 6’ya böleriz.', goster: ['satir0', 'toplam'], islem: '480:6' },
+        { yazi: 'Tren saatte 80 kilometre gitmiştir.', goster: ['satir0', 'toplam', 'birim'] },
+      ],
+    },
+    {
+      baslik: '4) Dinlenme tuzağı: hangi süre sayılır?',
+      s: 'Bir yürüyüş grubu saatte 4 kilometre hızla yürümektedir. Grup önce 3 saat yürümüş, sonra 1 saat dinlenmiş, ardından yine aynı hızla 2 saat daha yürümüştür. Grubun gün boyunca toplam kaç kilometre yürüdüğünü bulunuz.',
+      serit: { birimAd: 'km', satirlar: [{ ad: 'Yürünen 5 saat', birim: 5 }], toplam: 20 },
+      adimlar: [
+        { yazi: 'Grup önce 3 saat yürüdü, sonra 1 saat DİNLENDİ, ardından 2 saat daha yürüdü. Geçen toplam süre 6 saat.' },
+        { yazi: 'Ama dinlenirken yol alınmaz. Yani 1 saat hesaba katılmaz; yürünen süre 3 + 2 = 5 saattir.', islem: '3+2' },
+        { yazi: 'Her yürüme saatinde 4 kilometre gidiliyor: beş tane 4 kilometrelik parça.', goster: ['satir0', 'birim'] },
+        { yazi: 'Eşit parçaları birleştiririz.', goster: ['satir0', 'birim'], islem: '4x5' },
+        { yazi: 'Grup gün boyunca 20 kilometre yürümüş. Problemdeki her sayı işleme girmez; önce hangisinin işe yaradığına bakarız.', goster: ['satir0', 'birim', 'toplam'] },
+      ],
+    },
+  ],
 };

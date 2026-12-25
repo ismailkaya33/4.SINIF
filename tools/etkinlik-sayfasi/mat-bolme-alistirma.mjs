@@ -226,5 +226,33 @@ export default {
       }
     ]
   ],
+  // Tahtada ders başında gösterilen somutlaştırılmış örnek çözümler (öğretmenin isteği 2026-12-25).
+  // Yalnız tahta sürümünde görünür; basılı kâğıda girmez.
+  tahtaAnlatim: [
+    {
+      baslik: '1) Önce topla, sonra paylaştır',
+      s: 'Kütüphaneye 1824 kitap, ardından 756 kitap geldi. Kitaplar 6 okula eşit gönderildi. Her okula kaç kitap gitti?',
+      serit: { birimAd: 'kitap', satirlar: [{ ad: '6 okul', birim: 6 }], toplam: 2580 },
+      adimlar: [
+        { yazi: 'Kitaplar iki kere geldi: önce 1824, sonra 756. Hepsi birlikte gönderilecek, o yüzden önce toplarız.', islem: '1824+756' },
+        { yazi: 'Toplam 2580 kitap oldu. Bunlar 6 okula eşit gidecek; altı eşit kutu çizelim, her kutu bir okul.', goster: ['satir0'] },
+        { yazi: 'Altı okul hep birlikte 2580 kitap alır.', goster: ['satir0', 'toplam'] },
+        { yazi: 'Bir okul kaç kitap alır? 2580’i 6 eşit okula paylaştırırız.', goster: ['satir0', 'toplam'], islem: '2580:6' },
+        { yazi: 'Her okula 430 kitap gitti. Bölüme bakalım: 2580’in ilk basamağı 2, bölen 6’dan küçük. Bu yüzden ilk iki basamak (25) birlikte alınır ve bölüm dört değil, ÜÇ basamaklı çıkar.', goster: ['satir0', 'toplam', 'birim'] },
+      ],
+    },
+    {
+      baslik: '2) Önce çarp, sonra paylaştır',
+      s: 'Bir atölyede 8 gün boyunca günde 1248 düğme üretildi. Düğmeler 4 kutuya eşit kondu. Her kutuda kaç düğme oldu?',
+      serit: { birimAd: 'düğme', satirlar: [{ ad: '4 kutu', birim: 4 }], toplam: 9984 },
+      adimlar: [
+        { yazi: 'Atölye bir günde 1248 düğme üretiyor ve bu iş 8 gün sürüyor. Kutulara koymadan önce toplam üretimi bulmalıyız.', islem: '1248x8' },
+        { yazi: '8 günde 9984 düğme üretildi. Şimdi bunlar 4 kutuya eşit konacak; dört eşit kutu çizelim.', goster: ['satir0'] },
+        { yazi: 'Dört kutu hep birlikte 9984 düğme eder.', goster: ['satir0', 'toplam'] },
+        { yazi: 'Bir kutu kaç düğme? 9984’ü 4 eşit kutuya paylaştırırız.', goster: ['satir0', 'toplam'], islem: '9984:4' },
+        { yazi: 'Her kutuda 2496 düğme var. Burada iki işlem vardı: önce ÇARPTIK, sonra BÖLDÜK. Sırayı değiştirirsek cevap bozulur.', goster: ['satir0', 'toplam', 'birim'] },
+      ],
+    },
+  ],
   "css": ".tablo td{height:10mm}.cizgi{height:6mm} .blok:has(.bgorsel){display:flow-root} .sayfa:first-child .cizgi{height:8mm}.sayfa:first-child .tablo td{height:14mm}"
 };

@@ -254,5 +254,32 @@ export default {
       }
     ]
   ],
+  // Tahtada ders başında gösterilen somutlaştırılmış örnek çözümler (öğretmenin isteği 2026-12-25).
+  // Yalnız tahta sürümünde görünür; basılı kâğıda girmez.
+  tahtaAnlatim: [
+    {
+      baslik: '1) Önce topla, sonra 100’lük kolilere ayır',
+      s: 'İlk depoda 24000, ikinci depoda 17000 kalem vardır. Kalemler 100’lük kolilere konursa toplam kaç koli gerekir?',
+      serit: { birimAd: 'kalem', satirlar: [{ ad: '1 koli', birim: 1 }], toplam: 100 },
+      adimlar: [
+        { yazi: 'İki depodaki kalemler aynı kolilere konacak. O yüzden önce hepsini toplarız.', islem: '24000+17000' },
+        { yazi: 'Toplam 41000 kalem. Bir kolinin içine 100 kalem giriyor; kutuyu böyle çizelim.', goster: ['satir0', 'toplam', 'birim'] },
+        { yazi: 'Soru: 41000 kalemin içinde 100’lük kaç koli vardır? Bilinmeyen, kolinin içi değil, KOLİ SAYISI.', goster: ['satir0', 'toplam', 'birim'] },
+        { yazi: '100’e bölerken her basamak yüz kat küçülür; kısa yolu sondan iki sıfırı kaldırmaktır: 41000 → 410.', goster: ['satir0', 'toplam', 'birim'] },
+        { yazi: '410 koli gerekir. Sağlaması: 410 tane yüz, 41000 eder.', goster: ['satir0', 'toplam', 'birim'], islem: '410x100' },
+      ],
+    },
+    {
+      baslik: '2) Önce çarp, sonra 1000’lik paketlere ayır',
+      s: 'Bir matbaa 4 günde her gün 18000 sayfa bastı. Sayfalar 1000’lik paketlere kondu. Kaç paket oluştu?',
+      serit: { birimAd: 'sayfa', satirlar: [{ ad: '1 paket', birim: 1 }], toplam: 1000 },
+      adimlar: [
+        { yazi: 'Matbaa her gün 18000 sayfa basıyor ve bu 4 gün sürüyor. Paketlemeden önce toplam sayfayı bulmalıyız.', islem: '18000x4' },
+        { yazi: '4 günde 72000 sayfa basıldı. Bir pakete 1000 sayfa giriyor.', goster: ['satir0', 'toplam', 'birim'] },
+        { yazi: '72000 sayfanın içinde 1000’lik kaç paket vardır? 1000’e bölerken sondan üç sıfır kaldırılır: 72000 → 72.', goster: ['satir0', 'toplam', 'birim'] },
+        { yazi: '72 paket oluştu. Kontrol edelim: 72 tane bin, 72000 eder.', goster: ['satir0', 'toplam', 'birim'], islem: '72x1000' },
+      ],
+    },
+  ],
   "css": ".tablo td{height:19mm}.blok{margin-bottom:5mm;padding:3mm}.cizgi{height:7mm}.sayfa:nth-child(2) .cizgi{height:9mm} .blok:has(.bgorsel){display:flow-root} .sayfa:first-child .cizgi{height:8mm}"
 };

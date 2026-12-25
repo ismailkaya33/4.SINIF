@@ -200,5 +200,22 @@ export default {
       }
     ]
   ],
+  // Tahtada ders başında gösterilen somutlaştırılmış örnek çözüm (öğretmenin isteği 2026-12-25).
+  // Yalnız tahta sürümünde görünür; basılı kâğıda girmez.
+  tahtaAnlatim: [
+    {
+      baslik: 'Yuvarla, böl, sonra gerçekle karşılaştır',
+      s: 'Bir gösterinin 5632 bileti 8 gişeye eşit verilecek. 5632’yi en yakın yüzlüğe yuvarlayarak gişe başına bilet sayısını tahmin et. Gerçek sonuçtan farkını bul.',
+      serit: { birimAd: 'bilet', satirlar: [{ ad: '8 gişe', birim: 8 }], toplam: 5600 },
+      adimlar: [
+        { yazi: '5632 bileti 8 gişeye eşit dağıtacağız. 5632’yi zihinden 8’e bölmek kolay değil. Önce yaklaşık cevabı, yani bir TAHMİN bulalım.' },
+        { yazi: 'Tahmin için bölüneni en yakın yüzlüğe yuvarlarız. 5632’de onlar basamağı 3; 5’ten küçük olduğu için aşağı yuvarlanır: 5600. Böleni hiç değiştirmeyiz.' },
+        { yazi: 'Artık kolay bir resim var: 5600 bileti 8 eşit gişeye paylaştıralım.', goster: ['satir0', 'toplam'] },
+        { yazi: '56’nın içinde 8 tam 7 kere vardır; sonuna iki sıfır eklenir.', goster: ['satir0', 'toplam'], islem: '5600:8' },
+        { yazi: 'Tahminimiz: her gişeye yaklaşık 700 bilet. Şimdi gerçek sonuca bakalım.', goster: ['satir0', 'toplam', 'birim'], islem: '5632:8' },
+        { yazi: 'Gerçek sonuç 704, tahmin 700. Fark 4. Bölüneni KÜÇÜLTTÜĞÜMÜZ (5632 yerine 5600 aldığımız) için tahminimiz gerçek sonuçtan küçük çıktı.', goster: ['satir0', 'toplam', 'birim'], islem: '704-700' },
+      ],
+    },
+  ],
   "css": ".sayfa:nth-child(2) .cizgi{height:8mm}.sayfa:nth-child(2) .blok{margin-bottom:4mm;padding:3mm}.sayfa:nth-child(2) .cizgi{height:9mm} .blok:has(.bgorsel){display:flow-root}"
 };

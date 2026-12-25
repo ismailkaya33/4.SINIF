@@ -65,11 +65,18 @@ terimi de 100'den küçük toplama/çıkarma yan yana kalır. **Bölme**, çocuk
 düzene düşer. Eşitlikten önceki açıklama adımın üstünde, sonrasındaki birim sonucun yanında durur. Konu dosyasında
 değişiklik gerekmez; `cozum`'u adım adım yazmak yeter.
 
-## Anlatım ekranları — şerit şemayla örnek çözüm (öğretmenin isteği 2026-12-25)
+## Anlatım ekranları — şemayla örnek çözüm (öğretmenin isteği 2026-12-25)
 
 Yeni bir problem türüne girerken tahtada önce somutlaştırılmış bir örnek gösterilsin diye, konu dosyasının **en üst
 düzeyine** (ders/konu/baslik ile aynı seviye) `tahtaAnlatim` yazılır. **Yalnız tahtada** görünür; basılı kâğıda girmez.
 Sunumun en başında, bölümler listesinde "Anlatım" başlığı altında durur. Her adım ayrı ekrandır ("Adım 3/7").
+Her anlatım bloğuna bir şema eklenir (`serit`, `yol`, `dizi` veya `terazi`).
+
+Bir adımın `goster` listesi o ekranda görünecek parçaları belirler. `goster` yoksa önceki adımın listesi kullanılır.
+Yeni beliren parçalar hafifçe büyüyerek veya belirerek gelir. `prefers-reduced-motion` bu hareketleri kapatır.
+`islem` verilirse çözüm adımı defterdeki düzende (bölme köşesi veya alt alta) açık gösterilir.
+
+### Şerit (`serit`)
 
 ```js
 tahtaAnlatim: [{
@@ -87,11 +94,57 @@ tahtaAnlatim: [{
 }]
 ```
 
-`goster` belirteçleri: `satir0`, `satir1`, … (o satırın şeritleri), `ek`, `toplam`, `fark`,
-`birim` (şeritlerin içine birim değerini yazar). Yazılmayan parça çizilmez; `goster` yoksa önceki adım sürer.
-Yeni beliren parçalar hafifçe büyüyerek/belirerek gelir (`prefers-reduced-motion` ile kapanır).
-`islem` verilirse çözüm adımı defterdeki düzende (bölme köşesi / alt alta) ve **açık** basılır.
-Örnek: `tools/etkinlik-sayfasi/mat-kat-problemleri.mjs` (dört problem türü, 24 adım).
+`satir0`, `satir1`, … ilgili satırın şeritlerini açar. `ek`, `toplam` ve `fark` ilgili parça ve ayraçları gösterir.
+Karşılaştırma problemlerinde satıra sayısal `deger` ve isteğe bağlı `degerYazi` metni eklenebilir
+(`{ ad: '4 kg kutu', birim: 4, deger: 240, degerYazi: '240 lira' }`). `deger0`, `deger1`, … ilgili satırın
+ucundaki küçük ayracı açar ve varsa `degerYazi` metnini, aksi halde `deger` değerini gösterir. `birim` açıldığında
+bu satırın kutularına sayısal `deger / birim` (örnekte 60) yazılır. Kendi sayısal değeri olmayan satırlar ortak
+birim değerini kullanır.
+`toplam` ve `fark` isteğe bağlıdır. Örnekler `mat-kat-problemleri.mjs` ve `mat-birim-fiyat.mjs` dosyalarındadır.
+
+### Yol (`yol`)
+
+```js
+yol: { tur: 'acik', aralik: 20, uclar: 2, nesneAd: 'fidan', nesneSekil: 'nokta', toplamYazi: '180 m', aralikYazi: '9 m' }
+```
+
+- `cizgi` yolu ve `toplamYazi` ölçüsünü, `aralik` çentikleri, aralık sayısını ve varsa `aralikYazi` değerini açar.
+- `nokta` açık yolda iç nesneleri, `uc` ise uç nesnelerini açar. `uclar: 2` iki ucu, `1` sol ucu, `0` uçsuz yolu seçer.
+- `tur: 'kapali'` çember çizer. `nokta` çemberde aralık sayısı kadar nesne açar ve `uc` etkisizdir.
+- `aralik` 1–30 olabilir. `nesneSekil: 'kesim'` kesik çizgi kullanır. Açık yolda `etiketler` varsa uçlar dahil
+  nesne sayısı kadar etiket soldan sağa yazılır.
+
+Örnekler `mat-aralik-agac-dikme.mjs` dosyasındadır.
+
+### Dizi (`dizi`)
+
+```js
+dizi: { grup: ['Kırmızı', 'Sarı', 'Mavi', 'Yeşil'], tekrar: 2, soru: 43, isaret: 3 }
+```
+
+`grup` 2–7 öğeli ilk grubu ve sıra numaralarını açar. `tekrarlar` kalan tam grupları ve üç noktayı gösterir.
+`tekrar` çizilecek toplam tam grup sayısıdır. `tekrar: 1` olduğunda `tekrarlar` yalnız üç noktayı gösterir.
+`soru` en sağdaki boş kutuyu ve sorulan sıra numarasını açar. `isaret` ilk gruptaki cevap öğesini vurgular ve
+soru kutusuna adını yazar. `isaret` 1 tabanlıdır. `0`, kalan sıfır olduğunda grubun son öğesini seçer.
+Örnekler `mat-oruntu-takvim.mjs` dosyasındadır.
+
+### Terazi (`terazi`)
+
+```js
+terazi: {
+  sol: { ad: '250 g', adet: 3 },
+  sag: { ad: '480 g', adet: 1, ek: '?' },
+  solDeger: '750 g', sagDeger: '480 g', sagDegerEk: '480 + 270 = 750 g', durum: 'solAgir',
+}
+```
+
+`sol` ve `sag` kefelerdeki ağırlıkları, `ek` sağ kefedeki kesik çerçeveli ek ağırlığı açar.
+`solDeger` ve `sagDeger` kefelerin altındaki değerleri gösterir. `ek` görünürken isteğe bağlı `solDegerEk` ve
+`sagDegerEk` metinleri, ilgili değer belirteci de açıksa o kefenin altındaki yazının yerini alır. Yeni yazı ilk
+göründüğü adımda belirme animasyonuyla açılır.
+Başlangıç `durum` değeri `denge`, `solAgir` veya `sagAgir` olabilir. Bir adıma `{ durum: 'denge' }` gibi bir alan
+eklenirse kiriş ve kefeler o adımdan itibaren yeni konuma geçer. Sonraki adımda `durum` verilmezse son konum sürer.
+`prefers-reduced-motion` eğim geçişini kapatır. Örnekler `mat-esitlik.mjs` dosyasındadır.
 
 ## Kes-yapıştır sayfası (öğretmenin isteği 2026-12-13)
 

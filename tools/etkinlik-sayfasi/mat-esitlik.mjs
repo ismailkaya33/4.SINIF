@@ -89,5 +89,42 @@ export default {
       },
     ],
   ],
+  // Tahtada ders başında gösterilen somutlaştırılmış örnek çözümler (öğretmenin isteği 2026-12-25).
+  // Yalnız tahta sürümünde görünür; basılı kâğıda girmez.
+  tahtaAnlatim: [
+    {
+      baslik: '1) Denge bozuksa: farkı bul, eksik yana ekle',
+      s: 'Zeynep, eşit kollu terazinin sol kefesine 250 gramlık üç ağırlık koydu. Sağ kefede ise 480 gramlık tek bir ağırlık duruyor. Terazinin dengeye gelmesi için sağ kefeye kaç gramlık ağırlık daha konmalıdır?',
+      terazi: {
+        sol: { ad: '250 g', adet: 3 },
+        sag: { ad: '480 g', adet: 1, ek: '?' },
+        solDeger: '750 g', sagDeger: '480 g', sagDegerEk: '480 + 270 = 750 g', durum: 'solAgir',
+      },
+      adimlar: [
+        { yazi: 'Sol kefede 250 gramlık üç ağırlık var.', goster: ['sol'], durum: 'solAgir' },
+        { yazi: 'Üçünün toplamı ne kadar? Eşit parçaları birleştiririz.', goster: ['sol'], islem: '250x3' },
+        { yazi: 'Sol kefe 750 gram. Sağ kefede ise tek bir 480 gramlık ağırlık var; terazi sola yatıyor, çünkü sol taraf ağır.', goster: ['sol', 'solDeger', 'sag', 'sagDeger'] },
+        { yazi: 'Sağ taraf ne kadar eksik? İki yanın farkını buluruz.', goster: ['sol', 'solDeger', 'sag', 'sagDeger'], islem: '750-480' },
+        { yazi: 'Sağ kefeye 270 gram daha koyarsak iki yan da 750 gram olur ve terazi dengelenir. Eşitlik de böyledir: bir yan eksikse, farkı o yana ekleriz.', goster: ['sol', 'solDeger', 'sag', 'sagDeger', 'ek'], durum: 'denge' },
+      ],
+    },
+    {
+      baslik: '2) Denge varsa: bir tanesinin değerini bul',
+      s: 'Bir fırında terazinin sol kefesine 6 paket un, sağ kefesine 12 kilogramlık bir çuval kondu ve terazi dengede kaldı. Paketlerin hepsi aynı ağırlıktadır. Bir paket unun kaç kilogram olduğunu, sol kefeye 9 paket konsaydı sağ kefeye kaç kilogram konması gerekeceğini bulunuz.',
+      terazi: {
+        sol: { ad: '1 paket', adet: 6 },
+        sag: { ad: '12 kg çuval', adet: 1 },
+        solDeger: '6 paket', sagDeger: '12 kg', durum: 'denge',
+      },
+      adimlar: [
+        { yazi: 'Sol kefede 6 un paketi, sağ kefede 12 kilogramlık bir çuval var. Terazi DENGEDE duruyor.', goster: ['sol', 'sag'], durum: 'denge' },
+        { yazi: 'Dengede olması bize şunu söylüyor: 6 paketin tamamı tam tamına 12 kilogramdır. Yani iki yan eşittir.', goster: ['sol', 'solDeger', 'sag', 'sagDeger'] },
+        { yazi: 'Bir paket kaç kilogram? 12 kilogramı 6 eşit pakete paylaştırırız.', goster: ['sol', 'solDeger', 'sag', 'sagDeger'], islem: '12:6' },
+        { yazi: 'Bir paket un 2 kilogram.', goster: ['sol', 'solDeger', 'sag', 'sagDeger'] },
+        { yazi: 'Peki sol kefeye 9 paket konsaydı? 9 paket 9 × 2 = 18 kilogram eder.', goster: ['sol', 'solDeger', 'sag', 'sagDeger'], islem: '9x2' },
+        { yazi: 'Dengenin bozulmaması için sağ kefeye de 18 kilogram konmalıdır. Kural şu: bir yana ne yaparsak, öteki yana da aynısını yaparız.', goster: ['sol', 'solDeger', 'sag', 'sagDeger'] },
+      ],
+    },
+  ],
 };
 

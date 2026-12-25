@@ -179,27 +179,32 @@ function seritBirim({ satirlar, toplam, fark }) {
   }
 }
 
-function seritSema(serit, gorunen, acilis, adim, birim) {
-  const { satirlar, toplam, fark, birimAd } = serit;
-  const bas = 180, yuk = 50, ara = 78;
-  const gen = 680 / (Math.max(...satirlar.map(s => s.birim)) + (satirlar.some(s => s.ek > 0) ? .65 : 0));
-  const parca = (ad, animasyon, html, satir = ad) => {
-    const ilk = Math.max(acilis.get(ad), acilis.get(satir));
+function anlatimParcasi(acilis, adim) {
+  return (ad, animasyon, html, ...bagli) => {
+    const ilk = Math.max(acilis.get(ad), ...bagli.map(ad => acilis.get(ad)));
     return `<g data-a="${ilk}"${ilk === adim ? ` class="${animasyon}"` : ''}>${html}</g>`;
   };
+}
+
+function seritSema(serit, gorunen, parca, birim) {
+  const { satirlar, toplam, fark, birimAd } = serit;
+  const bas = 180, yuk = 50, ara = 78;
+  const yanYana = toplam != null && satirlar.some(s => (s.degerYazi ?? s.deger) != null);
+  const gen = (yanYana ? 610 : 680) / (Math.max(...satirlar.map(s => s.birim)) + (satirlar.some(s => s.ek > 0) ? .65 : 0));
   const kutu = (x, y, w, sinif = 'serit-birim') =>
     `<rect class="${sinif}" x="${x}" y="${y}" width="${w}" height="${yuk}"/>`;
   const yazi = (x, y, metin) => `<text x="${x}" y="${y}">${kac(metin)}</text>`;
   const cizgi = (d, x, y, deger, ad) => parca(ad, 'serit-belir',
     `<path class="serit-kapsam" d="${d}"/>${yazi(x, y, deger)}`);
   const bitisler = [];
-  const govde = satirlar.map(({ ad, birim: adet, ek }, i) => {
+  const govde = satirlar.map(({ ad, birim: adet, ek, deger, degerYazi }, i) => {
     const isaret = 'satir' + i;
     if (!gorunen.has(isaret)) return '';
     const y = 32 + bitisler.length * ara;
+    const satirBirim = deger == null ? birim : deger / adet;
     const ekVar = ek && gorunen.has('ek');
     // Küçük farkların işareti de tahtadan okunacak genişlikte kalsın.
-    const parcaGen = ekVar ? gen * Math.max(.25, Math.min(.65, Math.abs(ek) / (birim || Math.abs(ek) * 2))) : 0;
+    const parcaGen = ekVar ? gen * Math.max(.25, Math.min(.65, Math.abs(ek) / (satirBirim || Math.abs(ek) * 2))) : 0;
     const uc = bas + adet * gen;
     bitisler.push(uc + Math.sign(ek || 0) * parcaGen);
     const eksik = ek < 0 ? parcaGen : 0;
@@ -207,8 +212,8 @@ function seritSema(serit, gorunen, acilis, adim, birim) {
     for (let j = 0; j < adet; j++) {
       const x = bas + j * gen, w = gen - (j === adet - 1 ? eksik : 0);
       kutular += kutu(x, y, w);
-      if (gorunen.has('birim') && birim != null) {
-        const metin = birimAd && w >= 110 ? `${birim} ${birimAd}` : birim;
+      if (gorunen.has('birim') && satirBirim != null) {
+        const metin = birimAd && w >= 110 ? `${satirBirim} ${birimAd}` : satirBirim;
         degerler += yazi(x + w / 2, y + yuk / 2, metin);
       }
     }
@@ -220,6 +225,13 @@ function seritSema(serit, gorunen, acilis, adim, birim) {
     }
     // Birim daha önce açıklanmışsa yeni satırın değerleri satırla birlikte belirir.
     if (degerler) html += parca('birim', 'serit-belir', degerler, isaret);
+    if ((degerYazi ?? deger) != null && gorunen.has('deger' + i)) {
+      const x = bitisler.at(-1) + 8;
+      const etiket = degerYazi == null ? yazi(x + 49, y + yuk / 2, deger) : semaYazi(x + 49, y + yuk / 2, degerYazi, 72);
+      html += parca('deger' + i, 'serit-belir',
+        `<path class="serit-kapsam" d="M ${x} ${y} q 9 0 9 9 v ${yuk - 18} q 0 9 -9 9"/>` +
+        etiket, isaret);
+    }
     return html;
   }).join('');
   if (!bitisler.length) return '';
@@ -238,10 +250,148 @@ function seritSema(serit, gorunen, acilis, adim, birim) {
   return `<svg class="serit-sema" viewBox="0 0 1000 ${son}" role="img"><title>Şerit şeması</title>${govde}${kapsam}</svg>`;
 }
 
-function anlatimEkranlari({ s, serit, adimlar }) {
+const anlatimSvg = (baslik, yukseklik, html) =>
+  `<svg class="anlatim-sema" viewBox="0 0 1000 ${yukseklik}" role="img"><title>${kac(baslik)}</title>${html}</svg>`;
+
+function semaYazi(x, y, metin, gen) {
+  const uzunluk = String(metin).length * .61;
+  const boy = gen ? Math.max(14, Math.min(24, Math.floor(gen / Math.max(1, uzunluk)))) : 24;
+  const olcu = gen && uzunluk * boy > gen ? ` textLength="${gen}" lengthAdjust="spacingAndGlyphs"` : '';
+  return `<text x="${x}" y="${y}"${boy === 24 ? '' : ` style="font-size:${boy}px"`}${olcu}>${kac(metin)}</text>`;
+}
+
+function yolSema({ tur, aralik, uclar, nesneAd, nesneSekil, toplamYazi, aralikYazi, etiketler }, gorunen, parca) {
+  const kapali = tur === 'kapali';
+  const bas = 64, son = 936, y = 76;
+  const yaricap = 126, merkezY = 168, aci = 2 * Math.PI / aralik;
+  const cemberNoktasi = (i, r = yaricap) => [500 + r * Math.sin((i - .5) * aci), merkezY - r * Math.cos((i - .5) * aci)];
+  const noktalar = Array.from({ length: aralik + Number(!kapali) }, (_, i) =>
+    kapali ? cemberNoktasi(i) : [bas + i * (son - bas) / aralik, y]);
+  const yolCizgisi = kapali ? `<circle cx="500" cy="${merkezY}" r="${yaricap}"/>` : `<path d="M ${bas} ${y} H ${son}"/>`;
+  let govde = '';
+  if (gorunen.has('cizgi')) {
+    const olcuY = etiketler ? 141 : 112;
+    const ok = `<path class="sema-ince" d="M ${bas} ${olcuY} H ${son} M ${bas + 9} ${olcuY - 6} l -9 6 9 6 M ${son - 9} ${olcuY - 6} l 9 6 -9 6"/>`;
+    const olcu = toplamYazi == null ? '' : kapali ? semaYazi(500, 321, toplamYazi) : ok + semaYazi(500, olcuY + 25, toplamYazi);
+    govde += parca('cizgi', 'serit-belir', `<g class="sema-cizgi">${yolCizgisi}</g>${olcu}`);
+  }
+  if (gorunen.has('aralik')) {
+    const centikler = noktalar.map(([x, ny], i) => kapali
+      ? `M ${cemberNoktasi(i, yaricap - 8).join(' ')} L ${cemberNoktasi(i, yaricap + 8).join(' ')}`
+      : `M ${x} ${ny - 11} v 22`).join(' ');
+    const dis = yaricap + 9;
+    const yay = aralik === 1 ? `<circle class="sema-ince" cx="500" cy="${merkezY}" r="${dis}"/>`
+      : `<path class="sema-ince" d="M ${cemberNoktasi(0, dis).join(' ')} A ${dis} ${dis} 0 0 1 ${cemberNoktasi(1, dis).join(' ')}"/>`;
+    const x1 = noktalar[0][0], x2 = noktalar[1]?.[0] ?? x1;
+    const aralikOlcusu = aralikYazi == null ? '' : kapali
+      ? yay + semaYazi(500, 16, aralikYazi)
+      : `<path class="sema-ince" d="M ${x1} 62 v -7 H ${x2} v 7"/>${semaYazi((x1 + x2) / 2, 43, aralikYazi)}`;
+    govde += parca('aralik', 'serit-belir', `<path class="sema-ince" d="${centikler}"/>` +
+      semaYazi(500, kapali ? merkezY : 15, `${aralik} aralık`) + aralikOlcusu);
+  }
+  const nesne = ([x, ny], i) => {
+    const sekil = nesneSekil === 'kesim'
+      ? `<path class="yol-kesim" d="M ${x} ${ny - 19} v 38"/>`
+      : `<circle class="yol-nokta" cx="${x}" cy="${ny}" r="${aralik > 18 ? 6 : 8}"/>`;
+    return sekil + (etiketler?.[i] == null ? '' : semaYazi(x, ny + 30, etiketler[i]));
+  };
+  if (gorunen.has('nokta')) {
+    const ic = kapali ? noktalar.map(nesne) : noktalar.slice(1, -1).map((p, i) => nesne(p, i + Number(uclar > 0)));
+    if (ic.length) govde += parca('nokta', 'serit-belir', ic.join(''));
+  }
+  if (!kapali && gorunen.has('uc') && uclar > 0) {
+    const sag = uclar === 2 ? nesne(noktalar.at(-1), aralik) : '';
+    govde += parca('uc', 'serit-belir', nesne(noktalar[0], 0) + sag);
+  }
+  return anlatimSvg(nesneAd ? `Yol şeması · ${nesneAd}` : 'Yol şeması', kapali ? 342 : etiketler ? 186 : 158, govde);
+}
+
+function diziSema({ grup, tekrar, soru, isaret }, gorunen, parca) {
+  const adet = grup.length, sira = (isaret || adet) - 1;
+  const bosluk = 12, devamGen = 44, y = 48, yuk = 52;
+  const grupGen = (976 - devamGen - bosluk * tekrar) / (tekrar + 1 / adet);
+  const gen = grupGen / adet;
+  const grupX = i => 12 + i * (grupGen + bosluk);
+  const soruX = grupX(tekrar) + devamGen;
+  const kutu = (x, metin, sinif) =>
+    `<rect class="${sinif}" x="${x + 3}" y="${y}" width="${gen - 6}" height="${yuk}" rx="5"/>` +
+    semaYazi(x + gen / 2, y + yuk / 2, metin, gen - 14);
+  const grupCiz = i => {
+    const x = grupX(i);
+    const cerceve = `<rect class="dizi-grup" x="${x}" y="${y - 6}" width="${grupGen}" height="${yuk + 43}" rx="8"/>`;
+    return cerceve + grup.map((ad, j) => kutu(x + j * gen, ad, 'serit-birim') +
+      semaYazi(x + (j + .5) * gen, y + yuk + 17, i * adet + j + 1, gen - 14)).join('');
+  };
+  let govde = '';
+  if (gorunen.has('grup')) govde += parca('grup', 'serit-belir', grupCiz(0));
+  if (gorunen.has('tekrarlar')) {
+    const gruplar = Array.from({ length: tekrar - 1 }, (_, i) => grupCiz(i + 1)).join('');
+    govde += parca('tekrarlar', 'serit-belir', gruplar + semaYazi(soruX - devamGen / 2, y + yuk / 2, '…'));
+  }
+  if (gorunen.has('soru')) {
+    govde += parca('soru', 'serit-belir', kutu(soruX, '', 'dizi-soru') + semaYazi(soruX + gen / 2, 25, `${soru}.`, gen - 14));
+  }
+  if (gorunen.has('isaret')) {
+    const x = grupX(0) + sira * gen;
+    if (gorunen.has('grup')) govde += parca('isaret', 'serit-belir', kutu(x, grup[sira], 'dizi-isaret'), 'grup');
+    if (gorunen.has('soru')) {
+      govde += parca('isaret', 'serit-belir', semaYazi(soruX + gen / 2, y + yuk / 2, grup[sira], gen - 14), 'soru');
+      if (gorunen.has('grup')) {
+        govde += parca('isaret', 'serit-belir',
+          `<path class="dizi-bag" d="M ${x + gen / 2} 138 V 150 H ${soruX + gen / 2} V ${y + yuk + 3}"/>`, 'grup', 'soru');
+      }
+    }
+  }
+  return anlatimSvg('Örüntü şeması', 160, govde);
+}
+
+function teraziSema({ sol, sag, solDeger, sagDeger, solDegerEk, sagDegerEk }, gorunen, parca, durum, oncekiDurum) {
+  const yon = { denge: 0, solAgir: -1, sagAgir: 1 };
+  const egim = yon[durum], onceki = yon[oncekiDurum];
+  const satirBoyu = 36, kapasite = 4;
+  const sagAdet = sag.adet + Number(sag.ek != null);
+  const kirisY = 69 + satirBoyu * Math.ceil(Math.max(sol.adet, sagAdet) / kapasite);
+  const kayma = 24, kefeY = kirisY + 47;
+  const hareket = (simdi, eski, html) => {
+    if (simdi === eski) return `<g style="transform:${simdi}">${html}</g>`;
+    return `<g class="terazi-hareket" style="--onceki:${eski};--sonraki:${simdi}">${html}</g>`;
+  };
+  const kefe = (x, taraf, veri, deger, degerEk, isaret, adet) => {
+    const sutun = Math.ceil(adet / Math.max(1, Math.ceil(adet / kapasite)));
+    const kutu = (i, ad, sinif) => {
+      const gen = Math.min(136, 340 / sutun), satir = Math.floor(i / sutun);
+      const sayi = Math.min(sutun, adet - satir * sutun);
+      const kx = x + (i % sutun - sayi / 2) * gen, ky = kefeY - (satir + 1) * satirBoyu;
+      return `<rect class="${sinif}" x="${kx + 2}" y="${ky}" width="${gen - 4}" height="${satirBoyu - 2}" rx="4"/>` +
+        semaYazi(kx + gen / 2, ky + (satirBoyu - 2) / 2, ad, gen - 12);
+    };
+    let govde = `<path class="sema-ince" d="M ${x} ${kirisY} l -173 47 m 173 -47 l 173 47"/>` +
+      `<path class="terazi-kefe" d="M ${x - 178} ${kefeY} h 356 q -8 16 -23 16 h -310 q -15 0 -23 -16 Z"/>`;
+    if (gorunen.has(isaret)) govde += parca(isaret, 'serit-belir', Array.from({ length: veri.adet }, (_, i) => kutu(i, veri.ad, 'serit-birim')).join(''));
+    const ekGorunur = gorunen.has('ek');
+    if (isaret === 'sag' && veri.ek != null && ekGorunur) govde += parca('ek', 'serit-belir', kutu(veri.adet, veri.ek, 'terazi-ek'));
+    const ekDegeriGoster = ekGorunur && degerEk != null;
+    const etiket = ekDegeriGoster ? degerEk : deger;
+    const degerIsareti = isaret + 'Deger';
+    if (etiket != null && gorunen.has(degerIsareti)) {
+      govde += parca(degerIsareti, 'serit-belir', semaYazi(x, kefeY + 36, etiket), ...(ekDegeriGoster ? ['ek'] : []));
+    }
+    const konum = egim => `translateY(${taraf * egim * kayma}px)`;
+    return hareket(konum(egim), konum(onceki), govde);
+  };
+  const aci = Math.asin(kayma / 270) * 180 / Math.PI;
+  const donus = egim => `rotate(${egim * aci}deg)`;
+  const kiris = `<g class="terazi-donus" style="transform-origin:500px ${kirisY}px">${hareket(donus(egim), donus(onceki),
+    `<path class="terazi-kiris" d="M 230 ${kirisY} H 770"/>`)}</g>`;
+  const direk = `<path class="terazi-kefe" d="M 500 ${kirisY} l -38 104 h 76 Z"/>`;
+  return anlatimSvg('Eşit kollu terazi', kefeY + 78, direk + kiris +
+    kefe(230, -1, sol, solDeger, solDegerEk, 'sol', sol.adet) + kefe(770, 1, sag, sagDeger, sagDegerEk, 'sag', sagAdet));
+}
+
+function anlatimEkranlari({ s, serit, yol, dizi, terazi, adimlar }) {
   const acilis = new Map();
-  let gorunen = new Set(), birim = seritBirim(serit);
-  return adimlar.map(({ yazi, goster, islem }, i) => {
+  let gorunen = new Set(), birim = serit && seritBirim(serit), teraziDurum = terazi?.durum ?? 'denge';
+  return adimlar.map(({ yazi, goster, islem, durum }, i) => {
     const adim = i + 1;
     if (goster) {
       const yeni = new Set(goster);
@@ -252,10 +402,17 @@ function anlatimEkranlari({ s, serit, adimlar }) {
     if (islem) {
       const bolme = islem.match(/^(\d+)\s*[:÷]\s*(\d+)$/);
       const sonuc = bolme ? Math.floor(+bolme[1] / +bolme[2]) : islemHesap(islem).sonuc;
-      if (bolme && birim == null) birim = +bolme[1] / +bolme[2];
+      if (serit && bolme && birim == null) birim = +bolme[1] / +bolme[2];
       cozum = cozumAdimi(`${islem} = ${sonuc}`, adim, true);
     }
-    return `<div class="anlatim"><p class="soru">${duz(s)}</p>${seritSema(serit, gorunen, acilis, adim, birim)}` +
+    const parca = anlatimParcasi(acilis, adim);
+    const oncekiDurum = teraziDurum;
+    teraziDurum = durum ?? teraziDurum;
+    const sema = serit ? seritSema(serit, gorunen, parca, birim)
+      : yol ? yolSema(yol, gorunen, parca)
+      : dizi ? diziSema(dizi, gorunen, parca)
+      : teraziSema(terazi, gorunen, parca, teraziDurum, oncekiDurum);
+    return `<div class="anlatim"><p class="soru">${duz(s)}</p>${sema}` +
       `<p class="anlatim-yazi">${duz(yazi)}</p>${cozum}</div>`;
   });
 }
@@ -487,7 +644,7 @@ h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.
 .cadim:not(.acik) .cadim-kose{visibility:hidden}
 `;
 
-const CSS_ANLATIM = `
+const CSS_ANLATIM = yeniSema => `
 .kutuk.anlatim-kutu{animation:none}
 .anlatim .soru{font-size:.9em;margin:0 0 .3em}
 .anlatim-yazi{font-size:1.15em;font-weight:800;margin:.2em 0}
@@ -502,7 +659,22 @@ const CSS_ANLATIM = `
 @keyframes serit-buyur{from{transform:scaleX(0)}}
 @keyframes serit-belir{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.serit-buyur,.serit-belir{animation:none}}
-`;
+${yeniSema ? `.anlatim-sema{display:block;width:100%;max-height:45vh}
+.anlatim-sema text{fill:var(--yazi);font-size:24px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.sema-cizgi,.sema-ince,.dizi-bag,.terazi-kiris{fill:none;stroke:var(--yazi);stroke-linecap:round;stroke-linejoin:round}
+.sema-cizgi{stroke-width:4}.sema-ince{stroke-width:2}
+.yol-nokta{fill:var(--yazi);stroke:#cfe8ff;stroke-width:2}
+.yol-kesim{fill:none;stroke:#9d3e32;stroke-width:4;stroke-dasharray:6 4}
+.dizi-grup{fill:none;stroke:var(--yazi);stroke-opacity:.45;stroke-width:1.5}
+.dizi-soru,.dizi-isaret,.terazi-kefe,.terazi-ek{stroke:var(--yazi);stroke-width:3}
+.dizi-soru{fill:none;stroke-dasharray:6 4}.dizi-isaret{fill:#ffd193;stroke-width:4}
+.dizi-bag{stroke-width:1.5;stroke-dasharray:4 4}
+.terazi-kiris{stroke-width:8}.terazi-kefe{fill:#cfe8ff}.terazi-ek{fill:#ffd193;stroke-dasharray:6 4}
+.terazi-donus>g{transform-origin:inherit}
+.terazi-hareket{transform:var(--sonraki);animation:terazi-egim .5s ease-in-out}
+@keyframes terazi-egim{from{transform:var(--onceki)}}
+@media (prefers-reduced-motion:reduce){.terazi-hareket{animation:none}}
+` : ''}`;
 
 const CSS_GORSEL = `
 .dsim{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;border:.08em solid var(--c);color:var(--c);vertical-align:middle;margin-right:.2em}
@@ -708,7 +880,7 @@ function belge(k, ad) {
 <!-- Akıllı tahta: "${ad}" kâğıdının tahta sürümü. tools/tahta-sunum-yap.mjs üretir; elle değiştirmeyin,
      konu dosyasını (tools/etkinlik-sayfasi/ ya da tools/tahta-sunum/ içinde ${ad}.mjs) değiştirip aracı yeniden çalıştırın. İnternetsiz çalışır.
      Şanslı numara için öğrenci adı ve okul numarası içerir: yalnız öğretmenin bilgisayarında/Drive'ında durur, GitHub'a gitmez. -->
-<style>${KI.CSS}${CSS}${k.tahtaAnlatim?.length ? CSS_ANLATIM : ''}${G ? CSS_GORSEL : ''}${k.tahtaCss || ''}</style>
+<style>${KI.CSS}${CSS}${k.tahtaAnlatim?.length ? CSS_ANLATIM(k.tahtaAnlatim.some(b => b.yol || b.dizi || b.terazi)) : ''}${G ? CSS_GORSEL : ''}${k.tahtaCss || ''}</style>
 </head>
 <body style="--c:${renk}">
 <section class="ekran" id="ana">

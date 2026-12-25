@@ -33,5 +33,33 @@ export default {
    {s:'Bölen 24, bölüm 35, kalan 17 ise bölünen kaçtır?',sec:['840','823','857'],d:2},
    {s:'4875 : 6 işleminde bölüm ve kalan hangisidir?',sec:['812; kalan 3','812; kalan 6','811; kalan 9'],d:0}
   ]}
- ]]
+ ]],
+ // Tahtada ders başında gösterilen somutlaştırılmış örnek çözümler (öğretmenin isteği 2026-12-25).
+ // Yalnız tahta sürümünde görünür; basılı kâğıda girmez.
+ tahtaAnlatim:[
+  {
+   baslik:'1) Eşit paylaştırma — her gruba kaç tane?',
+   s:'2468 elmanın 308’i ayrıldı. Kalan elmalar 6 kasaya eşit kondu. Her kasaya kaç elma düştü?',
+   serit:{birimAd:'elma',satirlar:[{ad:'6 kasa',birim:6}],toplam:2160},
+   adimlar:[
+    {yazi:'Elimizde 2468 elma var. Ama 308’i ayrıldı; onlar kasalara girmeyecek. Önce ayrılanı çıkaralım.',islem:'2468-308'},
+    {yazi:'Geriye 2160 elma kaldı. Bunlar 6 kasaya EŞİT konacak. Altı tane eşit kutu çizelim; her kutu bir kasa.',goster:['satir0']},
+    {yazi:'Altı kasa hep birlikte 2160 elma eder. Yani parçaların toplamı belli, bir parça belli değil.',goster:['satir0','toplam']},
+    {yazi:'Bir kasa kaç elma? 2160 elmayı 6 eşit kasaya paylaştırırız.',goster:['satir0','toplam'],islem:'2160:6'},
+    {yazi:'Her kasada 360 elma var. Sağlaması: bir kasadaki elma ile kasa sayısını çarparız.',goster:['satir0','toplam','birim'],islem:'360x6'}
+   ]
+  },
+  {
+   baslik:'2) Gruplara ayırma — kaç grup olur?',
+   s:'Pazara 1746 yumurta geldi. Sonra 414 yumurta daha geldi. Yumurtalar 24’lük viyollere kondu. Kaç viyol doldu?',
+   serit:{birimAd:'yumurta',satirlar:[{ad:'1 viyol',birim:1}],toplam:24},
+   adimlar:[
+    {yazi:'Yumurtalar iki kere geldi: önce 1746, sonra 414. Hepsi aynı viyollere konacak, o yüzden önce toplarız.',islem:'1746+414'},
+    {yazi:'Toplam 2160 yumurta oldu. Bu problemde “her viyole kaç yumurta” sorulmuyor; bir viyolün kaç yumurta aldığı zaten belli: 24.',goster:['satir0','toplam','birim']},
+    {yazi:'Soru şu: 2160 yumurtanın içinde böyle 24’lük kaç kutu vardır? Bu kez bilinmeyen, KUTU SAYISI.',goster:['satir0','toplam','birim']},
+    {yazi:'Bunu bulmak için toplamı bir kutunun aldığı miktara böleriz.',goster:['satir0','toplam','birim'],islem:'2160:24'},
+    {yazi:'90 viyol doldu. Sağlaması: 90 viyolün her birinde 24 yumurta vardır.',goster:['satir0','toplam','birim'],islem:'90x24'}
+   ]
+  }
+ ]
 };

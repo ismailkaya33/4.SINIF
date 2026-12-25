@@ -112,4 +112,55 @@ export default {
       },
     ],
   ],
+  // Tahtada ders başında gösterilen somutlaştırılmış örnek çözümler (öğretmenin isteği 2026-12-25).
+  // Yalnız tahta sürümünde görünür; basılı kâğıda girmez.
+  tahtaAnlatim: [
+    {
+      baslik: '1) Hangisi hesaplı? Bir tanesinin fiyatına bak',
+      s: 'Bir markette 4 kilogramlık deterjan kutusu 240 liraya, 6 kilogramlık deterjan kutusu ise 330 liraya satılmaktadır. İki kutuda da aynı deterjan vardır. Bir kilogram deterjanın her iki kutuda kaç liraya geldiğini bulunuz ve hangi kutunun daha hesaplı olduğunu yazınız.',
+      serit: {
+        birimAd: 'lira', satirlar: [
+          { ad: '4 kg kutu', birim: 4, deger: 240, degerYazi: '240 lira' },
+          { ad: '6 kg kutu', birim: 6, deger: 330, degerYazi: '330 lira' },
+        ],
+      },
+      adimlar: [
+        { yazi: 'Küçük kutu 4 kilogram ve 240 lira. Her kare bir kilogram deterjan olsun.', goster: ['satir0', 'deger0'] },
+        { yazi: 'Büyük kutu 6 kilogram ve 330 lira. Fiyatlara bakınca büyük kutu daha pahalı görünüyor.', goster: ['satir0', 'deger0', 'satir1', 'deger1'] },
+        { yazi: 'Ama kutular aynı büyüklükte değil. Doğru karşılaştırma için BİR kilogramın kaç lira olduğuna bakmalıyız. Küçük kutuda 240 lirayı 4 kilograma böleriz.', goster: ['satir0', 'deger0', 'satir1', 'deger1'], islem: '240:4' },
+        { yazi: 'Aynısını büyük kutuda yapalım: 330 lirayı 6 kilograma böleriz.', goster: ['satir0', 'deger0', 'satir1', 'deger1'], islem: '330:6' },
+        { yazi: 'Bir kilogram küçük kutuda 60 lira, büyük kutuda 55 lira. Toplam fiyatı yüksek olan kutu, kilogramı ucuz olduğu için daha hesaplı. Karar toplam fiyata göre değil, bir tanesinin fiyatına göre verilir.', goster: ['satir0', 'deger0', 'satir1', 'deger1', 'birim'] },
+      ],
+    },
+    {
+      baslik: '2) Tek tek mi, paketle mi?',
+      s: 'Bir kırtasiyede tek defter 35 liraya, 5 defterlik paket ise 160 liraya satılmaktadır. Ayşe’nin 5 deftere ihtiyacı vardır. Ayşe defterleri tek tek alırsa ne kadar ödeyeceğini, paket alırsa kaç lira kârda olacağını bulunuz.',
+      serit: {
+        birimAd: 'lira', satirlar: [
+          { ad: 'Tek tek 5 defter', birim: 5, deger: 175, degerYazi: '175 lira' },
+          { ad: '5’li paket', birim: 1, deger: 160, degerYazi: '160 lira' },
+        ],
+      },
+      adimlar: [
+        { yazi: 'Ayşe’ye 5 defter lazım. Tek defter 35 lira; beş tane 35 liralık parça.', goster: ['satir0', 'birim'] },
+        { yazi: 'Tek tek alırsa ödeyeceği para: eşit parçaları birleştiririz.', goster: ['satir0', 'birim'], islem: '35x5' },
+        { yazi: 'Tek tek alırsa 175 lira öder.', goster: ['satir0', 'birim', 'deger0'] },
+        { yazi: 'Aynı 5 defterin paketi ise tek fiyat: 160 lira. İki yol da Ayşe’ye tam 5 defter veriyor; o yüzden karşılaştırabiliriz.', goster: ['satir0', 'birim', 'deger0', 'satir1', 'deger1'] },
+        { yazi: 'Aradaki farkı bulalım.', goster: ['satir0', 'birim', 'deger0', 'satir1', 'deger1'], islem: '175-160' },
+        { yazi: 'Paketi alırsa 15 lira daha az öder. Dikkat: paket her zaman ucuz değildir; hesaplamadan karar verilmez.', goster: ['satir0', 'birim', 'deger0', 'satir1', 'deger1'] },
+      ],
+    },
+    {
+      baslik: '3) Param kaç taneye yeter? (kalanlı bölme)',
+      s: 'Mert’in alışveriş için 200 lirası vardır. Mert, tanesi 28 lira olan meyve sularından alabildiği kadar almak istemektedir. Mert’in en çok kaç şişe meyve suyu alabileceğini ve elinde kaç lira kalacağını bulunuz.',
+      serit: { birimAd: 'lira', satirlar: [{ ad: '1 şişe', birim: 1 }], toplam: 28 },
+      adimlar: [
+        { yazi: 'Mert’in 200 lirası var. Bir şişe meyve suyu 28 lira; bir şişelik parçayı çizelim.', goster: ['satir0', 'toplam', 'birim'] },
+        { yazi: 'Soru şu: 200 liranın içinde böyle 28 liralık kaç parça vardır?', goster: ['satir0', 'toplam', 'birim'] },
+        { yazi: '200’ü 28’e böleriz.', goster: ['satir0', 'toplam', 'birim'], islem: '200:28' },
+        { yazi: 'Bölüm 7, kalan 4. Yani 7 şişe alabilir; bunlara 28 × 7 = 196 lira öder.', goster: ['satir0', 'toplam', 'birim'], islem: '28x7' },
+        { yazi: 'Geriye 200 − 196 = 4 lirası kalır. Burada kalan atılmaz: “kaç lirası kalır” sorusunun cevabı tam olarak odur. 8. şişeye para yetmez, çünkü 4 lira 28 liradan azdır.', goster: ['satir0', 'toplam', 'birim'], islem: '200-196' },
+      ],
+    },
+  ],
 };

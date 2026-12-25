@@ -116,4 +116,56 @@ export default {
       },
     ],
   ],
+  // Tahtada ders başında gösterilen somutlaştırılmış örnek çözümler (öğretmenin isteği 2026-12-25).
+  // Yalnız tahta sürümünde görünür; basılı kâğıda girmez.
+  tahtaAnlatim: [
+    {
+      baslik: '1) İki uca da dikilirse: aralık + 1',
+      s: 'Uzunluğu 180 metre olan düz bir yolun bir kenarına, başından sonuna kadar 9 metrede bir fidan dikilecektir. Yolun iki ucuna da fidan dikilmektedir. Bu yola kaç fidan dikileceğini bulunuz.',
+      yol: { tur: 'acik', aralik: 20, uclar: 2, nesneAd: 'fidan', nesneSekil: 'nokta', toplamYazi: '180 m', aralikYazi: '9 m' },
+      adimlar: [
+        { yazi: 'Yol 180 metre uzunluğunda. Önce yolu düz bir çizgi olarak çizelim.', goster: ['cizgi'] },
+        { yazi: 'Fidanlar 9 metrede bir dikilecek. Yani yolu 9 metrelik eşit parçalara bölüyoruz. 180’in içinde kaç tane 9 var?', goster: ['cizgi'], islem: '180:9' },
+        { yazi: '20 çıktı. DİKKAT: bu sayı ARALIK sayısıdır, fidan sayısı değil. Yolu 20 parçaya böldük.', goster: ['cizgi', 'aralik'] },
+        { yazi: 'Şimdi fidanları koyalım. Parçaların arasındaki bölme noktalarına birer fidan geliyor: 19 nokta var.', goster: ['cizgi', 'aralik', 'nokta'] },
+        { yazi: 'Ama yolun BAŞI ile SONU hâlâ boş. Soruda iki uca da fidan dikildiği yazıyor; o iki fidanı da koyalım.', goster: ['cizgi', 'aralik', 'nokta', 'uc'], islem: '19+2' },
+        { yazi: 'Toplam 21 fidan. Kısa yolu şudur: iki uca da dikiliyorsa fidan sayısı aralık sayısından 1 fazladır: 20 + 1 = 21.', goster: ['cizgi', 'aralik', 'nokta', 'uc'] },
+      ],
+    },
+    {
+      baslik: '2) Kesimde: parça − 1',
+      s: 'Bir marangoz, uzunluğu 96 santimetre olan bir tahtayı 8 santimetrelik eşit parçalara ayıracaktır. Marangozun bu tahtayı kaç parçaya ayıracağını ve bunun için kaç kesim yapacağını bulunuz.',
+      yol: { tur: 'acik', aralik: 12, uclar: 0, nesneAd: 'kesim', nesneSekil: 'kesim', toplamYazi: '96 cm', aralikYazi: '8 cm' },
+      adimlar: [
+        { yazi: 'Tahta 96 santimetre. 8 santimetrelik eşit parçalara ayrılacak.', goster: ['cizgi'] },
+        { yazi: '96’nın içinde kaç tane 8 var? Bu bize PARÇA sayısını verir.', goster: ['cizgi'], islem: '96:8' },
+        { yazi: '12 çıktı. Tahtayı 12 eşit parçaya böldük; şemada bu 12 aralık demek.', goster: ['cizgi', 'aralik'] },
+        { yazi: 'Şimdi testereyi düşünelim. Kesim yalnız parçaların ARASINA yapılır; tahtanın iki ucunu kesmeye gerek yok.', goster: ['cizgi', 'aralik', 'nokta'] },
+        { yazi: 'Parçaların arasında 11 yer var. Demek ki 12 parça için 11 kesim yeter: kesim sayısı parça sayısından 1 eksiktir.', goster: ['cizgi', 'aralik', 'nokta'], islem: '12-1' },
+      ],
+    },
+    {
+      baslik: '3) Çevresi kapalıysa: aralık kadar',
+      s: 'Çevresinin uzunluğu 150 metre olan dairesel bir bahçenin çevresine, 6 metrede bir çit kazığı çakılacaktır. Bu bahçeye kaç kazık çakılacağını bulunuz.',
+      yol: { tur: 'kapali', aralik: 25, nesneAd: 'kazık', nesneSekil: 'nokta', toplamYazi: 'çevre 150 m', aralikYazi: '6 m' },
+      adimlar: [
+        { yazi: 'Bahçenin çevresi 150 metre ve kapalı: çizgi dönüp başladığı yere geliyor.', goster: ['cizgi'] },
+        { yazi: 'Kazıklar 6 metrede bir çakılacak. 150’nin içinde kaç tane 6 var?', goster: ['cizgi'], islem: '150:6' },
+        { yazi: '25 aralık çıktı. Kazıkları aralıkların uçlarına çakalım.', goster: ['cizgi', 'aralik', 'nokta'] },
+        { yazi: 'Burada “yolun başı” ile “yolun sonu” diye ayrı iki yer yok; ikisi aynı noktadır. Bu yüzden fazladan kazık eklemeyiz: kazık sayısı aralık sayısına EŞİTTİR, 25 kazık.', goster: ['cizgi', 'aralik', 'nokta'] },
+      ],
+    },
+    {
+      baslik: '4) Katlar arası: önce aralığı say',
+      s: 'Bir apartmanın birinci katından dördüncü katına çıkan Ceren, toplam 54 basamak çıkmıştır. Katlar arasındaki basamak sayıları birbirine eşittir. Ceren’in bir kattan diğer kata çıkarken kaç basamak çıktığını bulunuz.',
+      yol: { tur: 'acik', aralik: 3, uclar: 2, nesneAd: 'kat', nesneSekil: 'nokta', toplamYazi: 'toplam 54 basamak', etiketler: ['1. kat', '2. kat', '3. kat', '4. kat'] },
+      adimlar: [
+        { yazi: 'Ceren 1. kattan 4. kata çıkıyor. Katları sırayla yan yana koyalım: dört kat var.', goster: ['cizgi', 'nokta', 'uc'] },
+        { yazi: 'Ama Ceren dört merdiven çıkmadı! Katların ARASINDAKİ merdivenleri sayalım: 1→2, 2→3, 3→4. Yani 3 aralık.', goster: ['cizgi', 'aralik', 'nokta', 'uc'], islem: '4-1' },
+        { yazi: 'Bu üç merdivende toplam 54 basamak var ve hepsi eşit.', goster: ['cizgi', 'aralik', 'nokta', 'uc'] },
+        { yazi: 'Bir merdivende kaç basamak? 54 basamağı 3 eşit aralığa paylaştırırız.', goster: ['cizgi', 'aralik', 'nokta', 'uc'], islem: '54:3' },
+        { yazi: 'Bir kattan diğerine 18 basamak çıkılır. Buradaki tuzak şuydu: kat sayısı 4, aralık sayısı 3. Bölerken kat sayısını değil, aralık sayısını kullandık.', goster: ['cizgi', 'aralik', 'nokta', 'uc'] },
+      ],
+    },
+  ],
 };
