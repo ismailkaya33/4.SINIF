@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // 4/D — ETKİNLİK SAYFASI → AKILLI TAHTA SUNUMU (öğretmenin isteği, 2026-11-30).
 // Kâğıt hangi konu dosyasından basılıyorsa tahta sunumu da aynı dosyadan çıkar: sorular, sıralar, eşleştirme harfleri
 // kâğıttakiyle birebir aynıdır. Tahtada her bölüm büyük yazıyla açılır; cevaplar dokundukça TEK TEK görünür.
@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { simge, TUR_SIMGE, DERS_SIMGE, kurt, kurtBoy } from './gorsel-kutuphane.mjs';
+import { simge, TUR_SIMGE as ORTAK_TUR_SIMGE, DERS_SIMGE, kurt, kurtBoy } from './gorsel-kutuphane.mjs';
 import { labirentKur, sifreKur, resimKur, GORSEL_TUR_AD } from './gorsel-sorular.mjs';
 import { kavramHtml, semaHtml, grafikHtml, SEMA_TUR_AD } from './gorsel-semalar.mjs';
 import { createRequire } from 'node:module';
@@ -39,7 +39,8 @@ const DERS = {
   Turkce: ['Türkçe', '#e76f51', '📖'], Matematik: ['Matematik', '#3a86ff', '🔢'], Fen: ['Fen Bilimleri', '#2a9d8f', '🔬'],
   Sosyal: ['Sosyal Bilgiler', '#9b5de5', '🗺️'], Insanhaklari: ['İnsan Hakları', '#c9871a', '⚖️'], Trafik: ['Trafik Güvenliği', '#e63946', '🚦'],
 };
-const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', coktan: '🔘', tablo: '📋', yaz: '📝', islem: '➗', kareli: '➗', problem: '🧩', siniflandir: '🗂️', kelimeavi: '🔍', html: '🧭', labirent: '🌀', sifre: '🔐', resim: '🎨', kavram: '🗺️', sema: '➡️', grafik: '📊' };
+const TUR_IK = { metin: '📄', bosluk: '✏️', dy: '✅', eslestir: '🔗', coktan: '🔘', tablo: '📋', yaz: '📝', islem: '➗', kareli: '➗', problem: '🧩', siniflandir: '🗂️', kelimeavi: '🔍', html: '🧭', labirent: '🌀', sifre: '🔐', resim: '🎨', kavram: '🗺️', sema: '➡️', grafik: '📊', anlatim: '💡' };
+const TUR_SIMGE = { ...ORTAK_TUR_SIMGE, anlatim: 'ampul' };
 
 let SINIF = null;
 if (!arg.includes('--sinif-listesiz')) {
@@ -114,9 +115,9 @@ function kirp(model) {
   return { ...model, satir: Math.max(...satirlar), sutun: Math.max(...sutunlar) };
 }
 
-function cozumAdimi(parca, sira) {
+function cozumAdimi(parca, sira, acik = false) {
   const rozet = `<span class="no">${sira}</span>`;
-  const kutu = icerik => cvp(`${rozet}<span class="cadim-ic">${icerik}</span>`, 'cadim');
+  const kutu = icerik => cvp(`${rozet}<span class="cadim-ic">${icerik}</span>`, acik ? 'cadim acik sabit' : 'cadim');
   const sayi = String.raw`\d+(?:[. \u00a0\u202f]\d{3})*`;
   const desen = new RegExp(`(${sayi})\\s*([+−–×x*:÷-])\\s*(${sayi})\\s*=\\s*(${sayi})`, 'g');
   let esitlik;
@@ -167,6 +168,98 @@ function cozumAdimi(parca, sira) {
   return kutu(`${ust}<span class="cadim-islem"><span class="islem">${dikey}<hr><span>${yaz(sonuc)}</span></span>${ek}</span>`);
 }
 
+function seritBirim({ satirlar, toplam, fark }) {
+  if (toplam != null) {
+    const ek = satirlar.reduce((t, s) => t + (s.ek || 0), 0);
+    return (toplam - ek) / satirlar.reduce((t, s) => t + s.birim, 0);
+  }
+  if (fark != null && satirlar.length === 2) {
+    const [kisa, uzun] = [...satirlar].sort((a, b) => a.birim - b.birim);
+    if (uzun.birim !== kisa.birim) return (fark - (uzun.ek || 0) + (kisa.ek || 0)) / (uzun.birim - kisa.birim);
+  }
+}
+
+function seritSema(serit, gorunen, acilis, adim, birim) {
+  const { satirlar, toplam, fark, birimAd } = serit;
+  const bas = 180, yuk = 50, ara = 78;
+  const gen = 680 / (Math.max(...satirlar.map(s => s.birim)) + (satirlar.some(s => s.ek > 0) ? .65 : 0));
+  const parca = (ad, animasyon, html, satir = ad) => {
+    const ilk = Math.max(acilis.get(ad), acilis.get(satir));
+    return `<g data-a="${ilk}"${ilk === adim ? ` class="${animasyon}"` : ''}>${html}</g>`;
+  };
+  const kutu = (x, y, w, sinif = 'serit-birim') =>
+    `<rect class="${sinif}" x="${x}" y="${y}" width="${w}" height="${yuk}"/>`;
+  const yazi = (x, y, metin) => `<text x="${x}" y="${y}">${kac(metin)}</text>`;
+  const cizgi = (d, x, y, deger, ad) => parca(ad, 'serit-belir',
+    `<path class="serit-kapsam" d="${d}"/>${yazi(x, y, deger)}`);
+  const bitisler = [];
+  const govde = satirlar.map(({ ad, birim: adet, ek }, i) => {
+    const isaret = 'satir' + i;
+    if (!gorunen.has(isaret)) return '';
+    const y = 32 + bitisler.length * ara;
+    const ekVar = ek && gorunen.has('ek');
+    // Küçük farkların işareti de tahtadan okunacak genişlikte kalsın.
+    const parcaGen = ekVar ? gen * Math.max(.25, Math.min(.65, Math.abs(ek) / (birim || Math.abs(ek) * 2))) : 0;
+    const uc = bas + adet * gen;
+    bitisler.push(uc + Math.sign(ek || 0) * parcaGen);
+    const eksik = ek < 0 ? parcaGen : 0;
+    let kutular = '', degerler = '';
+    for (let j = 0; j < adet; j++) {
+      const x = bas + j * gen, w = gen - (j === adet - 1 ? eksik : 0);
+      kutular += kutu(x, y, w);
+      if (gorunen.has('birim') && birim != null) {
+        const metin = birimAd && w >= 110 ? `${birim} ${birimAd}` : birim;
+        degerler += yazi(x + w / 2, y + yuk / 2, metin);
+      }
+    }
+    let html = parca(isaret, 'serit-belir', yazi(83, y + yuk / 2, ad)) + parca(isaret, 'serit-buyur', kutular);
+    if (ekVar) {
+      const x = uc - eksik;
+      html += parca('ek', ek > 0 ? 'serit-buyur' : 'serit-belir', kutu(x, y, parcaGen, ek > 0 ? 'serit-ek' : 'serit-eksik'), isaret);
+      html += parca('ek', 'serit-belir', yazi(x + parcaGen / 2, y - 15, (ek > 0 ? '+' : '−') + Math.abs(ek)), isaret);
+    }
+    // Birim daha önce açıklanmışsa yeni satırın değerleri satırla birlikte belirir.
+    if (degerler) html += parca('birim', 'serit-belir', degerler, isaret);
+    return html;
+  }).join('');
+  if (!bitisler.length) return '';
+  const alt = 32 + (bitisler.length - 1) * ara + yuk;
+  const uzun = Math.max(...bitisler), kisa = Math.min(...bitisler);
+  let kapsam = '', son = alt + 10;
+  if (gorunen.has('toplam') && toplam != null) {
+    kapsam += cizgi(`M 880 32 q 12 0 12 12 V ${alt - 12} q 0 12 -12 12`, 944, (32 + alt) / 2, toplam, 'toplam');
+  }
+  if (gorunen.has('fark') && fark != null && uzun > kisa) {
+    const y = alt + 21, kivrim = Math.min(12, (uzun - kisa) / 2);
+    kapsam += cizgi(`M ${kisa} ${y - 12} q 0 12 ${kivrim} 12 H ${uzun - kivrim} q ${kivrim} 0 ${kivrim} -12`,
+      (kisa + uzun) / 2, y + 22, fark, 'fark');
+    son = y + 39;
+  }
+  return `<svg class="serit-sema" viewBox="0 0 1000 ${son}" role="img"><title>Şerit şeması</title>${govde}${kapsam}</svg>`;
+}
+
+function anlatimEkranlari({ s, serit, adimlar }) {
+  const acilis = new Map();
+  let gorunen = new Set(), birim = seritBirim(serit);
+  return adimlar.map(({ yazi, goster, islem }, i) => {
+    const adim = i + 1;
+    if (goster) {
+      const yeni = new Set(goster);
+      for (const ad of yeni) if (!gorunen.has(ad)) acilis.set(ad, adim);
+      gorunen = yeni;
+    }
+    let cozum = '';
+    if (islem) {
+      const bolme = islem.match(/^(\d+)\s*[:÷]\s*(\d+)$/);
+      const sonuc = bolme ? Math.floor(+bolme[1] / +bolme[2]) : islemHesap(islem).sonuc;
+      if (bolme && birim == null) birim = +bolme[1] / +bolme[2];
+      cozum = cozumAdimi(`${islem} = ${sonuc}`, adim, true);
+    }
+    return `<div class="anlatim"><p class="soru">${duz(s)}</p>${seritSema(serit, gorunen, acilis, adim, birim)}` +
+      `<p class="anlatim-yazi">${duz(yazi)}</p>${cozum}</div>`;
+  });
+}
+
 // ---------- bloklar → ekranlar (çok sorulu bloklarda her soru ayrı ekran) ----------
 // Soru başına küçük resim (2026-12-22): kâğıttakiyle aynı dosya, tahtada sorunun üstünde görünür
 const soruGorsel = q => { if (!q.gorsel) return ''; const tam = kaynakYolu(KOK, q.gorsel);
@@ -182,6 +275,7 @@ const islemYazi = x => String(x).replace(/\s/g, '').replace(/[:÷]/, ' : ').repl
 const adimli = (islem, yan) => `<div class="adimli" data-s="${ADIM++}" data-mod="${yan ? 'yan' : 'alt'}" data-m="${att(JSON.stringify({ alt: KI.kur(islem, false), yan: KI.kur(islem, true) }))}">` +
   '<div class="kmod"><button type="button" data-mod="alt">Alt alta</button><button type="button" data-mod="yan">Yan yana</button></div><div class="kz"></div></div>';
 const BLOK = {
+  anlatim: anlatimEkranlari,
   metin: b => tek(`<div class="okuma">${(Array.isArray(b.metin) ? b.metin : [b.metin]).map(p => `<p>${duz(p)}</p>`).join('')}</div>`),
   bosluk: b => tek((b.kutu ? `<div class="havuz">${b.kutu.map(k => `<span>${kac(k)}</span>`).join('')}</div>` : '') +
     `<ol class="liste${b.numarasiz ? ' nosuz' : ''}">${b.maddeler.map(m => `<li>${satir(m)}</li>`).join('')}</ol>`),
@@ -248,11 +342,13 @@ const BLOK = {
 };
 
 function ekranlar(k) {
-  const liste = []; let no = 0;
-  k.sayfalar.forEach((sayfa, si) => {
+  const liste = []; let no = 0, anlatimNo = 0;
+  const sayfaEkranlari = (sayfa, sayfaNo) => {
     let metinEkran = null;
     sayfa.forEach(b => {
-      no++;
+      const anlatim = b.tur === 'anlatim';
+      // Anlatım kartlarının kimliği ayrı, kâğıttaki bölüm numaraları aynı.
+      const blokNo = anlatim ? -(++anlatimNo) : ++no;
       const f = BLOK[b.tur]; if (!f) throw new Error('Bilinmeyen blok türü: ' + b.tur);
       ADIM = 0; const parcalar = f(b); // cevaplar data-s sırasıyla açılır (ekran içinde artan sıra yeter)
       if (b.gorsel && !b.ustHtml) { // kâğıttaki Codex resmi tahtada da (gömülü; dosya yoksa atlanır)
@@ -263,13 +359,15 @@ function ekranlar(k) {
         ? `<div class="yanyana"><div class="ustsekil">${b.ustHtml}</div><div>${parcalar[0]}</div></div>`
         : `<div class="ustsekil">${b.ustHtml}</div>` + parcalar[0];
       parcalar.forEach((html, i) => liste.push({
-        no, tur: b.tur, ik: TUR_IK[b.tur] || '•', baslik: b.baslik === false ? '' : (b.baslik || ''), yonerge: b.yonerge || '',
-        alt: parcalar.length > 1 ? `Soru ${i + 1}/${parcalar.length}` : '', sayfa: si + 1, html,
+        no: blokNo, tur: b.tur, ik: TUR_IK[b.tur] || '•', baslik: b.baslik === false ? '' : (b.baslik || ''), yonerge: b.yonerge || '',
+        alt: anlatim || parcalar.length > 1 ? `${anlatim ? 'Adım' : 'Soru'} ${i + 1}/${parcalar.length}` : '', sayfa: sayfaNo, html,
         metin: b.tur === 'metin' ? null : metinEkran,
       }));
       if (b.tur === 'metin') metinEkran = liste.length - 1;
     });
-  });
+  };
+  sayfaEkranlari((k.tahtaAnlatim || []).map(b => ({ ...b, tur: 'anlatim' })), 0);
+  k.sayfalar.forEach((sayfa, si) => sayfaEkranlari(sayfa, si + 1));
   return liste.map(e => ({ ...e, baslik: e.baslik.replace(/\*\*|__/g, ''), yonerge: duz(e.yonerge) }));
 }
 
@@ -389,6 +487,23 @@ h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.
 .cadim:not(.acik) .cadim-kose{visibility:hidden}
 `;
 
+const CSS_ANLATIM = `
+.kutuk.anlatim-kutu{animation:none}
+.anlatim .soru{font-size:.9em;margin:0 0 .3em}
+.anlatim-yazi{font-size:1.15em;font-weight:800;margin:.2em 0}
+.anlatim .cadim.sabit{cursor:default}
+.serit-sema{display:block;width:100%;max-height:45vh}
+.serit-sema text{fill:var(--yazi);font-size:24px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.serit-birim,.serit-ek,.serit-eksik,.serit-kapsam{stroke:var(--yazi);stroke-width:3}
+.serit-birim{fill:#cfe8ff}.serit-ek{fill:#ffd193}.serit-eksik{fill:none;stroke:#9b4908;stroke-dasharray:8 5}
+.serit-kapsam{fill:none}
+.serit-buyur{transform-box:fill-box;transform-origin:left;animation:serit-buyur .35s ease-out both}
+.serit-belir{animation:serit-belir .35s ease-out both}
+@keyframes serit-buyur{from{transform:scaleX(0)}}
+@keyframes serit-belir{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.serit-buyur,.serit-belir{animation:none}}
+`;
+
 const CSS_GORSEL = `
 .dsim{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;border:.08em solid var(--c);color:var(--c);vertical-align:middle;margin-right:.2em}
 .dsim svg{width:.95em;height:.95em}
@@ -404,13 +519,13 @@ function motor() { /* tarayıcıda çalışır */
   function liste() {
     i = -1; $('sunum').classList.add('gizli'); $('ana').classList.remove('gizli'); durdur();
     if ($('kalemBtn').classList.contains('on')) $('kalemBtn').click(); kalemSil();
-    let son = 0, h = '';
+    let son = null, h = '';
     E.forEach((e, k) => {
-      if (e.alt && !e.alt.startsWith('Soru 1/')) return;
-      if (e.sayfa !== son) { son = e.sayfa; h += '<div class="sayfaad">Sayfa ' + son + '</div>'; }
+      if (e.alt && !/^(Soru|Adım) 1\//.test(e.alt)) return;
+      if (e.sayfa !== son) { son = e.sayfa; h += '<div class="sayfaad">' + (son ? 'Sayfa ' + son : 'Anlatım') + '</div>'; }
       const sayi = E.filter(x => x.no === e.no).length;
-      h += '<button class="kart' + (goruldu.has(e.no) ? ' bakildi' : '') + '" data-k="' + k + '"><span class="no">' + (e.tur === 'metin' ? '📄' : e.no) + '</span><span class="ik">' + e.ik + '</span><span><b>' +
-        (e.baslik || (e.tur === 'metin' ? 'Okuma parçası' : 'Bölüm ' + e.no)) + '</b><small>' + (e.tur === 'metin' ? 'Birlikte okuyalım' : sayi > 1 ? sayi + ' soru' : TUR[e.tur]) + '</small></span></button>';
+      h += '<button class="kart' + (goruldu.has(e.no) ? ' bakildi' : '') + '" data-k="' + k + '"><span class="no">' + (e.tur === 'metin' ? '📄' : Math.abs(e.no)) + '</span><span class="ik">' + e.ik + '</span><span><b>' +
+        (e.baslik || (e.tur === 'metin' ? 'Okuma parçası' : 'Bölüm ' + e.no)) + '</b><small>' + (e.tur === 'metin' ? 'Birlikte okuyalım' : sayi > 1 ? sayi + (e.tur === 'anlatim' ? ' adım' : ' soru') : TUR[e.tur]) + '</small></span></button>';
     });
     $('kartlar').innerHTML = h;
     $('kartlar').querySelectorAll('.kart').forEach(b => b.onclick = () => ac(+b.dataset.k));
@@ -418,20 +533,21 @@ function motor() { /* tarayıcıda çalışır */
   function ac(k) {
     i = k; acilan = []; const e = E[k]; goruldu.add(e.no);
     $('ana').classList.add('gizli'); $('sunum').classList.remove('gizli');
-    $('rozet').textContent = e.tur === 'metin' ? '📄' : e.no;
-    $('baslik').innerHTML = (G && e.tur !== 'metin' ? '<span class="bik">' + e.ik + '</span>' : '') + (e.baslik || (e.tur === 'metin' ? 'Okuma parçası' : 'Bölüm ' + e.no)) + (e.alt ? '<small>' + e.alt + '</small>' : '');
+    $('rozet').textContent = e.tur === 'metin' ? '📄' : Math.abs(e.no);
+    $('baslik').innerHTML = (G && e.tur !== 'metin' ? '<span class="bik">' + e.ik + '</span>' : e.tur === 'anlatim' ? e.ik + ' ' : '') + (e.baslik || (e.tur === 'metin' ? 'Okuma parçası' : 'Bölüm ' + e.no)) + (e.alt ? '<small>' + e.alt + '</small>' : '');
     $('yon').innerHTML = e.yonerge; $('yon').classList.toggle('gizli', !e.yonerge);
     $('metinBtn').classList.toggle('gizli', e.metin == null);
     const ic = $('icerik'); ic.innerHTML = e.html;
     ic.querySelectorAll('.sh').forEach(s => { const r = s.attachShadow({ mode: 'open' }); const tp = s.querySelector('template');
       r.innerHTML = '<style>' + KCSS + '</style>' + tp.innerHTML; });
     SEC = null; balon('');
-    ic.querySelectorAll('.c').forEach(c => c.onclick = () => { if (SEC) { dene(SEC, c); return; } if (c.classList.contains('acik')) kapa(c); else goster(c); });
+    ic.querySelectorAll('.c:not(.sabit)').forEach(c => c.onclick = () => { if (SEC) { dene(SEC, c); return; } if (c.classList.contains('acik')) kapa(c); else goster(c); });
     ic.querySelectorAll('.sec:not(.c)').forEach(s => s.onclick = () => { s.classList.toggle('yok'); if (s.classList.contains('yok')) { salla(s); ses(220, .15); } });
     ic.querySelectorAll('.grup').forEach(g => g.onclick = e => { if (SEC && !e.target.closest('.c')) dene(SEC, g); });
     ic.querySelectorAll('.havuz span').forEach(tasinir);
     adKur(); kalemSil();
-    const kutu = $('kutuk'); kutu.style.animation = 'none'; void kutu.offsetWidth; kutu.style.animation = '';
+    const kutu = $('kutuk'); kutu.classList.toggle('anlatim-kutu', e.tur === 'anlatim');
+    kutu.style.animation = 'none'; void kutu.offsetWidth; kutu.style.animation = '';
     sigdir(); durum(); kutu.scrollTop = 0;
   }
   function sigdir() { // yazı ekrana sığmazsa küçült (en çok %55'e)
@@ -443,7 +559,7 @@ function motor() { /* tarayıcıda çalışır */
     tum.forEach((c, n) => c.classList.toggle('acik', once[n])); if (AD) adCiz();
     return sigdi;
   }
-  const cevaplar = () => [...$('icerik').querySelectorAll('.c')].sort((a, b) => a.dataset.s - b.dataset.s);
+  const cevaplar = () => [...$('icerik').querySelectorAll('.c:not(.sabit)')].sort((a, b) => a.dataset.s - b.dataset.s);
   function goster(c) { c.classList.add('acik'); acilan.push(c); c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); ses(760, .07); durum(); }
   function kapa(c) { c.classList.remove('acik'); acilan = acilan.filter(x => x !== c); durum(); }
   // ---- kareli adım adım işlem: her adım bir basamak; açıklamayı maskot söyler ----
@@ -469,7 +585,10 @@ function motor() { /* tarayıcıda çalışır */
     const kapali = t.find(c => !c.classList.contains('acik')), adSirada = AD && ak < an && (!kapali || +kapali.dataset.s > AD.s);
     $('ilerleme').textContent = adSirada ? 'Adım ' + (ak + 1) + ' / ' + (an + 1) : top ? 'Cevap: ' + a + ' / ' + top : '';
     $('hepsi').classList.toggle('gizli', !top || a === top);
-    $('ileri').textContent = top && a < top ? (adSirada ? 'Sonraki adım ▶' : 'Sonraki cevap ▶') : (son ? '← Bölümlere dön' : 'Sonraki ' + (E[i + 1].no === E[i].no ? 'soru' : 'bölüm') + ' ▶');
+    // Anlatımda ekranlar soru değil adımdır; düğme de öyle desin.
+    const ayniBolum = !son && E[i + 1].no === E[i].no;
+    $('ileri').textContent = top && a < top ? (adSirada ? 'Sonraki adım ▶' : 'Sonraki cevap ▶')
+      : (son ? '← Bölümlere dön' : 'Sonraki ' + (ayniBolum ? (E[i].tur === 'anlatim' ? 'adım' : 'soru') : 'bölüm') + ' ▶');
   }
   function ileri() {
     const kapali = cevaplar().find(c => !c.classList.contains('acik'));
@@ -578,6 +697,7 @@ function belge(k, ad) {
   const E = ekranlar(k).map(e => G ? { ...e, ik: simge(TUR_SIMGE[e.tur]) } : e);
   const basIk = G ? `<span class="dsim">${simge(DERS_SIMGE[k.ders])}</span>` : ik;
   const TUR = { bosluk: 'Boşluk doldurma', dy: 'Doğru / yanlış', eslestir: 'Eşleştirme', coktan: 'Çoktan seçmeli', tablo: 'Tablo', yaz: 'Yazma', islem: 'İşlemler', kareli: 'Kareli işlem (adım adım)', problem: 'Problem', siniflandir: 'Sınıflandırma', kelimeavi: 'Kelime avı', html: 'Şekil', ...GORSEL_TUR_AD, ...SEMA_TUR_AD };
+  if (k.tahtaAnlatim?.length) TUR.anlatim = 'Anlatım';
   const js = s => JSON.stringify(s).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="tr">
@@ -588,7 +708,7 @@ function belge(k, ad) {
 <!-- Akıllı tahta: "${ad}" kâğıdının tahta sürümü. tools/tahta-sunum-yap.mjs üretir; elle değiştirmeyin,
      konu dosyasını (tools/etkinlik-sayfasi/ ya da tools/tahta-sunum/ içinde ${ad}.mjs) değiştirip aracı yeniden çalıştırın. İnternetsiz çalışır.
      Şanslı numara için öğrenci adı ve okul numarası içerir: yalnız öğretmenin bilgisayarında/Drive'ında durur, GitHub'a gitmez. -->
-<style>${KI.CSS}${CSS}${G ? CSS_GORSEL : ''}${k.tahtaCss || ''}</style>
+<style>${KI.CSS}${CSS}${k.tahtaAnlatim?.length ? CSS_ANLATIM : ''}${G ? CSS_GORSEL : ''}${k.tahtaCss || ''}</style>
 </head>
 <body style="--c:${renk}">
 <section class="ekran" id="ana">

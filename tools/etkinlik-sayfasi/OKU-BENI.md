@@ -65,6 +65,34 @@ terimi de 100'den küçük toplama/çıkarma yan yana kalır. **Bölme**, çocuk
 düzene düşer. Eşitlikten önceki açıklama adımın üstünde, sonrasındaki birim sonucun yanında durur. Konu dosyasında
 değişiklik gerekmez; `cozum`'u adım adım yazmak yeter.
 
+## Anlatım ekranları — şerit şemayla örnek çözüm (öğretmenin isteği 2026-12-25)
+
+Yeni bir problem türüne girerken tahtada önce somutlaştırılmış bir örnek gösterilsin diye, konu dosyasının **en üst
+düzeyine** (ders/konu/baslik ile aynı seviye) `tahtaAnlatim` yazılır. **Yalnız tahtada** görünür; basılı kâğıda girmez.
+Sunumun en başında, bölümler listesinde "Anlatım" başlığı altında durur. Her adım ayrı ekrandır ("Adım 3/7").
+
+```js
+tahtaAnlatim: [{
+  baslik: '1) Toplam verilmişse',
+  s: 'Problem cümlesi (her adımda üstte durur)',
+  serit: {
+    birimAd: 'bilye',
+    satirlar: [{ ad: 'Elif', birim: 1 }, { ad: 'Mert', birim: 3, ek: 14 }], // ek: +fazla parça, −eksik parça
+    toplam: 84,   // ya da  fark: 96
+  },
+  adimlar: [
+    { yazi: 'Tahtada söylenecek cümle.', goster: ['satir0'] },
+    { yazi: '…', goster: ['satir0', 'satir1', 'toplam'], islem: '84:4' },
+  ],
+}]
+```
+
+`goster` belirteçleri: `satir0`, `satir1`, … (o satırın şeritleri), `ek`, `toplam`, `fark`,
+`birim` (şeritlerin içine birim değerini yazar). Yazılmayan parça çizilmez; `goster` yoksa önceki adım sürer.
+Yeni beliren parçalar hafifçe büyüyerek/belirerek gelir (`prefers-reduced-motion` ile kapanır).
+`islem` verilirse çözüm adımı defterdeki düzende (bölme köşesi / alt alta) ve **açık** basılır.
+Örnek: `tools/etkinlik-sayfasi/mat-kat-problemleri.mjs` (dört problem türü, 24 adım).
+
 ## Kes-yapıştır sayfası (öğretmenin isteği 2026-12-13)
 
 Sabit "1 A4 = 4" yok: `node tools/kes-yapistir-yap.mjs tools/kes-yapistir/<ad>.json`. Her resme okunur kalacağı en
