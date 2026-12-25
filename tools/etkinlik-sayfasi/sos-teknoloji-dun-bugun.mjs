@@ -1,5 +1,5 @@
 // Teknolojik ürünlerin geçmişteki ve bugünkü kullanımlarını karşılaştırma.
-// Kazanım SB.4.4.2 — DOĞRULANMALI. Yıllık plan: 18. hafta (tarih doğrulanmalı).
+// Kazanım SB.4.4.2 — öğretmence onaylandı (2026-12-25). Yıllık plan: 18. hafta (tarih doğrulanmalı).
 // Portal karşılığı: Sosyal/teknolojidunbugun.html (Zaman Makinesi Müzesi).
 // ÖRNEK AYRIMI: Portal haberleşme ve ev aletlerini (daktilo, mektup, plak, ansiklopedi, tel dolap,
 // leğen-tokaç, çevirmeli telefon) kullanıyor; bu kâğıt aydınlatma, ısınma, ulaşım, tarım, su ve

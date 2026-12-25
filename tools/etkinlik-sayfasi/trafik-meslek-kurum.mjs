@@ -1,12 +1,12 @@
 // Trafikle ilgili meslekler ve kurumlar.
-// Kazanım TG.4.1.9 — DOĞRULANMALI (portal etkinliğinden alındı).
+// Kazanım TG.4.1.9 — öğretmence onaylandı (2026-12-25).
 // Portal karşılığı: Trafik/trafikmeslekleri.html (Trafik Kahramanları).
 // ÖRNEK AYRIMI: Portal da trafik polisi, Karayolları, belediye, jandarma, itfaiye, ambulans ve
 // 112'yi kullanıyor; konu gereği kurum adları ortaktır. Ayrım soruların türünde: portal görev
 // eşleştirme ve hata düzeltme soruyor, bu kâğıt "hangi durumda kime haber verilir" ve
 // "bir kurumun görevini nasıl öğreniriz" üzerinden gidiyor.
 // 112: Türkiye'de ambulans, itfaiye, polis ve jandarma için tek acil çağrı numarasıdır
-// (eski 110, 155 ve 156 aramaları da bu merkeze düşer) — DOĞRULANMALI.
+// (eski 110, 155 ve 156 aramaları da bu merkeze düşer) — öğretmence onaylandı (2026-12-25).
 // Kavram haritası kullanılmadı: harita görevli adlarını yazınca eşleştirme, tablo ve şifre
 // cevaplarını sızdırıyordu; yerine bildirme akış şeması konuldu.
 // İstem ve kurallar: docs/codex-brif-hafta18-19.md

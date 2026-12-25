@@ -1,5 +1,5 @@
 // Farklılıklara saygı ve kapsayıcı davranış.
-// Kazanım Y.4.3.1 — DOĞRULANMALI (portal etkinliğinden alındı).
+// Kazanım Y.4.3.1 — öğretmence onaylandı (2026-12-25).
 // Portal karşılığı: Insanhaklari/farkliliklarasaygi.html (Renk Renk Sınıfımız).
 // ÖRNEK AYRIMI: Portal dış özellik / sevilen uğraş / konuşma biçimi ayrımını ve pano görevi
 // düzenlemesini kullanıyor. Bu kâğıt yeni gelen arkadaş, beslenme farkı, doğum yeri, gözlük,

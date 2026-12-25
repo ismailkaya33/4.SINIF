@@ -1,5 +1,5 @@
 // Eşitlik ve adalet kavramlarını ayırt etme.
-// Kazanım Y.4.3.2 — DOĞRULANMALI (portal etkinliğinden alındı).
+// Kazanım Y.4.3.2 — öğretmence onaylandı (2026-12-25).
 // Portal karşılığı: Insanhaklari/adaletesitlik.html (Adalet Terazisi).
 // ÖRNEK AYRIMI: Portal sandalye-tahta senaryosunu, rampayı, büyük puntolu kitabı, Türkçe desteğini,
 // aynı ders kitabını, aynı top süresini, aynı soruları, alçılı kol nöbetini ve aynı saatte

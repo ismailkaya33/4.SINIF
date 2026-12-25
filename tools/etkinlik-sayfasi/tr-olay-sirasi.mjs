@@ -1,5 +1,5 @@
 // Olayların oluş sırası: zaman bildiren sözcükler, anlatım sırası ile oluş sırası farkı.
-// Kazanım T.4.3 — DOĞRULANMALI. Kaynak: Türkçe Avcı s. 137–142. Yıllık plan: 18. hafta (tarih doğrulanmalı).
+// Kazanım T.4.3 — öğretmence onaylandı (2026-12-25). Kaynak: Türkçe Avcı s. 137–142. Yıllık plan: 18. hafta (tarih doğrulanmalı).
 // Portal karşılığı: Turkce/olaysirasi.html (Zaman Şeridi Atölyesi) — sayılar ve örnekler bilerek farklı.
 // İstem ve kurallar: docs/codex-brif-hafta18-19.md
 export default {

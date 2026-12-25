@@ -1,11 +1,13 @@
 // Toplu taşıma araçlarını kullanma, yararları ve kuralları.
-// Kazanım TG.4.1.10 — DOĞRULANMALI (portal etkinliğinden alındı).
+// Kazanım TG.4.1.10 — öğretmence onaylandı (2026-12-25).
 // Portal karşılığı: Trafik/toplutasima.html (Durak durak).
 // ÖRNEK AYRIMI: Portal otobüse BİNİŞ adımlarını, "bir otobüs 40 otomobil kadar taşır" hesabını,
 // araç sınıflandırmasını (toplu taşıma / kişisel araç), yarar işaretlemesini, tutamak ve yer
 // verme kurallarını kullanıyor. Bu kâğıt İNİŞ adımlarını, raylı/lastik tekerlekli ayrımını ve
 // farklı davranış kurallarını alıyor. Yararlar iki yerde de geçer; burada trafik-çevre-bütçe
 // başlıkları altında gruplanmıştır.
+// AÇIK: "Okul servisinde emniyet kemeri takmak zorunludur" maddesi (dy) mevzuata dayanıyor ama
+// öğretmence henüz doğrulanmadı.
 // İstem ve kurallar: docs/codex-brif-hafta18-19.md
 export default {
   ders: 'Trafik',

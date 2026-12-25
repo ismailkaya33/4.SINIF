@@ -1,5 +1,5 @@
 // Zihinden bölme (10, 100, 1000'e) ve bölme sonucunu tahmin etme.
-// Kazanım M.4.1.5.3 / M.4.1.5.4 — DOĞRULANMALI (portal etkinliğinden alındı).
+// Kazanım M.4.1.5.3 / M.4.1.5.4 — öğretmence onaylandı (2026-12-25).
 // Portal karşılığı: Matematik/zihindenbolmetahmin.html (Portakal Deposu).
 // ÖRNEK AYRIMI: Portaldaki sayılar (34000, 48000:100, 63000:1000, 82000:10, 96000:1000, 936:3,
 // 2436:6, 4350:50, 6846:7, 7200:100, 9000:1000,
