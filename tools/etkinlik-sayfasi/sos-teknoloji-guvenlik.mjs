@@ -1,5 +1,7 @@
 // Teknolojik ürünleri güvenli ve bilinçli kullanma.
-// Kazanım SB.4.4.3 ya da SB.4.4.5 — DOĞRULANMALI. Yıllık plan: 19. hafta (tarih doğrulanmalı).
+// Kazanım SB.4.4.3 "Teknolojik ürünleri kullanırken güvenlik kurallarına uyar" — öğretmence
+// onaylandı (2026-12-25). Kod, canlıdaki portal etkinliğinin ve içerik paketinin kullandığı
+// koddur (paket/Sosyal/teknolojiguvenlik.json). Yıllık plan: 19. hafta (tarih doğrulanmalı).
 // Portal karşılığı: Sosyal/teknolojiguvenlik.html (Güvenli Kullanım Ekibi).
 // ÖRNEK AYRIMI: Portal ütü, tost makinesi, saç kurutma makinesi, mikrodalga, bisiklet, halı altı kablo
 // ve şarjdaki telefonu kullanıyor; bu kâğıt su ısıtıcısı, blender, priz çoklayıcı, kulaklık ve

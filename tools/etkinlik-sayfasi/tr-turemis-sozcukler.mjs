@@ -1,5 +1,9 @@
 // Türemiş sözcükler: kök, yapım eki, çekim ekiyle farkı.
-// Kazanım T.4.3 ya da T.4.4 — DOĞRULANMALI. Kaynak: Türkçe Avcı s. 161–166. Yıllık plan: 19. hafta (doğrulanmalı).
+// Kazanım AÇIK — yıllık plandan okunmalı. Portal etkinliği (tools/etkinlik/tr-turemis-sozcukler.mjs)
+// "T.4.4" yazıyor, ama T.4.4 Yazma öğrenme alanının başlığıdır, kazanım kodu değildir; alt numarası
+// eksik. 2019 Türkçe programında 4. sınıf için kök/yapım eki konusunu doğrudan karşılayan bir
+// kazanım bulunamadı; konu kaynak kitaptan (Türkçe Avcı s. 161–166) geliyor olabilir.
+// Öğretmen yıllık plandaki kodu söyleyene kadar kâğıda kazanım kodu yazılmaz.
 // Portal karşılığı: Turkce/turemissozcukler.html (Sözcük Fidanlığı).
 // ÖRNEK AYRIMI: Portal göz/söz/bal/su/yol/taş/kalem/tuz/diş/ekmek ailelerini kullanıyor; bu kâğıt
 // kum, çay, süt, kömür, şeker, gazete, çiçek, boya, tat, temiz, dal, köy, çam ailelerini kullanır.
