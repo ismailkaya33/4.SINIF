@@ -219,7 +219,8 @@ const paths = {
     'tr-turemis-sozcukler':'Turkce/turemissozcukler.html',
     'mat-kesir-karsilastirma':'Matematik/kesirkarsilastirma.html',
     'fen-isi-ile-degisim':'Fen/isiyladegisim.html',
-    'sos-teknoloji-guvenlik':'Sosyal/teknolojiguvenlik.html'
+    'sos-teknoloji-guvenlik':'Sosyal/teknolojiguvenlik.html',
+    'tr-form-doldurma':'Turkce/formdoldurma.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);

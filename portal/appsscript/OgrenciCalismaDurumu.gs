@@ -1,10 +1,10 @@
 /** 4/D - Defter notu tamamlandi bildirimi; kullanicinin kimligi oturumdan gelir. */
 /* KATALOG BASLA: defter-notlari-izin-listesi — elle değiştirmeyin, portal/etkinlik-kayitlari.json dosyasını düzenleyin */
 const DEFTER_NOTLARI_ = Object.freeze({
- 'Turkce':['metninbolumleri.png','gercekmecaz.png','ikilemeler.jpeg','pekistirme.JPG','atasozleri.png','deyimler.png','ozdeyisler.png','tr-cumle-bilgisi-1.png','tr-cumle-bilgisi-2.png','tr-cumle-bilgisi-3.png','tr-cumle-bilgisi-4.png','tr-karsilastirma-cumleleri.jpg','tr-benzetme-orneklendirme.jpg','tr-cikarim-baslik-1.png','tr-cikarim-baslik-2.png','tr-gercek-hayal-1.png','tr-gercek-hayal-2.png','tr-bilgi-kaynagi-1.png','tr-bilgi-kaynagi-2.png','tr-baglaclar.png','tr-siir-ana-duygu.png','tr-5n1k.png'],
- 'Matematik':['toplama.png','cikarmadefternotu.png','cikarmadaverilmeyen.png','zihindencikarma.png','zihindentoplama.png','toplamacikarmaproblemleri.png','mat-carpma-1.png','mat-carpma-2.png','mat-carpma-3.png','mat-bolme-1.jpg','mat-bolme-2.jpg','mat-bolme-3.jpg','mat-bolme-4.jpg','mat-bolme-5.jpg','mat-bolme-6.jpg','mat-esitlik.png'],
- 'Fen':['besinler1.png','besinler2.png','besinler3.png','besinlerintazeligi.png','besinlerisaklama.png','dengelibeslenme.png','hareketliyasam.png','fen-alkol-sigara-1.png','fen-alkol-sigara-2.png','fen-kuvvetin-etkileri.jpg','fen-miknatislar.jpg','fen-madde-1.jpg','fen-madde-2.jpg','fen-kutle-hacim.png'],
- 'Sosyal':['farkliliklarimizvesaygi.png','ailetarihi.png','millikultur.png','mersinkultur.png','ailemcocuk.jpg','cocukoyun.png','millimucadele1.png','millimucadele2.png','millimucadele3.png','millimucadele4.png','millimucadele5.png','millimucadele6.png','millimucadele7.png','sos-yonler-1.png','sos-yonler-2.png','sos-kroki-1.png','sos-kroki-2.png','sos-dogal-beseri.jpg','sos-hava-olaylari.jpg','sos-turkiye-mersin-haritalari.jpg','sos-yer-sekilleri-nufus-1.jpg','sos-yer-sekilleri-nufus-2.jpg','sos-afetlere-hazirlik-1.jpg','sos-afetlere-hazirlik-2.jpg','sos-teknolojik-urunler.png'],
+ 'Turkce':['metninbolumleri.png','gercekmecaz.png','ikilemeler.jpeg','pekistirme.JPG','atasozleri.png','deyimler.png','ozdeyisler.png','tr-cumle-bilgisi-1.png','tr-cumle-bilgisi-2.png','tr-cumle-bilgisi-3.png','tr-cumle-bilgisi-4.png','tr-karsilastirma-cumleleri.jpg','tr-benzetme-orneklendirme.jpg','tr-cikarim-baslik-1.png','tr-cikarim-baslik-2.png','tr-gercek-hayal-1.png','tr-gercek-hayal-2.png','tr-bilgi-kaynagi-1.png','tr-bilgi-kaynagi-2.png','tr-baglaclar.png','tr-siir-ana-duygu.png','tr-5n1k.png','tr-olay-sirasi.png','tr-turemis-sozcukler.png'],
+ 'Matematik':['toplama.png','cikarmadefternotu.png','cikarmadaverilmeyen.png','zihindencikarma.png','zihindentoplama.png','toplamacikarmaproblemleri.png','mat-carpma-1.png','mat-carpma-2.png','mat-carpma-3.png','mat-bolme-1.jpg','mat-bolme-2.jpg','mat-bolme-3.jpg','mat-bolme-4.jpg','mat-bolme-5.jpg','mat-bolme-6.jpg','mat-carpma-bolme-iliskisi.png','mat-bolme-problemleri.png','mat-esitlik.png'],
+ 'Fen':['besinler1.png','besinler2.png','besinler3.png','besinlerintazeligi.png','besinlerisaklama.png','dengelibeslenme.png','hareketliyasam.png','fen-alkol-sigara-1.png','fen-alkol-sigara-2.png','fen-kuvvetin-etkileri.jpg','fen-miknatislar.jpg','fen-madde-1.jpg','fen-madde-2.jpg','fen-miknatis-kullanim.png','fen-kutle-hacim.png'],
+ 'Sosyal':['farkliliklarimizvesaygi.png','ailetarihi.png','millikultur.png','mersinkultur.png','ailemcocuk.jpg','cocukoyun.png','millimucadele1.png','millimucadele2.png','millimucadele3.png','millimucadele4.png','millimucadele5.png','millimucadele6.png','millimucadele7.png','sos-yonler-1.png','sos-yonler-2.png','sos-kroki-1.png','sos-kroki-2.png','sos-dogal-beseri.jpg','sos-hava-olaylari.jpg','sos-turkiye-mersin-haritalari.jpg','sos-yer-sekilleri-nufus-1.jpg','sos-yer-sekilleri-nufus-2.jpg','sos-afetlere-hazirlik-1.jpg','sos-afetlere-hazirlik-2.jpg','sos-teknolojik-urunler.png','sos-teknoloji-dun-bugun.png','sos-teknoloji-guvenlik.png'],
  'Insanhaklari':['ih-hak-ihlali-1.png','ih-hak-ihlali-2.png']
 });
 /* KATALOG BITIR: defter-notlari-izin-listesi */
@@ -211,7 +211,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Turkce/turemissozcukler.html',
  'Matematik/kesirkarsilastirma.html',
  'Fen/isiyladegisim.html',
- 'Sosyal/teknolojiguvenlik.html'
+ 'Sosyal/teknolojiguvenlik.html',
+ 'Turkce/formdoldurma.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

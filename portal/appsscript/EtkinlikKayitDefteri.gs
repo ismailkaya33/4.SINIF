@@ -127,7 +127,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'tr-turemis-sozcukler': Object.freeze({konu:'Türkçe',kazanim:'T.4.4 Kök ve ek kavramını bilir, türemiş sözcükleri ayırt eder (doğrulanmalı)',maxTotal:11,tur:'etkinlik',soruSayisi:11}),
   'mat-kesir-karsilastirma': Object.freeze({konu:'Matematik',kazanim:'M.4.1.6 Birim kesirleri ve paydaları eşit kesirleri karşılaştırır, sıralar; bir çokluğun basit kesir kadarını bulur (doğrulanmalı)',maxTotal:11,tur:'etkinlik',soruSayisi:11}),
   'fen-isi-ile-degisim': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.4 Maddenin ısı etkisiyle hâl değişimini (erime, donma, buharlaşma, yoğuşma) açıklar (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
-  'sos-teknoloji-guvenlik': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.4.3 Teknolojik ürünleri kullanırken güvenlik kurallarına uyar (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10})
+  'sos-teknoloji-guvenlik': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.4.3 Teknolojik ürünleri kullanırken güvenlik kurallarına uyar (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
+  'tr-form-doldurma': Object.freeze({konu:'Türkçe',kazanim:'T.4.4.9. Formları yönergelerine uygun doldurur.',maxTotal:16,tur:'etkinlik',soruSayisi:16})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
