@@ -234,7 +234,8 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
 - [ ] T99. (2026-12-24, hazır, denenmedi) **Tanecik Laboratuvarı: Maddenin Hâlleri** `Fen/maddeninhalleri.html` (`fen-maddenin-halleri`, 10 soru): TEST40 ile portaldan Fen Bilimleri listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T98. (2026-12-24, hazır, denenmedi) **Kesir Pastanesi: Tanı ve Oku** `Matematik/kesirleritani.html` (`mat-kesirleri-tanima`, 11 soru): TEST40 ile portaldan Matematik listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T97. (2026-12-24, hazır, denenmedi) **Zaman Şeridi Atölyesi** `Turkce/olaysirasi.html` (`tr-olay-sirasi`, 10 soru): TEST40 ile portaldan Türkçe listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
-- [ ] T96. (2026-12-24, yayında, canlıda denenmedi) **Deneme-4: 80 yazılı soru** (main bad38ad, Pages yeşil):
+- [ ] T96. (2026-12-24, yayında, canlıda denenmedi) **Deneme-4: 80 yazılı soru** (main c4bc77c — Fen soruları
+  denetimden geçip düzeltildi, Pages yeşil):
   `deneme.html?id=deneme-4` → "Öğretmen girişi" → kod `OGRETMEN2026` → "Kontrol Modunda Hemen Sınava Gir".
   Kontrol: dört sekmede de 20 soru gelmeli (Fen dâhil); mıknatıs çizimi, afet krokisi, hava gözlem grafiği ve
   bölme tabloları net okunmalı; 3. sınavdan devralınan resimler (`../deneme-3/resimler/...`) açılmalı.
