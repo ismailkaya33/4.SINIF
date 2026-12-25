@@ -250,9 +250,10 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   `deneme.html?id=deneme-4` → "Öğretmen girişi" → kod `OGRETMEN2026` → "Kontrol Modunda Hemen Sınava Gir".
   Kontrol: dört sekmede de 20 soru gelmeli (Fen dâhil); mıknatıs çizimi, afet krokisi, hava gözlem grafiği ve
   bölme tabloları net okunmalı; 3. sınavdan devralınan resimler (`../deneme-3/resimler/...`) açılmalı.
-  **Telefonda da bakılmalı** (uzun okuma metinleri ve tablolar taşmamalı). Sınav 4 Ocak 2027 Pazartesi
-  16:00–21:00 arası açık; kontrol modu randevu kilidini dinlemez. **Ana sayfa bağlantısı ve portaldaki deneme
-  listesi henüz deneme-3'ü gösteriyor; 28 Aralık'taki sınav bitince deneme-4'e çevrilecek.**
+  **Telefonda da bakılmalı** (uzun okuma metinleri ve tablolar taşmamalı). Sınav 3 Ocak 2027 Pazar
+  16:00–21:00 arası açık (2026-12-25 düzeltmesi: ~~4 Ocak~~, denemeler pazar günü yapılıyor);
+  kontrol modu randevu kilidini dinlemez. **Ana sayfa bağlantısı ve portaldaki deneme
+  listesi henüz deneme-3'ü gösteriyor; 27 Aralık'taki sınav bitince deneme-4'e çevrilecek.**
   Doğrulanması gereken iki kazanım kodu: 18. soru (sözlük sırası) ve 19. soru (birçok / her şey yazımı).
 - [ ] T95. (2026-12-24, hazır, sınıfta denenmedi) **Elle kâğıtların tahta sürümü** — portal işi değil, akıllı tahta işi.
   Dört yeni dosya bilgisayarınızda `Baski/` içinde, kâğıdın yanında duruyor:
@@ -307,9 +308,10 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   12 resim (1, 4, 7, 41, 49, 51, 59, 61, 63, 74 gibi sorularda) açılmalı. Matematikte sağdaki karalama alanı
   görünmeli, öbür derslerde görünmemeli. "Sınavı Bitir ve Gönder" → karne; sınav saati geçtikten sonra
   "yanlışlarıma bak"ta doğru şık yeşil, öğrencininki kırmızı ve altında **çözüm** yazmalı. **Telefonda da
-  bakılmalı** (uzun okuma metinleri ve tablolar taşmamalı). Sınav 28 Aralık Pazar 16:00–21:00 arası açık;
+  bakılmalı** (uzun okuma metinleri ve tablolar taşmamalı). Sınav 27 Aralık Pazar 16:00–21:00 arası açık
+  (2026-12-25 düzeltmesi: ~~28 Aralık~~, 28'i pazartesiydi);
   kontrol modu randevu kilidini dinlemez. Portalda da bakılmalı (portal 655adc5, aktarım yeşil): TEST40 ile gir →
-  ana sayfada "📝 Deneme Sınavları" → en üstte "4. Sınıf Genel Deneme Sınavı - 3 · 28 Aralık Pazar 16:00–21:00"
+  ana sayfada "📝 Deneme Sınavları" → en üstte "4. Sınıf Genel Deneme Sınavı - 3 · 27 Aralık Pazar 16:00–21:00"
   çıkmalı; sınav bittikten sonra "📊 Deneme Sonucum"da deneme-3 görünmeli. Not: cevaplar ve çözümler site dosyalarında açık duruyor
   (öğretmenin 2026-12-24 kararı: şifreleme yapılmadan yayınlandı).
 - [ ] T87. (2026-12-24, yayında, canlıda denenmedi) **Aylık Portal Karnem** (portal f586d26, aktarım yeşil):
