@@ -124,7 +124,10 @@ Brif ve denetim şu maddelere bakar (Oyunlar/ ve `*-sinav.html` hariç; değerle
 ## 4.2 Resimli materyal: ChatGPT ile çizim, Gemini yedek (öğretmenin kararı, 2026-11-12)
 Claude kodla (SVG) ancak basit çizim yapar. **Boyama sayfası, poster, resimli defter notu gibi illüstrasyon kalitesi
 gereken işlerde resmi yapay zekâ çizer**; Claude istemi yazar, kontrol eder, sayfaya yerleştirir.
-**Varsayılan yol: Chrome'daki ChatGPT (öğretmenin Plus hesabı); Gemini yedek. Adımlar aşağıda 1–5 (iki sitede aynı).**
+**Sıra (öğretmenin kararı, 2026-12-24): 1) Canva `generate-image` (Claude'un içinden, tarayıcı yok, en hızlı) →
+2) Codex (`-i` ile örnek resim verilecekse) → 3) Chrome'da ChatGPT (öğretmenin Plus hesabı) → 4) Gemini web.**
+Aşağıdaki 1–5 adımları 3. ve 4. yol (tarayıcı) içindir; Canva'da yalnız istem yazılır, resim doğrudan gelir.
+Canva'ya **yazı geçen sayfa** (el yazılı defter notu) verilmez. Resim hangi araçtan gelirse gelsin öğretmen onayı şart.
 **Resme yazı/sayı çizdirme:** resim modeli yalnız yazısız illüstrasyon üretir; Türkçe başlık, madde, sayı ve kazanım
 cümlesi Claude tarafından doğrulanıp HTML/A4 şablonunda ayrı katman olarak eklenir (yazım ve sayı hatası olmaz).
 Öğretmenin kararı (2026-11-12): API ücretsiz katmanında resim
@@ -313,6 +316,10 @@ dokunulanı) açılır. Teslimde ikisi birlikte söylenir.
   çizer** (siyah-beyaz, minimalist); kâğıt görselsiz kalmaz. Resim **PNG çizgi resim** olur (`resim/<ad>.png`, blokta
   `gorsel:`); **elle kodlanmış SVG sahne/harita yasak** (2026-12-19 öğretmen: "felaket"). Harita gerekiyorsa onaylı
   kes-yapıştır resminin siyah-beyaz sürümü kullanılır. Brifte "SVG çiz" yazılmaz.
+  **Resmi kim çizer (öğretmenin kararı, 2026-12-24):** sıra **Canva (`generate-image`) → Codex → ChatGPT web → Gemini web**.
+  Canva Claude'un içinden çalışır (tarayıcı yok, saniyeler sürer), yazısız çizgi resimde birinci tercihtir; istemde
+  "hiç yazı ve sayı olmasın" denir. Codex uzun HTML'i yazarken resimler **aynı anda** Canva'dan istenir.
+  Ayrıntı: `docs/yapay-zeka-is-bolumu.md` §5b.
 - Araç sonunda "✓" görülmeden teslim edilmez; "kaydırma gerekir" uyarısı hata değildir. Tahtada öğrenci adı/şanslı
   numara yalnız `Baski/` altında (`Baski/Ayarlar/sinif-listesi.json`), depoya girmez.
 
@@ -336,7 +343,8 @@ Codex'e `-i` ile bu klasördeki tam yollarıyla verilir.
    (PowerShell `run_in_background`). Çıktıyı istenen dosyaya kaydettir.
 3. Claude yazıyı **harf harf** denetler (Türkçe karakter, sayılar, hesap). Hata varsa düzeltme istemiyle Codex yeniden
    çizer; yazı hatalı sayfa kullanılmaz.
-4. Kes-yapıştır: `istem-5-kes.txt` kalıbıyla aynı resimler beyaz zeminde ayrı ayrı çizdirilir, A4'e dizilir (genelde 4'lü; yazısı küçük kalacak ayrıntılı resimde 2'li, tam genişlik)
+4. Kes-yapıştır (resimlerde yazı yok → **Codex kotası doluysa Canva `generate-image` ile çizdirilir**, 2026-12-24):
+   `istem-5-kes.txt` kalıbıyla aynı resimler beyaz zeminde ayrı ayrı çizdirilir, A4'e dizilir (genelde 4'lü; yazısı küçük kalacak ayrıntılı resimde 2'li, tam genişlik)
    (kalıp: `Baski/Turkce/defter-notu/karsilastirma-cumleleri/kes-yapistir.html`), Edge headless ile PDF basılır. Kes-yapıştırda maskot yok.
 5. Görseller öğretmene gösterilir; onaysız baskıya/portala gitmez. Portal için sayfa PNG'si `<Ders>/DefterNotlari/<konu>.png`
    olur ve `defter-notlari.json`'a satır eklenir (bölüm 5, "Defter notu görselleri").

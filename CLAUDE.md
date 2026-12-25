@@ -28,7 +28,8 @@ burada ve `.claude/skills/` altında durur; başka kopya tutma.
 ## İş bölümü (ayrıntı: `docs/yapay-zeka-is-bolumu.md`)
 - **Claude** = karar, denetim, portal kodu, yayın. **Codex CLI** = uzun üretim (etkinlik HTML'i, etkinlik sayfaları, çok
   soru/metin, toplu düzeltme) ve defter notu çizimi. **Antigravity** = Türkçe dil denetimi + küçük düzeltme dalları
-  (kurallar `GEMINI.md`). **ChatGPT web** = resim (Gemini web yedek).
+  (kurallar `GEMINI.md`). **Resim:** Canva (`generate-image`, Claude'un içinden) → Codex → ChatGPT web → Gemini web;
+  Canva'ya yazılı/el yazısı sayfa verilmez. Codex HTML yazarken resimler aynı anda Canva'dan istenir (2026-12-24).
 - Claude uzun üretimi kendisi yazmaz: kısa brif verir, çıktıyı araçla denetler, düzeltmeyi yine Codex'e verir. Codex
   çalışmazsa öğretmene söylenir; iş sessizce Claude'a kaymaz.
 - Antigravity dalları yalnız öğretmen sohbette "yayınla" deyince, `docs/antigravity/DENETIM-TALIMATI.md`'ye göre denetlenir.
