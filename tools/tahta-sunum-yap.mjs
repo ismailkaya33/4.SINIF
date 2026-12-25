@@ -105,6 +105,15 @@ function cozumAdimlari(metin) {
   return metin.split(/;|\.\s+|,\s+(?=\d)/).map(p => p.trim().replace(/\.$/, '').trim()).filter(Boolean);
 }
 
+// Bölme köşesinin modeli sağda/altta boş kareler bırakır; çözüm kutusunda bu boşluk
+// ekranı gereksiz uzatıp yazıyı küçültüyordu. Gerçekten çizilen en son satır/sütuna kırpar.
+function kirp(model) {
+  const satirlar = [...model.hucre.map(h => h.r), ...model.cizgi.map(l => l.yatay ? l.r : l.r2)];
+  const sutunlar = [...model.hucre.map(h => h.c), ...model.cizgi.map(l => l.yatay ? l.c2 : l.c)];
+  if (!satirlar.length || !sutunlar.length) return model;
+  return { ...model, satir: Math.max(...satirlar), sutun: Math.max(...sutunlar) };
+}
+
 function cozumAdimi(parca, sira) {
   const rozet = `<span class="no">${sira}</span>`;
   const kutu = icerik => cvp(`${rozet}<span class="cadim-ic">${icerik}</span>`, 'cadim');
@@ -136,6 +145,18 @@ function cozumAdimi(parca, sira) {
 
   if (toplamsal && !onTerimler && +rakamlar(a) < 100 && +rakamlar(b) < 100) {
     return kutu(`${ust}<span class="cadim-islem"><span class="basit">${yaz(a)} ${op} ${yaz(b)} = ${yaz(sonuc)}</span>${ek}</span>`);
+  }
+
+  // Bölme, çocuklara öğretildiği gibi bölme köşesiyle yazılır (kareli-islem.js, kâğıtla ortak);
+  // alt alta çıkarma düzeni bölmede yanlış görünüyordu (öğretmenin uyarısı 2026-12-25).
+  if (op === ':') {
+    const bolunen = +rakamlar(a), bolen = +rakamlar(b);
+    // Metindeki sonuç gerçek bölümle uyuşmuyorsa (kalanlı anlatım gibi) köşe çizilmez.
+    if (bolen > 0 && Math.floor(bolunen / bolen) === +rakamlar(sonuc)) {
+      try {
+        return kutu(`${ust}<span class="cadim-islem"><span class="cadim-kose">${KI.ciz(kirp(KI.kur(`${bolunen}:${bolen}`, false)))}</span>${ek}</span>`);
+      } catch { /* desen tutmazsa aşağıdaki alt alta düzene düşer */ }
+    }
   }
 
   const satirlar = terimler.concat(op, b);
@@ -361,6 +382,11 @@ h1{margin:0;font-size:4.6vh;line-height:1.15}h1 small{display:block;font-size:2.
 .cadim .islem .op{margin-right:.4em}
 .cadim .islem hr{border-top:.12em solid currentColor}
 .cadim .basit{font-size:1.45em;font-weight:800;white-space:nowrap}
+/* Bölme köşesi: kareli zemin, uzaktan okunacak kare boyu; --o ile birlikte küçülür. */
+.cadim-kose{--k:calc(min(6vh,3.6vw) * var(--o,1));display:inline-block;margin:.15em 0}
+.cadim-kose .kareli{background-color:#fff}
+/* Kapalıyken kareli zemin ve çizgiler de görünmesin (yazı gizleme kuralı onları kapatmaz). */
+.cadim:not(.acik) .cadim-kose{visibility:hidden}
 `;
 
 const CSS_GORSEL = `

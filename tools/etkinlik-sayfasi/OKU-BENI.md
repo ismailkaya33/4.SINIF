@@ -60,8 +60,10 @@ her soru ayrı ekrandır. `kaydırma gerekir` uyarısı hata değildir (tahtada 
 **Problem çözümü defterdeki gibi (öğretmenin isteği 2026-12-25):** `cozum` metni tahtada numaralı adımlara ayrılır
 (ayraçlar: `;`, nokta+boşluk, virgül+rakam; sayı içindeki nokta bölmez). Her adım ayrı açılır — "Sonraki cevap" bir adım
 ilerler. Adımın içindeki işlem **alt alta** (defterdeki gibi, basamaklar hizalı, binlik ayracı yok) basılır; yalnız iki
-terimi de 100'den küçük toplama/çıkarma yan yana kalır. Eşitlikten önceki açıklama adımın üstünde, sonrasındaki birim
-sonucun yanında durur. Konu dosyasında değişiklik gerekmez; `cozum`'u adım adım yazmak yeter.
+terimi de 100'den küçük toplama/çıkarma yan yana kalır. **Bölme**, çocuklara öğretildiği gibi bölme köşesiyle çizilir
+(`kareli-islem.js`, kâğıtla ortak); metindeki sonuç gerçek bölümle uyuşmazsa (kalanlı anlatım) köşe yerine alt alta
+düzene düşer. Eşitlikten önceki açıklama adımın üstünde, sonrasındaki birim sonucun yanında durur. Konu dosyasında
+değişiklik gerekmez; `cozum`'u adım adım yazmak yeter.
 
 ## Kes-yapıştır sayfası (öğretmenin isteği 2026-12-13)
 
