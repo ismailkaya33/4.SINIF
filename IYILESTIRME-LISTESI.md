@@ -8,6 +8,7 @@ Son tarama: 2026-12-25 (`git pull` yapıldı; `icerik-denetle.mjs` + `sonuc-taki
 Arşiv: `IYILESTIRME-ARSIV.md` (eski tarama notları, 3 Aralık eki, denenmiş TEST40 maddeleri, C-arşiv, 2026-12-19'a kadarki tamamlananlar ve ajan günlüğü). Yeni kayıtlar yine bu dosyaya yazılır.
 
 ## Öğretmen kararları (ajan bunlara uyar)
+- 2026-12-26: **Kota düzeni.** (1) Opus 5.6'da sohbet 200 bin token'da kendiliğinden özetlenir (kullanıcı ayarı). (2) Yazısız resimde **önce Canva**; 2026-12-22 ve 12-12 kararlarındaki "Codex çizer" sözü yazısız resimler için geçersizdir, defter notu tam sayfası Codex'te kalır. (3) Üç zamanlanmış görev Sonnet 5.6 ile çalışır; cuma hatırlatması yalnız liste ve hazır cümle verir, üretim yeni sohbette yapılır. (4) `4d-icerik-uret` işe göre dosyalara bölündü: önce `SKILL.md`, sonra yalnız ilgili `references/` dosyası okunur.
 - 2026-12-24: **Resim üretiminde yeni sıra ve görev paylaşımı.** Yazısız resim (kâğıt/soru görseli, kes-yapıştır, sahne-nesne) sırası: **1) Canva `generate-image`** (Claude'un içinden, tarayıcı yok, saniyeler sürer; 2026-12-24 denemesi temiz çıktı) → **2) Codex** (örnek resimle tarz tutturulacaksa) → **3) ChatGPT web** → **4) Gemini web**. **Hız için aynı anda:** Codex uzun HTML'i yazarken Claude resimleri Canva'dan ister. **Canva'ya yazı/el yazısı geçen sayfa verilmez** (defter notu tam sayfası Codex'te kalır; Codex yoksa öğretmene söylenir). Bu karar 2026-12-12'de bırakılan "yol B (Canva tasarım düzenleyici)" ile ilgisizdir; burada yalnız resim üretimi kullanılır. Canva resmi de yapay görsel sayılır: öğretmen onayı olmadan baskıya/portala gitmez. Kurallar `docs/yapay-zeka-is-bolumu.md` §5b, skill `4d-icerik-uret` 4.2 / 6.0a / 6.0.
 - 2026-12-24: **Deneme-4 onaylandı:** 4 Ocak 2027 Pazartesi 16:00–21:00, kapsam yıllık planın **1–15. haftası**, biçim deneme-3 ile aynı (80 yazılı soru). İlk kez sorulacak konular: Matematik **bölme** (6–8 soru, kalanlı + 10/100/1000'e zihinden + tahmin + tersine düşünme), Fen **mıknatıslar** ve **maddeyi niteleyen temel özellikler**, Sosyal **doğal afetlere hazırlık**, Türkçe **gerçek/hayal ürünü ögeler + örneklendirme cümlesi**. Yeni resim çizdirilmez; deneme-3'ün 12 resmi farklı sorularla yeniden kullanılır. Brif `denemeler/deneme-4/BRIF.md`, Codex istemleri `denemeler/deneme-4/CODEX-ISTEM.md` (dört ders ayrı ayrı, her biri Claude denetiminden geçer). Ana sayfa ve portal bağlantısı sorular hazır olunca eklenir.
 - 2026-12-22: **Basılı kâğıt tasarımı değişti** (etkinlik + ev ödevi + değerlendirme): gövde puntosu bir derece büyüdü (11 → 12 pt); kâğıtlarda somutlaştırıcı görsel (kavram haritası `kavram`, akış şeması `sema`, sütun grafiği `grafik`, tablo, şekil) bol kullanılır; soru ve problemler kestirme değil **açıklayıcı** cümlelerle yazılır (ipucu vermeden); problem ve işlem blokları tek sütuna yayılır, çözüm alanı 34 mm ve çizgili. **Sayfa yine 2 A4 kalır, soru sayısı azalır** (öğretmen seçti). 2026-12-22 öncesi konu dosyalarında `tasarim: 1` yazar, eski kâğıt aynen korunur. İlk deneme 16. haftada: `mat-carpma-bolme-iliskisi`, `fen-miknatis-kullanim`. Ayrıca **her problem ve sorunun yanında soruyu somutlaştıran küçük resim** olur (siyah-beyaz PNG çizgi resim, Codex çizer, öğretmen onaylamadan baskıya gitmez; süs resmi konmaz). Kurallar `4d-icerik-uret` 6.0a ve `tools/etkinlik-sayfasi/OKU-BENI.md`. 16. haftanın 5 soru resmi Codex'e çizdirildi ve kâğıtlara kondu (istemler `Baski/_Kaynaklar/<Ders>/<Konu>/resim/istem-*.txt`, brif `docs/codex-brif-hafta16-soru-resimleri.md`); **öğretmen 2026-12-22'de beşini de onayladı.** Codex çağrısında istem komut satırı yerine stdin ile verilir, yoksa yalnız ilk satır gider. Soru resimlerinin beyaz kenarı basımda kendiliğinden kırpılır (`tools/resim-kirp.mjs`).
@@ -281,7 +282,9 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   satırlarının solunda artık tek renkli simge değil, konuya uygun renkli küçük resim görünmeli. Telefonda da
   bakılmalı. Resmi yüklenmeyen varsa orada eski simge çıkar, sayfa bozulmaz. Göze batan ya da konuya
   uymayan bir resim görürseniz adını söyleyin, yeniden çizdiririm.
-- [ ] T91. (2026-12-24, yayında, canlıda denenmedi) **Görsel Sanatlar: toplu çizim kitabı** (17,8 MB tek dosya):
+- [ ] T91. (2026-12-26: **BU DENEME GEÇERSİZ — sayfa yayından kaldırıldı**, öğretmen kararı, A40. Cuma denenmesin;
+  öğretmen onayı yayına gidince bu madde silinecek. Konuların kendi kartları duruyor, onların denemesi T89'da.)
+  (2026-12-24, yayında, canlıda denenmedi) **Görsel Sanatlar: toplu çizim kitabı** (17,8 MB tek dosya):
   `GorselSanatlar/adimadimcizim.html` — 35 konu, 9 bölüm (Çizim atölyesi, Doğayı çiz, Işık/gölge/ton, İnsan ve
   portre, Anadolu ve Türk motifleri, Perspektif ve manzara, Yapılar, Doğayı koru, Belirli Gün ve Haftalar +
   "Kendi fotoğrafından çiz"). TEST40 ile portalda aç → menüden bir konu seç → seviye düğmeleri, Kara kalem/Boya
@@ -456,12 +459,33 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   `depremokulu`, `teknolojidunbugun`, `teknolojiguvenlik`; `Trafik/gecisustunlugu`; `Turkce/baglaclar`, `olaysirasi`,
   `turemissozcukler`; `Fen/isiyladegisim`, `maddeninhalleri`. CLAUDE.md'ye göre `unite`'ı yıllık plana göre Claude yazar.
   Ayrıca `tools/icerik-denetle.mjs` `unite` boşluğunu hiç denetlemiyor → tek satır uyarı eklenirse bir daha birikmez.
-- [ ] A40. (YENİ 2026-12-25) **`GorselSanatlar/adimadimcizim.html` 17,8 MB** — artık deponun en büyük dosyası (`Sosyal/kurtulus.html`
-  11,7 MB'ı geçti): içinde 172 gömülü JPEG var. Yeni etkinlik hedefi 500 KB altıydı (2026-11-13 kararı), bu onun 35 katı. Okul
+- [x] A40. (2026-12-26 ÇÖZÜLDÜ — **öğretmen kararı: sayfa kaldırılsın** ("içindeki etkinlikler zaten ayrıca var,
+  olmayanları ekleriz"). Yapılanlar: `GorselSanatlar/adimadimcizim.html` silindi · mini resmi
+  `gorseller/etkinlik/GorselSanatlar/adimadimcizim.png` silindi · `paket/GorselSanatlar/adimadimcizim.json` silindi ·
+  katalog satırı `node tools/icerik-katalogu-guncelle.mjs` ile düştü · `tools/baski-duzen.json` kaydı ve iki mini resim
+  sahnesi (`tools/etkinlik-gorsel/sahneler.mjs`, `gorsel-sanatlar.mjs`) kaldırıldı. **Kaynak kaybolmadı:** birebir kopya
+  `Baski/_Kaynaklar/Görsel Sanatlar/adimadimcizim - tum etkinlikler (kaynak, yayindan kaldirildi 2026-12-26).html`
+  (Baski klasörü `.gitignore`'da, GitHub'a gitmez) + dosya zaten git geçmişinde duruyor. Denetimler: içerik 0 HATA,
+  143 dosya / 143 katalog satırı, mini resim 133/133, sonuç-takip "kural tamam". Yayın onayı bekliyor, gönderilmedi.
+  Sayfada olup ayrı dosyası olmayan 19 konu A43'e yazıldı. TEST40'taki T91 denemesi geçersiz kaldı, not düşüldü.)
+  (2026-12-26 ÖLÇÜLDÜ — **sebep resim değil, tekrar**: 172 resmin **138'i**
+  `GorselSanatlar/agaclar.html` (43), `comlekustasi.html` (39) ve `portreyuzoranlari.html` (56) dosyalarındaki resimlerle
+  **bire bir aynı bayt**; katalogda adı zaten "Adım Adım Çizim — **Tüm Etkinlikler**". Yani bu sayfa, kendi kartı olan üç
+  etkinliğin içeriğini ikinci kez taşıyor, üstelik 13 konunun yalnız 3'ünü. Dosyanın içi: 172 fotoğraf 10,41 MB (metin olarak)
+  · `libheif` HEIC çözücü (iPhone fotoğrafı açmak için, `type="text/plain"`, 1,94 MB) · `FOTOM` kenar bulma ağı + wasm
+  (fotoğrafı çizgi resme çeviriyor, TEED, 1,57 MB) · yazı tipleri 0,21 MB. **Resimleri yeniden kodlamak işe yaramıyor:**
+  `node tools/etkinlik-kucult.mjs GorselSanatlar/adimadimcizim.html --rapor` → fotoğraflar zaten küçük kaydedilmiş
+  (567x800, 588x699 gibi; tanesi ~46 KB), 1200 piksel / kalite 78 ile 17,77 → 17,40 MB, 800 piksel / kalite 68 ile bile
+  15,6 MB. Aynı ölçüm `kurtulus.html` (11,74 MB), `comlekustasi`, `agaclar`, `portreyuzoranlari` için de kazanç yok.
+  **Öğretmen seçecek:** (a) sayfa kaldırılsın (üç konu kendi kartlarında duruyor), (b) aynı yolda kalsın ama içi
+  bağlantı listesine dönsün (13 konuya link, ~10 KB; yol değişmediği için "bitirdim" kayıtları kopmaz), (c) olduğu gibi
+  kalsın. Not: yol = kimlik, dosya adı değişirse tamamlama kayıtları kopar.)
+  (YENİ 2026-12-25) **`GorselSanatlar/adimadimcizim.html` 17,8 MB** — artık deponun en büyük dosyası (`Sosyal/kurtulus.html`
+  11,7 MB'ı geçti). Yeni etkinlik hedefi 500 KB altıydı (2026-11-13 kararı), bu onun 35 katı. Okul
   ağında github.io engelli olduğu için dosya tahtaya Drive'la tek parça gidiyor; telefon internetinde açılması da uzun sürer.
   Aynı klasörde 2–3 MB'lık dört dosya daha: `comlekustasi` 3,1 · `portreyuzoranlari` 2,9 · `agaclar` 2,8 · `daglararasindakoy` 0,7.
   `.github/workflows/icerik-bekcisi.yml` 1 MB üstü için yalnız uyarı yazıyor, yayını durdurmuyor; `icerik-denetle.mjs` 3 MB üstünü
-  "BİLGİ" sayıyor. Çözüm önerisi C36.
+  "BİLGİ" sayıyor.
 - [ ] A41. (YENİ 2026-12-25) **Defter notu–kazanım eşleşmesi 86 notun 73'ünde yok:** `node tools/kazanim-haritasi.mjs`
   "eşleşmeyen defter notu 73" diyor; eşleşme `tools/defter-kazanim.json`'dan okunuyor ve orada yalnız 13 not yazılı. Bu yüzden
   "şu kazanımın defter notu var mı?" sorusu araçla cevaplanamıyor; her taramada "eşleşme ADIYLA, doğrulanmalı" yazmak gerekiyor
@@ -472,6 +496,22 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   engellenebildiği için sayfa içi ileti kullanılır (`icerik-denetle.mjs` UYARI veriyor). Küçük iş: üç yerde `alert(...)` yerine
   sayfadaki ileti şeridi. Eskiden kalan dört yer (`Fen/besinkasifleri`, `Sosyal/millikultur`, `Trafik/temelkavramlar`,
   `Turkce/sozavcıları`) olduğu gibi kalır.
+- [ ] A43. (YENİ 2026-12-26, öğretmen "olmayanları ekleriz" dedi) **Kaldırılan "Tüm Etkinlikler" sayfasındaki 32 konunun
+  19'unun ayrı etkinliği yok.** Sayfa yayından kaldırıldı (A40); içindeki konu kataloğu ölçülüp çıkarıldı. **Ayrı dosyası
+  olan 13:** baykus→`dokulubaykus`, agaclar→`agaclar`, comlek→`comlekustasi`, portre→`portreyuzoranlari`,
+  hayatagaci→`hayatagacimotifi`, hatayi→`hatayicicegi`, koy→`daglararasindakoy`, sokak→`uzayipgidensokak`,
+  nisan→`23nisan`, isinma→`isinmacizgitondoku`, nasreddin→`nasrettinhoca`, perspektif→`ikikacisnoktasi`,
+  formlar→`sekildenforma`. **Ayrı dosyası OLMAYAN 19 (öğretmen sırayı seçer):**
+  Gölgeli elma ve bardak (ışık-gölge) · Galata Kulesi (kontur, gölge) · Kubbe ve kemer (mimari) · Renk tonlu balıklar
+  (renk, ton) · İsrafa dur afişi (tasarım) · Enerji tasarrufu (Ocak 2. hafta) · Çanakkale Şehitler Abidesi (18 Mart) ·
+  Orman Haftası: yeni fidan (21–26 Mart) · Koçboynuzlu kilim (motif, tekrar) · Caretta caretta (doku, canlılar) ·
+  Kapadokya ve balonlar (derinlik) · Küp, küre ve silindir (ışık-gölge) · Bir elma, altı stil (teknik) ·
+  Manzara: ön, orta, arka (derinlik) · Selçuklu yıldızı (motif, geometri) · Çini lale (motif, simetri) ·
+  Çintemani (motif, tekrar) · Yapraklar ve çiçekler (doğa) · Doğa öğeleri (doğa).
+  Dördünün belirli gün/hafta bağı var, takvime göre sıralanabilir: Enerji (ocak), Çanakkale (18 Mart), Orman (mart sonu),
+  23 Nisan (zaten var). Her konunun çizim üretici kodu ve kapak resmi kaldırılan sayfanın kaynak kopyasında duruyor
+  (`Baski/_Kaynaklar/Görsel Sanatlar/...`), sıfırdan yazılması gerekmez — oradan tek tek çıkarılabilir.
+  Görsel Sanatlar'da sonuç kaydı/defter notu/değerlendirme yok (2026-12-19 kararı), yalnız "bitirdim" bildirimi.
 - Not (2026-12-25): `Sosyal/DefterNotlari/sos-hava-olaylari.html` defter notu klasöründe duruyor ama defter notu listesinde yok
   (listede resmi `sos-hava-olaylari.jpg` olarak var). Kaynak dosya gibi görünüyor; 2026-12-22 düzenine göre yeri
   `Baski/_Kaynaklar/` altı olmalı (A6 ile birlikte).
@@ -535,17 +575,21 @@ YOK (öncelik sırası; hafta = yıllık plandaki ilk geçtiği hafta):
 - [ ] D7. Sınav sonrası yanlış yapılan konuya yönlendirme (B6 ile birlikte)
 
 ## C. Ajanın yeni fikirleri
-(2026-12-25: C36–C38 eklendi; açık fikir 5: C19, C23, C36, C37, C38 — 5 yer boş. Yanlış yere düşmüş dört bitmiş madde (A21, A22, A23, A23-eski) D bölümüne taşındı.) (2026-12-17: C32, C35, C33 → B17–B19; C20, C22, C26, C34 arşive; açık fikir 2: C19, C23, ikisi de beklemede; 8 yer boş.) (2026-12-13: C33–C35 eklendi; açık fikir 9.) (2026-12-08: öğretmen C7, C8, C30, C31'i onayladı → B13–B16; açık fikir 6, 4 yer boş.) (2026-12-06: C27 B bölümüne (B12), C28 ve C29 taslakları teslim edildiği için D'ye geçti → 3 yer açıldı, C30–C32 eklendi; açık fikir 10. C7 ve C8, 10 Aralık'ta 4 haftayı doldurur: o tarihe kadar karar verilmezse bir sonraki taramada arşive iner.) (2026-11-29: C6 arşive, C9 ve C15 D'ye geçti → 3 yer açıldı, C27–C29 eklendi; açık fikir yine 10. En çok 10 açık fikir — öğretmenin kararı 2026-11-27. Ajan yeni fikri ancak yer varsa ekler; 4 hafta karar verilmeyen fikir C-arşiv'e iner. Öğretmen beğendiğini B'ye taşıtır.)
+(2026-12-26: C36 yapıldı ve kapandı (araç yazıldı, denendi; A40'ın sebebi resim değilmiş) → açık fikir 4: C19, C23, C37, C38; 6 yer boş.) (2026-12-25: C36–C38 eklendi; açık fikir 5: C19, C23, C36, C37, C38 — 5 yer boş. Yanlış yere düşmüş dört bitmiş madde (A21, A22, A23, A23-eski) D bölümüne taşındı.) (2026-12-17: C32, C35, C33 → B17–B19; C20, C22, C26, C34 arşive; açık fikir 2: C19, C23, ikisi de beklemede; 8 yer boş.) (2026-12-13: C33–C35 eklendi; açık fikir 9.) (2026-12-08: öğretmen C7, C8, C30, C31'i onayladı → B13–B16; açık fikir 6, 4 yer boş.) (2026-12-06: C27 B bölümüne (B12), C28 ve C29 taslakları teslim edildiği için D'ye geçti → 3 yer açıldı, C30–C32 eklendi; açık fikir 10. C7 ve C8, 10 Aralık'ta 4 haftayı doldurur: o tarihe kadar karar verilmezse bir sonraki taramada arşive iner.) (2026-11-29: C6 arşive, C9 ve C15 D'ye geçti → 3 yer açıldı, C27–C29 eklendi; açık fikir yine 10. En çok 10 açık fikir — öğretmenin kararı 2026-11-27. Ajan yeni fikri ancak yer varsa ekler; 4 hafta karar verilmeyen fikir C-arşiv'e iner. Öğretmen beğendiğini B'ye taşıtır.)
 
 
 - [ ] C19. (2026-12-17 öğretmen: BEKLESİN; önce TEST40 denemeleri bitsin, arşive indirilmez) (2026-11-15 akşam) **Ortak "Yazıyı büyüt / yüksek kontrast" düğmesi:** Tek küçük ortak dosya (örn. `ortak/erisim.js`) her etkinliğe 2 düğme ekler: yazıyı büyüt, yüksek kontrast. Tahtada arka sıradakiler ve okuma güçlüğü olanlar için işe yarar. A7/B8'den farkı: etkinlikleri tek tek yeniden yazmadan toplu eklenebilmesi. Yeni dosya + etkinlik dosyalarına tek satır eklemek gerekir → onay şart; önce 3 etkinlikte denenmeli (doğrulanmalı).
 - [ ] C23. (2026-12-17 öğretmen: BEKLESİN; Avcı'da yönerge yazma 25. haftada, arşive indirilmez) (2026-11-22) **"Yönerge Dedektifi" planı (T.4.3.25, 13. hafta):** Türkçe boşluk analizi 4. madde hâlâ açık: yönergeyi okuyup adım sırasını doğru dizme etkinliği (özgün kısa yönergeler: oyun kuralı, deney adımı, tarif). Yönerge yazma (T.4.4.2) için kâğıt eki. Kazanım kodları yıllık plan çıktısından, doğrulanmalı. Önce Codex'e brif (iş bölümü kuralı).
-- [ ] C36. (YENİ 2026-12-25) **"Etkinlik küçültücü" aracı (`tools/etkinlik-kucult.mjs`):** Tek dosya HTML'in içindeki
-  `data:image/...` resimlerini yeniden kodlar (en çok 900 piksel genişlik, JPEG kalite ~72) ve dosyayı yerine yazar; önce/sonra
-  boyutunu ve kaç resmi küçülttüğünü yazdırır. İlk hedef A40: 17,8 MB'lık `GorselSanatlar/adimadimcizim.html` ve 2–3 MB'lık dört
-  Görsel Sanatlar dosyası. Eski büyük dosyalara dokunulmaz (2026-11-13 kararı: A2/A3/A14/A15 küçültülmeyecek). Sıra: tek dosyada
-  denenir → öğretmen resimleri ekranda eskisiyle karşılaştırır → beğenirse yayınlanır (etkinlik dosyası değiştiği için onay şart).
-  Öğrenci verisi yok, KVKK 3 sorusu doğmaz. Yan fayda: okul ağında tahtaya Drive'la giden dosya küçülür.
+- [x] C36. (2026-12-26 YAPILDI ama bu depoda işe yaramıyor: `tools/etkinlik-kucult.mjs` yazıldı ve denendi —
+  sentetik denemede 2400x1600'lük bir resim 1200x800'e indi, dosya 1,73 MB → 0,36 MB, resim dışı metin bire bir aynı kaldı.
+  **Ancak depodaki büyük dosyaların hepsinde resimler zaten düzgün kaydedilmiş:** `adimadimcizim` 17,77 → 17,40 MB,
+  `kurtulus` 11,74 → 11,74 MB, `comlekustasi`/`agaclar`/`portreyuzoranlari` ~%1. Yani araç durur, ileride dışarıdan gelen
+  büyük resimli bir sayfada işe yarar; A40'ın çözümü bu değil, tekrar eden içerik.) (YENİ 2026-12-25)
+  **"Etkinlik küçültücü" aracı (`tools/etkinlik-kucult.mjs`):** Tek dosya HTML'in içindeki
+  `data:image/...` resimlerini yeniden kodlar (varsayılan: en çok 1200 piksel en, JPEG kalite 78) ve `<ad>.kucuk.html` yazar
+  (`--yerine` dosyanın kendisini değiştirir, `.yedek` bırakır; `--rapor` yalnız ölçer). Resim büyüyorsa ya da açılamıyorsa o
+  resme dokunmaz. Windows'ta System.Drawing ile çalışır (`resim-kirp.mjs` ile aynı yol), ek kurulum istemez.
+  Öğrenci verisi yok, KVKK 3 sorusu doğmaz. Yayından önce resimler ekranda eskisiyle karşılaştırılır, öğretmen onaylar.
 - [ ] C37. (YENİ 2026-12-25) **Deneme-4 için kazanım kapsama denetimi (4 Ocak'tan önce):** Deneme-4'ün kapsamı yıllık planın
   1–15. haftası ve 80 yazılı soru; sorular dört ayrı Codex isteminden geliyor (`denemeler/deneme-4/CODEX-ISTEM.md`). Küçük bir
   araç her sorunun kazanım kodunu planın 1–15. haftasıyla karşılaştırıp ders ders tablo yazsın: hangi kazanımdan kaç soru var,
@@ -584,3 +628,5 @@ YOK (öncelik sırası; hafta = yıllık plandaki ilk geçtiği hafta):
 - 2026-12-19: Öğretmen sohbette: Türkçe Avcı s. 101+ ve Fen Avcı s. 35–43 geçen haftadan kaldı; bölme defter notu ilk sayfa yazıldı. 21–25 Aralık kaynak ödev taslağı çıkarıldı (A34), dosyalara yazılmadı. Hata: şerit için hazırladığım taslak, şeridin 13 Aralık'ta kaldırıldığı kararını (A31) atladığım için gereksizdi.
 - 2026-12-19 (devam): Öğretmen yanıtları: Fen Avcı 35–42, Fen yaprağı pas, hafta sonu yaprağı verilir. Kaynak ödev planı yerelde yazıldı, gönderilmedi (A34).
 - 2026-12-25: Değişen: katalog 96 → 142 kayıt (Görsel Sanatlar 14, Müzik 2 dahil), sonuç kodlu ve takipli 123 etkinliğin hepsi TAMAM, `aria-` 129/142'ye çıktı; biten 12 A maddesi D'ye taşındı, A37'nin defter notu borcu kapandı. Yeni eksik: A38 (araçlar Müzik/Görsel Sanatlar'ı görmüyor, Gürlük Ustası hâlâ yok), A39 (17 etkinlikte `unite` boş), A40 (17,8 MB'lık etkinlik), A41 (defter notu–kazanım eşleşmesi 73 eksik), A42 (`alert()`). Yeni fikir: C36–C38. Bekliyor: 61 TEST40 denemesi, A37'nin T74–T82'si, sosyometri kalıcı silme, e-Okul formu silme, gizlilik metni müdür onayı.
+- 2026-12-26: Öğretmen "17,8 MB'ı küçült" dedi. Küçültme aracı yazıldı ve denendi (C36 kapandı), ama ölçüm başka bir şey gösterdi: `adimadimcizim.html`'deki 172 fotoğraf zaten küçük kaydedilmiş, yeniden kodlamak 17,77 → 17,40 MB getiriyor. Asıl sebep: resimlerin 138'i `agaclar`, `comlekustasi` ve `portreyuzoranlari` sayfalarındakilerle bire bir aynı — sayfa üç etkinliğin ikinci kopyası. A40 ölçümle güncellendi ve öğretmen kararına bırakıldı (kaldır / bağlantı listesine çevir / dursun). Hiçbir etkinlik dosyası değiştirilmedi.
+- 2026-12-26 (devam): Öğretmen kararı: "Tüm Etkinlikler" sayfası kaldırılsın, olmayan konular sonra eklenir. Sayfa, mini resmi, paket dosyası ve katalog satırı kaldırıldı; `baski-duzen.json` ve iki mini resim sahnesi temizlendi; birebir kopya `Baski/_Kaynaklar/Görsel Sanatlar/` altına alındı (GitHub'a gitmez). Katalog 143 → Görsel Sanatlar 13 etkinlik; içerik denetimi 0 HATA, mini resim 133/133, sonuç-takip "kural tamam". Ayrı dosyası olmayan 19 konu A43'e yazıldı; T91 denemesi geçersiz işaretlendi. **Yayın onayı bekliyor, gönderilmedi.**

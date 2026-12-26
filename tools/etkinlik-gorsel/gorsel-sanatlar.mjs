@@ -117,12 +117,6 @@ export default {
     <path d="m61 36 10 2v22l-10 5zm17 3.5 7 1.3v11.6l-7 3.7zm63-3.5-10 2v22l10 5zm-17 3.5-7 1.3v11.6l7 3.7z" fill="#fff"/>
     <path d="M101 53v8m0 10v16" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`,
 
-  // Balık çizimi yalın gövdeyle başlıyor, kuyrukla gelişip renk ve yüzgeçle tamamlanıyor.
-  'GorselSanatlar/adimadimcizim': `
-    <ellipse cx="43" cy="55" rx="18" ry="11" fill="none" stroke="#c9a5e0" stroke-width="4"/>
-    <path d="M74 55q13-23 30-4l15-9v26l-15-9q-17 19-30-4z" fill="none" stroke="#8a3fb8" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M137 55q13-23 30-4l14-8q3-2 3 2v20q0 4-3 2l-14-8q-17 19-30-4z" fill="#efb49b"/>
-    <path d="M137 55q14 9 30 4-17 19-30-4z" fill="#c9a5e0"/>
-    <path d="M151 54q8-6 12 2-5 8-12-2z"/>
-    <circle cx="144" cy="53" r="3"/>`,
+  // 2026-12-26: 'GorselSanatlar/adimadimcizim' sahnesi kaldırıldı — "Tüm Etkinlikler" sayfası
+  // yayından çıkarıldı (öğretmen kararı; konular kendi kartlarında duruyor, A40).
 };

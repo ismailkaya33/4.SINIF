@@ -878,28 +878,8 @@ export default {
     <path d="M69 40h64M66 55h70M69 70h64M101 16v78" fill="none" stroke="#a166c4" stroke-width="3"/>
     <ellipse cx="101" cy="55" rx="35" ry="39" fill="none" stroke="#8a3fb8" stroke-width="4"/>`,
 
-  // Boya paletinin yanında biri yassı, biri sivri uçlu iki fırça ve bir kalem.
-  'GorselSanatlar/adimadimcizim': `
-    <path fill-rule="evenodd" d="M73 22c-24-5-44 9-47 30-4 22 15 39 40 39 16 0 31-6 35-16 4-9-2-15-11-14-8 1-13-4-9-10 3-5 13-8 11-16-2-7-9-11-19-13zM82 70a8 7 0 1 1-16 0 8 7 0 1 1 16 0z"/>
-    <circle cx="64" cy="35" r="7" fill="#fff"/>
-    <circle cx="46" cy="46" r="7" fill="#efb49b"/>
-    <circle cx="44" cy="65" r="7" fill="#a5d6cb"/>
-    <g transform="rotate(12 116 55)">
-      <path d="M107 42h18l-5 43a4 4 0 0 1-8 0z"/>
-      <path d="M107 27q0-4 4-4h10q4 0 4 4v16h-18z" fill="#efb49b"/>
-      <path d="M107 38h18v7h-18z" fill="#fff"/>
-    </g>
-    <g transform="rotate(12 140 55)">
-      <path d="M132 44h16l-4 41a4 4 0 0 1-8 0z"/>
-      <path d="M132 43q-4-10 9-22 1 7 5 12 4 5 2 10z" fill="#a5d6cb"/>
-      <path d="M132 41h16v6h-16z" fill="#fff"/>
-    </g>
-    <g transform="rotate(12 165 55)">
-      <rect x="157" y="23" width="16" height="56" rx="4"/>
-      <path d="M157 34h16v8h-16z" fill="#efb49b"/>
-      <path d="M157 74h16l-8 15z" fill="#efb49b"/>
-      <path d="m161 82 4 7 4-7z"/>
-    </g>`,
+  // 2026-12-26: 'GorselSanatlar/adimadimcizim' sahnesi kaldırıldı — "Tüm Etkinlikler" sayfası
+  // yayından çıkarıldı (öğretmen kararı; konular kendi kartlarında duruyor, A40).
 
   // Geniş tüy lekeleriyle çizilmiş baykuş ve yanında boya fırçası.
   'GorselSanatlar/dokulubaykus': `
