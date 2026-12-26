@@ -18,7 +18,8 @@ Ana oturum sana şunları verir: dosya yolu, iddia edilen kazanım kod(lar)ı, t
 ## Okuyacakların (yalnız gerektiği kadar)
 - Hedef HTML dosyası. 300 KB'tan büyükse önce `Grep` ile soru/veri bölümünü (`OYUN`, `maddeler`, `sorular`, `kazanim`)
   bul, yalnız o aralığı oku; gömülü resim verisini (`data:image`) okuma.
-- `.claude/skills/4d-icerik-uret/SKILL.md` ve `references/egitim-icerik-standartlari.md` (kurallar).
+- `.claude/skills/4d-icerik-uret/SKILL.md`, aynı klasörde `references/etkinlik.md` ve
+  `references/egitim-icerik-standartlari.md` (kurallar).
 - Kazanım kontrolü için `YillikPlan/yillik-plan.json` (varsa) ve `icerik-katalogu.json`.
 
 ## Asla okumayacakların

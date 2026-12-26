@@ -43,6 +43,7 @@ Hazırlanacaklar (öncelik sırasıyla)
 Hazır olanlar: kısaca tek satırda.
 ```
 Sonunda tek soru: "Hangisini hazırlayayım?" Öğretmen seçerse `4d-icerik-uret` skill'iyle üret.
+(Zamanlanmış görevde bu soru sorulmaz: bölüm 5.)
 Baskı materyali (ev ödevi, çalışma kâğıdı) önerme/sorma; yalnız etkinlik ve defter notu.
 
 "Bu Haftanın Etkinlikleri" şeridi 13 Aralık 2026'da portaldan kaldırıldı: `bu-hafta.json` güncellenmez, önerilmez.
@@ -53,4 +54,5 @@ sayfalarını ve hafta sonu yaprağını öner. Onaylar başta tek seferde alın
 
 ## 5. Zamanlanmış görevde
 Görev kendiliğinden çalıştıysa hiçbir şey üretme, gönderme (push) yapma; yalnız listeyi hazırla ve bildirim gönder.
+Üretim aynı sohbette sürdürülmez (sohbet uzayıp kota harcar): öğretmene her konu için yeni sohbete yapıştıracağı hazır cümleyi ver.
 Ana dalda (`main`) kal, dosya değiştirme.

@@ -31,7 +31,7 @@ Hazırlanma: 2026-11-20. Neden: 7 paralel Opus alt ajanı 5 saatlik Claude kotas
 | Uzun belge karşılaştırması (yıllık plan, çok dosya) | **Antigravity** | Neon high | Dosya içeriği istemin içine gömülür |
 | Kısa metin taslağı (yönerge, ipucu metni çeşitlemesi) | **Antigravity** ya da Codex | — | Claude seçer ve düzeltir (Gemini CLI emekli) |
 | Defter notu kaynağı (`tools/sketchnote/notlar/*.js`) | Claude ana | Opus | Kısa ama doğruluk kritik; kod çizim kurallarına bağlı |
-| Sahne/nesne görseli (gerçekten gerekiyorsa) | ChatGPT web | — | Basit kutu, cümle, liste için görsel yok |
+| Sahne/nesne görseli (gerçekten gerekiyorsa) | **Canva** (sıra §5b) | — | Basit kutu, cümle, liste için görsel yok |
 | Test (Edge headless), `html_kontrol.py`, `dogrula.mjs`, `katalog-esitle` | Komut | yok | Claude çalıştırır, yalnız sonucu okur |
 | `bu-hafta.json`, `defter-notlari.json`, kayıt listesi düzenleme | Claude ana | Opus (doğrudan araç) | Alt ajana verilmez; birkaç satırlık iş |
 | Portal Apps Script kodu (canlıya çıkar) | Yalnız Claude ana | Opus | Dış yapay zekâya verilmez (bilerek) |
@@ -60,7 +60,7 @@ Hazırlanma: 2026-11-20. Neden: 7 paralel Opus alt ajanı 5 saatlik Claude kotas
 ## 5. Kota bitince sıra
 
 Etkinlik yazımı: Codex → (Codex bitti) Antigravity → Claude Sonnet alt ajanı → Claude Opus (son çare).
-İnceleme: Antigravity → Claude Sonnet. Görsel: ChatGPT web → Gemini web.
+İnceleme: Antigravity → Claude Sonnet. Görsel: §5b sırası (Canva → Codex → ChatGPT web → Gemini web).
 
 ## 5b. Resim üretiminde görev paylaşımı (öğretmenin kararı, 2026-12-24)
 
@@ -83,7 +83,7 @@ Canva resmi de **yapay görsel** sayılır: öğretmene gösterilmeden baskıya/
 adı, öğrenci verisi geçmez.
 
 **Dört rol (öğretmenin kararı 2026-11-27):** Claude = karar, denetim, portal kodu, yayın · Codex = uzun HTML ·
-Antigravity = Türkçe dil denetimi, uzun okuma, küçük düzeltme dalları · ChatGPT web = resim (Gemini web yedek).
+Antigravity = Türkçe dil denetimi, uzun okuma, küçük düzeltme dalları · resim = §5b sırası (2026-12-24'te değişti).
 Gemini CLI emekli. Aşağıdaki 5a bölümü kurulum geçmişidir.
 Claude'un kendi kotası bitince öğretmen `Promptlar/` klasöründeki hazır promptlarla çalışmaya devam eder (bugünkü düzen).
 

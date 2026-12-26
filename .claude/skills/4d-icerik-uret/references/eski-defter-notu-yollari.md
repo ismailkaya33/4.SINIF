@@ -1,6 +1,6 @@
 # Eski defter notu yolları (arşiv)
 
-> 2026-12-19'da `SKILL.md`'den taşındı. Geçerli yol: `SKILL.md` 6.0 (Yol A, Codex çizer).
+> 2026-12-19'da `SKILL.md`'den taşındı. Geçerli yol: `references/defter-notu.md` 6.0 (Yol A, Codex çizer).
 > Bu dosya yalnız bu yollarla yapılmış **eski notları yenilerken** okunur.
 
 ## Tam sayfa defter notu ChatGPT'ye çizdirilirse (eski 4.2 parçası)
