@@ -1,22 +1,22 @@
 {
   "aciklama": "Öğrenci portalındaki 'Kaynak Kitap Ödevlerim' kartı. Her hafta tools/kaynak-odev-oner.mjs ile üretilir; 'bitis'ten sonra kart gizlenir.",
-  "baslik": "21–25 Aralık",
-  "baslangic": "2026-12-21",
-  "bitis": "2026-12-27",
+  "baslik": "28–31 Aralık",
+  "baslangic": "2026-12-28",
+  "bitis": "2027-01-03",
   "paket": [
     {
       "ders": "Türkçe",
       "kitap": "Türkçe Avcı",
-      "sayfa": "101–106",
-      "konu": "Karşılaştırma Cümlesi",
-      "yesilTest": "105–106"
+      "sayfa": "107–112",
+      "konu": "Karşılaştırma, Benzetme ve Örneklendirme",
+      "yesilTest": "111–112"
     },
     {
       "ders": "Matematik",
       "kitap": "Matematik Avcı",
-      "sayfa": "109–116",
-      "konu": "Bölme İşlemi / Bölme İşleminde Bölümün Basamak Sayısı",
-      "yesilTest": "115–116"
+      "sayfa": "113–120",
+      "konu": "Bölme İşleminde Bölümün Basamak Sayısı / 10, 100 ve 1000'e Zihinden Bölme",
+      "yesilTest": "115–116, 119–120"
     },
     {
       "ders": "Fen Bilimleri",
@@ -28,99 +28,53 @@
     {
       "ders": "Sosyal Bilgiler",
       "kitap": "Sosyal Avcı",
-      "sayfa": "37–38",
-      "konu": "Türkiye'nin Coğrafi Özellikleri",
-      "yesilTest": "38"
+      "sayfa": "39–40",
+      "konu": "Doğal Afetler",
+      "yesilTest": "40"
     }
   ],
   "gunler": [
     {
       "gun": "Pazartesi",
-      "tarih": "2026-12-21",
+      "tarih": "2026-12-28",
       "odevler": [
         {
           "ders": "Türkçe",
           "kitap": "Türkçe Ödev Yaprakları",
-          "sayfa": "43",
-          "konu": "Benzetme ve Karşılaştırma Cümleleri"
-        },
-        {
-          "ders": "Matematik",
-          "kitap": "Matematik Ödev Yaprakları",
-          "sayfa": "49",
-          "konu": "Bölme İşlemi"
+          "sayfa": "45",
+          "konu": "Okuma – Anlama"
         }
       ]
     },
     {
       "gun": "Salı",
-      "tarih": "2026-12-22",
+      "tarih": "2026-12-29",
       "odevler": [
         {
           "ders": "Türkçe",
           "kitap": "Türkçe Ödev Yaprakları",
-          "sayfa": "44",
-          "konu": "Benzetme ve Karşılaştırma Cümleleri"
-        },
-        {
-          "ders": "Matematik",
-          "kitap": "Matematik Ödev Yaprakları",
-          "sayfa": "50",
-          "konu": "Bölme İşlemi"
+          "sayfa": "46",
+          "konu": "Okuma – Anlama"
         }
       ]
     },
     {
       "gun": "Çarşamba",
-      "tarih": "2026-12-23",
+      "tarih": "2026-12-30",
       "odevler": [
-        {
-          "ders": "Matematik",
-          "kitap": "Matematik Ödev Yaprakları",
-          "sayfa": "51",
-          "konu": "Kısa Yoldan Bölme İşlemi"
-        },
         {
           "ders": "Sosyal Bilgiler",
           "kitap": "Sosyal Ödev Yaprakları",
-          "sayfa": "29",
-          "konu": "Türkiye'nin Coğrafi Özellikleri"
+          "sayfa": "31–32",
+          "konu": "Doğal Afetler"
         }
       ]
     },
     {
       "gun": "Perşembe",
-      "tarih": "2026-12-24",
-      "odevler": [
-        {
-          "ders": "Matematik",
-          "kitap": "Matematik Ödev Yaprakları",
-          "sayfa": "52",
-          "konu": "Kısa Yoldan Bölme İşlemi"
-        }
-      ]
-    },
-    {
-      "gun": "Cuma",
-      "tarih": "2026-12-25",
-      "odevler": [
-        {
-          "ders": "Sosyal Bilgiler",
-          "kitap": "Sosyal Ödev Yaprakları",
-          "sayfa": "30",
-          "konu": "Türkiye'nin Coğrafi Özellikleri"
-        }
-      ]
+      "tarih": "2026-12-31",
+      "odevler": []
     }
   ],
-  "haftaSonu": {
-    "kitap": "Hafta Sonu Ödev Avcısı",
-    "sayfa": "11. Hafta",
-    "konular": {
-      "Türkçe": "Neden - Sonuç Cümleleri",
-      "Matematik": "Üç basamaklıyla iki basamaklı çarpma; üç doğal sayıyı çarpma",
-      "Fen Bilimleri": "Kuvvetin hızlandırma, yavaşlatma, yön ve şekil değiştirme etkileri",
-      "Sosyal Bilgiler": "Millî Mücadele kahramanları"
-    }
-  }
+  "haftaSonu": null
 }
