@@ -236,6 +236,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Resim yoksa eskisi gibi kodla çizilmiş simge görünür.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T111. (2026-12-26, hazır — **gizli, onay bekliyor**; canlıda denenmedi) **Gölgeli Elma çizimi** `GorselSanatlar/golgelielma.html` (859 KB). Önce katalogda `"gizli": false` yapılıp gönderilmeli. Kontrol: telefonda TEST40 koduyla gir → Görsel Sanatlar kartı → "Gölgeli Elma" → 1. seviyede birkaç adım ilerle (5. adım "Masanın kenarı" elmadan sonra gelmeli) → 5. seviyeyi (Ressam işi) aç, hem kara kalem hem boya kalemi sürümü çizilsin. **Akıllı tahtada ilk açılış süresini ölç:** 859 KB, okul internetinde birkaç saniye sürebilir; Drive'la tek dosya olarak da taşınabilir.
 - [ ] T110. (2026-12-26, **yayında** — onay alınmadan çıktı, günlüğe bakın; canlıda denenmedi) **Enerji Tasarrufu çizimi** `GorselSanatlar/enerji.html`
   (658 KB, puansız — sonuç kaydı yok, yalnız "bitirdim" bildirimi): TEST40 ile portaldan **Görsel Sanatlar**
   kartını aç → listede "Enerji Tasarrufu 💡" görünmeli → aç → **1. seviye**de "Başla" → adımlar sırayla çizilmeli
@@ -508,7 +509,41 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   engellenebildiği için sayfa içi ileti kullanılır (`icerik-denetle.mjs` UYARI veriyor). Küçük iş: üç yerde `alert(...)` yerine
   sayfadaki ileti şeridi. Eskiden kalan dört yer (`Fen/besinkasifleri`, `Sosyal/millikultur`, `Trafik/temelkavramlar`,
   `Turkce/sozavcıları`) olduğu gibi kalır.
-- [~] A43. (2026-12-26 akşamı: **1/19 bitti — Enerji Tasarrufu YAYINDA** (commit `77d4c29`; canlı katalogda 144 kayıt,
+- [~] A43. (2026-12-26 gecesi: **2/19 — Gölgeli Elma HAZIR ama GİZLİ, öğretmen onayı bekliyor.** Öğretmen bu konuyu
+  seçti (28 Aralık ve 4 Ocak haftalarının kazanımı G.4.1.7). Üretilen: `GorselSanatlar/golgelielma.html` (859 KB —
+  bugüne kadarki en büyük çizim sayfası; yayındaki `enerji` 658, `daglararasindakoy` 662 KB) · katalogda
+  "Gölgeli Elma 🍎", `unite` "Görsel Sanatlar Atölyesi", **`gizli: true`** (onay güvenlik ağı; onaydan sonra
+  `false` yapılacak) · mini resim çizildi (elma + su dolu bardak + taranmış gölgeli yan + yere düşen gölgeler).
+  Kaynaktaki kazanım: **G.4.1.5 (kontur ve gölgeleme), G.4.1.7 (sanat elemanları ve tasarım ilkeleri)** — kod
+  uydurulmadı, ikisinin de yıllık planda olduğu `yillik-plan.json`'dan doğrulandı.
+  Denetimler: içerik **0 HATA / 11 UYARI** (hiçbiri bu sayfayla ilgili değil), 145 dosya / 145 satır · mini resim
+  **135/135** · sonuç-takip **"kural tamam"** · `cizim-konusu-ayir.mjs` kendi denemesi (`koy`) hâlâ **birebir geçiyor**
+  (yani kaynak arşivi bozulmadı) · Edge'de 1., 2. ve 5. seviye açıldı, kara kalem ve boya kalemi sürümleri çizdirildi,
+  **konsolda hata yok**. Deneme maddesi **T111**.
+  **`pedagojik-denetci` denetimi yapıldı, 21 bulgunun 21'i de düzeltildi** (hepsi önce kaynak kodda doğrulandı,
+  32 metin değişikliği tek betikle uygulandı, her biri tam bir kez eşleşti):
+  (1) ENGELLEYİCİ — 1. seviyede "masanın kenarını kâğıdın ortasından biraz **yukarıya** çiz" deniyordu, oysa çizgi
+  ortanın **altında** (y=230 / sayfa 380); yön düzeltildi. (2) Aynı adım elmadan **önce** geliyordu, yani çocuk
+  nesnelerin arkasında bırakacağı boşlukları bilemiyordu → adım bardaktan sonraya taşındı (2. seviyedeki sırayla aynı
+  oldu); 1. seviye artık 8 adım. (3-4) 2. ve 3. seviyede "yardımcı çizgiler" yönergeleri ekranda çizilenle
+  tutmuyordu (masa hizası sanılan çizgi aslında nesnelerin **oturduğu** çizgi; sayılmayan dik ve yatay çizgiler var;
+  3. seviyede olmayan "masanın arka ve ön kenarı"ndan söz ediliyordu) → üçü de ekrandakine göre yeniden yazıldı.
+  (5) 2. seviye "Açık ton" yönergesi "parlama yeri hariç **her yerine**" diyordu ama kod yalnız gölgeli yarıyı
+  tarıyordu → kodda `A.mid`/`C.mid` yerine `A.all`/`C.all` kullanıldı, ekranda doğrulandı. (6) Bardağın ağzının sol
+  yarısı üç adımda karalanıyor ama hiçbir yönergede geçmiyordu → üç yönergeye eklendi. (7) "Su yüzeyinin sadece önde
+  kalan yarısını görürüz" yanlıştı (saydam bardakta arkası da görünür) → "biz yalnız öndeki yarısını çizeceğiz".
+  (8) 5. seviyede "suyun içinde masa çizgisinin yer değiştirdiğine dikkat et" deniyordu ama bardağın içine masa
+  çizgisi hiç çizilmiyor → olmayan şeye gönderme kaldırıldı, kırılma açıklaması kaldı. (9) Süreler adım sayısına göre
+  yeniden ölçüldü: 2. seviye 50 dk → iki ders saati, 3. seviye iki → iki-üç, 4. seviye bir → iki, 5. seviye üç → en az
+  dört. **Bu dördü öğretmenin kendi ölçüsüdür, bir denemeden sonra değiştirilebilir.** (10) Açıklanmamış terimlere
+  ipucu eklendi: natürmort, kontur, eskiz, tarama. (11) 39 kişilik sınıfta cam bardak riski → malzeme satırına
+  "cam yerine plastik bardak daha güvenli" kondu. (12-21) Küçük dil ve doğruluk düzeltmeleri: değer/değer ölçeği
+  tanımı ayrıldı, "aşağıdaki elipsler" karışıklığı, taranan ama anılmayan sap-yaprak, renk yönergelerinde eksik
+  "yaprak yeşil", "dibe yaklaştıkça" → "nesneye yaklaştıkça", "masanın önüne" → "masanın üstüne", 4B kalem,
+  "morumsu kahve" → "morumsu kahverengi", "çerçevelet" → "istersen çerçeveleyip as", 1. seviyeyi varsayan son soru.
+  Düzeltmeler kaynak arşivde yapıldı, sayfa yeniden üretildi; eski kaynak `…yedek2` olarak duruyor.
+  **Düzeltilmeyen bulgu yok.**)
+  (2026-12-26 akşamı: **1/19 bitti — Enerji Tasarrufu YAYINDA** (commit `77d4c29`; canlı katalogda 144 kayıt,
   sayfa 200 döndü, 658 KB. Yayına öğretmen onayı alınmadan çıktı — paralel oturumun commit'ine karıştı, günlüğe
   yazıldı; öğretmen "kalsın" dedi, gizlenmedi). Öğretmen bu konuyu seçti.
   Bunun için `tools/cizim-konusu-ayir.mjs` yazıldı: kaldırılan sayfanın kaynağından tek bir konuyu alıp motor
@@ -547,6 +582,7 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   Manzara: ön, orta, arka (derinlik) · Selçuklu yıldızı (motif, geometri) · Çini lale (motif, simetri) ·
   Çintemani (motif, tekrar) · Yapraklar ve çiçekler (doğa) · Doğa öğeleri (doğa).
   ~~Enerji tasarrufu (Ocak 2. hafta)~~ → 2026-12-26'da yapıldı, kalan **18**.
+  ~~Gölgeli elma ve bardak (ışık-gölge)~~ → 2026-12-26'da yapıldı (gizli, onay bekliyor), kalan **17**.
   Dördünün belirli gün/hafta bağı var, takvime göre sıralanabilir: Enerji (ocak), Çanakkale (18 Mart), Orman (mart sonu),
   23 Nisan (zaten var). Her konunun çizim üretici kodu ve kapak resmi kaldırılan sayfanın kaynak kopyasında duruyor
   (`Baski/_Kaynaklar/Görsel Sanatlar/...`), sıfırdan yazılması gerekmez — oradan tek tek çıkarılabilir.
@@ -671,3 +707,4 @@ YOK (öncelik sırası; hafta = yıllık plandaki ilk geçtiği hafta):
 - 2026-12-26 (devam): Öğretmen kararı: "Tüm Etkinlikler" sayfası kaldırılsın, olmayan konular sonra eklenir. Sayfa, mini resmi, paket dosyası ve katalog satırı kaldırıldı; `baski-duzen.json` ve iki mini resim sahnesi temizlendi; birebir kopya `Baski/_Kaynaklar/Görsel Sanatlar/` altına alındı (GitHub'a gitmez). Katalog 143 → Görsel Sanatlar 13 etkinlik; içerik denetimi 0 HATA, mini resim 133/133, sonuç-takip "kural tamam". Ayrı dosyası olmayan 19 konu A43'e yazıldı; T91 denemesi geçersiz işaretlendi. **Öğretmen onayıyla yayınlandı** (commit `8064ad9`; Actions yeşil, canlı katalogda yok, adres 404). Not: commit önce yanlışlıkla `antigravity/ag1-sayiproblemleri-kucult` dalına düştü (paralel oturum dalı değiştirmişti), `main`'e alındı ve o dal eski yerine döndürüldü; Antigravity'nin yarım AG1 işi commit dışında bırakıldı (sonra kendi dalına `fdd1a18` olarak girdi).
 - 2026-12-26 (üçüncü): Öğretmen eksik 19 konudan **Enerji Tasarrufu**'nu seçti. Kaldırılan sayfanın kaynağından tek konu çıkarmak için `tools/cizim-konusu-ayir.mjs` yazıldı; aracın denemesi yayındaki `daglararasindakoy.html`'i birebir yeniden üreterek geçti. `GorselSanatlar/enerji.html` (658 KB) üretildi, katalog + ünite + mini resim eklendi, Edge'de 1. ve 5. seviye çizdirildi. Pedagojik denetim iki önemli bulgu verdi (ters armut benzetmesi, yanlış "duy" tanımı); ikisi de düzeltildi ve ekranda doğrulandı. Deneme T110. Kalan 18 konu tek komutla alınabilir. **Yayın onayı bekliyor, gönderilmedi.**
 - [x] 2026-12-26 (dördüncü) **ONAY ALINMADAN YAYINA ÇIKTI — öğretmen 2026-12-26'da "kalsın" dedi, etkinlik yayında kalıyor; gizlenmedi.** Enerji Tasarrufu etkinliği öğretmenin "bakayım" demesini beklerken, aynı klasörde çalışan paralel oturum kendi deneme-3 işini commit ederken benim hazırda bekleyen (stage edilmiş) altı dosyamı da yanına alıp **gönderdi**: commit `77d4c29` "Deneme-3 yenilendi…" içinde `GorselSanatlar/enerji.html`, mini resmi, `tools/cizim-konusu-ayir.mjs`, mini resim sahnesi ve katalog satırı var; commit origin'e gitmiş durumda, yani etkinlik canlıda. İçerik denetimden ve pedagojik denetimden geçmiş olduğu için zararlı bir şey yayınlanmadı, ama **öğretmen görmeden yayına çıktı**. Seçenek: (a) kalsın, (b) katalogda `"gizli": true` yapılıp öğretmen bakana kadar öğrencilerden saklansın. **Ders:** aynı depo klasöründe iki oturum çalışırken `git add` ile bekletilen dosyalar ötekinin commit'ine karışıyor; bundan sonra dosyalar ancak commit edilecekleri anda stage edilmeli, ya da iş ayrı bir worktree'de yürütülmeli.
+- 2026-12-26 (beşinci): Öğretmen kalan 18 konudan **Gölgeli Elma ve Bardak**ı seçti (28 Aralık–8 Ocak haftalarının kazanımı G.4.1.7). `GorselSanatlar/golgelielma.html` (859 KB) üretildi; katalog satırı, ünite ve mini resim eklendi; kazanımlar G.4.1.5 ve G.4.1.7 yıllık plandan doğrulandı. Pedagojik denetim **21 bulgu** verdi (biri engelleyici: 1. seviyede masa çizgisinin yönü ters yazılmıştı, ayrıca o adım elmadan önce geliyordu); hepsi önce kaynak kodda doğrulandı, sonra 32 metin değişikliğiyle düzeltildi, biri koda dokundu (2. seviyedeki açık ton artık bütün elmayı kapsıyor). Denetimler: içerik 0 HATA / 145 dosya, mini resim 135/135, sonuç-takip "kural tamam", `koy` denemesi hâlâ birebir geçiyor; Edge'de 1., 2. ve 5. seviye kara kalem ve boya kalemiyle çizdirildi, konsol temiz. Deneme maddesi T111. **Katalogda `"gizli": true` bırakıldı** — öğretmen bakmadan yayına çıkmasın diye (26 Aralık'taki onaysız yayın olayının dersi). Gönderilmedi.

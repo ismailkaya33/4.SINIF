@@ -134,4 +134,22 @@ export default {
     <path d="M22 96V70h26l6 26z" fill="#a5d6cb"/>
     <path d="M28 76h8m-9 7h10m-11 7h12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
     <path d="M10 96h182" fill="none" stroke="#8a3fb8" stroke-width="4" stroke-linecap="round"/>`,
+
+  // Masada bir elma ve su dolu bir bardak; ışık soldan geliyor, sağ yanları taranmış,
+  // sağa düşen gölgeleri var. Elmanın sol üstünde parlama yeri beyaz bırakıldı.
+  'GorselSanatlar/golgelielma': `
+    <path d="M10 96h182" fill="none" stroke="#8a3fb8" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="92" cy="95" rx="24" ry="4" fill="#c9a5e0"/>
+    <ellipse cx="168" cy="95" rx="22" ry="4" fill="#c9a5e0"/>
+    <path d="M66 52c10-8 26-3 26 17 0 17-11 27-20 25-3 0-5-1-6 0-1-1-3 0-6 0-8 2-20-8-20-25 0-20 16-25 26-17z" fill="#efb49b" stroke="#8a3fb8" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="55" cy="63" rx="7" ry="5" transform="rotate(-35 55 63)" fill="#fff"/>
+    <path d="M74 54c5 9 6 23 3 32m5-30c4 8 4 18 1 25m7-21c2 6 1 12 0 16" fill="none" stroke="#8a3fb8" stroke-width="3" stroke-linecap="round"/>
+    <path d="M66 52q1-9 6-12" fill="none" stroke="#8a3fb8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M72 44q7-11 20-10-2 13-20 10z" fill="#c9a5e0"/>
+    <path d="M74 43q9-4 16-7" fill="none" stroke="#8a3fb8" stroke-width="2" stroke-linecap="round"/>
+    <path d="M126 41c1 20 3 38 5 54h28c2-16 4-34 5-54z" fill="#fff" stroke="#8a3fb8" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M128 62c1 11 2 22 3 33h28c1-11 2-22 3-33z" fill="#c9a5e0"/>
+    <ellipse cx="145" cy="62" rx="16" ry="4" fill="#c9a5e0"/>
+    <ellipse cx="145" cy="41" rx="20" ry="6" fill="#fff" stroke="#8a3fb8" stroke-width="4"/>
+    <ellipse cx="145" cy="42" rx="14" ry="3.5" fill="none" stroke="#8a3fb8" stroke-width="2.5"/>`,
 };
