@@ -152,4 +152,22 @@ export default {
     <ellipse cx="145" cy="62" rx="16" ry="4" fill="#c9a5e0"/>
     <ellipse cx="145" cy="41" rx="20" ry="6" fill="#fff" stroke="#8a3fb8" stroke-width="4"/>
     <ellipse cx="145" cy="42" rx="14" ry="3.5" fill="none" stroke="#8a3fb8" stroke-width="2.5"/>`,
+
+  // Küp, küre ve silindir yan yana; ışık soldan. Küpün üç yüzü açık, orta ve koyu tonda:
+  // mini resmin kendisi konunun anlattığı ton basamağını gösteriyor.
+  'GorselSanatlar/kupkuresilindir': `
+    <path d="M10 96h182" fill="none" stroke="#8a3fb8" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="62" cy="95" rx="26" ry="4" fill="#c9a5e0"/>
+    <ellipse cx="124" cy="95" rx="22" ry="4" fill="#c9a5e0"/>
+    <ellipse cx="176" cy="95" rx="16" ry="4" fill="#c9a5e0"/>
+    <path d="M22 54h40v40H22z" fill="#c9a5e0" stroke="#8a3fb8" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M62 54 78 40v40L62 94z" fill="#8a3fb8" stroke="#8a3fb8" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M22 54 38 40h40L62 54z" fill="#fff" stroke="#8a3fb8" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="112" cy="72" r="22" fill="#c9a5e0" stroke="#8a3fb8" stroke-width="3"/>
+    <ellipse cx="104" cy="63" rx="6" ry="4.5" transform="rotate(-35 104 63)" fill="#fff"/>
+    <path d="M122 58c6 8 5 20-3 27M117 57c7 9 6 22-4 29M130 62c2 5 1 10-2 14" fill="none" stroke="#8a3fb8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M149 44v44c0 3 8 5.5 17 5.5s17-2.5 17-5.5V44z" fill="#fff" stroke="#8a3fb8" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M174 47v44q5-1 9-4V45q-4 1-9 2z" fill="#c9a5e0"/>
+    <path d="M178 54v32m-5-33v35" fill="none" stroke="#8a3fb8" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="166" cy="44" rx="17" ry="5.5" fill="#fff" stroke="#8a3fb8" stroke-width="3"/>`,
 };

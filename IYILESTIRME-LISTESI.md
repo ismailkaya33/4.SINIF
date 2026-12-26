@@ -236,6 +236,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Resim yoksa eskisi gibi kodla çizilmiş simge görünür.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T112. (2026-12-26, hazır — **gizli, onay bekliyor**; canlıda denenmedi) **Küp, Küre ve Silindir çizimi** `GorselSanatlar/kupkuresilindir.html` (541 KB). Önce katalogda `"gizli": false` yapılıp gönderilmeli. Kontrol: telefonda TEST40 koduyla gir → Görsel Sanatlar kartı → "Küp, Küre ve Silindir" → 1. seviyede sonuna kadar git (5. adımda üç cismin tonu, 6. adımda düşen gölgeler çıkmalı) → 4. seviyeyi (Usta eskizi) aç, 2. adımda küre çokgen, koni üçgen görünmeli → 5. seviyede boya kalemi düğmesini de dene. Not: 3. seviyeden sonra dördüncü cisim olarak **koni** ekleniyor, sayfanın adında yok.
 - [ ] T111. (2026-12-26, **yayında** — öğretmen onayıyla; canlıda denenmedi) **Gölgeli Elma çizimi** `GorselSanatlar/golgelielma.html` (859 KB). Kontrol: telefonda TEST40 koduyla gir → Görsel Sanatlar kartı → "Gölgeli Elma" → 1. seviyede birkaç adım ilerle (5. adım "Masanın kenarı" elmadan sonra gelmeli) → 5. seviyeyi (Ressam işi) aç, hem kara kalem hem boya kalemi sürümü çizilsin. **Akıllı tahtada ilk açılış süresini ölç:** 859 KB, okul internetinde birkaç saniye sürebilir; Drive'la tek dosya olarak da taşınabilir.
 - [ ] T110. (2026-12-26, **yayında** — onay alınmadan çıktı, günlüğe bakın; canlıda denenmedi) **Enerji Tasarrufu çizimi** `GorselSanatlar/enerji.html`
   (658 KB, puansız — sonuç kaydı yok, yalnız "bitirdim" bildirimi): TEST40 ile portaldan **Görsel Sanatlar**
@@ -509,7 +510,42 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   engellenebildiği için sayfa içi ileti kullanılır (`icerik-denetle.mjs` UYARI veriyor). Küçük iş: üç yerde `alert(...)` yerine
   sayfadaki ileti şeridi. Eskiden kalan dört yer (`Fen/besinkasifleri`, `Sosyal/millikultur`, `Trafik/temelkavramlar`,
   `Turkce/sozavcıları`) olduğu gibi kalır.
-- [~] A43. (2026-12-26 gecesi: **2/19 — Gölgeli Elma YAYINDA, öğretmen onayıyla** ("yayına al", 2026-12-26);
+- [ ] A44. (YENİ 2026-12-26, **öğretmen kararı gerekiyor — 14 sayfayı birden etkiler**) **Adım adım çizim
+  seviyelerinin süreleri ortak dosyada yazılı.** `konular/ortak.js` içinde tek satır: Temel "yaklaşık 40 dakika",
+  Gelişen "yaklaşık 50 dakika", Ustalık "iki ders saati". Pedagojik denetçi iki konuda da aynı şeyi söyledi:
+  **Gelişen'in 50 dakikası bir ders saatini (40 dk) aşıyor**, üstelik o seviyede 10'a yakın çizim adımı var;
+  4. seviye "Usta eskizi"nin bir ders saati de 10 yaş için dar. Ama bu satır **ortak** olduğu için değiştirmek
+  yayındaki bütün adım adım çizim sayfalarını birden değiştirir — Gölgeli Elma'da süreler konunun kendi dosyasında
+  yazılı olduğu için orada tek tek düzeltilebilmişti, burada öyle değil. **Öğretmene soru:** (a) ortak süreler
+  "Gelişen → iki ders saati", "Usta eskizi → iki ders saati" olsun (bütün konular birden değişir), (b) her konu
+  kendi süresini yazsın (daha çok iş, konu başına ayar), (c) olduğu gibi kalsın. Süre etiketi yalnız öğretmene
+  bilgi veriyor, çizimin kendisini etkilemiyor; bir kez sınıfta denendikten sonra karar vermek de olur.
+- [~] A43. (2026-12-26 gece yarısı: **3/19 — Küp, Küre ve Silindir HAZIR ama GİZLİ, öğretmen onayı bekliyor.**
+  Öğretmen bu konuyu seçti (Gölgeli Elma'nın doğrudan devamı, aynı kazanım). Üretilen:
+  `GorselSanatlar/kupkuresilindir.html` (**541 KB** — çizim sayfalarının en küçüğü, `enerji` 658, `golgelielma` 859 KB) ·
+  katalogda "Küp, Küre ve Silindir 🎲", `unite` "Görsel Sanatlar Atölyesi", **`gizli: true`** · mini resim çizildi
+  (küpün üç yüzü açık/orta/koyu — resmin kendisi konunun anlattığı ton basamağını gösteriyor).
+  Kazanım: **G.4.1.5, G.4.1.7** (yıllık plandan doğrulandı, uydurulmadı).
+  Denetimler: içerik **0 HATA / 11 UYARI** (hiçbiri bu sayfayla ilgili değil), 146 dosya / 146 satır (1 gizli) ·
+  mini resim **136/136** · sonuç-takip "kural tamam" · `koy` denemesi birebir geçiyor · Edge'de 1., 4. ve 5. seviye
+  açıldı, usta eskizi ve ressam seviyesi çizdirildi, **konsolda hata yok**. Deneme maddesi **T112**.
+  **`pedagojik-denetci` denetimi: 22 bulgu. 21'i düzeltildi, 1'i öğretmene bırakıldı.** Düzeltilen iki engelleyici:
+  (1) "Arkadaki koni" adımı "Kürenin **önüne** taşan yerini çizme" diyordu, oysa koni arkada ve çizilmeyen yer kürenin
+  **arkasında** kalan yer → düzeltildi, ayrıca "Koni, külaha benzer" açıklaması eklendi. (2) Elips tanımı yanlıştı
+  ("yandan görünen dairedir" — tam yandan bakılınca çizgi görünür) → "Daireye eğik bakınca basık görünür; bu basık
+  şekle elips denir." Önemli bulgular: ekranda taranan ama yönergede anılmayan yerler (küpün sağ yüzü, silindirin
+  üstü, eksen çizgileri) üç adımda yönergeye eklendi; "sağ kenarlara ikinci kat" aslında kenardan biraz içeriye
+  atılıyordu, düzeltildi; başlıkta olmayan **koni** 3. seviyede tanıtılıyor artık. Küçükler: "ton cetveli" adı
+  malzemedeki cetvelle karışıyordu → **"Değer ölçeği"** (Gölgeli Elma'daki adla aynı oldu); kürede taramanın düz
+  çizgilerle yapıldığı ekranda görüldü, ipucu buna göre düzeltildi; 4. seviyedeki "kenarlar yaklaşır" ipucu ilk
+  seviyelerdeki "paralel" ile çelişiyordu, ikisi bağlandı; cetvel "yoksa elle de çizebilirsin" oldu; beş bozuk ya da
+  çocuğa kapalı cümle düzeltildi. **Ekranda doğrulayıp uyguladığım iki ek düzeltme:** 4-5. seviyenin ilk adımında
+  kutularla birlikte eksen çizgileri de çiziliyor (yönergeye eklendi), ikinci adımda kare/dikdörtgen değil cisimlerin
+  düz çizgili kurgusu çiziliyor (yönerge buna göre yazıldı). **Denetçinin bir bulgusu ekranda doğrulanmadı ve
+  uygulanmadı:** "ilk kutunun ortasından iki ölçü çizgisi" diye bir şey yok.
+  **Öğretmene bırakılan tek bulgu → A44 (süreler).** Koninin masaya düşen gölgesi yok (öteki üçünün var); koni arkada
+  ve gölgesi büyük ölçüde kürenin arkasında kalacağı için metin değişikliği gerekmedi.)
+  (2026-12-26 gecesi: **2/19 — Gölgeli Elma YAYINDA, öğretmen onayıyla** ("yayına al", 2026-12-26);
   katalogda `gizli` `true` → `false` yapıldı. Öğretmen bu konuyu
   seçti (28 Aralık ve 4 Ocak haftalarının kazanımı G.4.1.7). Üretilen: `GorselSanatlar/golgelielma.html` (859 KB —
   bugüne kadarki en büyük çizim sayfası; yayındaki `enerji` 658, `daglararasindakoy` 662 KB) · katalogda
@@ -583,6 +619,7 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   Çintemani (motif, tekrar) · Yapraklar ve çiçekler (doğa) · Doğa öğeleri (doğa).
   ~~Enerji tasarrufu (Ocak 2. hafta)~~ → 2026-12-26'da yapıldı, kalan **18**.
   ~~Gölgeli elma ve bardak (ışık-gölge)~~ → 2026-12-26'da yapıldı ve öğretmen onayıyla yayınlandı, kalan **17**.
+  ~~Küp, küre ve silindir (ışık-gölge)~~ → 2026-12-26'da yapıldı (gizli, onay bekliyor), kalan **16**.
   Dördünün belirli gün/hafta bağı var, takvime göre sıralanabilir: Enerji (ocak), Çanakkale (18 Mart), Orman (mart sonu),
   23 Nisan (zaten var). Her konunun çizim üretici kodu ve kapak resmi kaldırılan sayfanın kaynak kopyasında duruyor
   (`Baski/_Kaynaklar/Görsel Sanatlar/...`), sıfırdan yazılması gerekmez — oradan tek tek çıkarılabilir.
@@ -708,3 +745,4 @@ YOK (öncelik sırası; hafta = yıllık plandaki ilk geçtiği hafta):
 - 2026-12-26 (üçüncü): Öğretmen eksik 19 konudan **Enerji Tasarrufu**'nu seçti. Kaldırılan sayfanın kaynağından tek konu çıkarmak için `tools/cizim-konusu-ayir.mjs` yazıldı; aracın denemesi yayındaki `daglararasindakoy.html`'i birebir yeniden üreterek geçti. `GorselSanatlar/enerji.html` (658 KB) üretildi, katalog + ünite + mini resim eklendi, Edge'de 1. ve 5. seviye çizdirildi. Pedagojik denetim iki önemli bulgu verdi (ters armut benzetmesi, yanlış "duy" tanımı); ikisi de düzeltildi ve ekranda doğrulandı. Deneme T110. Kalan 18 konu tek komutla alınabilir. **Yayın onayı bekliyor, gönderilmedi.**
 - [x] 2026-12-26 (dördüncü) **ONAY ALINMADAN YAYINA ÇIKTI — öğretmen 2026-12-26'da "kalsın" dedi, etkinlik yayında kalıyor; gizlenmedi.** Enerji Tasarrufu etkinliği öğretmenin "bakayım" demesini beklerken, aynı klasörde çalışan paralel oturum kendi deneme-3 işini commit ederken benim hazırda bekleyen (stage edilmiş) altı dosyamı da yanına alıp **gönderdi**: commit `77d4c29` "Deneme-3 yenilendi…" içinde `GorselSanatlar/enerji.html`, mini resmi, `tools/cizim-konusu-ayir.mjs`, mini resim sahnesi ve katalog satırı var; commit origin'e gitmiş durumda, yani etkinlik canlıda. İçerik denetimden ve pedagojik denetimden geçmiş olduğu için zararlı bir şey yayınlanmadı, ama **öğretmen görmeden yayına çıktı**. Seçenek: (a) kalsın, (b) katalogda `"gizli": true` yapılıp öğretmen bakana kadar öğrencilerden saklansın. **Ders:** aynı depo klasöründe iki oturum çalışırken `git add` ile bekletilen dosyalar ötekinin commit'ine karışıyor; bundan sonra dosyalar ancak commit edilecekleri anda stage edilmeli, ya da iş ayrı bir worktree'de yürütülmeli.
 - 2026-12-26 (beşinci): Öğretmen kalan 18 konudan **Gölgeli Elma ve Bardak**ı seçti (28 Aralık–8 Ocak haftalarının kazanımı G.4.1.7). `GorselSanatlar/golgelielma.html` (859 KB) üretildi; katalog satırı, ünite ve mini resim eklendi; kazanımlar G.4.1.5 ve G.4.1.7 yıllık plandan doğrulandı. Pedagojik denetim **21 bulgu** verdi (biri engelleyici: 1. seviyede masa çizgisinin yönü ters yazılmıştı, ayrıca o adım elmadan önce geliyordu); hepsi önce kaynak kodda doğrulandı, sonra 32 metin değişikliğiyle düzeltildi, biri koda dokundu (2. seviyedeki açık ton artık bütün elmayı kapsıyor). Denetimler: içerik 0 HATA / 145 dosya, mini resim 135/135, sonuç-takip "kural tamam", `koy` denemesi hâlâ birebir geçiyor; Edge'de 1., 2. ve 5. seviye kara kalem ve boya kalemiyle çizdirildi, konsol temiz. Deneme maddesi T111. Etkinlik önce `"gizli": true` ile bekletildi (26 Aralık'taki onaysız yayın olayının dersi), öğretmen "yayına al" dedi, `false` yapılıp gönderildi.
+- 2026-12-26 (altıncı): Gölgeli Elma öğretmen onayıyla yayına alındı (commit `9133689`; canlı katalogda 145 kayıt, Görsel Sanatlar 15, sayfa 200/862 KB, üç Actions işi yeşil). Ardından öğretmen **Küp, Küre ve Silindir**'i seçti. `GorselSanatlar/kupkuresilindir.html` (541 KB) üretildi; katalog, ünite ve mini resim eklendi. Pedagojik denetim **22 bulgu** verdi; iki engelleyici (koninin hangi yanının çizilmeyeceği ters yazılmıştı, elips tanımı yanlıştı) dahil 21'i düzeltildi. Denetçinin bir bulgusu ekranda doğrulanamadı, uygulanmadı; iki ek düzeltme ekranda görülerek eklendi. Denetimler: içerik 0 HATA / 146 dosya (1 gizli), mini resim 136/136, sonuç-takip tamam, `koy` denemesi birebir geçiyor, konsol temiz. Deneme T112. **Süreler ortak dosyada olduğu için değiştirilmedi** (14 sayfayı birden etkiler) → A44 olarak öğretmene soruldu. Etkinlik `"gizli": true` ile bekliyor, gönderilmedi.
