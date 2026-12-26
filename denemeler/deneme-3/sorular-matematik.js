@@ -162,6 +162,8 @@ window.DENEME3_SORULAR.matematik = [
     no: 30,
     kazanim: "M.4.1.2.4.",
     zorluk: "orta",
+    resim: "resimler/kutuphane.jpg",
+    resimAciklama: "Kütüphanede minderlerde kitap okuyan iki çocuk ve kitap arabasını iten görevli",
     govde: "Bir kütüphanede 3 786 öykü kitabı ve 2 975 bilgi kitabı var. Kütüphaneye 1 648 kitap daha getiriliyor. Son durumda kütüphanede kaç kitap vardır?",
     siklar: ["8 309", "8 409", "6 761", "7 409"],
     dogru: "B",
@@ -171,7 +173,8 @@ window.DENEME3_SORULAR.matematik = [
     no: 31,
     kazanim: "M.4.1.2.2.",
     zorluk: "zor",
-    resim: "resimler/manav-tezgahi.jpg",
+    resim: "resimler/market-meyve.jpg",
+    resimAciklama: "Markette elma ve armut kasalarının önünde iki çocuk ve bir görevli",
     gorsel: `<table class="veri" role="img" aria-label="Satılan meyve sayıları. Elma: 4 647, armut: 2 376." style="width:100%;border-collapse:collapse;text-align:center;color:#334155;border:1px solid #cbd5e1">
       <thead style="background:#eff6ff;color:#1d4ed8">
         <tr><th scope="col">Meyve</th><th scope="col">Satılan meyve sayısı</th></tr>
@@ -191,6 +194,7 @@ window.DENEME3_SORULAR.matematik = [
     kazanim: "M.4.1.3.4.",
     zorluk: "zor",
     resim: "resimler/depo-koliler.jpg",
+    resimAciklama: "Depoda koli taşıyan bir çalışan",
     gorsel: `<svg viewBox="0 0 448 250" role="img" aria-label="Depoya gelen koli sayıları sütun grafiği. Birinci gün 2 500, ikinci gün 1 500, üçüncü gün 3 500 koli.">
       <text x="70" y="18" font-size="15" font-weight="700" fill="#334155">Gelen koli sayısı</text>
       <path d="M70 28H430 M70 72H430 M70 116H430 M70 160H430" fill="none" stroke="#cbd5e1"/>
@@ -234,7 +238,8 @@ window.DENEME3_SORULAR.matematik = [
     no: 34,
     kazanim: "M.4.1.4.1.",
     zorluk: "orta",
-    resim: "resimler/kirtasiye-raf.jpg",
+    resim: "resimler/kirtasiye-modern.jpg",
+    resimAciklama: "Kırtasiyede kutudan defter çıkarıp rafa dizen görevli",
     govde: "Bir kırtasiyedeki 27 kutunun her birinde 346 defter var. Bu kutuların 20'sinde toplam 6 920 defter olduğuna göre 27 kutunun tamamında kaç defter vardır?",
     siklar: ["7 162", "9 242", "9 612", "9 342"],
     dogru: "D",
@@ -290,6 +295,8 @@ window.DENEME3_SORULAR.matematik = [
     no: 39,
     kazanim: "M.4.1.5.1.",
     zorluk: "orta",
+    resim: "resimler/sera-fide.jpg",
+    resimAciklama: "Serada fideleri kasalara yerleştiren bir çalışan",
     govde: "864 fide, her kasada 24 fide olacak şekilde paketleniyor. Bütün fideler paketlendiğinde kaç kasa doldurulur?",
     siklar: ["32", "36", "34", "42"],
     dogru: "B",

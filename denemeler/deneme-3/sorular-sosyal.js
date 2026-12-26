@@ -58,6 +58,8 @@ window.DENEME3_SORULAR.sosyal = [
     no: 43,
     kazanim: "SB.4.1.3.",
     zorluk: "orta",
+    resim: "resimler/kus-gozlem.jpg",
+    resimAciklama: "Göl kıyısında dürbünle daldaki kuşları izleyen bir çocuk",
     metin: "<p>Kerem boş zamanlarında kuşları izlemeyi seviyor. Duyduğu kuş seslerini kolayca taklit edebiliyor. Uzun bir yürüyüşten sonra su içmesi gerekiyor.</p>",
     govde: "Kerem'in ilgisi, yeteneği ve ihtiyacı sırasıyla hangisidir?",
     siklar: [
@@ -88,6 +90,8 @@ window.DENEME3_SORULAR.sosyal = [
     no: 45,
     kazanim: "SB.4.1.5.",
     zorluk: "kolay",
+    resim: "resimler/afis-hazirlama.jpg",
+    resimAciklama: "Boş bir afiş kâğıdının başında konuşan iki çocuk",
     metin: "<p>Ece ve Baran bir afiş hazırlıyor. Ece yazı yazmayı, Baran resim çizmeyi seviyor. İkisi de afişe katkı vermek istiyor.</p>",
     govde: "Hangi karar ikisinin de farklı ilgilerine saygı gösterir?",
     siklar: [
@@ -153,6 +157,8 @@ window.DENEME3_SORULAR.sosyal = [
     no: 48,
     kazanim: "SB.4.2.2.",
     zorluk: "orta",
+    resim: "resimler/kultur-sergisi.jpg",
+    resimAciklama: "Sergide soldan sağa asılı kilim, yöresel giysi ve aile fotoğrafına bakan iki çocuk",
     metin: "<p>Bir kültür sergisinde elde dokunmuş bir kilim, bir yöreye ait giysi ve bayram ziyaretini gösteren bir aile fotoğrafı var.</p>",
     govde: "Sergideki örneklere sırasıyla hangi etiketler konmalıdır?",
     siklar: [
@@ -168,8 +174,9 @@ window.DENEME3_SORULAR.sosyal = [
     no: 49,
     kazanim: "SB.4.2.3.",
     zorluk: "orta",
-    resim: "resimler/geleneksel-oyunlar.jpg",
-    metin: "<p>Resimde çocuklar açık havada ip atlıyor. Eren'in anneannesi de çocukken sokakta arkadaşlarıyla sırayla ip atlarmış. Eren bugün okulun spor salonunda arkadaşlarıyla sırayla ip atlıyor.</p>",
+    resim: "resimler/ip-atlama.jpg",
+    resimAciklama: "Apartmanların önündeki parkta sırayla ip atlayan çocuklar",
+    metin: "<p>Eren'in anneannesi çocukken sokakta arkadaşlarıyla sırayla ip atlarmış. Eren bugün apartmanlarının yanındaki parkta arkadaşlarıyla sırayla ip atlıyor.</p>",
     govde: "Anneannesiyle Eren'in ip atlayışı karşılaştırıldığında ne söylenebilir?",
     siklar: [
       "Oyunun oynandığı yer aynı kalmış, sıra kuralı değişmiştir.",
@@ -178,12 +185,14 @@ window.DENEME3_SORULAR.sosyal = [
       "Oyunun oynandığı yer değişmiş, sıra kuralı aynı kalmıştır."
     ],
     dogru: "D",
-    cozum: "Anneannesi sokakta, Eren spor salonunda oynuyor. İkisi de arkadaşlarıyla sırayla ip atlıyor."
+    cozum: "Anneannesi sokakta, Eren parkta oynuyor. İkisi de arkadaşlarıyla sırayla ip atlıyor."
   },
   {
     no: 50,
     kazanim: "SB.4.2.2.",
     zorluk: "zor",
+    resim: "resimler/aile-albumu.jpg",
+    resimAciklama: "Büyükannesiyle eski bir fotoğraf albümüne bakan kız çocuğu",
     metin: "<p>Aslı, anneannesinin düğününde hangi türkünün söylendiğini ve düğün yemeğinin ailede bugün de yapılıp yapılmadığını araştırıyor. Eski düğün fotoğrafında sofrayı görüyor. Fotoğraftan yemeğin adını ve türküyü öğrenemiyor.</p>",
     govde: "Aslı hangi iki çalışmayı yaparsa araştırmasındaki <b>iki soruya da</b> yanıt bulabilir?",
     siklar: [
@@ -200,6 +209,7 @@ window.DENEME3_SORULAR.sosyal = [
     kazanim: "SB.4.2.4.",
     zorluk: "kolay",
     resim: "resimler/kagni-cephane.jpg",
+    resimAciklama: "Kağnıyla cephane taşıyan insanlar",
     metin: "<p>Resim, Millî Mücadele yıllarında bir kadınla bir çocuğun karlı yolda kağnıyla cepheye cephane taşımasını canlandırıyor.</p>",
     govde: "Bu sahne halkın Millî Mücadele'ye hangi yolla destek verdiğini gösterir?",
     siklar: [
@@ -287,6 +297,8 @@ window.DENEME3_SORULAR.sosyal = [
     no: 56,
     kazanim: "SB.4.3.3.",
     zorluk: "kolay",
+    resim: "resimler/vadi-kopru.jpg",
+    resimAciklama: "Vadiden akan nehre ve üzerindeki köprüye tepeden bakan çocuklar",
     metin: "<p>Geziye çıkan çocuklar bir vadiden akan nehri ve nehrin üzerine yapılmış bir köprüyü görüyor.</p>",
     govde: "Gezide görülen yerlerden hangileri sırasıyla doğal ve beşerî unsurdur?",
     siklar: ["Köprü ve vadi", "Nehir ve köprü", "Vadi ve nehir", "Köprü ve nehir"],
@@ -350,6 +362,7 @@ window.DENEME3_SORULAR.sosyal = [
     kazanim: "SB.4.3.5.",
     zorluk: "orta",
     resim: "resimler/yer-sekilleri.jpg",
+    resimAciklama: "Dağ, vadi, ova, nehir ve kıyının görüldüğü manzara",
     metin: "<p>Resimde dağ, vadi, ova, nehir ve kıyı görülüyor. Yeni evler için resimdeki geniş ve düz ova ile dik dağ yamacı karşılaştırılıyor.</p>",
     govde: "Bu iki yerden hangisinde daha çok insanın yerleşmesi beklenebilir?",
     siklar: [

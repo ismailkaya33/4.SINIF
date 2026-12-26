@@ -79,6 +79,11 @@ Tablo, sütun/çizgi grafiği, resimli grafik, sayı doğrusu, basamak tablosu, 
 - Grafikteki sayılar soruda kullanılan sayılarla **birebir** aynı olacak.
 - En az şu kadar kodla çizim olacak: Matematik 8, Sosyal 6, Fen 6, Türkçe 3.
 
+> **2026-12-26 öğretmen düzeltmesi (alttaki eski maddelerden önce gelir):** metin ve resimler günümüz Türkiye'sini
+> yansıtır (apartman, park, hızlı tren, bilim şenliği; köy/eski zaman sahnesi yalnız tarih konusunda). Türkçede
+> **öznel-nesnel** ve **de/da bağlacı** sorulmaz (işlenmedi). Her soruda, yakışıyorsa, ilgili bir görsel olur;
+> resim cevabı ele vermez, metinle çelişmez. Resimler `resimler/` klasöründeki `.jpg` dosyalarıdır.
+
 ## 4. Hazır resimler (`resim` alanı)
 
 Aşağıdaki 12 resim ayrıca çizdirilip `denemeler/deneme-3/resimler/` klasörüne konacak. Soru yazarken bu
@@ -111,7 +116,7 @@ Temalar: 1. Çocuk Dünyası, 2. Millî Mücadele ve Atatürk, 3. Erdemler, 4. M
   Metinler yukarıdaki resimlerle uyumlu olabilir (uçurtma, usta, köy evi).
 - Kalan sorular dil bilgisi ve kelime bilgisi: eş anlam, zıt anlam, eş sesli (sesteş), gerçek-mecaz anlam,
   deyim ve atasözü anlamı, **benzetme cümlesi**, **karşılaştırma cümlesi**, **sebep-sonuç cümlesi**,
-  duygu-düşünce ayrımı, öznel-nesnel yargı, sözlük sırası, hikâye unsurları (kahraman, yer, zaman, olay),
+  duygu-düşünce ayrımı, sözlük sırası, hikâye unsurları (kahraman, yer, zaman, olay),
   yazım yanlışı bulma, noktalama (nokta, virgül, soru işareti, kesme işareti, büyük harf).
 - Bu konulardan sorma: zamir, sıfat/zarf terimleri, zamanlar (geniş/şimdiki) adlandırması, özne-yüklem.
 

@@ -307,8 +307,8 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   sayfalarında da iki ayrı bölüm olmalı. Bu madde T64 ve T66'nın yerine geçer (yollar değişti).
 - [ ] T88. (2026-12-24, yayında, canlıda denenmedi) **Deneme-3: 80 yazılı soru** (main 9e5e863, Pages yeşil):
   `deneme.html?id=deneme-3` → "Öğretmen girişi" → kod `OGRETMEN2026` → "Kontrol Modunda Hemen Sınava Gir".
-  Kontrol: sorular resim değil **yazı** olarak gelmeli; şıkka dokununca şık mavi olmalı ve hem sağdaki optik
-  form hem alttaki A-B-C-D çubuğu aynı harfi göstermeli; tablo, grafik, kroki ve sayı doğrusu net çizilmeli;
+  Kontrol: sorular resim değil **yazı** olarak gelmeli; şıkka dokununca şık mavi olmalı ~~ve sağdaki optik
+  form ile alttaki çubuk aynı harfi göstermeli~~ (2026-12-26: işaretleme yalnız şıkkın üstünde; Türkçe 20 soru ve resimler yenilendi); tablo, grafik, kroki ve sayı doğrusu net çizilmeli;
   12 resim (1, 4, 7, 41, 49, 51, 59, 61, 63, 74 gibi sorularda) açılmalı. Matematikte sağdaki karalama alanı
   görünmeli, öbür derslerde görünmemeli. "Sınavı Bitir ve Gönder" → karne; sınav saati geçtikten sonra
   "yanlışlarıma bak"ta doğru şık yeşil, öğrencininki kırmızı ve altında **çözüm** yazmalı. **Telefonda da

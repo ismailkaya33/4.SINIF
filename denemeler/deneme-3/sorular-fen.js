@@ -6,6 +6,7 @@ window.DENEME3_SORULAR.fen = [
     kazanim: "F.4.1.1.1.",
     zorluk: "kolay",
     resim: "resimler/kayaclar.jpg",
+    resimAciklama: "Farklı renk ve dokuda kayaçlar",
     metin: "<p>Elif, toprağın altından çıkarılan üç kayaç örneğini inceliyor. Örneklerden biri katmanlı, biri delikli, biri de iri ve parlak taneli.</p>",
     govde: "Üç örneğin biçimi farklı olsa da yer kabuğuyla ilgili hangi ortak özelliği vardır?",
     siklar: [
@@ -37,6 +38,7 @@ window.DENEME3_SORULAR.fen = [
     kazanim: "F.4.1.1.3.",
     zorluk: "orta",
     resim: "resimler/fosil.jpg",
+    resimAciklama: "Taş içinde bir fosil",
     metin: "<p>Kerem, bir taşın üzerinde balık ve yaprak izleri görüyor. Bu izlerin çok eski canlılardan kaldığını öğreniyor.</p>",
     govde: "Balık izinin oluşumu aşağıdaki sıralamalardan hangisiyle açıklanabilir?",
     siklar: [
@@ -75,6 +77,8 @@ window.DENEME3_SORULAR.fen = [
     no: 65,
     kazanim: "F.4.1.2.1.",
     zorluk: "kolay",
+    resim: "resimler/dunya-modeli.jpg",
+    resimAciklama: "Karanlık odada yanan lambanın önünde mavi bir top tutan çocuk",
     metin: "<p>Ela, Dünya'yı bir topla, Güneş'i bir lambayla gösteriyor. Önce topu yerinde kendi etrafında çeviriyor. Ardından topu lambanın çevresinde gezdiriyor.</p>",
     govde: "Ela sırasıyla Dünya'nın hangi hareketlerini gösteriyor?",
     siklar: [
@@ -205,6 +209,8 @@ window.DENEME3_SORULAR.fen = [
     no: 70,
     kazanim: "F.4.2.1.2.",
     zorluk: "kolay",
+    resim: "resimler/salatalik-kayisi.jpg",
+    resimAciklama: "Tabakta dilimlenmiş salatalık, kâsede kuru kayısı",
     metin: "<p>Arda, salatalıkla kuru kayısıyı karşılaştırıyor. Kuru kayısının salatalığa göre daha kuru göründüğünü fark ediyor.</p>",
     govde: "Bu iki besinde su ve mineral bulunmasıyla ilgili hangi düşünce doğrudur?",
     siklar: [
@@ -261,6 +267,8 @@ window.DENEME3_SORULAR.fen = [
     no: 73,
     kazanim: "F.4.2.1.3.",
     zorluk: "orta",
+    resim: "resimler/cilek-deneyi.jpg",
+    resimAciklama: "Biri buzdolabında, biri mutfak tezgâhında duran iki kâse çilek ve not alan bir çocuk",
     metin: "<p>Ece, aynı gün toplanan ve başlangıçta benzer görünen çilekleri iki eşit gruba ayırıyor. Bir grubu buzdolabında, diğer grubu mutfak tezgâhında bekletiyor. İki gün sonra tezgâhtaki grupta daha çok çileğin yumuşadığını görüyor.</p>",
     govde: "Ece'nin gözlemi hangi sonucu destekler?",
     siklar: [
@@ -277,6 +285,7 @@ window.DENEME3_SORULAR.fen = [
     kazanim: "F.4.2.1.4.",
     zorluk: "zor",
     resim: "resimler/pazar-sepeti.jpg",
+    resimAciklama: "İçinde yiyecekler olan pazar sepeti",
     metin: "<p>Mert'in öğle yemeği çantasında iki dilim ekmek, bir yumurta, bir elma ve su var. Öğününü çeşitlendirmek için çantadan bir yiyecek çıkarıp yerine sepetten iki farklı besin koyacak. Meyvenin, yumurtanın ve en az bir dilim ekmeğin çantada kalmasını istiyor. Çantasına ayrıca süt grubundan bir besin ve bir sebze eklemek istiyor.</p>",
     govde: "Mert hangi değişikliği yaparsa istediği öğünü hazırlamış olur?",
     siklar: [
@@ -322,6 +331,8 @@ window.DENEME3_SORULAR.fen = [
     no: 77,
     kazanim: "F.4.3.1.1.",
     zorluk: "orta",
+    resim: "resimler/oyuncak-araba.jpg",
+    resimAciklama: "Oyuncak arabayı ipinden kendine doğru çeken çocuk ve onu izleyen arkadaşı",
     metin: "<p>Zeynep, duran oyuncak arabayı önündeki ipten çekince araba ona doğru ilerliyor. Sonra arkadaşı arabayı hareket yönünde itiyor. Araba, itildikten sonra eşit sürede daha uzun bir yol alıyor.</p>",
     govde: "İki uygulamada kuvvetin araba üzerindeki etkisi sırasıyla nedir?",
     siklar: [
@@ -337,6 +348,8 @@ window.DENEME3_SORULAR.fen = [
     no: 78,
     kazanim: "F.4.3.1.1.",
     zorluk: "orta",
+    resim: "resimler/sunger-hamur.jpg",
+    resimAciklama: "Süngere eliyle bastıran çocuk ve masada duran yassı oyun hamuru",
     metin: "<p>Ali, bir süngere ve bir parça oyun hamuruna eliyle ayrı ayrı bastırıyor. Eliyle bastırırken ikisi de yassılaşıyor. Elini kaldırınca sünger eski biçimini alıyor, hamur yassı kalıyor.</p>",
     govde: "Ali'nin deneyine göre kuvvetin şekil üzerindeki etkisiyle ilgili hangi sonuç çıkarılabilir?",
     siklar: [

@@ -119,4 +119,19 @@ export default {
 
   // 2026-12-26: 'GorselSanatlar/adimadimcizim' sahnesi kaldırıldı — "Tüm Etkinlikler" sayfası
   // yayından çıkarıldı (öğretmen kararı; konular kendi kartlarında duruyor, A40).
+
+  // İçinde fidan büyüyen ampul; yanında rüzgâr gülü, çevresinde ışık çizgileri.
+  'GorselSanatlar/enerji': `
+    <path d="m62 24 7 7m-13 16h10m3 23 7-7m67-39-7 7m13 16h-10m-3 23-7-7" fill="none" stroke="#c9a5e0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M101 14c-17 0-31 14-31 31 0 11 6 18 10 24v6h42v-6c4-6 10-13 10-24 0-17-14-31-31-31z" fill="#fff" stroke="#8a3fb8" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M89 81h24v6H89zm2 10h20l-4 7h-12z" fill="#c9a5e0"/>
+    <path d="M101 72V50" fill="none" stroke="#8a3fb8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M101 58q-14-2-15-14 13-1 15 14zm0-6q13-3 14-15-13 0-14 15z" fill="#a5d6cb"/>
+    <path d="M86 72h30" fill="none" stroke="#a5d6cb" stroke-width="5" stroke-linecap="round"/>
+    <path d="M166 96V54" fill="none" stroke="#8a3fb8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M166 52 152 40m14 12 16-10m-16 10 4 19" fill="none" stroke="#c9a5e0" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="166" cy="52" r="4" fill="#8a3fb8"/>
+    <path d="M22 96V70h26l6 26z" fill="#a5d6cb"/>
+    <path d="M28 76h8m-9 7h10m-11 7h12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10 96h182" fill="none" stroke="#8a3fb8" stroke-width="4" stroke-linecap="round"/>`,
 };
