@@ -21,6 +21,7 @@ burada ve `.claude/skills/` altında durur; başka kopya tutma.
 | `4d-etkinlik-takibe-al` | Bir etkinliğin sonucu öğretmen paneline düşsün |
 | `4d-canli-kontrol` | Gönderilen değişikliğin canlıda çalıştığını kontrol etmek |
 | `4d-haftalik-hatirlatma` | Yıllık plana göre haftanın konuları ve eksik etkinlik/defter notu |
+| `4d-haftalik-kart` | "Haftalık kart": haftalık hazırlığı tek kartla, izinler başta alınarak yürütmek |
 | `4d-kaynak-kitap-odev` | Kaynak kitaplardan (Avcı seti) haftalık ödev planı |
 | ajan `pedagojik-denetci` | Yeni/yenilenen etkinlik veya değerlendirme, **yayın onayı istenmeden önce** |
 | ajan `repo-kasifi` | Yalnız öğretmen isterse (haftalık görevi duraklatıldı) |
