@@ -234,6 +234,13 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Resim yoksa eskisi gibi kodla çizilmiş simge görünür.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T110. (2026-12-26, **yayında** — onay alınmadan çıktı, günlüğe bakın; canlıda denenmedi) **Enerji Tasarrufu çizimi** `GorselSanatlar/enerji.html`
+  (658 KB, puansız — sonuç kaydı yok, yalnız "bitirdim" bildirimi): TEST40 ile portaldan **Görsel Sanatlar**
+  kartını aç → listede "Enerji Tasarrufu 💡" görünmeli → aç → **1. seviye**de "Başla" → adımlar sırayla çizilmeli
+  (Adım 1/6 "Ampulün camı") → **5. seviye (Ressam işi)** seç → kurşun kalemle gölgeli resim çıkmalı →
+  "Kara kalem / Boya kalemi" ve "Tam ekran" çalışmalı → "Çalışmayı bitirdim — bildir" düğmesi iş görmeli.
+  **Akıllı tahtada süre ölç:** dosya 656 KB, okul internetinde ilk açılış birkaç saniye sürebilir.
+  Bilgisayarda (Edge) 1. ve 5. seviye denendi, çizim motoru çalışıyor; telefon ve tahta denemesi öğretmende.
 - [ ] T109. (2026-12-26, hazır, denenmedi) **35 soru resmi çizildi, öğretmen onayladı; baskıda denenmedi.** On konunun kâğıdı yeniden basıldı (doluluk %83–97, taşma yok) ve artık 59 soru resminin 59'u yerinde, boş yer tutucu kalmadı: Kat Problemleri, Hareket Problemleri, Birim Fiyat, Eşitleme ve Ortalama, Aralık ve Ağaç Dikme, Örüntü ve Takvim, Kesirleri Tanıma, Kesirleri Karşılaştırma, Maddenin Hâlleri, Isı ile Hâl Değişimi. Zayıf çıkan iki resim yeniden çizdirildi (nöbet çizelgesi → duvar panosu + çocuk; alışveriş fişi → yırtık kenarlı, çizgili fiş). Kontrol: bir kâğıt basılıp 20–22 mm'lik resimler fotokopide okunuyor mu, çizgiler kayboluyor mu. Kaynak PNG'ler `Baski/_Kaynaklar/<Ders>/<Konu>/resim/` altında (depoya gitmez), istemler aynı klasörde `istem-soru-resimleri.txt`.
 - [ ] T108. (2026-12-25, hazır, denenmedi) **Pano Ustası: Bölüm Kaç Basamaklı?** `Matematik/bolumbasamaksayisi.html` (`mat-bolum-basamak`, 16 soru): TEST40 ile portaldan Matematik listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
 - [ ] T107. (2026-12-25, hazır, denenmedi) **Yardım Masası: Form Doldurma** `Turkce/formdoldurma.html` (`tr-form-doldurma`, 16 soru): TEST40 ile portaldan Türkçe listesinden aç → 2 soru çöz → kapat, yeniden aç: kayıtlı sorular kilitli olmalı → "Bitir / karnemi gör" → `ETKINLIK_CEVAPLARI`nda soru satırları, `ETKINLIK_SONUCLARI`nda bir satır görünmeli.
@@ -466,8 +473,11 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   sahnesi (`tools/etkinlik-gorsel/sahneler.mjs`, `gorsel-sanatlar.mjs`) kaldırıldı. **Kaynak kaybolmadı:** birebir kopya
   `Baski/_Kaynaklar/Görsel Sanatlar/adimadimcizim - tum etkinlikler (kaynak, yayindan kaldirildi 2026-12-26).html`
   (Baski klasörü `.gitignore`'da, GitHub'a gitmez) + dosya zaten git geçmişinde duruyor. Denetimler: içerik 0 HATA,
-  143 dosya / 143 katalog satırı, mini resim 133/133, sonuç-takip "kural tamam". Yayın onayı bekliyor, gönderilmedi.
-  Sayfada olup ayrı dosyası olmayan 19 konu A43'e yazıldı. TEST40'taki T91 denemesi geçersiz kaldı, not düşüldü.)
+  143 dosya / 143 katalog satırı, mini resim 133/133, sonuç-takip "kural tamam". **YAYINDA:** öğretmen onayıyla
+  gönderildi (commit `8064ad9`, 2026-12-26 13:51); üç GitHub Actions işi de yeşil; canlı katalogda 143 kayıt,
+  Görsel Sanatlar 13, `adimadimcizim` yok; sayfanın adresi artık 404. Portal kartları katalogdan geldiği için
+  portal dalına dokunulmadı. Sayfada olup ayrı dosyası olmayan 19 konu A43'e yazıldı. TEST40'taki T91 denemesi
+  geçersiz kaldı, not düşüldü.)
   (2026-12-26 ÖLÇÜLDÜ — **sebep resim değil, tekrar**: 172 resmin **138'i**
   `GorselSanatlar/agaclar.html` (43), `comlekustasi.html` (39) ve `portreyuzoranlari.html` (56) dosyalarındaki resimlerle
   **bire bir aynı bayt**; katalogda adı zaten "Adım Adım Çizim — **Tüm Etkinlikler**". Yani bu sayfa, kendi kartı olan üç
@@ -496,7 +506,31 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   engellenebildiği için sayfa içi ileti kullanılır (`icerik-denetle.mjs` UYARI veriyor). Küçük iş: üç yerde `alert(...)` yerine
   sayfadaki ileti şeridi. Eskiden kalan dört yer (`Fen/besinkasifleri`, `Sosyal/millikultur`, `Trafik/temelkavramlar`,
   `Turkce/sozavcıları`) olduğu gibi kalır.
-- [ ] A43. (YENİ 2026-12-26, öğretmen "olmayanları ekleriz" dedi) **Kaldırılan "Tüm Etkinlikler" sayfasındaki 32 konunun
+- [~] A43. (2026-12-26 akşamı: **1/19 bitti — Enerji Tasarrufu yayına hazır.** Öğretmen bu konuyu seçti.
+  Bunun için `tools/cizim-konusu-ayir.mjs` yazıldı: kaldırılan sayfanın kaynağından tek bir konuyu alıp motor
+  parçalarıyla birleştiriyor ve yayındaki konu sayfalarıyla aynı yapıda bir dosya üretiyor. **Aracın kendi denemesi
+  geçti:** `node tools/cizim-konusu-ayir.mjs koy --dosya daglararasindakoy --dene` → üretilen sayfa yayındaki
+  `daglararasindakoy.html` ile **birebir aynı** çıktı. Böylece kalan 18 konu tek komutla alınabilir:
+  `node tools/cizim-konusu-ayir.mjs <konu> --dosya <ad>` (konu listesi: `--liste`).
+  Üretilen: `GorselSanatlar/enerji.html` (656 KB, yayındaki `daglararasindakoy` 662 KB ile aynı boyda) ·
+  katalogda "Enerji Tasarrufu 💡", `unite` "Görsel Sanatlar Atölyesi" · mini resmi çizildi (ampul + fidan +
+  rüzgâr gülü + güneş paneli) · denetimler: içerik 0 HATA, 144 dosya / 144 satır, mini resim 134/134,
+  sonuç-takip "kural tamam" · Edge'de 1. ve 5. seviye açılıp çizdirildi, konsolda hata yok · deneme T110.
+  Kaynaktaki kazanım bilgisi: **G.4.1.1 (biçimlendirme basamakları), G.4.1.3 (kompozisyon)** — kod uydurulmadı,
+  konu dosyasında yazılı olan alındı; denetçi ikisinin de yıllık planda olduğunu doğruladı.
+  **`pedagojik-denetci` denetimi yapıldı:** engelleyici bulgu yok; iki ÖNEMLİ bulgu **düzeltildi ve ekranda
+  doğrulandı** — (1) "altı daralan … armuda benzesin" kendisiyle çelişiyordu (armudun altı geniştir, çocuk ampulü
+  ters çizebilirdi) → "üstü yuvarlak ve geniş, altı dar. Ters duran bir armut gibi."; (2) **bilgi yanlışıydı:**
+  "Duy: Ampulün lambaya vidalanan bölümüdür" — duy ampulün değil, ampulün takıldığı yuvanın adıdır → adım adı
+  "Metal uç", kutu "Ampulün vidalı alt bölümüdür. Lambadaki duy denen yuvaya takılır."; konudaki öteki sekiz
+  "duy" sözcüğü de "metal uç" yapıldı. Ayrıca bozuk bir cümle ("tasarruf ettiğimiz enerjinin…") düzeltildi ve
+  "eksen" sözcüğüne parantez içinde "orta çizgi" açıklaması eklendi. Düzeltmeler kaynak sayfada yapıldı, sayfa
+  yeniden üretildi; `koy` denemesi hâlâ birebir geçiyor.
+  **Düzeltilmeyen iki bulgu öğretmene bırakıldı:** (a) yardımcı çizgilerin sırası — Gelişen/Ustalık'ta yazı
+  çizgileri ilk adımda çiziliyor ama yönergede anılmıyor ve "Mesaj" adımından önce siliniyor; düzeltmek çizim
+  geometrisine dokunmayı gerektirir. (b) seviye süreleri (Gelişen 50 dk, Usta eskizi bir ders saati) denetçiye
+  dar geldi; süre etiketleri motorda ortak, değiştirmek öteki 13 konuyu da etkiler.)
+  (YENİ 2026-12-26, öğretmen "olmayanları ekleriz" dedi) **Kaldırılan "Tüm Etkinlikler" sayfasındaki 32 konunun
   19'unun ayrı etkinliği yok.** Sayfa yayından kaldırıldı (A40); içindeki konu kataloğu ölçülüp çıkarıldı. **Ayrı dosyası
   olan 13:** baykus→`dokulubaykus`, agaclar→`agaclar`, comlek→`comlekustasi`, portre→`portreyuzoranlari`,
   hayatagaci→`hayatagacimotifi`, hatayi→`hatayicicegi`, koy→`daglararasindakoy`, sokak→`uzayipgidensokak`,
@@ -508,6 +542,7 @@ Not: TEST40 öğretmen panelinde bilerek görünmez. Sonuç satırı Google tabl
   Kapadokya ve balonlar (derinlik) · Küp, küre ve silindir (ışık-gölge) · Bir elma, altı stil (teknik) ·
   Manzara: ön, orta, arka (derinlik) · Selçuklu yıldızı (motif, geometri) · Çini lale (motif, simetri) ·
   Çintemani (motif, tekrar) · Yapraklar ve çiçekler (doğa) · Doğa öğeleri (doğa).
+  ~~Enerji tasarrufu (Ocak 2. hafta)~~ → 2026-12-26'da yapıldı, kalan **18**.
   Dördünün belirli gün/hafta bağı var, takvime göre sıralanabilir: Enerji (ocak), Çanakkale (18 Mart), Orman (mart sonu),
   23 Nisan (zaten var). Her konunun çizim üretici kodu ve kapak resmi kaldırılan sayfanın kaynak kopyasında duruyor
   (`Baski/_Kaynaklar/Görsel Sanatlar/...`), sıfırdan yazılması gerekmez — oradan tek tek çıkarılabilir.
@@ -629,4 +664,6 @@ YOK (öncelik sırası; hafta = yıllık plandaki ilk geçtiği hafta):
 - 2026-12-19 (devam): Öğretmen yanıtları: Fen Avcı 35–42, Fen yaprağı pas, hafta sonu yaprağı verilir. Kaynak ödev planı yerelde yazıldı, gönderilmedi (A34).
 - 2026-12-25: Değişen: katalog 96 → 142 kayıt (Görsel Sanatlar 14, Müzik 2 dahil), sonuç kodlu ve takipli 123 etkinliğin hepsi TAMAM, `aria-` 129/142'ye çıktı; biten 12 A maddesi D'ye taşındı, A37'nin defter notu borcu kapandı. Yeni eksik: A38 (araçlar Müzik/Görsel Sanatlar'ı görmüyor, Gürlük Ustası hâlâ yok), A39 (17 etkinlikte `unite` boş), A40 (17,8 MB'lık etkinlik), A41 (defter notu–kazanım eşleşmesi 73 eksik), A42 (`alert()`). Yeni fikir: C36–C38. Bekliyor: 61 TEST40 denemesi, A37'nin T74–T82'si, sosyometri kalıcı silme, e-Okul formu silme, gizlilik metni müdür onayı.
 - 2026-12-26: Öğretmen "17,8 MB'ı küçült" dedi. Küçültme aracı yazıldı ve denendi (C36 kapandı), ama ölçüm başka bir şey gösterdi: `adimadimcizim.html`'deki 172 fotoğraf zaten küçük kaydedilmiş, yeniden kodlamak 17,77 → 17,40 MB getiriyor. Asıl sebep: resimlerin 138'i `agaclar`, `comlekustasi` ve `portreyuzoranlari` sayfalarındakilerle bire bir aynı — sayfa üç etkinliğin ikinci kopyası. A40 ölçümle güncellendi ve öğretmen kararına bırakıldı (kaldır / bağlantı listesine çevir / dursun). Hiçbir etkinlik dosyası değiştirilmedi.
-- 2026-12-26 (devam): Öğretmen kararı: "Tüm Etkinlikler" sayfası kaldırılsın, olmayan konular sonra eklenir. Sayfa, mini resmi, paket dosyası ve katalog satırı kaldırıldı; `baski-duzen.json` ve iki mini resim sahnesi temizlendi; birebir kopya `Baski/_Kaynaklar/Görsel Sanatlar/` altına alındı (GitHub'a gitmez). Katalog 143 → Görsel Sanatlar 13 etkinlik; içerik denetimi 0 HATA, mini resim 133/133, sonuç-takip "kural tamam". Ayrı dosyası olmayan 19 konu A43'e yazıldı; T91 denemesi geçersiz işaretlendi. **Yayın onayı bekliyor, gönderilmedi.**
+- 2026-12-26 (devam): Öğretmen kararı: "Tüm Etkinlikler" sayfası kaldırılsın, olmayan konular sonra eklenir. Sayfa, mini resmi, paket dosyası ve katalog satırı kaldırıldı; `baski-duzen.json` ve iki mini resim sahnesi temizlendi; birebir kopya `Baski/_Kaynaklar/Görsel Sanatlar/` altına alındı (GitHub'a gitmez). Katalog 143 → Görsel Sanatlar 13 etkinlik; içerik denetimi 0 HATA, mini resim 133/133, sonuç-takip "kural tamam". Ayrı dosyası olmayan 19 konu A43'e yazıldı; T91 denemesi geçersiz işaretlendi. **Öğretmen onayıyla yayınlandı** (commit `8064ad9`; Actions yeşil, canlı katalogda yok, adres 404). Not: commit önce yanlışlıkla `antigravity/ag1-sayiproblemleri-kucult` dalına düştü (paralel oturum dalı değiştirmişti), `main`'e alındı ve o dal eski yerine döndürüldü; Antigravity'nin yarım AG1 işi commit dışında bırakıldı (sonra kendi dalına `fdd1a18` olarak girdi).
+- 2026-12-26 (üçüncü): Öğretmen eksik 19 konudan **Enerji Tasarrufu**'nu seçti. Kaldırılan sayfanın kaynağından tek konu çıkarmak için `tools/cizim-konusu-ayir.mjs` yazıldı; aracın denemesi yayındaki `daglararasindakoy.html`'i birebir yeniden üreterek geçti. `GorselSanatlar/enerji.html` (658 KB) üretildi, katalog + ünite + mini resim eklendi, Edge'de 1. ve 5. seviye çizdirildi. Pedagojik denetim iki önemli bulgu verdi (ters armut benzetmesi, yanlış "duy" tanımı); ikisi de düzeltildi ve ekranda doğrulandı. Deneme T110. Kalan 18 konu tek komutla alınabilir. **Yayın onayı bekliyor, gönderilmedi.**
+- [!] 2026-12-26 (dördüncü) **ONAY ALINMADAN YAYINA ÇIKTI — öğretmen kararı bekliyor.** Enerji Tasarrufu etkinliği öğretmenin "bakayım" demesini beklerken, aynı klasörde çalışan paralel oturum kendi deneme-3 işini commit ederken benim hazırda bekleyen (stage edilmiş) altı dosyamı da yanına alıp **gönderdi**: commit `77d4c29` "Deneme-3 yenilendi…" içinde `GorselSanatlar/enerji.html`, mini resmi, `tools/cizim-konusu-ayir.mjs`, mini resim sahnesi ve katalog satırı var; commit origin'e gitmiş durumda, yani etkinlik canlıda. İçerik denetimden ve pedagojik denetimden geçmiş olduğu için zararlı bir şey yayınlanmadı, ama **öğretmen görmeden yayına çıktı**. Seçenek: (a) kalsın, (b) katalogda `"gizli": true` yapılıp öğretmen bakana kadar öğrencilerden saklansın. **Ders:** aynı depo klasöründe iki oturum çalışırken `git add` ile bekletilen dosyalar ötekinin commit'ine karışıyor; bundan sonra dosyalar ancak commit edilecekleri anda stage edilmeli, ya da iş ayrı bir worktree'de yürütülmeli.
