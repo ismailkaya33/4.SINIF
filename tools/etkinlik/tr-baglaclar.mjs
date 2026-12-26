@@ -117,6 +117,7 @@ export default {
         aciklama: '“Ve”, “veya” ve “ya da” sözcüklerinin hemen önünde ve hemen arkasında virgül kullanılmaz. “Ya da” ayrı yazılır.' },
       { id: 'b8', tur: 'isaretle', kazanim: 'T.4.4.18', ozet: 'Yanlış yazılmış köprü tabelalarını işaretleme',
         soru: 'Defne geçit tabelalarını astı. Bağlacı yanlış yazılan ya da bağlacın yanında gereksiz virgül olan tabelaları işaretle.',
+        yonerge: 'Hatalı tabelaların hepsine dokunarak işaretle.',
         sutun: 1,
         ogeler: [
           { t: 'Bu köprüden yayalar ve bisikletliler geçebilir.' },

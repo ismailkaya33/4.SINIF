@@ -30,6 +30,11 @@ Tam örnek: `mat-bolme-ornek.mjs` (bütün türler).
 `id` (b1, b2… **sabit**, sonradan değişmez), `tur`, `soru`, `kazanim` (emin değilsen yazma, "doğrulanmalı" notu düş),
 `ozet` (öğretmen raporunda görünür), `ipucu`, `aciklama` (yanlışta ve çözümde gösterilir).
 
+`yonerge` (isteğe bağlı): soru metninin altındaki "nasıl cevaplanır" cümlesi. Yazılmazsa türün hazır cümlesi çıkar.
+**`isaretle` sorusu YANLIŞ/eksik olanları istiyorsa bunu yazmak zorunludur:** hazır cümle "Doğru olanların hepsine
+dokunarak işaretle." der ve soruyla çelişir (2026-12-25'te üç yayındaki etkinlikte bulundu). Örnek:
+`yonerge: 'Hatalı satırların hepsine dokunarak işaretle.'`. `yonerge: false` yazılırsa cümle hiç çıkmaz.
+
 | `tur` | Ek alanlar |
 |---|---|
 | `secmeli` | `secenekler: [..]`, `dogru: sıra` |

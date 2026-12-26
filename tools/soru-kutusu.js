@@ -25,6 +25,10 @@
     sayidogrusu: 'Okun ucunu sürükleyerek sayı doğrusunda doğru yere getir.',
     kareli: 'İstenen sonucu kareli alandaki boş karelere yaz.'
   };
+  // Soruya özel yönerge: soruda "yonerge" yazılmışsa hazır cümlenin yerine o geçer, false yazılırsa
+  // yönerge satırı hiç çıkmaz. Yazılmamışsa her zamanki hazır cümle kullanılır (eski etkinlikler aynı kalır).
+  // Gerekçe: "işaretle" sorusu bazen YANLIŞ olanları istiyor, hazır cümle ise "Doğru olanların..." diyordu.
+  const yonergeMetni = q => (q.yonerge === undefined ? TUR_YONERGE[q.tur] : q.yonerge);
 
   // ---------------- küçük yardımcılar ----------------
   function ses(iyi) {
@@ -401,7 +405,7 @@
     $('#sk-sahne').innerHTML = `<article class="sk-soru" data-tur="${q.tur}">
       <div class="sk-ust"><span class="sk-etiket">${TUR_SIMGE[q.tur] || ''} Görev ${i + 1}</span>${q.kazanim ? `<span class="sk-kazanim">${esc(q.kazanim)}</span>` : ''}</div>
       ${q.gorsel ? `<div class="sk-gorsel">${q.gorsel}</div>` : ''}
-      <h2>${q.html ? q.soru : esc(q.soru)}</h2>${TUR_YONERGE[q.tur] ? `<p class="sk-yonerge">${TUR_YONERGE[q.tur]}</p>` : ''}
+      <h2>${q.html ? q.soru : esc(q.soru)}</h2>${yonergeMetni(q) ? `<p class="sk-yonerge">${esc(yonergeMetni(q))}</p>` : ''}
       <div class="sk-alan"></div>
       <div class="sk-alt">${kayit ? '' : `<button id="sk-ipucu" class="ikinci" ${q.ipucu ? '' : 'hidden'}>💡 İpucu</button><button id="sk-kontrol" disabled>Kontrol et</button>`}
         <button id="sk-devam" class="ana" ${kayit ? '' : 'hidden'}>Sonraki görev →</button></div>

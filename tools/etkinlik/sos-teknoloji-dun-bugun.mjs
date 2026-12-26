@@ -97,6 +97,7 @@ export default {
         aciklama: 'Ansiklopedi ile internet aynı ihtiyacı karşılar: bilgi edinmek. İnternetteki bilginin doğruluğu güvenilir kaynaklardan kontrol edilmelidir.' },
       { id: 't9', tur: 'isaretle', kazanim: 'SB.4.4.2', sutun: 2, ozet: 'Geçmişte olmayan ürünleri seçme',
         soru: 'Dedelerimizin çocukluğunda HENÜZ OLMAYAN ürünleri işaretle.',
+        yonerge: 'Soruda istenen ürünlerin hepsine dokunarak işaretle.',
         ogeler: [
           { t: 'Akıllı saat', dogru: true },
           { t: 'Radyo' },

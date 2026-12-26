@@ -200,6 +200,7 @@ export default {
         id: 'b9', tur: 'isaretle', kazanim: tek, ozet: 'Panoda atlanan ya da başa fazladan yazılan sıfırı bulma',
         yanilgi: 'sifir-atladi', sutun: 1, gorsel: panoSatirGorseli,
         soru: 'Pano bazı bölümleri yanlış gösteriyor. Bölüm için açılan kutu sayısı yanlış olan bütün satırlara dokun.',
+        yonerge: 'Hatalı satırların hepsine dokunarak işaretle.',
         ogeler: panoSatirlari,
         ipucu: 'Bir sıfır bölümün başına yazılmış, biri aradan kaybolmuş olabilir. İlk parçayı bulup her satırı denetle.',
         aciklama: '618 : 6 işleminin bölümü 103’tür. Ortadaki sıfır atlanınca 13 görünür. 739 : 8 işleminin bölümü 92, kalanı 3’tür. Baştaki sıfıra kutu açılmaz. 848 : 8 işleminin bölümü 106’dır. O satırın üç kutusu doğru.',
