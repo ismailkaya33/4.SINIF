@@ -145,6 +145,7 @@
     .btn-oyunlar { border-color: var(--oyunlar); }
     .btn-gorsel { border-color: var(--gorsel); }
         .btn-muzik { border-color: var(--muzik); }
+    .btn-kitaplar { border-color: var(--kitaplar); }
 
     .subject-page {
         display: none;
@@ -254,6 +255,9 @@
     .page-muzik { border-color: var(--muzik); }
     .page-muzik .game-list li a:hover { border-color: var(--muzik); background: #E4F3F6; transform: scale(1.03); }
 
+    .page-kitaplar { border-color: var(--kitaplar); }
+    .page-kitaplar .game-list li a:hover { border-color: var(--kitaplar); background: #F8ECE2; transform: scale(1.03); }
+
 
     /* Duyurular: ana sayfanın mevcut ders menüsünü değiştirmez */
     .portal-duyurular {max-width:1000px;margin:0 auto 24px;padding:20px 24px;background:white;border:2px solid #d9e6f4;border-radius:20px;box-shadow:0 6px 18px #20365012}
@@ -268,7 +272,7 @@
     /* C – Akıllı Sınıf ile uyumlu, mobil dostu ana sayfa görünümü */
     :root {
       --turkce:#cf3551; --matematik:#3e78bf; --fen:#2797a7; --sosyal:#c38b2d;
-      --insan:#7860a8; --trafik:#d77a38; --oyunlar:#5776ad; --gorsel:#9a5fc4; --muzik:#1f7a8c; --bg-color:#eef4fb;
+      --insan:#7860a8; --trafik:#d77a38; --oyunlar:#5776ad; --gorsel:#9a5fc4; --muzik:#1f7a8c; --kitaplar:#8a4b20; --bg-color:#eef4fb;
     }
     body {
       background:
@@ -386,6 +390,10 @@
             <button id="btn-muzik" class="subject-btn btn-muzik" onclick="openSubject('muzik')">
                 <span class="subject-icon">🎵</span>
                 <span class="subject-name">MÜZİK</span>
+            </button>
+            <button id="btn-kitaplar" class="subject-btn btn-kitaplar" onclick="openSubject('kitaplar')">
+                <span class="subject-icon">📖</span>
+                <span class="subject-name">BİRLİKTE OKUDUKLARIMIZ</span>
             </button>
         </div>
 
@@ -585,6 +593,16 @@
         <div id="muzik" class="subject-page page-muzik">
             <div class="page-header">
                 <h2 class="page-title"><span style="font-size:2.5rem">🎵</span> Müzik Atölyesi</h2>
+                <button class="back-btn" onclick="goBack()">🏠 Menüye Dön</button>
+            </div>
+            <ul class="game-list">
+            </ul>
+        </div>
+
+        <!-- BİRLİKTE OKUDUKLARIMIZ (sınıfça okunan kitapların oyunları; liste katalogdan dolar) -->
+        <div id="kitaplar" class="subject-page page-kitaplar">
+            <div class="page-header">
+                <h2 class="page-title"><span style="font-size:2.5rem">📖</span> Birlikte Okuduklarımız</h2>
                 <button class="back-btn" onclick="goBack()">🏠 Menüye Dön</button>
             </div>
             <ul class="game-list">
@@ -818,7 +836,7 @@
         // Ortak içerik listesi (icerik-katalogu.json): ders klasörüne yüklenen yeni etkinlikler
         // bu sayfaya kendiliğinden eklenir. Liste okunamazsa sayfa eskisi gibi çalışır.
         (function () {
-            var SAYFA = {Turkce:'turkce', Matematik:'matematik', Fen:'fen', Sosyal:'sosyal', Insanhaklari:'insan', Trafik:'trafik', Oyunlar:'oyunlar', GorselSanatlar:'gorsel', Muzik:'muzik'};
+            var SAYFA = {Turkce:'turkce', Matematik:'matematik', Fen:'fen', Sosyal:'sosyal', Insanhaklari:'insan', Trafik:'trafik', Oyunlar:'oyunlar', GorselSanatlar:'gorsel', Muzik:'muzik', Kitaplar:'kitaplar'};
             function uygula(k) {
                 if (!k || !Array.isArray(k.icerikler)) return;
                 var mevcut = {};

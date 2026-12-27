@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const KOK = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DERSLER = { Turkce: 'Türkçe', Matematik: 'Matematik', Fen: 'Fen Bilimleri', Sosyal: 'Sosyal Bilgiler', Insanhaklari: 'İnsan Hakları', Trafik: 'Trafik Güvenliği', Oyunlar: 'Oyunlar', GorselSanatlar: 'Görsel Sanatlar', Muzik: 'Müzik' };
+const DERSLER = { Turkce: 'Türkçe', Matematik: 'Matematik', Fen: 'Fen Bilimleri', Sosyal: 'Sosyal Bilgiler', Insanhaklari: 'İnsan Hakları', Trafik: 'Trafik Güvenliği', Oyunlar: 'Oyunlar', GorselSanatlar: 'Görsel Sanatlar', Muzik: 'Müzik', Kitaplar: 'Birlikte Okuduklarımız' };
 const PUANSIZ = new Set(['Oyunlar', 'GorselSanatlar', 'Muzik']); // takip, defter notu, değerlendirme yok (öğretmen kararı)
 const KOD_ONEKI = { Turkce: 'T', Matematik: 'M', Fen: 'F', Sosyal: 'SB', Insanhaklari: 'Y', Trafik: 'TG' };
 const bulgular = [];

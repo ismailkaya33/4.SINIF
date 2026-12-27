@@ -25,7 +25,7 @@ const KOK = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DAL = 'hazirlik/kazanim-takibi-20261101';
 const KOPYA = join(KOK, 'Yerel', 'portal-yayin');
 const KONULAR = {Turkce: 'Türkçe', Matematik: 'Matematik', Fen: 'Fen Bilimleri', Sosyal: 'Sosyal Bilgiler',
-  Insanhaklari: 'İnsan Hakları, Yurttaşlık ve Demokrasi', Trafik: 'Trafik Güvenliği'};
+  Insanhaklari: 'İnsan Hakları, Yurttaşlık ve Demokrasi', Trafik: 'Trafik Güvenliği', Kitaplar: 'Birlikte Okuduklarımız'};
 
 const arg = process.argv.slice(2);
 const al = ad => { const i = arg.indexOf(ad); return i >= 0 ? arg[i + 1] : undefined; };

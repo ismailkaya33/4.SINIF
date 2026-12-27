@@ -18,7 +18,9 @@ export const DERSLER = {
   // Puansız atölyeler: sonuç kaydı, defter notu, değerlendirme yok (öğretmen kararı 2026-12-19).
   // 2026-12-24: tek "Sanat ve Müzik" bölümü ikiye ayrıldı (öğretmen kararı).
   GorselSanatlar: 'Görsel Sanatlar',
-  Muzik: 'Müzik'
+  Muzik: 'Müzik',
+  // Sınıfça okunan kitapların oyunları; sonuç kaydı VAR (öğretmen kararı 2026-12-26).
+  Kitaplar: 'Birlikte Okuduklarımız'
 };
 
 function bugun() {

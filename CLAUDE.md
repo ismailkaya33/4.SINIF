@@ -38,7 +38,9 @@ burada ve `.claude/skills/` altında durur; başka kopya tutma.
 
 ## Parçalar (ayrıntı: `MIMARI.md`)
 - **Etkinlik sitesi:** `main` → GitHub Pages `https://ismailkaya33.github.io/4.SINIF/`. Ders klasörleri:
-  `Turkce, Matematik, Fen, Sosyal, Insanhaklari, Trafik, Oyunlar, GorselSanatlar, Muzik`.
+  `Turkce, Matematik, Fen, Sosyal, Insanhaklari, Trafik, Oyunlar, GorselSanatlar, Muzik, Kitaplar`.
+  `Kitaplar` = "Birlikte Okuduklarımız": `node tools/kitap-oyunu-al.mjs` üretir (kaynak `Baski/Birlikte Okuduklarımız/Portal/`),
+  elle düzenlenmez; sonuçları takiplidir.
 - **İçerik listesi:** `icerik-katalogu.json`; ders klasörüne `.html` gelince GitHub Actions ekler. Gizlemek: `"gizli": true`.
   Açık kütüphane `kutuphane.html` aynı listeden `"unite"`'a göre gruplar; yeni etkinliğin `"unite"`'ını Claude yıllık plana
   göre ekler. Etkinliklerde okul/öğretmen/öğrenci adı geçmez.

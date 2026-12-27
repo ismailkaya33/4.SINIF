@@ -3,13 +3,13 @@ export const YUKSEKLIK = 110;
 
 export const DERS_KISALTMALARI = Object.freeze({
   Turkce: 'TR', Matematik: 'MAT', Fen: 'FEN', Sosyal: 'SOS',
-  Insanhaklari: 'HAK', Trafik: 'TRF', Oyunlar: 'OYN', GorselSanatlar: 'GRS', Muzik: 'MZK'
+  Insanhaklari: 'HAK', Trafik: 'TRF', Oyunlar: 'OYN', GorselSanatlar: 'GRS', Muzik: 'MZK', Kitaplar: 'KTP'
 });
 
 const DERS_RENKLERI = Object.freeze({
   TR: '#3563c9', MAT: '#14846a', FEN: '#6a4fc6', SOS: '#c4601a',
   HAK: '#b83a62', TRF: '#9a6a00', OYN: '#4a58b8', SNT: '#8a3fb8',
-  GRS: '#8a3fb8', MZK: '#1f7a8c'
+  GRS: '#8a3fb8', MZK: '#1f7a8c', KTP: '#8a4b20'
 });
 
 export function cerceve(ders, sahne, kenarBosluklu = false) {
