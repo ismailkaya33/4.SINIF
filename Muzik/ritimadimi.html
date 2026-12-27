@@ -1,126 +1,1452 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ritim Adımı</title><style>
-:root{--ink:#142B39;--muted:#61747c;--paper:#fcfcf8;--bg:#e9efea;--teal:#176d65;--teal2:#d9eee5;--gold:#eda850;--line:#d5e0d8;--shadow:0 8px 26px #122e3510}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px "Segoe UI",Arial,sans-serif}.shell{max-width:1440px;margin:auto;padding:18px 26px}header,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:32px;letter-spacing:-1px;margin:0}h2{margin:0 0 8px;font-size:27px}h3{margin:0 0 10px}p{margin:8px 0;line-height:1.45}.small,small{color:var(--muted);font-size:14px}button,select,input{font:inherit}button,select{min-height:56px;border:1px solid var(--line);border-radius:13px;padding:10px 16px;background:white;color:var(--ink)}button{cursor:pointer;touch-action:manipulation}button:hover{background:var(--teal2)}button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:2px}button[aria-pressed=true],.primary{background:var(--teal);color:white}button:disabled{opacity:.5;cursor:default}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:#dce6df;padding:6px;border-radius:19px;margin:16px 0}nav button{background:transparent;font-weight:700}nav button[aria-current=page]{background:white;color:var(--teal)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin:12px 0;box-shadow:var(--shadow)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{display:flex;align-items:center;flex-direction:column;gap:6px;padding:14px}.symbol{width:60px;height:66px;display:block;margin:auto}.bodyicon{width:64px;height:42px}.words,.tools{display:flex;flex-wrap:wrap;gap:8px}.words button{min-width:104px}.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;border-right:2px solid #9eafa6;padding:5px;margin:8px 0;min-width:0}.pattern{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}.tile{background:#eef3ee;border-radius:13px;text-align:center;padding:6px;min-width:0;position:relative;min-height:98px}.tile.long{grid-column:span 2}.tile.active{background:#ffdf9b;outline:3px solid #b37112;transform:scale(1.025)}.tile b{display:block}.tile select{width:100%;font-size:14px;padding:2px;min-height:56px}.result{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.mark{padding:12px;border-radius:12px;border:2px solid #73838a;background:#e1e6e7}.mark.green{background:#d2efde;border-color:#22784f}.mark.yellow{background:#fff0bf;border-color:#a87908}.lights{display:flex;gap:10px;margin:12px 0}.light{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#e0e8e1;font-weight:800}.light.active{background:var(--gold);outline:3px solid var(--teal)}.hit{min-height:110px;font-size:34px;min-width:240px;font-weight:800}.feedback{border-radius:14px;padding:12px;background:var(--teal2);min-height:48px;margin:12px 0}.levels{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.levels button{min-width:56px}.options{display:grid;gap:12px;margin-top:12px}.option{border:1px solid var(--line);padding:10px;border-radius:16px}.option>button{width:100%}.tempo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tempo input{min-height:56px;width:160px;accent-color:var(--teal)}footer{text-align:right;font-size:14px;color:var(--muted)}[hidden]{display:none!important}.board .symbol{width:88px;height:96px}.board .tile{min-height:140px;font-size:24px}.group{padding:8px;border-left:8px solid #cb7838;border-radius:12px;margin-top:12px}.group.blue{border-color:#3f73a3}summary{cursor:pointer;min-height:56px;padding:14px 0}label{display:inline-flex;align-items:center;gap:8px;min-height:56px}input[type=checkbox]{width:26px;height:26px}.intro{display:flex;gap:16px;align-items:center;justify-content:space-between}.eyebrow{color:var(--teal);font-size:13px;letter-spacing:1px;font-weight:800}.pulse{color:var(--teal);font-weight:700}@media(max-width:850px){.shell{padding:14px}.cards{gap:6px}.panel{padding:16px}.pattern{grid-template-columns:1fr}.card{padding:10px 4px;font-size:16px}header .tools{gap:5px}header button{font-size:15px;padding:10px}nav button{padding:8px;font-size:16px}.board .symbol{width:65px;height:75px}.board .tile{min-height:115px}}@media(max-width:520px){.cards{grid-template-columns:repeat(2,1fr)}nav{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.intro{display:block}.tile{padding:3px}.symbol{width:48px}.shell{padding:8px}}@media(prefers-reduced-motion:reduce){*{transform:none!important}}
-.note-slot{min-width:0}.note-select{width:100%;min-height:56px;border-width:3px;font-size:16px;padding:5px 8px}
-</style></head><body><div class="shell"><header><div><h1>♪ Ritim Adımı</h1><span class="small">Dinle · hareket et · kendi ritmini yaz</span></div><div class="tools"><button id="sound" aria-pressed="true">Ses açık</button><button id="full">⛶ Tam ekran</button><button id="boardToggle">Tahta Modu</button></div></header>
-<nav aria-label="Atölye bölümleri"><button data-tab="learn" aria-current="page">◎ Tanış</button><button data-tab="echo">↗ Yankı</button><button data-tab="detect">⌕ Ritim Dedektifi</button><button data-tab="compose">♫ Ritim Bestecisi</button></nav>
-<div class="tempo"><b>Tempo</b><span class="small">Tempo, vuruşların hızıdır.</span><span>🐢 yavaş</span><input id="tempo" aria-label="Tempo" type="range" min="60" max="120" value="80"><span>🐇 hızlı</span><output id="tempoValue">80</output></div>
-<div id="calibration" class="panel"><b>Önce birlikte ayarlayalım</b><p>Vuruş, düzenli gelen bir tıktır. Önce 4 tık dinle. Sonra 4 kez, duyduğun tıklarla birlikte vur.</p><div class="tools"><button id="calStart" class="primary">Ayarı başlat</button><button id="calHit">VUR · Boşluk</button><button id="calLater">Şimdilik geç</button></div><div id="calLights" class="lights"></div><div id="calStatus" aria-live="polite">Bu ayar yalnız bu açık sayfada kalır.</div></div>
-<main><section id="learn"><div class="panel"><div class="eyebrow">BEDENİNLE KEŞFET</div><h2>Dört küçük ritim</h2><p>Bir ölçü, 4 vuruşluk bir gruptur. İnce çizgi ölçüleri ayırır.</p><div id="cards" class="cards"></div></div><div class="panel"><h3>Söz ritmi</h3><p>Sözcüğe dokun. Her hece için bir ses duy.</p><div id="words" class="words"></div><p id="wordStatus" class="pulse" aria-live="polite">Bir sözcük seç.</p></div></section>
-<section id="echo" hidden><div class="panel"><h2>Yankı · dinle, tekrarla</h2><p>4 tık say. Kalıbı dinle. “Sıra sende” yazınca aynı ritmi vur.</p><div id="echoLevels" class="levels"></div><div id="echoPattern" class="pattern"></div><div id="echoLights" class="lights"></div><div class="tools"><button id="echoStart" class="primary">Dinle ve başla</button><button id="echoNext">Yeni kalıp</button><button id="calOpen" class="small">Gecikme ayarı</button><button id="hit" class="hit">VUR · Boşluk</button></div><div id="echoStatus" class="feedback" aria-live="polite">1. basamak: ta ve sus.</div><div id="echoResults" class="result"></div></div></section>
-<section id="detect" hidden><div class="panel"><h2>Ritim Dedektifi</h2><div id="detectLevels" class="levels"></div><label for="direction">Görev <select id="direction"><option value="listen">Dinle, yazılı kalıbı bul</option><option value="read">Oku, çalınan kalıbı bul</option></select></label><div id="detectTarget" class="pattern"></div><div class="tools"><button id="mystery" class="primary">Gizli kalıbı dinle</button><button id="detectNext">Yeni kalıp</button></div><div id="detectLights" class="lights"></div><div id="detectOptions" class="options"></div><div id="detectStatus" class="feedback" aria-live="polite">Önce dinle, sonra seç.</div></div></section>
-<section id="compose" hidden><div class="panel"><h2>Ritim Bestecisi</h2><p>Bir simge seç, sonra yerine dokun. Boş yerler sus sayılır.</p><div id="palette" class="tools"></div><div class="controls"><label>Uzunluk <select id="bars"><option value="2">2 ölçü</option><option value="4">4 ölçü</option></select></label><div class="tools" id="examples"></div></div><details id="melody"><summary>Ezgi ekle</summary><p>sus dışındaki her simgenin üstünden bir nota seç.</p></details><div id="composeGrid" class="pattern"></div><div class="tools"><button id="play" class="primary">▶ Çal</button><button id="stop">■ Durdur</button><button id="clear">Temizle</button></div><div id="composeStatus" class="feedback" aria-live="polite">İlk ritmini yaz.</div></div></section>
-<section id="board" class="board" hidden><div class="panel"><h2>Birlikte vuralım</h2><p>Önce 4 tık say. Sonra simgelerin beden hareketini yap.</p><label>Kalıp <select id="boardSource"><option value="echo">Yankı kalıbı</option><option value="compose">Benim bestem</option><option value="detect">Dedektif kalıbı</option></select></label><label><input id="canon" type="checkbox">Kanon · B grubu 1 ölçü sonra başlar</label><div class="tools"><button id="boardPlay" class="primary">Birlikte başla</button><button id="boardStop">Durdur</button></div><div id="boardLights" class="lights"></div><div class="group"><b>A grubu · turuncu</b><div id="boardA" class="pattern"></div></div><div id="groupB" class="group blue" hidden><b>B grubu · mavi</b><div id="boardB" class="pattern"></div></div></div></section></main><div id="globalStatus" class="small" role="status"></div><footer>Mü.4.C.2</footer></div>
-<script>
-'use strict';
-const $=id=>document.getElementById(id),names=['Do','Re','Mi','Fa','Sol','La','Si','İnce Do'],colors=['#b14c4e','#cb7838','#a38821','#538456','#227b83','#3f73a3','#785ba3','#b14c4e'],freq=[261.6256,293.6648,329.6276,349.2282,391.9954,440,493.8833,523.2511];
-const types={ta:{name:'ta',len:1,move:'El çırp'},ti:{name:'ti-ti',len:1,move:'Dizlere iki kez vur'},long:{name:'ta-a',len:2,move:'Çırp, eller birleşik bekle'},rest:{name:'sus',len:1,move:'Eller açık, şş'}};
-function svg(k){return '<svg class="symbol" viewBox="0 0 64 70" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="3">'+({ta:'<ellipse cx="24" cy="52" rx="12" ry="8" transform="rotate(-20 24 52)"/><path d="M35 51V8"/>',ti:'<ellipse cx="14" cy="52" rx="9" ry="7"/><ellipse cx="44" cy="52" rx="9" ry="7"/><path d="M22 52V12M52 52V12" fill="none" stroke-width="3"/><path d="M22 12H52" fill="none" stroke-width="7"/>',long:'<ellipse cx="24" cy="52" rx="12" ry="8" transform="rotate(-20 24 52)" fill="none"/><path d="M35 51V8"/>',rest:'<path d="M31 8L42 24L28 35L40 48Q23 43 25 60Q13 47 29 43L19 31L32 23L25 10Z"/>'})[k]+'</svg>'}
-function bodySvg(k){return '<svg class="bodyicon" viewBox="0 0 80 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">'+(k==='ti'?'<path d="M12 38Q8 18 25 26L34 38M46 38L55 26Q72 18 68 38M20 5L25 19M60 5L55 19"/>':k==='long'?'<path d="M8 39L20 27L25 9Q27 5 29 10L30 25L31 10Q33 6 35 11L36 30L30 39M48 39L40 30L38 11Q36 6 34 11L33 25"/><circle cx="55" cy="22" r="2" fill="currentColor" stroke="none"/><circle cx="64" cy="22" r="2" fill="currentColor" stroke="none"/><circle cx="73" cy="22" r="2" fill="currentColor" stroke="none"/>':k==='rest'?'<path d="M14 35L8 16M18 30L18 6M23 30L28 8M27 34L37 22M66 35L72 16M62 30V6M57 30L52 8M53 34L43 22"/>':'<path d="M12 36L30 14L39 20L30 39M68 36L50 14L41 20L50 39M34 4L38 10M46 4L42 10"/>')+'</svg>'}
-let ctx,voices=new Set(),timeline=null,tab='learn',board=false,muted=false,delay=0,calibrated=false,calVisible=true,cal=null,echo=null,chosen='ta',cells=Array(16).fill(null),echoLevel=0,detectLevel=0,detect=null;
-try{$('tempo').value=localStorage.getItem('ritim-tempo')||80;muted=localStorage.getItem('ritim-muted')==='true'}catch{}
-function save(){try{localStorage.setItem('ritim-tempo',$('tempo').value);localStorage.setItem('ritim-muted',String(muted))}catch{}}
-function soundLabel(){$('sound').textContent=muted?'Ses kapalı':'Ses açık';$('sound').setAttribute('aria-pressed',String(!muted))}soundLabel();
-async function audio(){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();return ctx}catch{$('globalStatus').textContent='Ses başlatılamadı. Görsel ritimle devam edebilirsin.';return null}}
-const beat=()=>60/Number($('tempo').value);
-function tone(t,d,f,noise=false,volume=.18){if(!ctx||muted)return;const g=ctx.createGain();g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(volume,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);g.connect(ctx.destination);let s;if(noise){s=ctx.createBufferSource();const b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*d),ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1);s.buffer=b;const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1500;s.connect(filter);filter.connect(g)}else{s=ctx.createOscillator();s.frequency.value=f;s.connect(g)}voices.add(s);s.onended=()=>{voices.delete(s);s.disconnect();g.disconnect()};s.start(t);s.stop(t+d+.02)}
-function hitSound(k,t,b,n=null){if(k==='rest')return;const melodic=n!==null;if(k==='ti'){tone(t,.12,melodic?freq[n]:400,!melodic);tone(t+b/2,.12,melodic?freq[n]:400,!melodic)}else tone(t,k==='long'?b*1.9:.14,melodic?freq[n]:k==='long'?330:400,!melodic&&k!=='long')}
-function stop(){if(timeline?.cancel)timeline.cancel();timeline=null;echo=null;cal=null;voices.forEach(s=>{try{s.stop()}catch{}});voices.clear();document.querySelectorAll('.active').forEach(e=>e.classList.remove('active'))}
-// Audio is scheduled on the audio clock. Animation frames only follow that clock.
-function run(events,end,onEnd){const start=ctx?ctx.currentTime+.12:performance.now()/1000+.12;let pos=0,cancelled=false;for(const e of events)if(e.sound)e.sound(start+e.at);const task={start,cancel(){cancelled=true}};timeline=task;function frame(){if(cancelled)return;const now=(ctx?ctx.currentTime:performance.now()/1000)-start;while(pos<events.length&&events[pos].at<=now){events[pos++].visual?.()}if(now>=end){if(timeline===task)timeline=null;onEnd?.();return}requestAnimationFrame(frame)}requestAnimationFrame(frame);return start}
-function lights(id){$(id).innerHTML=[1,2,3,4].map(x=>'<span class="light">'+x+'</span>').join('')}
-['calLights','echoLights','boardLights','detectLights'].forEach(lights);
-function flash(id,i){[...$(id).children].forEach((e,j)=>e.classList.toggle('active',j===i))}
-function countEvents(id,b){return Array.from({length:4},(_,i)=>({at:i*b,sound:t=>tone(t,.055,i===0?1300:950,false,.1),visual:()=>flash(id,i)}))}
-function tokens(p){let i=0;return p.map(x=>{const k=typeof x==='string'?x:x.k,n=typeof x==='string'?null:x.n,o={k,n,at:i};i+=types[k].len;return o})}
-function length(p){return tokens(p).reduce((s,x)=>s+types[x.k].len,0)}
-function pattern(el,p,editable=false){el.replaceChildren();let row;tokens(p).forEach(x=>{if(x.at%4===0){row=document.createElement('div');row.className='row';el.append(row)}const d=document.createElement(editable?'button':'div');d.className='tile'+(types[x.k].len===2?' long':'');d.dataset.beat=x.at;d.innerHTML=svg(x.k)+'<b>'+types[x.k].name+'</b>';if(editable){d.type='button';d.setAttribute('aria-label',(x.at+1)+'. yer, '+types[x.k].name);bind(d,()=>place(x.at))}row.append(d)})}
-function animate(id,pos){$(id).querySelectorAll('[data-beat]').forEach(e=>{const at=+e.dataset.beat;e.classList.toggle('active',pos>=at&&pos<at+(e.classList.contains('long')?2:1))})}
-function sequenceEvents(p,offset,b,id,melodic=false){const ev=[];for(let i=0;i<length(p);i++)ev.push({at:offset+i*b,visual:()=>animate(id,i)});tokens(p).forEach(x=>ev.push({at:offset+x.at*b,sound:t=>hitSound(x.k,t,b,melodic?(x.n??0):null)}));return ev}
-function sorted(ev){return ev.sort((a,b)=>a.at-b.at)}
-async function playPattern(p,id,count=false,melodic=false){stop();await audio();const b=beat(),off=count?4*b:0;run(sorted([...(count?countEvents('boardLights',b):[]),...sequenceEvents(p,off,b,id,melodic)]),off+length(p)*b,()=>{animate(id,-1);flash('boardLights',-1)})}
-// Pointer activation and native keyboard activation share one action, without double taps.
-const rhythmKeys=new Set();
-function bind(el,fn){el.addEventListener('pointerdown',e=>{if(e.button!==0||el.disabled)return;e.preventDefault();fn(e)});el.addEventListener('click',e=>{if(e.detail===0&&!el.disabled&&!cal&&!echo&&!rhythmKeys.size)fn(e)})}
-Object.keys(types).forEach(k=>{const b=document.createElement('button');b.className='card';b.innerHTML=svg(k)+'<b>'+types[k].name+'</b>'+bodySvg(k)+'<span>'+types[k].move+'</span>';bind(b,()=>playPattern([k],'cards'));$('cards').append(b)});
-[['kuş','ta'],['ke-di','ti'],['muz','ta'],['el-ma','ti'],['def-ter','ti'],['sil-gi','ti'],['at','ta'],['nar','ta'],['sus','rest'],['ça-ay','long'],['su-u','long']].forEach(([w,k])=>{const b=document.createElement('button');b.innerHTML=w+'<small style="display:block">'+types[k].name+'</small>';bind(b,()=>{$('wordStatus').textContent=w+' · '+types[k].move;playPattern([k],'words')});$('words').append(b)});
-function buildMeasures(allowed){const out=[];function walk(p,n){if(n===4){if(p.some(k=>k!=='rest'))out.push(p);return}allowed.forEach(k=>{if(n+types[k].len<=4)walk([...p,k],n+types[k].len)})}walk([],0);return out}
-const measures=[buildMeasures(['ta','rest']),buildMeasures(['ta','ti','rest']),buildMeasures(['ta','ti','long','rest'])];
-const banks=[measures[0],measures[1].filter(p=>p.includes('ti')),measures[2].filter(p=>p.includes('long'))];banks.push(banks[2].map((p,i)=>[...p,...measures[1][(i*7+3)%measures[1].length]]));banks.push(banks[2].map((p,i)=>[...measures[1][(i*11+9)%measures[1].length],...p]));
-const shuffle=a=>a.map(v=>({v,r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.v),queues={echo:[],detect:[]},history={echo:[[],[],[],[],[]],detect:[[],[],[],[],[]]},unlocked={echo:0,detect:0};let echoPattern;
-function nextPattern(mode,l){if(!queues[mode][l]?.length)queues[mode][l]=shuffle(banks[l]);return [...queues[mode][l].pop()]}
-function levels(mode){const l=mode==='echo'?echoLevel:detectLevel;$(mode+'Levels').innerHTML='';for(let i=0;i<5;i++){const b=document.createElement('button');b.textContent=(i+1)+(i<=unlocked[mode]?' ✓':'');b.setAttribute('aria-pressed',String(l===i));b.setAttribute('aria-label',(i+1)+'. basamak'+(i<=unlocked[mode]?', açık':', denemek için seç'));bind(b,()=>{stop();if(mode==='echo')echoLevel=i;else detectLevel=i;if(i===4&&+$('tempo').value<100){$('tempo').value=110;tempoChange()}levels(mode);mode==='echo'?newEcho():newDetect();if(i===4&&+$('tempo').value===110)$(mode+'Status').textContent+=' Tempo hızlandı: 110';});$(mode+'Levels').append(b)}}
-function record(mode,ok){const l=mode==='echo'?echoLevel:detectLevel,h=history[mode][l];h.push(ok);if(h.length>=3){if(h.slice(-3).filter(Boolean).length>=2&&l<4){unlocked[mode]=Math.max(unlocked[mode],l+1);$(mode+'Status').textContent+=' Sonraki basamak açıldı!';levels(mode)}h.splice(0,h.length-2)}}
-function newEcho(){echoPattern=nextPattern('echo',echoLevel);pattern($('echoPattern'),echoPattern);$('echoResults').replaceChildren();$('echoStatus').textContent=(echoLevel+1)+'. basamak · Dinle ve başla.'}levels('echo');newEcho();
-function expected(p,b){return tokens(p).flatMap(x=>x.k==='rest'?[]:x.k==='ti'?[x.at*b,(x.at+.5)*b]:[x.at*b])}
-function grade(p,taps,b){const targets=expected(p,b),unused=new Set(taps.map((_,i)=>i)),result=targets.map(t=>{let index=-1,d=Infinity;unused.forEach(i=>{if(Math.abs(taps[i]-t)<d){d=Math.abs(taps[i]-t);index=i}});if(d<=.25){unused.delete(index);return {kind:d<=.150001?'green':'yellow',text:d<=.150001?'✓ Tam':'≈ Biraz erken/geç'}}return {kind:'gray',text:'— Eksik'}});unused.forEach(()=>result.push({kind:'gray',text:'+ Fazla'}));return result}
-function finishEcho(){if(!echo)return;const r=grade(echoPattern,echo.taps,echo.b);echo=null;$('echoResults').innerHTML=r.map((x,i)=>'<span class="mark '+x.kind+'">'+(i+1)+' · '+x.text+'</span>').join('');const ok=r.length>0&&r.every(x=>x.kind==='green');$('echoStatus').textContent=ok?'Aferin! Bütün sesler yerinde.':'İşaretleri incele. Aynı kalıbı yeniden deneyebilirsin.';record('echo',ok)}
-async function startEcho(){stop();await audio();const b=beat(),n=length(echoPattern),off=(4+n)*b;const events=[...countEvents('echoLights',b),...sequenceEvents(echoPattern,4*b,b,'echoPattern'),{at:off,visual:()=>{$('echoStatus').textContent='Sıra sende!';flash('echoLights',-1)}}];for(let i=0;i<n;i++)events.push({at:off+i*b,visual:()=>animate('echoPattern',i)});const start=run(sorted(events),off+n*b+.3,()=>{finishEcho();animate('echoPattern',-1)});echo={start:start+off,b,taps:[],end:start+off+n*b};$('echoStatus').textContent='Say, sonra dinle…'}
-function tap(){const now=ctx?ctx.currentTime:performance.now()/1000;if(cal){if(now>=cal.start-.3&&now<=cal.start+4*cal.b+.3){cal.taps.push(now);$('calStatus').textContent=cal.taps.length+' kez vurdun.'}return}if(echo&&now>=echo.start-.3&&now<=echo.end+.3){echo.taps.push(now-echo.start-delay);tone(now+.005,.06,500,true,.12)}}
-async function calibrate(){stop();await audio();const b=beat(),events=countEvents('calLights',b);for(let i=0;i<4;i++)events.push({at:(4+i)*b,sound:t=>tone(t,.055,i?950:1300,false,.1),visual:()=>{flash('calLights',i);$('calStatus').textContent='Şimdi birlikte vur: '+(i+1)}});const start=run(events,8*b+.3,()=>{const c=cal;cal=null;if(c?.taps.length===4){const dif=c.taps.map((t,i)=>t-(c.start+i*b));if(dif.every(x=>Math.abs(x)<=.3)){delay=dif.reduce((s,x)=>s+x,0)/4;calibrated=true;$('calStatus').textContent='Ayar tamam. Ortalama gecikme: '+Math.round(delay*1000)+' ms. Yankı buna göre dinler.';flash('calLights',-1);calVisible=false;syncCalibration();$('echoStatus').textContent=$('calStatus').textContent;return}}$('calStatus').textContent='4 düzenli vuruşu birlikte deneyelim. Ayarı yeniden başlat.'});cal={start:start+4*b,b,taps:[]}}
-function alternatives(p){
-const candidates=new Map(),original=p.join();
-for(let i=0;i<p.length;i++){
- const q=[...p];
- if(p[i]==='ta')q[i]=detectLevel===0?'rest':'ti';
- else if(p[i]==='ti')q[i]='ta';
- else if(p[i]==='long')q.splice(i,1,'ta','rest');
- else q[i]='ta';
- const key=q.join();
- if(key!==original&&q.some(k=>k!=='rest'))candidates.set(key,q);
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritim Adımı</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #252e26;
+  --green: #214c39;
+  --mint: #e4edda;
+  --paper: #fffdf6;
+  --cream: #f5efde;
+  --rust: #9c422e;
+  --yellow: #f5c653;
+  --edge: #ded3b7;
 }
-return shuffle([...candidates.values()]).slice(0,2)
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 18px/1.25 ui-rounded, "Segoe UI Rounded", "Trebuchet MS", system-ui, sans-serif;
 }
-async function playDetect(p,id){
-stop();await audio();
-if(muted){$(id).hidden=false;pattern($(id),p);$('detectStatus').textContent='Ses kapalı: ışıkları izle'}
-const b=beat(),events=sequenceEvents(p,0,b,id);
-for(let i=0;i<length(p);i++)events.push({at:i*b,visual:()=>flash('detectLights',i%4)});
-run(sorted(events),length(p)*b,()=>{animate(id,-1);flash('detectLights',-1)})
+button, select { font: inherit; }
+button, select, .song-link {
+  min-height: 48px;
+  border: 1px solid #aaa18a;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 7px 13px;
 }
-function newDetect(){
-stop();const p=nextPattern('detect',detectLevel),opts=shuffle([p,...alternatives(p)]);detect={p,opts,heard:new Set(),locked:false};
-const read=$('direction').value==='read';$('detectTarget').hidden=!read;pattern($('detectTarget'),p);$('mystery').hidden=read;$('detectOptions').replaceChildren();
-opts.forEach((q,i)=>{
- const box=document.createElement('div');box.className='option';const line=document.createElement('div');line.className='pattern';line.id='option'+i;line.hidden=read;pattern(line,q);
- const play=document.createElement('button');play.textContent='▶ '+['A','B','C'][i]+' kalıbını dinle';
- bind(play,()=>{if(read)detect.heard.add(i);playDetect(q,line.id)});
- const pick=document.createElement('button');pick.textContent=['A','B','C'][i]+(read?' seç':' · Bu kalıp');bind(pick,()=>answer(i));
- box.append(line,play,pick);$('detectOptions').append(box)
-});
-$('detectStatus').textContent=read?'Kalıbı oku. Üç seçeneği dinle ve birini seç.':'Gizli kalıbı dinle, sonra yazılı kalıbı seç.'
+button { cursor: pointer; touch-action: manipulation; }
+button:hover, .song-link:hover { background: #fbefc8; }
+button:disabled { cursor: default; opacity: .58; }
+:focus-visible { outline: 3px solid #914027; outline-offset: 3px; }
+button[aria-pressed="true"], .primary, .song-link {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
 }
-function answer(i){if(detect.locked)return;const read=$('direction').value==='read';if((read&&detect.heard.size<3)||(!read&&!detect.heard.size)){$('detectStatus').textContent='Önce '+(read?'üç seçeneği':'gizli kalıbı')+' dinle.';return}detect.locked=true;const ok=detect.opts[i].join()===detect.p.join();$('detectStatus').textContent=ok?'Aferin, ritmi buldun!':'Doğru seçenek: '+['A','B','C'][detect.opts.findIndex(p=>p.join()===detect.p.join())]+'. Hepsini yeniden dinleyip karşılaştırabilirsin.';record('detect',ok)}
-levels('detect');newDetect();
-function composition(){const out=[];for(let i=0;i<+$('bars').value*4;i++){const c=cells[i];if(c==='hold')continue;out.push(c||{k:'rest',n:0})}return out}
-function renderCompose(){
-pattern($('composeGrid'),composition(),true);
-if(!$('melody').open)return;
-$('composeGrid').querySelectorAll('.tile').forEach(tile=>{
- const i=+tile.dataset.beat,c=cells[i];if(!c||c.k==='rest')return;
- const select=document.createElement('select');select.className='note-select';select.setAttribute('aria-label',(i+1)+'. yerin notası');
- names.forEach((n,j)=>{const option=document.createElement('option');option.textContent=n;option.value=j;option.style.color=colors[j];select.append(option)});
- select.value=c.n;
- function updateColor(){const color=colors[+select.value];select.style.color=color;select.style.borderColor=color;tile.style.borderBottom='7px solid '+color}
- updateColor();select.addEventListener('pointerdown',e=>e.stopPropagation());
- select.onchange=()=>{cells[i].n=+select.value;updateColor()};
- const wrap=document.createElement('div');wrap.className='note-slot';wrap.style.gridColumn=tile.classList.contains('long')?'span 2':'span 1';
- tile.before(wrap);wrap.append(select,tile);tile.style.width='100%';
-})
+button[aria-pressed="true"]:hover, .primary:hover, .song-link:hover { background: #34644b; }
+.layout { max-width: 1340px; padding: 12px 26px 8px; margin: auto; }
+.top, .brand, .tools, .head, .actions, .settings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
-function place(i){stop();if(chosen==='long'&&(i%4===3||(cells[i+1]&&cells[i+1]?.k!=='rest'&&!(cells[i]?.k==='long'&&cells[i+1]==='hold')))){$('composeStatus').textContent='ta-a 2 vuruş sürer; aynı ölçüde yanında yer olmalı.';return}if(cells[i]?.k==='long')cells[i+1]=null;cells[i]={k:chosen,n:cells[i]?.n||0};if(chosen==='long')cells[i+1]='hold';renderCompose();$('composeStatus').textContent=types[chosen].name+' eklendi. '+types[chosen].move+'.'}
-Object.keys(types).forEach(k=>{const b=document.createElement('button');b.innerHTML=svg(k)+types[k].name;b.setAttribute('aria-pressed',String(chosen===k));bind(b,()=>{chosen=k;[...$('palette').children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});$('palette').append(b)});
-const examples=[['ta','ti','rest','ta','long','ti','ta'],['ti','ta','ti','rest','ta','rest','long'],['long','ta','rest','ti','ti','ta','ta']];examples.forEach((p,i)=>{const b=document.createElement('button');b.textContent='Örnek '+(i+1);bind(b,()=>{stop();cells.fill(null);let at=0;p.forEach((k,j)=>{cells[at]={k,n:(j+i)%8};if(k==='long')cells[at+1]='hold';at+=types[k].len});$('bars').value='2';renderCompose()});$('examples').append(b)});renderCompose();
-function boardPattern(){return $('boardSource').value==='compose'?composition():$('boardSource').value==='detect'?detect.p:echoPattern}
-function renderBoard(){const p=boardPattern();pattern($('boardA'),p);pattern($('boardB'),p);['boardA','boardB'].forEach(id=>{tokens(p).forEach(x=>{const hint=document.createElement('small');hint.textContent=types[x.k].move;$(id).querySelector('[data-beat="'+x.at+'"]').append(hint)})});$('groupB').hidden=!$('canon').checked}
-async function boardPlay(){stop();renderBoard();await audio();const p=boardPattern(),b=beat(),canon=$('canon').checked,ev=[...countEvents('boardLights',b),...sequenceEvents(p,4*b,b,'boardA')];if(canon)ev.push(...sequenceEvents(p,8*b,b,'boardB'));run(sorted(ev),(4+length(p)+(canon?4:0))*b,()=>{animate('boardA',-1);animate('boardB',-1);flash('boardLights',-1)})}
-function syncCalibration(){$('calibration').hidden=board||!calVisible}
-function show(){syncCalibration();['learn','echo','detect','compose','board'].forEach(id=>$(id).hidden=board?id!=='board':id!==tab);document.querySelectorAll('[data-tab]').forEach(b=>{if(!board&&b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('boardToggle').setAttribute('aria-pressed',String(board));if(board)renderBoard()}
-document.querySelectorAll('[data-tab]').forEach(b=>bind(b,()=>{stop();board=false;tab=b.dataset.tab;show()}));
-function tempoChange(){stop();$('tempoValue').textContent=$('tempo').value;save()}$('tempo').oninput=tempoChange;$('tempoValue').textContent=$('tempo').value;
-bind($('sound'),()=>{muted=!muted;if(muted)voices.forEach(s=>{try{s.stop()}catch{}});soundLabel();save()});bind($('full'),async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('globalStatus').textContent='Bu pencerede tam ekran açılamıyor.'}});bind($('boardToggle'),()=>{stop();board=!board;show()});bind($('calStart'),calibrate);bind($('calHit'),tap);bind($('calLater'),()=>{stop();calVisible=false;syncCalibration()});bind($('calOpen'),()=>{stop();calVisible=true;syncCalibration();$('calStart').focus();$('calibration').scrollIntoView({block:'nearest'})});bind($('echoStart'),startEcho);bind($('echoNext'),()=>{stop();newEcho()});bind($('hit'),tap);bind($('mystery'),()=>{detect.heard.add('target');playDetect(detect.p,'detectTarget')});bind($('detectNext'),newDetect);$('direction').onchange=newDetect;$('bars').onchange=()=>{stop();renderCompose()};$('melody').ontoggle=()=>{stop();renderCompose()};bind($('play'),()=>playPattern(composition(),'composeGrid',false,$('melody').open));bind($('stop'),stop);bind($('clear'),()=>{stop();cells.fill(null);renderCompose();$('composeStatus').textContent='Yeni ritmin için yer hazır.'});bind($('boardPlay'),boardPlay);bind($('boardStop'),stop);$('canon').onchange=()=>{stop();renderBoard()};$('boardSource').onchange=()=>{stop();renderBoard()};
-window.addEventListener('keydown',e=>{if(!['Space','Enter'].includes(e.code)||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(cal||echo){e.preventDefault();e.stopImmediatePropagation();rhythmKeys.add(e.code);if(!e.repeat)tap()}},true);
-window.addEventListener('keyup',e=>{if(rhythmKeys.has(e.code)){e.preventDefault();e.stopImmediatePropagation();rhythmKeys.delete(e.code)}},true);
-window.addEventListener('blur',()=>rhythmKeys.clear());document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-</script></body></html>
+.top, .head { justify-content: space-between; }
+.brand { gap: 11px; color: var(--green); }
+.brand svg { width: 48px; height: 48px; flex: none; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(28px, 4vw, 41px); letter-spacing: -.045em; }
+h2 { font-size: clamp(27px, 3vw, 38px); letter-spacing: -.035em; }
+h3 { font-size: 22px; }
+.stop { border-color: #a4513d; color: #832f1e; }
+.rail {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+  margin: 10px 0 12px;
+  padding: 5px;
+  background: #ebe1c9;
+  border-radius: 17px;
+}
+.rail button {
+  border: 0;
+  background: transparent;
+  display: grid;
+  grid-template-rows: 28px 1fr;
+  justify-items: center;
+  align-items: center;
+  position: relative;
+  padding: 5px 2px;
+  line-height: 1.05;
+  min-height: 73px;
+  overflow-wrap: anywhere;
+}
+.rail button::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  width: calc(100% + 3px);
+  height: 8px;
+  border-block: 2px solid #a5997c;
+  z-index: 0;
+}
+.rail button[aria-current="step"] { background: var(--paper); color: var(--green); }
+.rail button:hover { background: var(--paper); }
+.rail .dot {
+  z-index: 1;
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid #887a5e;
+}
+.rail [aria-current] .dot { background: var(--yellow); border-color: var(--green); }
+.head { margin-bottom: 8px; gap: 6px 14px; }
+.book {
+  padding: 4px 11px;
+  border-radius: 30px;
+  background: #f5dfac;
+  color: #63341e;
+  font-weight: 700;
+}
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px; }
+.tabs button { font-size: 22px; }
+.scene {
+  display: grid;
+  grid-template-columns: minmax(147px, .16fr) minmax(0, 1fr);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: 0 4px 0 #e2d7ba;
+}
+.guide {
+  background: var(--mint);
+  background-image: radial-gradient(#a9bd9c 1.2px, transparent 1.2px);
+  background-size: 15px 15px;
+  display: grid;
+  align-items: center;
+  padding: 9px;
+  border-right: 1px solid #cbd7bd;
+}
+.guide svg { display: block; width: 100%; max-height: 170px; }
+.activity { min-width: 0; padding: 12px 15px; display: grid; gap: 7px; align-content: start; }
+.line, #feedback { font-size: 28px; font-weight: 700; line-height: 1.12; }
+.line + .line { margin-top: 4px; }
+#feedback:empty { display: none; }
+#feedback { color: var(--green); }
+.stage {
+  min-width: 0;
+  border-radius: 14px;
+  background: #faf3df;
+  border: 1px solid #e8d9b5;
+  overflow: hidden;
+}
+.stage:empty { display: none; }
+.staff, .diagram { display: block; width: 100%; height: auto; max-height: 184px; color: var(--ink); }
+.staff text, .diagram text { font-family: inherit; font-weight: 700; }
+.staff .highlight, .diagram .highlight { fill: #ffda73; opacity: 0; }
+.staff .highlight.lit, .diagram .highlight.lit { opacity: 1; }
+.staff .syllable.lit { fill: #882e1e; paint-order: stroke; stroke: #ffda73; stroke-width: 7; }
+.staff .revealed { opacity: 1; }
+.staff .hidden-mark { opacity: 0; }
+.staff .gone { display: none; }
+.visual-buttons { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 4px; padding: 0 7px 6px; }
+.visual-buttons button { min-width: 0; padding-inline: 3px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.settings { margin-left: auto; }
+.settings label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.counter {
+  font-size: 24px;
+  font-weight: 800;
+  min-width: 112px;
+  color: var(--green);
+  text-align: center;
+}
+.hit { background: #f5dfac; border-color: #9c7740; }
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.song-card { display: grid; gap: 8px; background: var(--paper); padding: 15px; border: 1px solid var(--edge); border-radius: 16px; }
+.song-link { display: inline-flex; align-items: center; text-decoration: none; width: fit-content; }
+footer { margin-top: 9px; text-align: right; color: #514730; }
+@media (min-width: 951px) {
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .composer .controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .composer #actions { grid-area: 1 / 1; }
+  .composer #settings { grid-area: 1 / 2; }
+  .composer #counter { grid-area: 1 / 2; align-self: start; }
+}
+@media (min-width: 1700px) and (min-height: 900px) {
+  .layout { zoom: 1.33; }
+}
+@media (max-width: 950px) {
+  .layout { padding-inline: 13px; }
+  .rail { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .rail button { min-height: 64px; }
+  .scene { grid-template-columns: 112px minmax(0, 1fr); }
+  .line, #feedback { font-size: 25px; }
+}
+@media (max-width: 540px) {
+  .scene { grid-template-columns: minmax(0, 1fr); }
+  .guide { display: none; }
+  .activity { padding: 9px; }
+  .top { gap: 5px; }
+  .tools button, .actions button, select { padding-inline: 8px; }
+  .rail button { min-height: 48px; font-size: 0; }
+  .rail .dot { font-size: 18px; }
+  .tabs button { padding-inline: 3px; font-size: 18px; }
+  .line, #feedback { font-size: 22px; }
+  .settings { margin-left: 0; }
+  .card-grid { grid-template-columns: 1fr; }
+  .visual-buttons { grid-template-columns: repeat(min(var(--columns), 4), minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="15" fill="#214c39"/>
+        <path d="M8 32h32M11 30V20h9V13h13v17H11m24-6h5v6h-5M23 17h6v6h-6" fill="none" stroke="#fffdf6" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="16" cy="34" r="4" fill="#f5c653"/><circle cx="31" cy="34" r="4" fill="#f5c653"/>
+      </svg>
+      <h1>Ritim Adımı</h1>
+    </div>
+    <div class="tools">
+      <button id="sound" type="button" aria-label="Ses" aria-pressed="true">Ses açık</button>
+      <button id="full" type="button">Tam ekran</button>
+      <button id="stop" class="stop" type="button">Durdur</button>
+    </div>
+  </header>
+  <nav class="rail" id="rail" aria-label="Ritim Adımı istasyonları"></nav>
+  <main id="main"></main>
+  <footer>Müzik 4. sınıf · Mü.4.B.1</footer>
+</div>
 
+<template id="mascot">
+  <svg viewBox="0 0 170 174" role="img" aria-label="Makinist tilki">
+    <circle cx="85" cy="84" r="66" fill="#f7e8ad"/>
+    <path d="M24 156c4-26 25-43 57-43s55 15 62 43" fill="#38745c" stroke="#252e26" stroke-width="4"/>
+    <path d="m73 129 11 12 13-12m-13 12v17M54 144v13m61-13v13" fill="none" stroke="#f8eac1" stroke-width="4" stroke-linecap="round"/>
+    <path d="M39 83 29 39q24 0 43 20h27q18-20 42-19l-9 42 12 16q-29 32-59 31-35 0-58-29Z" fill="#d87749" stroke="#252e26" stroke-width="4" stroke-linejoin="round"/>
+    <path d="m38 48 6 23 16-11Zm94 0-5 23-16-11Z" fill="#f3b19b"/>
+    <path d="M31 99q27-17 54 5 28-22 55-6-23 27-55 27-29 0-54-26Z" fill="#fff9e8"/>
+    <path d="M56 87q5-6 10 0m38 0q5-6 10 0m-39 24q6 10 13 0" fill="none" stroke="#252e26" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M77 100q8-5 16 0-1 8-8 8t-8-8" fill="#252e26"/>
+    <path d="M44 65q-5-24 4-34 13-15 38-15 29 0 39 17l-2 27Z" fill="#214c39" stroke="#252e26" stroke-width="4"/>
+    <path d="M40 61q45-18 87-4l5 9q-46-7-86 5Z" fill="#38745c" stroke="#252e26" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="85" cy="39" r="8" fill="#f5c653"/>
+    <path d="M14 158h142" stroke="#252e26" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+</template>
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const sections = ["İzle", "Birlikte yap", "Sıra sende"];
+const istasyonlar = [
+  { ad: "Ölçü", kisa: "Ölçü", kitap: "20" },
+  { ad: "Bitiş çizgisi", kisa: "Bitiş", kitap: "21" },
+  { ad: "Vuruş", kisa: "Vuruş", kitap: "25" },
+  { ad: "2/4 zaman belirteci", kisa: "2/4", kitap: "22" },
+  { ad: "Dörtlük nota", kisa: "Dörtlük", kitap: "23–25" },
+  { ad: "Sekizlik nota", kisa: "Sekizlik", kitap: "24–25" },
+  { ad: "Vagonu tamamla", kisa: "Tamamla", kitap: "26" },
+  { ad: "Tekerleme treni", kisa: "Tekerleme", kitap: "27–31" },
+  { ad: "Sus ve kendi trenin", kisa: "Sus", kitap: "32–33" }
+];
+const SARKILAR=[
+  {ad:"Altın Top", neden:"Heceleri 8. istasyonda çırparak söyle.", kitap:"Kitap s. 27–28", url:"", kanal:"", istasyon:7},
+  {ad:"Leylek", neden:"Söylerken bedeninle ritim tut.", kitap:"Kitap s. 30–31 · Notası s. 84", url:"https://www.youtube.com/watch?v=JquK1T0pEx8", kanal:"Müzik Eğitimi Yayınları"},
+  {ad:"Fa, Sol, La", neden:"Notaları dizekte izle.", kitap:"Ek şarkı · Kitapta yok", url:"https://www.youtube.com/watch?v=3mOs5rb4zAs", kanal:"tameraman"},
+  {ad:"Sus ve Başla", neden:"Susları dinle, sessizce bekle.", kitap:"Ek şarkı · Kitapta yok", url:"https://www.youtube.com/watch?v=ngyiquOfntw", kanal:"tameraman"},
+  {ad:"Okula Geldim", neden:"Her ölçüde 4 vuruş var, karşılaştır.", kitap:"Kitap s. 16 · Notası s. 82", url:"https://www.youtube.com/watch?v=sNFBVYDhwFM", kanal:"Aykut ilter"},
+  {ad:"Okul Türküsü", neden:"Her ölçüde 4 vuruş var, say.", kitap:"Kitap s. 17 · Notası s. 83", url:"https://www.youtube.com/watch?v=71zojdmz_Qg", kanal:"Hakan Dutar · karaoke"}
+];
+
+const duration = { q: 1, e: .5, r: 1, s: .5, empty: 1 };
+const olcuSuresi = measure => measure.reduce((sum, note) => sum + duration[note], 0);
+const patterns = [
+  ["q", "q"], ["e", "e", "q"], ["e", "e", "e", "e"], ["q", "e", "e"],
+  ["q", "r"], ["s", "e", "q"], ["e", "s", "r"], ["r", "r"]
+];
+const rhythmNames = ["2 dörtlük", "2 sekizlik ve dörtlük", "4 sekizlik", "Dörtlük ve 2 sekizlik"];
+const chants = [
+  { name: "Altın Top", measures: [0, 1, 2, 1], words: [
+    ["Hop", "hop"], ["al-", "tın", "top"], ["bun-", "dan", "baş-", "ka"], ["o-", "yun", "yok"]
+  ] },
+  { name: "Leylek", measures: [2, 1, 2, 1], words: [
+    ["Ley-", "lek", "ley-", "lek"], ["ha-", "va-", "da"], ["Yu-", "mur-", "ta-", "sı"], ["ta-", "va-", "da"]
+  ] }
+];
+const melody = [[0, 2], [4, 2], [1, 3], [4, 3], [2, 0]];
+const pitches = [261.63, 293.66, 329.63, 349.23, 392];
+const moves = ["El çırpma", "Parmak şıklatma", "Dizlere vurma", "Ayak vurma"];
+const palette = [
+  { label: "Dörtlük", notes: ["q"] },
+  { label: "İki sekizlik", notes: ["e", "e"] },
+  { label: "Dörtlük sus", notes: ["r"] },
+  { label: "Sekizlik ve sekizlik sus", notes: ["e", "s"] }
+];
+const examples = [[0, 1, 2, 0, 1, 3, 3, 2], [2, 1, 0, 0, 3, 1, 2, 3], [1, 0, 3, 0, 2, 2, 0, 1]];
+const taskCounts = [4, 3, 3, 3, 3, 4, 4, 3, 5];
+const fresh = () => ({ task: 0, wrong: 0, done: false, edits: [], final: false, demo: 0,
+  chant: 0, movement: 0, beatMove: 3, rhythmMove: 0, round: 0, building: 0 });
+let station = 0;
+let section = 0;
+let state = fresh();
+let bpm = 66;
+let muted = false;
+let composition = Array(8).fill(null);
+let chosen = 0;
+let undo = [];
+const narrow = matchMedia("(max-width: 800px)");
+
+try {
+  const saved = JSON.parse(localStorage.getItem("ritim-treni-yolculuk"));
+  if (Number.isInteger(saved?.station) && saved.station >= 0 && saved.station <= 9) station = saved.station;
+  if (Number.isInteger(saved?.section) && saved.section >= 0 && saved.section <= 2 && station < 9) section = saved.section;
+  if (section === 2 && Number.isInteger(saved?.task) && saved.task >= 0 && saved.task < taskCounts[station]) {
+    state.task = saved.task;
+  }
+} catch {}
+
+function go(next, part = 0, focus = false) {
+  if (!Number.isInteger(next) || next < 0 || next > 9 || ![0, 1, 2].includes(part)) return;
+  stop();
+  station = next;
+  section = next === 9 ? 0 : part;
+  state = fresh();
+  saveProgress();
+  render();
+  if (focus) {
+    const id = focus === "section" ? "part-" + section : "station-" + station;
+    $(id)?.focus();
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem("ritim-treni-yolculuk", JSON.stringify({station, section, task: state.task}));
+  } catch {}
+}
+
+function node(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function button(label, action, parent, options = {}) {
+  const element = node("button", options.className, label);
+  element.type = "button";
+  if (options.id) element.id = options.id;
+  if (options.pressed !== undefined) element.setAttribute("aria-pressed", options.pressed);
+  if (options.label) element.setAttribute("aria-label", options.label);
+  element.disabled = Boolean(options.disabled);
+  element.addEventListener("click", action);
+  parent.append(element);
+  return element;
+}
+
+function render() {
+  $("rail").replaceChildren();
+  [...istasyonlar, {ad:"Şarkılar", kisa:"Şarkılar"}].forEach(({ad, kisa}, i) => {
+    const item = button("", () => go(i, 0, "station"), $("rail"), {
+      id: "station-" + i, label: i === 9 ? ad : (i + 1) + ". istasyon, " + ad
+    });
+    item.append(node("span", "dot", i === 9 ? "♪" : i + 1), node("span", "", kisa));
+    if (i === station) item.setAttribute("aria-current", "step");
+  });
+  const main = $("main");
+  main.replaceChildren();
+  const head = node("div", "head");
+  head.append(node("h2", "", istasyonlar[station]?.ad || "Şarkılar"));
+  main.append(head);
+  if (station === 9) {
+    renderSongs(main);
+    return;
+  }
+  head.append(node("span", "book", "Kitap s. " + istasyonlar[station].kitap));
+  const tabs = node("div", "tabs");
+  tabs.setAttribute("role", "group");
+  tabs.setAttribute("aria-label", "Etkinlik kısımları");
+  sections.forEach((label, i) => button(label, () => go(station, i, "section"), tabs, {
+    pressed: i === section, id: "part-" + i
+  }));
+  const scene = node("div", "scene");
+  const guide = node("aside", "guide");
+  guide.append($("mascot").content.cloneNode(true));
+  const activity = node("section", "activity");
+  activity.setAttribute("aria-label", sections[section]);
+  activity.innerHTML = '<div id="prompt"></div><div id="stage" class="stage"></div>' +
+    '<div class="controls"><div id="actions" class="actions"></div><span id="counter" class="counter" hidden></span>' +
+    '<div id="settings" class="settings"></div></div><div id="feedback" aria-live="polite" aria-atomic="true"></div>';
+  scene.append(guide, activity);
+  main.append(tabs, scene);
+  renderActivity();
+}
+
+function renderSongs(main) {
+  const cards = node("div", "card-grid");
+  SARKILAR.forEach(song => {
+    const card = node("article", "song-card");
+    card.append(node("h3", "", song.ad), node("div", "", song.kitap));
+    card.append(node("p", "", song.neden));
+    if (song.url) {
+      const link = node("a", "song-link", "▶ YouTube’da aç");
+      link.href = song.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      card.append(link, node("span", "", song.kanal));
+    }
+    if (song.istasyon !== undefined) button("8. istasyona git", () => go(song.istasyon, 1, "section"), card, {className:"primary"});
+    cards.append(card);
+  });
+  main.append(cards, node("p", "line", "Videolar için internet gerekir."));
+}
+const clef = '<path d="M 9 75 C -8 69 -5 56 5 46 C 17 34 26 24 23 13 C 22 7 18 12 15 20 C 8 36 16 53 20 75 C 24 91 28 103 19 107 C 11 111 3 104 7 98 C 10 94 16 96 16 101 C 16 106 10 107 7 103 M 10 76 C 0 71 5 59 14 59 C 24 59 29 67 25 76 C 21 85 7 85 0 78" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>';
+const headNote = '<ellipse rx="7.5" ry="5" transform="rotate(-20)" fill="currentColor"/>';
+const restQuarter = '<path d="M-3-25 7-11 0-2 8 8Q0 4-4 9Q-7 13-2 21Q-12 15-9 8Q-7 3-1 3L-7-5 0-14Z" fill="currentColor"/>';
+const restEighth = '<path d="M-7-10 Q-3-10-3-5 Q0-2 9-9 L2 13 H-1 L5-4 Q-3 1-8-4 Q-11-7-7-10Z" fill="currentColor"/>';
+const barLine = (x, thick = 2, dash = false) =>
+  '<path d="M' + x + ' 37V89" stroke="currentColor" stroke-width="' + thick + '"' +
+  (dash ? ' stroke-dasharray="4 4"' : "") + '/>';
+
+function staff(measures, options = {}) {
+  const label = options.label || "Beş çizgili dizek";
+  const groups = options.words && narrow.matches ? measures.map(measure => [measure]) : [measures];
+  const width = narrow.matches ? 420 : measures.length > 3 || options.words ? 870 : 700;
+  const showClef = options.clef || options.melody;
+  const left = options.positions ? 116 : options.line ? 46 : options.signature ? 78 : showClef ? 50 : 12;
+  const right = 14;
+  let first = 0;
+  $("stage").innerHTML = groups.map((group, row) => {
+    const barWidth = (width - left - right) / group.length;
+    let score = '<svg class="staff" viewBox="0 0 ' + width + ' 125" role="img" aria-label="' + label + '">';
+    group.forEach((measure, local) => {
+      const i = first + local;
+      const x = left + local * barWidth;
+      const color = ["#dbebd6", "#f6e0a9", "#f2d8c9", "#dce7f4", "#e8def2"][i % 5];
+      const colored = options.wagons ? "" : ' class="wagon-start hidden-mark"';
+      score += '<g' + colored + '>';
+      score += '<rect x="' + (x + 3) + '" y="23" width="' + (barWidth - 6) +
+        '" height="77" rx="10" fill="' + color + '"/>';
+      if (!options.words && options.wheels) {
+        score += [x + barWidth * .27, x + barWidth * .73].map(w =>
+          '<circle cx="' + w + '" cy="106" r="6" fill="#45604e"/>').join("");
+      }
+      score += "</g>";
+      for (let beat = 0; beat < 2; beat++) {
+        const bx = x + beat * barWidth / 2;
+        score += '<rect class="highlight" data-beat="' + (i * 2 + beat) + '" x="' + (bx + 4) +
+          '" y="24" width="' + (barWidth / 2 - 8) + '" height="75" rx="10"/>';
+        if (options.slots && !measure.length) {
+          score += '<circle cx="' + (bx + barWidth / 4) +
+            '" cy="63" r="14" fill="#fff9e8" stroke="#746f58" stroke-width="2"/>';
+        }
+      }
+    });
+    for (const y of options.line ? [63] : [37, 50, 63, 76, 89]) {
+      score += '<path d="M12 ' + y + 'H' + (width - right) + '" stroke="#585a48" stroke-width="1.4"/>';
+    }
+    if (showClef) score += '<g transform="translate(16 0)">' + clef + "</g>";
+    if (options.signature) {
+      const mx = options.line ? 28 : 60;
+      score += '<text x="54" y="62" class="' + (options.hiddenSignature ? "wagon-start hidden-mark" : "") +
+        '" font-size="33" text-anchor="middle" fill="currentColor"><tspan x="' + mx + '">2</tspan><tspan x="' + mx + '" dy="26">4</tspan></text>';
+    }
+    if (options.positions) {
+      score += '<rect x="49" y="33" width="25" height="60" rx="4" fill="none" stroke="#9c422e" stroke-dasharray="4 3" stroke-width="2"/>';
+      score += '<rect x="83" y="33" width="25" height="60" rx="4" fill="none" stroke="#9c422e" stroke-dasharray="4 3" stroke-width="2"/>';
+      score += '<g font-size="22" text-anchor="middle" fill="#9c422e"><text x="61" y="26">1</text><text x="95" y="26">2</text></g>';
+      if (options.answerPosition) {
+        score += '<text x="61" y="62" font-size="31" text-anchor="middle"><tspan x="61">2</tspan><tspan x="61" dy="26">4</tspan></text>';
+      }
+    }
+    group.forEach((measure, local) => {
+      const i = first + local;
+      const x = left + local * barWidth;
+      const boundary = x + barWidth;
+      const barStatus = options.bars?.[i];
+      if (options.endAt === i) {
+        score += barLine(boundary - 8) + barLine(boundary - 2, 4);
+      } else if (local < group.length - 1 || row < groups.length - 1) {
+        score += '<g class="' + (barStatus === "hidden" ? "wagon-start hidden-mark" : "") +
+          '" data-boundary="' + i + '">' + barLine(boundary, 2, barStatus === "dotted") + "</g>";
+      } else if (options.end) {
+        score += '<g class="' + (options.end === "hidden" ? "wagon-start hidden-mark" : "") + '">' +
+          barLine(boundary - 8) + barLine(boundary - 2, 4) + "</g>";
+      } else if (options.close) {
+        score += barLine(boundary);
+      }
+      if (options.numbers) {
+        score += '<text x="' + (x + barWidth / 2) + '" y="20" text-anchor="middle" font-size="24">' +
+          (options.numbers[i] ?? "") + "</text>";
+      }
+      const placed = [];
+      let time = 0;
+      measure.forEach((note, j) => {
+        const beat = time + i * 2;
+        const spacing = barWidth;
+        const nx = x + Math.min(barWidth - 11, spacing * (options.words ? .11 + time * .5 : .12 + time * .42));
+        const pitch = options.melody?.[i]?.[j];
+        const y = pitch === undefined ? (options.line ? 63 : 76) : 102 - pitch * 6.5;
+        placed.push({ note, beat, x: nx, y, time, word: options.words?.[i]?.[j] });
+        time += duration[note];
+      });
+      placed.forEach((item, j) => {
+        const {note, beat, x: nx, y, word} = item;
+        const beamNext = note === "e" && placed[j + 1]?.note === "e" && Number.isInteger(item.time);
+        const beamPrev = note === "e" && placed[j - 1]?.note === "e" && !Number.isInteger(item.time);
+        const beam = beamNext
+          ? '<path d="M6-32H' + (placed[j + 1].x - nx + 6) + '" stroke="currentColor" stroke-width="5"/>'
+          : "";
+        const flag = note === "e" && !beamNext && !beamPrev
+          ? '<path d="M6-32q3 7 8 11 3 4 0 10 1-6-8-9Z" fill="currentColor"/>'
+          : "";
+        if (note !== "empty") {
+          const glyph = note === "r" ? restQuarter : note === "s" ? restEighth :
+            headNote + '<path d="M6 0V-32" stroke="currentColor" stroke-width="2.3"/>' + beam + flag;
+          score += '<g transform="translate(' + nx + ' ' + (note === "r" || note === "s" ? 63 : y) + ')">' +
+            (y > 99 && options.melody ? '<path d="M-10 0H10" stroke="currentColor" stroke-width="1.7"/>' : "") +
+            glyph + "</g>";
+          score += '<rect class="highlight" style="mix-blend-mode:multiply" data-note="' + beat +
+            '" x="' + (nx - 10) + '" y="36" width="26" height="54" rx="8"/>';
+        } else {
+          score += '<circle cx="' + nx + '" cy="63" r="9" fill="#fff9e8" stroke="#746f58" stroke-width="2" stroke-dasharray="3 2"/>';
+        }
+        if (word) {
+          score += '<text class="syllable" data-note="' + beat + '" x="' + nx +
+            '" y="119" font-size="' + (narrow.matches ? (options.line ? 34 : 25) : 21) +
+            '" text-anchor="middle" fill="currentColor">' + word + "</text>";
+        }
+      });
+    });
+    first += group.length;
+    return score + "</svg>";
+  }).join("");
+}
+
+function hand() {
+  $("stage").innerHTML = '<svg class="diagram" viewBox="0 0 540 135" role="img" aria-label="Vuruşta el önce aşağı, sonra yukarı gider">' +
+    '<path d="M270 23v89" stroke="#8d8061" stroke-width="2" stroke-dasharray="5 6"/>' +
+    '<rect class="highlight" data-phase="0" x="52" y="10" width="195" height="114" rx="17"/>' +
+    '<rect class="highlight" data-phase="1" x="293" y="10" width="195" height="114" rx="17"/>' +
+    '<g fill="#d87749" stroke="#252e26" stroke-width="2.6" stroke-linejoin="round">' +
+    '<path transform="translate(78 22) rotate(180 38 35)" d="M21 56 13 38q-2-8 5-8l8 9V12q0-8 7-5 3 1 3 6V30 7q0-7 6-5 3 1 3 6v21-17q1-7 6-4 3 1 3 6v17-12q0-7 6-4 3 1 3 6v30l-6 12H29Z"/>' +
+    '<path transform="translate(311 23)" d="M21 56 13 38q-2-8 5-8l8 9V12q0-8 7-5 3 1 3 6V30 7q0-7 6-5 3 1 3 6v21-17q1-7 6-4 3 1 3 6v17-12q0-7 6-4 3 1 3 6v30l-6 12H29Z"/></g>' +
+    '<path d="M199 27v59m-10-10 10 10 10-10m231 10V27m-10 10 10-10 10 10" fill="none" stroke="#214c39" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<g text-anchor="middle" fill="currentColor" font-size="30"><text x="149" y="113">Aşağı</text><text x="390" y="113">Yukarı</text></g></svg>';
+}
+
+function pulses(count, accent = false) {
+  const size = 500 / count;
+  $("stage").innerHTML = '<svg class="diagram" viewBox="0 0 540 102" role="img" aria-label="Eşit vuruş yerleri">' +
+    Array.from({length: count}, (_, i) => {
+      const x = 20 + size * i;
+      return '<rect x="' + (x + 4) + '" y="14" width="' + (size - 8) +
+        '" height="74" rx="15" fill="#e4edda"/><rect class="highlight" data-beat="' + i + '" x="' + (x + 4) +
+        '" y="14" width="' + (size - 8) + '" height="74" rx="15"/>' +
+        (accent ? '<text x="' + (x + size / 2) +
+          '" y="62" text-anchor="middle" fill="currentColor" font-size="32">' + (i % 2 + 1) + "</text>" : "");
+    }).join("") + "</svg>";
+}
+
+let context;
+let noise;
+let frame = 0;
+let pending = 0;
+let playing = null;
+let generation = 0;
+const voices = new Set();
+
+function soundAt(time, kind, strong = false, pitch = 0) {
+  if (!context || muted) return;
+  const gain = context.createGain();
+  const duration = kind === "tune" ? .22 : .085;
+  gain.gain.setValueAtTime(.001, time);
+  gain.gain.exponentialRampToValueAtTime(kind === "tune" ? (strong ? .4 : .28) : strong ? .95 : .6, time + .005);
+  gain.gain.exponentialRampToValueAtTime(.001, time + duration);
+  gain.connect(context.destination);
+  let source;
+  if (kind === "tune") {
+    source = context.createOscillator();
+    source.frequency.value = pitches[pitch];
+    source.connect(gain);
+  } else {
+    if (!noise) {
+      noise = context.createBuffer(1, Math.ceil(context.sampleRate * .10), context.sampleRate);
+      const samples = noise.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = 2 * Math.random() - 1;
+    }
+    source = context.createBufferSource();
+    source.buffer = noise;
+    const filter = context.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = kind === "hand" ? 2250 : kind === "count" ? 1350 : strong ? 460 : 820;
+    source.connect(filter);
+    filter.connect(gain);
+    source.onended = () => {
+      filter.disconnect();
+      voices.delete(source);
+      source.disconnect();
+      gain.disconnect();
+    };
+  }
+  if (!source.onended) source.onended = () => {
+    voices.delete(source);
+    source.disconnect();
+    gain.disconnect();
+  };
+  voices.add(source);
+  source.start(time);
+  source.stop(time + duration + .01);
+}
+
+function stopVoices() {
+  voices.forEach(source => { try { source.stop(); } catch {} });
+  voices.clear();
+}
+
+function stop() {
+  generation++;
+  clearTimeout(pending);
+  cancelAnimationFrame(frame);
+  pending = frame = 0;
+  playing = null;
+  stopVoices();
+  document.querySelectorAll(".lit").forEach(element => element.classList.remove("lit"));
+  const counter = $("counter");
+  if (counter) {
+    counter.hidden = true;
+    counter.textContent = "";
+  }
+}
+
+function play(measures, options = {}) {
+  stop();
+  const ticket = generation;
+  let started = false;
+
+  function launch(useAudio) {
+    if (started || ticket !== generation) return;
+    started = true;
+    clearTimeout(pending);
+    pending = 0;
+    const now = useAudio ? () => context.currentTime : () => performance.now() / 1000;
+    const beat = 60 / (station === 7 ? chantTempo() : bpm);
+    const origin = now() + .075;
+    const start = origin + 2 * beat;
+    const count = options.count ?? measures.length * 2;
+    const counter = $("counter");
+    counter.hidden = false;
+    counter.textContent = "Ön sayım";
+    const events = [];
+    measures.forEach((measure, i) => {
+      let at = i * 2;
+      measure.forEach((note, j) => {
+        events.push({ at, note, pitch: options.melody?.[i]?.[j] ?? 0 });
+        at += duration[note];
+      });
+    });
+    if (useAudio) {
+      for (let i = 0; i < 2; i++) soundAt(origin + i * beat, "count", i === 0);
+      if (!options.silent) {
+        if (options.beatTrack) {
+          for (let i = 0; i < count; i++) soundAt(start + i * beat, "drum", i % 2 === 0);
+        }
+        if (!options.beatOnly) events.forEach(({at, note, pitch}) => {
+          if (note === "q" || note === "e") {
+            soundAt(start + at * beat, options.melody ? "tune" : options.kind || "drum", at % 2 === 0, pitch);
+          }
+        });
+      }
+    }
+    playing = { now, start, beat, count, tap: options.tap };
+    let last = "";
+    const targets = [...$("stage").querySelectorAll("[data-beat], [data-note], [data-phase]")];
+    function draw() {
+      if (ticket !== generation) return;
+      const at = (now() - start) / beat;
+      if (at >= count) {
+        stop();
+        options.end?.();
+        return;
+      }
+      const step = Math.floor(at * 2) / 2;
+      if (step !== last) {
+        last = step;
+        const index = Math.floor(step);
+        const phase = Number.isInteger(step) ? 0 : 1;
+        targets.forEach(target => {
+          const active = at >= 0 && (
+            (target.hasAttribute("data-beat") && Number(target.dataset.beat) === index) ||
+            (target.hasAttribute("data-note") && Number(target.dataset.note) === step) ||
+            (target.hasAttribute("data-phase") && Number(target.dataset.phase) === phase)
+          );
+          target.classList.toggle("lit", active);
+        });
+        if (at < 0) counter.textContent = index < -2 ? "Ön sayım" : "Hazır " + (index + 3);
+        else if (options.concealCount) counter.textContent = "Dinle · İzle";
+        else if (options.hand) counter.textContent = (phase ? "Yukarı" : "Aşağı") + " · " + (index + 1);
+        else counter.textContent = String(index % 2 + 1);
+        options.draw?.(step, index);
+      }
+      frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio || muted) return launch(false);
+    context ||= new Audio();
+    if (context.state === "running") return launch(true);
+    pending = setTimeout(() => launch(false), 230);
+    context.resume().then(() => launch(context.state === "running"), () => launch(false));
+  } catch { launch(false); }
+}
+const preview = [
+  ["Dik çizgilerle ayrılan her bölüm bir ölçüdür.", "Ölçü çizgisi iki vagonu ayırır."],
+  ["Bitiş çizgisi müziğin son durağıdır.", "Bir çizgi ince, öbürü kalındır."],
+  ["Vuruş, ölçüyü oluşturan eşit sürelerin her biridir.", "El aşağı iner, yukarı çıkar: bir vuruş."],
+  ["Üstteki 2, her ölçüde iki vuruş olduğunu söyler.", "Alttaki 4, her vuruşun bir dörtlük nota sürdüğünü söyler."],
+  ["Dörtlük nota bir vuruş sürer.", "Dolu nota gövdesine bir sap eklenir."],
+  ["Sekizlik nota yarım vuruş sürer.", "İki sekizlik, bir aşağı ve bir yukarı harekete sığar."],
+  ["Her vagonda iki vuruşluk yer var.", "Boş vuruşu dörtlükle veya iki sekizlikle doldur."],
+  ["Her hece, kendi notasının altında parlar."],
+  ["Dörtlük sus, bir vuruşluk sessizliktir.", "Sekizlik sus, yarım vuruşluk sessizliktir."]
+];
+
+const together = [
+  "Çizgilerin arasındaki vagonları birlikte sayalım.",
+  "Sayıp son istasyonda birlikte duralım.",
+  "Her vuruşta elini aşağı indir, yukarı kaldır.",
+  "Her vagonda 1, 2 say; biri biraz güçlü söyle.",
+  "Her dörtlük notada bir kez el çırp.",
+  "Aşağı inerken ve yukarı çıkarken birer kez çırp.",
+  "İlk vagonda boş kalan yeri birlikte dolduralım.",
+  "Tekerlemeyi ritimle söyle.",
+  "Notada çırp, susta ellerini açık tut."
+];
+
+function lines(...sentences) {
+  $("prompt").replaceChildren(...sentences.filter(Boolean).map(text => node("p", "line", text)));
+}
+
+function feedback(text) {
+  const second = $("prompt").children[1];
+  if (second) second.hidden = Boolean(text);
+  $("feedback").textContent = text;
+}
+
+function action(label, handler, options) {
+  return button(label, handler, $("actions"), options);
+}
+
+function select(label, choices, selected, change) {
+  const wrapper = node("label", "", label);
+  const input = node("select");
+  input.setAttribute("aria-label", label);
+  choices.forEach(([value, text]) => {
+    const option = node("option", "", text);
+    option.value = value;
+    input.append(option);
+  });
+  input.value = selected;
+  input.onchange = () => change(input.value);
+  wrapper.append(input);
+  $("settings").append(wrapper);
+}
+
+function tempo() {
+  select("Tempo", station === 7 ? [[54, "Yavaş"], [66, "Orta"]] :
+    [[54, "Yavaş"], [66, "Orta"], [84, "Hızlı"]], station === 7 && bpm === 84 ? 66 : bpm, value => {
+    stop();
+    bpm = Number(value);
+  });
+}
+
+function rows(...indexes) {
+  return indexes.map(i => patterns[i]);
+}
+
+function repeated(count, index = 0) {
+  return rows(...Array(count).fill(index));
+}
+
+function redraw(focusId) {
+  renderActivity();
+  if (focusId) $(focusId)?.focus();
+}
+
+function renderActivity() {
+  $("stage").closest(".activity").classList.remove("composer");
+  $("stage").replaceChildren();
+  $("actions").replaceChildren();
+  $("settings").replaceChildren();
+  $("counter").hidden = true;
+  feedback("");
+  if (section === 0) showDemo();
+  else if (section === 1) groupActivity();
+  else individual();
+}
+
+function showDemo() {
+  const [first, second] = preview[station];
+  lines(first, second);
+  let measures = repeated(2);
+  let display = () => staff(measures, {wagons: true, signature: station >= 3, clef: station >= 3});
+  let options = {};
+  if (station === 0 || station === 1) {
+    measures = repeated(4);
+    const revealAt = station === 0 ? 2 : 6;
+    display = () => staff(measures, {
+      melody, wagons: station === 1, wheels: true, close: false,
+      bars: measures.map(() => station === 0 ? "hidden" : "solid"),
+      end: station === 1 ? "hidden" : false
+    });
+    options = { melody, draw: step => {
+      if (step >= revealAt) reveal();
+    }, end: reveal };
+  } else if (station === 2) {
+    display = hand;
+    options = { count: 4, hand: true };
+  } else if (station === 3) {
+    display = () => staff(measures, {wagons: true, signature: true, clef: true, slots: true, close: true});
+    measures = [[], []];
+    options = { beatTrack: true, beatOnly: true };
+  } else if (station === 4) {
+    measures = rows(0);
+    options = { hand: true, kind: "hand" };
+  } else if (station === 5) {
+    measures = rows(1, 3);
+    options = { hand: true, kind: "hand" };
+    display = () => staff(measures, {wagons: true, close: true, label: "Kirişle birleşen iki sekizlik ve dörtlükler"});
+  } else if (station === 6) {
+    display = () => staff([[ "q", "empty" ], patterns[1]], {signature: true, clef: true, wagons: true, close: true});
+    options = { kind: "hand", end: () => staff(rows(0, 1), {signature: true, clef: true, wagons: true, close: true}) };
+    measures = rows(0, 1);
+  } else if (station === 7) {
+    chantControls();
+    measures = chantStaff();
+    display = () => {};
+    options = { kind: "hand" };
+  } else if (station === 8) {
+    measures = rows(4, 5);
+    display = () => staff(measures, {words: [["", "Dörtlük sus"], ["Sekizlik sus", "", ""]],
+      wagons: true, signature: true, clef: true, close: true, label: "Dörtlük sus ve sekizlik sus"});
+    options = { beatTrack: false, kind: "hand" };
+  }
+  display();
+  action(state.demo ? "Tekrar göster" : "Göster", event => {
+    display();
+    state.demo++;
+    event.currentTarget.textContent = "Tekrar göster";
+    play(measures, options);
+  }, {className:"primary", id:"show"});
+  tempo();
+}
+
+function reveal() {
+  $("stage").querySelectorAll(".hidden-mark").forEach(mark => mark.classList.remove("hidden-mark"));
+}
+
+function groupActivity() {
+  lines(together[station]);
+  if (station === 6) return fillTogether();
+  if (station === 7) return chantTogether();
+  if (station === 8) return composer(true);
+  let measures = repeated(3);
+  let options = {};
+  if (station === 2) {
+    const count = state.round === 0 ? 4 : 8;
+    hand();
+    playButton(count + " vuruş", repeated(count / 2), {
+      hand: true, end: () => {
+        if (state.round === 0) {
+          state.round = 1;
+          redraw("start");
+        }
+      }
+    });
+    tempo();
+    return;
+  }
+  if (station === 5) measures = rows(1, 2);
+  if (station === 4 || station === 5) options = { hand: true, kind: "hand" };
+  staff(measures, {
+    wagons: true, wheels: station < 2, signature: station >= 3, clef: station >= 3,
+    end: station === 1, close: station !== 1,
+    numbers: station < 2 ? ["", "", ""] : null
+  });
+  if (station === 0) options.draw = (step, i) => {
+    if (step < 0) return;
+    $("counter").textContent = Math.floor(i / 2) + 1 + ". ölçü";
+  };
+  if (station === 1) options.end = () => feedback("Son istasyona geldik.");
+  playButton("Birlikte başla", measures, options);
+  tempo();
+}
+
+function playButton(label, measures, options = {}) {
+  action(label, () => play(measures, options), {className:"primary", id:"start"});
+}
+
+function chantTempo() {
+  return bpm === 84 ? 66 : bpm;
+}
+
+function chantControls() {
+  select("Tekerleme", chants.map((chant, i) => [i, chant.name]), state.chant, value => {
+    stop();
+    state.chant = Number(value);
+    if (section === 2) {
+      state.wrong = 0;
+      state.done = false;
+    }
+    redraw();
+    $("settings").querySelector("select").focus();
+  });
+}
+
+function chantStaff() {
+  const chant = chants[state.chant];
+  const rhythm = rows(...chant.measures);
+  staff(rhythm, {words: chant.words, line: true, signature: true, wagons: true, end: true, label: chant.name});
+  return rhythm;
+}
+
+function movement(label, key) {
+  select(label, moves.map((move, i) => [i, move]), state[key], value => {
+    stop();
+    state[key] = Number(value);
+  });
+}
+
+function chantTogether() {
+  const steps = [
+    ["Önce heceleri ritimle söyle.", "Söyle"],
+    ["Vuruşta ayağını yere vur.", "Ayakla eşlik et"],
+    ["Her parlayan hecede el çırp.", "Ritmi çırp"],
+    ["Birinci grup vuruşu yapar.", "İkinci grup hecelerin ritmini yapar."]
+  ];
+  const index = state.round;
+  lines(steps[index][0], index === 3 ? steps[index][1] : null);
+  const rhythm = chantStaff();
+  playButton(index === 3 ? "İki grupla başla" : steps[index][1], rhythm, {
+    kind: "hand", beatTrack: index === 1 || index === 3,
+    beatOnly: index === 1, draw: chantCount
+  });
+  if (index < 3) action("Sonraki hareket", () => {
+    stop();
+    state.round++;
+    redraw("start");
+  });
+  else action("Başa dön", () => {
+    stop();
+    state.round = 0;
+    redraw("start");
+  });
+  chantControls();
+  if (index === 3) {
+    movement("1. grup", "beatMove");
+    movement("2. grup", "rhythmMove");
+  }
+  tempo();
+}
+
+function chantCount(step, index) {
+  if (step >= 0) $("counter").textContent = "Vuruş " + (index % 2 + 1);
+}
+
+function fillTogether() {
+  const full = state.edits.length > 0;
+  staff([["q", ...(full ? palette[state.edits[0]].notes : ["empty"])]], {
+    signature: true, clef: true, wagons: true, end: true
+  });
+  [0, 1].forEach(i => action(palette[i].label, () => {
+    stop();
+    state.edits = [i];
+    redraw("fill-" + i);
+    feedback("Vagon doldu.");
+    play([["q", ...palette[i].notes]]);
+  }, {id:"fill-" + i, pressed: state.edits[0] === i}));
+  tempo();
+}
+function individual() {
+  [
+    measureTasks, endingTasks, beatTasks, signatureTasks, quarterTasks,
+    eighthTasks, fillTasks, chantTasks, restTasks
+  ][station]();
+}
+
+function nextTask() {
+  stop();
+  const chant = state.chant;
+  if (state.task + 1 < taskCounts[station]) {
+    state = {...fresh(), task: state.task + 1, chant};
+    saveProgress();
+    redraw();
+    $("actions").querySelector("button")?.focus();
+  } else if (station === 8) {
+    go(9, 0, "station");
+  } else {
+    go(station + 1, 0, "station");
+  }
+}
+
+function finish(message) {
+  state.done = true;
+  feedback(message);
+  action(state.task + 1 < taskCounts[station] ? "Sonraki görev" : "Sonraki istasyon",
+    nextTask, { className:"primary", id:"next" });
+  $("next").focus();
+}
+
+function answer(ok, hint, solution, showAnswer, onSuccess) {
+  if (state.done) return;
+  stop();
+  if (ok) {
+    showAnswer?.();
+    finish(solution ? "Doğru! " + solution : "Doğru, vagon hazır!");
+    onSuccess?.();
+  } else if (++state.wrong === 1) {
+    feedback(hint);
+  } else {
+    showAnswer?.();
+    finish(solution);
+  }
+}
+
+function choices(labels, correct, hint, solution, showAnswer, onSuccess) {
+  labels.forEach((label, i) => action(label, () => {
+    answer(i === correct, hint, solution, showAnswer, onSuccess);
+  }, {id:"choice-" + i}));
+}
+
+function visualButtons(labels, onClick, settings = {}) {
+  $("stage").querySelector(".visual-buttons")?.remove();
+  const row = node("div", "visual-buttons");
+  row.style.setProperty("--columns", labels.length);
+  labels.forEach((label, i) => button(label, () => onClick(i), row, {
+    id:"visual-" + i, pressed: settings.selected?.(i), label: settings.name?.(i)
+  }));
+  $("stage").append(row);
+}
+
+function measureTasks() {
+  const number = [3, 5, 4, 3][state.task];
+  const measures = repeated(number);
+  const draw = solved => staff(measures, {
+    wagons: solved || state.task > 0, wheels: state.task < 2, close: true,
+    bars: measures.map((_, i) => state.task === 0 && !solved && !state.edits.includes(i) ? "dotted" : "solid"),
+    numbers: state.task === 1 ? measures.map((_, i) => solved || state.edits.includes(i) ? i + 1 : "") : null
+  });
+  draw(false);
+  if (state.task <= 1) {
+    const linesTask = state.task === 0;
+    lines(linesTask ? "Noktalı ölçü çizgilerini tamamla." : "Vagonları soldan sağa numaralandır.");
+    const count = number - Number(linesTask);
+    function edit(i) {
+      if (state.done || state.edits.includes(i)) return;
+      if (!linesTask && i !== state.edits.length) {
+        answer(false, "Soldaki ilk numarasız vagondan başla.", "Vagonları soldan sağa 1’den 5’e say.", () => draw(true));
+        return;
+      }
+      state.edits.push(i);
+      draw(false);
+      controls();
+      if (state.edits.length === count) answer(true, "", "", () => draw(true));
+      else $("visual-" + i)?.focus();
+    }
+    function controls() {
+      visualButtons(Array.from({length: count}, (_, i) => linesTask ? "Çizgi " + (i + 1) : "Vagon " + (i + 1)), edit, {
+        selected: i => state.edits.includes(i)
+      });
+    }
+    controls();
+    action("Kontrol et", () => answer(state.edits.length === count,
+      linesTask ? "Her noktalı çizgiye bir kez dokun." : "Her vagona bir numara ver.",
+      linesTask ? "İki çizgi, ezgiyi üç ölçüye ayırır." : "Vagonları soldan sağa 1’den 5’e say.", () => draw(true)));
+    return;
+  }
+  lines("Kaç ölçü var?");
+  choices(["3 ölçü", "4 ölçü", "5 ölçü"], number - 3, "Çizgilerin arasındaki vagonları say.",
+    "Dizekte " + number + " ölçü var.", () => staff(measures, {
+      wagons: true, close: true, numbers: measures.map((_, i) => i + 1)
+    }));
+}
+
+function endingTasks() {
+  const count = 3 + state.task;
+  lines(count + " ölçü kur ve sonuna bitiş çizgisi koy.", "Vagona dokun: çizgi o vagonun sonuna gelir.");
+  function draw(solved = false) {
+    const measures = repeated(solved ? count : 5);
+    staff(measures, {
+      wagons: true, wheels: true,
+      bars: measures.map((_, i) => state.edits.includes(i) || solved ? "solid" : "dotted"),
+      end: solved, endAt: solved ? null : state.final
+    });
+    if (!solved) visualButtons(measures.map((_, i) => (i + 1) + ". vagon"), i => {
+      if (state.building) {
+        state.final = state.final === i ? null : i;
+      } else if (i !== 4) {
+        state.edits = state.edits.includes(i) ? state.edits.filter(value => value !== i) : [...state.edits, i];
+      } else {
+        feedback("Son durak için bitiş çizgisini seç.");
+        return;
+      }
+      draw();
+      $("visual-" + i).focus();
+    }, {selected: i => state.building ? state.final === i : state.edits.includes(i), name: i => (i + 1) + ". vagonun sonu"});
+  }
+  state.final = null;
+  draw();
+  ["Ölçü çizgisi", "Bitiş çizgisi"].forEach((name, i) => action(name, () => {
+    if (state.done) return;
+    state.building = i;
+    ["pen-0", "pen-1"].forEach((id, j) => $(id).setAttribute("aria-pressed", i === j));
+    draw();
+  }, {id:"pen-" + i, pressed: state.building === i}));
+  action("Kontrol et", () => {
+    const ok = state.final === count - 1 && state.edits.length === count - 1 && state.edits.every(i => i < count - 1);
+    answer(ok, "Vagonları tek çizgiyle ayır; çift çizgiyi son vagona koy.",
+      count + ". vagonun sonunda bitiş çizgisi var.", () => draw(true));
+  });
+}
+
+function beatTasks() {
+  if (state.task < 2) {
+    const correct = [4, 6][state.task];
+    hand();
+    lines("Kaç vuruş saydın?", "“Hazır 1, Hazır 2” sayıma girmez.");
+    playButton("Dinle ve izle", repeated(correct / 2), {
+      hand: true, concealCount: true
+    });
+    choices(["4", "6", "8"], correct === 4 ? 0 : 1, "Aşağı ve yukarı hareketleri birlikte bir vuruştur.",
+      correct + " vuruş vardı.", () => pulses(correct, true));
+  } else {
+    pulses(4, true);
+    lines("Davula ışıkla birlikte dokun.");
+    playButton("Başla", repeated(2), { tap: true });
+    
+    action("Davula vur", tap, {id:"hit", className:"hit", label:"Davula vur, boşluk tuşu"});
+    action("Sonraki istasyon", () => go(3, 0, "station"));
+  }
+  tempo();
+}
+
+function tap() {
+  if (!playing?.tap) return;
+  const { now, start, beat, count } = playing;
+  const time = now();
+  const nearest = Math.round((time - start) / beat);
+  if (nearest < 0 || nearest >= count) return;
+  const offset = time - start - nearest * beat;
+  feedback(Math.abs(offset) <= Math.min(.25, beat * .32) ? "birlikteydi" : offset < 0 ? "biraz erken" : "biraz geç");
+}
+
+function signatureTasks() {
+  if (state.task === 0) {
+    lines("Üstteki 2 neyi söyler?");
+    staff([[], []], {signature:true, clef:true, slots:true, wagons:true, close:true});
+    choices(["Ölçüdeki vuruş sayısını", "Trenin vagon sayısını", "Notanın adını"], 0,
+      "Bir vagonun içindeki yerleri say.", "Üstteki sayı, bir ölçüdeki vuruş sayısını söyler.");
+  } else if (state.task === 1) {
+    lines("2/4 belirtecini doğru yere koy.");
+    const draw = solved => staff(repeated(2), {clef:true, positions:true, answerPosition:solved, close:true});
+    draw(false);
+    choices(["1. kutu", "2. kutu"], 0,
+      "Sol anahtarının yanındaki kutuyu bul.", "2/4, sol anahtarından hemen sonra gelir.", () => draw(true));
+  } else {
+    const names = ["Sol anahtarı", "Zaman belirteci", "Ölçü çizgileri", "Bitiş çizgisi"];
+    lines("Dizekteki işaretleri başlangıçtan sona sırala.");
+    const draw = n => staff(repeated(2), {
+      clef:n > 0, signature:n > 1, bars:[n > 2 ? "solid" : "hidden"], end:n > 3
+    });
+    draw(0);
+    [2, 0, 3, 1].forEach(i => action(names[i], event => {
+      if (state.done) return;
+      if (i !== state.edits.length) {
+        answer(false, "Sol anahtarından başla, bitiş çizgisinde dur.",
+          "Sıra: anahtar, belirteç, ölçü çizgileri, bitiş çizgisi.", () => draw(4));
+        return;
+      }
+      state.edits.push(i);
+      event.currentTarget.disabled = true;
+      draw(state.edits.length);
+      if (state.edits.length === 4) answer(true, "", "");
+      else $("actions").querySelector("button:not(:disabled)")?.focus();
+    }));
+  }
+}
+
+function quarterTasks() {
+  if (state.task === 1) {
+    lines("Dörtlük nota kaç vuruş sürer?");
+    staff(rows(0), {wagons:true, close:true});
+    choices(["Yarım vuruş", "Bir vuruş", "İki vuruş"], 1, "El bir kez aşağı iner ve yukarı çıkar.",
+      "Dörtlük nota bir vuruş sürer.");
+    return;
+  }
+  if (state.task === 2) {
+    lines("Dörtlük notanın parçalarını seç.");
+    staff(rows(0), {wagons:true, close:true});
+    choices(["Sap ve çengel", "Dolu nota gövdesi ve sap", "Yalnız nota gövdesi"], 1,
+      "Dolu gövdeden yukarı çıkan düz çizgiyi bul.", "Dörtlük notanın dolu gövdesi ve sapı vardır.");
+    return;
+  }
+  lines("Vagonu iki dörtlük notayla doldur.");
+  function draw(solved = false) {
+    const cells = [0, 1].map(i => solved || state.edits.includes(i) ? "q" : "empty");
+    staff([cells], { signature:true, clef:true, wagons:true, end:true });
+    if (!solved) visualButtons(["1. vuruş", "2. vuruş"], i => {
+      if (!state.edits.includes(i)) state.edits.push(i);
+      draw();
+      if (state.edits.length === 2) {
+        answer(true, "", "", () => draw(true), () => play(rows(0), {kind:"hand"}));
+      } else $("visual-" + i).focus();
+    }, {selected: i => state.edits.includes(i)});
+  }
+  draw();
+  action("Kontrol et", () => answer(state.edits.length === 2, "Her boş yere bir dörtlük ekle.",
+    "Her vuruş yerinde bir dörtlük var.", () => draw(true)));
+}
+
+function eighthTasks() {
+  if (state.task === 0) {
+    lines("Bir dörtlükle aynı süreyi bul.");
+    staff([["q", "empty"]], {wagons:true, close:true});
+    choices(["Bir sekizlik", "İki sekizlik", "Dört sekizlik"], 1,
+      "Bir sekizlik aşağıya, diğeri yukarıya sığar.", "İki sekizlik bir dörtlük kadar sürer.",
+      () => staff(rows(3), {wagons:true, close:true}));
+    return;
+  }
+  const pattern = [0, 2, 1][state.task - 1];
+  lines("Dinle veya ışıkları izle, sonra ritmi seç.");
+  pulses(2);
+  playButton("Ritmi dinle", rows(pattern), {kind:"hand", draw: mysteryLights});
+  choices(rhythmNames.slice(0, 3), pattern, "Bir vuruşta bir mi, iki mi ses var?",
+    "Çalan ritim: " + rhythmNames[pattern].toLocaleLowerCase("tr") + ".", () => {
+      staff(rows(pattern), {wagons:true, close:true});
+    });
+  tempo();
+}
+
+function mysteryLights(step) {
+  const box = $("stage").querySelector('[data-beat="' + Math.floor(step) + '"]');
+  if (!box || step < 0) return;
+  const hit = $("counter");
+  const present = [0, 2, 1][state.task - 1];
+  let time = 0;
+  const sounding = patterns[present]?.some(note => {
+    const equal = time === step;
+    time += duration[note];
+    return equal;
+  });
+  box.classList.toggle("lit", Boolean(sounding));
+  hit.textContent = sounding ? "Ses" : "·";
+}
+
+function fillTasks() {
+  if (state.task < 2) {
+    const index = state.task;
+    lines(index ? "Boş vuruşu iki sekizlikle doldur." : "Boş vuruşu bir dörtlükle doldur.");
+    staff([["q", "empty"], patterns[1]], {signature:true, clef:true, wagons:true, end:true});
+    const measures = [["q", ...palette[index].notes], patterns[1]];
+    choices(["Dörtlük", "İki sekizlik", "İki dörtlük"], index, "Boşluk yalnız bir vuruş sürüyor.",
+      "Boş vuruşa " + (index ? "iki sekizlik" : "bir dörtlük") + " sığar.",
+      () => staff(measures, {signature:true, clef:true, wagons:true, end:true}),
+      () => play(measures, {kind:"hand"}));
+  } else {
+    const over = state.task === 2;
+    const correct = over ? 1 : 2;
+    const puzzle = over ? [patterns[0], ["q", "q", "e"], patterns[1]] :
+      [patterns[2], patterns[0], ["q"]];
+    lines(over ? "İki vuruştan fazla dolu vagonu bul." : "İki vuruştan eksik kalan vagonu bul.");
+    staff(puzzle, {signature:true, clef:true, wagons:true, end:true, numbers:[1, 2, 3]});
+    const fixed = puzzle.map((measure, i) => i === correct ? patterns[0] : measure);
+    choices(["1. vagon", "2. vagon", "3. vagon"], correct, "İki sekizliği bir vuruş say.",
+      correct + 1 + ". vagonda " + (over ? "fazla" : "eksik") + " nota var.",
+      () => staff(fixed, {signature:true, clef:true, wagons:true, end:true, numbers:[1, 2, 3]}),
+      () => play(fixed, {kind:"hand"}));
+  }
+  tempo();
+}
+function chantTasks() {
+  chantControls();
+  const rhythm = chantStaff();
+  const correct = chants[state.chant].measures[0];
+  if (state.task === 0) {
+    lines("İlk vagonun ritmini seç.");
+    playButton("İlk vagonu dinle", [rhythm[0]], {kind:"hand"});
+    choices(rhythmNames.slice(0, 3), correct, "İlk vagondaki her hecenin üstüne bak.",
+      "İlk vagonda " + rhythmNames[correct].toLocaleLowerCase("tr") + " var.");
+  } else if (state.task === 1) {
+    lines("Vuruşa hangi hareketle eşlik edersin?", "Bir hareket seç ve dene.");
+    moves.forEach((move, i) => action(move, () => {
+      if (state.done) return;
+      finish("Her vuruşta bir kez: " + move.toLocaleLowerCase("tr") + ".");
+      play(rhythm, {beatTrack:true, beatOnly:true, draw:chantCount});
+    }, {id:"choice-" + i}));
+  } else {
+    lines("Vuruş ve hece ritmi için birer hareket seç.");
+    movement("Vuruş", "beatMove");
+    movement("Ritim", "rhythmMove");
+    action("Eşliği dene", () => {
+      if (state.done) return;
+      finish("Eşlik hazır!");
+      play(rhythm, {beatTrack:true, kind:"hand", draw:chantCount});
+    }, {className:"primary"});
+  }
+  tempo();
+}
+
+function restTasks() {
+  if (state.task === 4) return composer(false);
+  const questions = [
+    ["Dörtlük sus kaç vuruş sürer?", ["Yarım vuruş", "Bir vuruş", "İki vuruş"], 1,
+      "Bir kez aşağı in, yukarı çık.", "Dörtlük sus bir vuruş sürer."],
+    ["En baştaki işaret hangi sus?", ["Dörtlük sus", "Sekizlik sus"], 1,
+      "Dörtlük sus kıvrımlı ve uzundur, bu işaret daha kısa.", "En baştaki işaret sekizlik sus."],
+    ["Sekizlik sus kaç vuruş sürer?", ["Yarım vuruş", "Bir vuruş", "İki vuruş"], 0,
+      "Bir el hareketinin yalnız yarısını düşün.", "Sekizlik sus yarım vuruş sürer. İki sekizlik sus, bir dörtlük susa eşittir."],
+    ["İlk ölçüde hangi vuruş sessiz?", ["1. vuruş", "2. vuruş", "İkisi de"], 1,
+      "Dörtlük sus, ilk notadan sonra geliyor.", "İlk ölçünün ikinci vuruşu sessiz."]
+  ];
+  const [prompt, labels, correct, hint, solution] = questions[state.task];
+  const measures = state.task === 0 ? rows(4) : state.task < 3 ? rows(5) : rows(4, 6);
+  lines(prompt);
+  staff(measures, {signature:true, clef:true, wagons:true, end:true});
+  playButton("Dinle ve izle", measures, {kind:"hand"});
+  choices(labels, correct, hint, solution);
+  tempo();
+}
+
+function composer(example) {
+  if (example) {
+    const measures = rows(4, 6, 5, 1);
+    staff(measures, {signature:true, clef:true, wagons:true, end:true});
+    playButton("Birlikte başla", measures, {kind:"hand"});
+    action("Besteciyi aç", () => {
+      go(8, 2);
+      state.task = 4;
+      saveProgress();
+      redraw("palette-0");
+    });
+    tempo();
+    return;
+  }
+  $("stage").closest(".activity").classList.add("composer");
+  lines("Bir kutu seç ve vuruş yerine yerleştir.");
+  const measures = compositionMeasures(composition, ["empty"]);
+  staff(measures, {signature:true, clef:true, wagons:true, end:true, numbers:[1, 2, 3, 4]});
+  visualButtons(composition.map((pick, i) => (Math.floor(i / 2) + 1) + " · " + (i % 2 + 1)), i => {
+    editComposition(composition.map((pick, j) => j === i ? chosen : pick), "visual-" + i);
+  }, {name: i => (Math.floor(i / 2) + 1) + ". ölçü, " + (i % 2 + 1) + ". vuruş, " +
+    (palette[composition[i]]?.label || "boş")});
+  palette.forEach(({label}, i) => action(label, () => {
+    stop();
+    chosen = i;
+    palette.forEach((_, j) => $("palette-" + j).setAttribute("aria-pressed", i === j));
+  }, {id:"palette-" + i, pressed: chosen === i}));
+  action("Çal", () => playComposition(false), {className:"primary"});
+  action("Sınıf çalsın", () => playComposition(true));
+  action("Geri al", () => {
+    if (!undo.length) return;
+    stop();
+    composition = undo.pop();
+    redraw(undo.length ? "undo" : "palette-" + chosen);
+  }, {id:"undo", disabled: !undo.length});
+  action("Temizle", () => editComposition(Array(8).fill(null), "clear"), {id:"clear"});
+  action("Rastgele örnek", () => {
+    const options = examples.filter(example => example.some((pick, i) => pick !== composition[i]));
+    editComposition([...options[Math.floor(Math.random() * options.length)]], "random");
+  }, {id:"random"});
+  tempo();
+}
+
+function compositionMeasures(cells, empty) {
+  return Array.from({length: 4}, (_, i) =>
+    cells.slice(i * 2, i * 2 + 2).flatMap(pick => palette[pick]?.notes || empty));
+}
+
+function editComposition(next, focusId) {
+  stop();
+  if (next.every((pick, i) => pick === composition[i])) return;
+  undo.push(composition);
+  composition = next;
+  redraw(focusId);
+}
+
+function playComposition(silent) {
+  if (composition.includes(null)) {
+    feedback("Önce dört vagonun bütün vuruş yerlerini doldur.");
+    return;
+  }
+  feedback("");
+  play(compositionMeasures(composition, ["empty"]), {silent, kind:"hand"});
+}
+
+function validateMeasures() {
+  const ready = [...patterns, ...chants.flatMap(({measures}) => rows(...measures)),
+    ...examples.flatMap(example => compositionMeasures(example, ["empty"])),
+    ...palette.flatMap(first => palette.map(second => [...first.notes, ...second.notes]))];
+  if (ready.some(measure => olcuSuresi(measure) !== 2)) {
+    throw new Error("Hazır ölçüler tam iki vuruş olmalı.");
+  }
+  if (chants.some(({measures, words}) => measures.some((index, i) => patterns[index].length !== words[i].length))) {
+    throw new Error("Her hecenin bir notası olmalı.");
+  }
+  return ready.length;
+}
+
+$("stop").onclick = stop;
+$("sound").onclick = () => {
+  muted = !muted;
+  if (muted) stopVoices();
+  $("sound").textContent = muted ? "Ses kapalı" : "Ses açık";
+  $("sound").setAttribute("aria-pressed", !muted);
+};
+$("full").onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {}
+};
+window.addEventListener("keydown", event => {
+  if (event.code !== "Space" || !$("hit")) return;
+  const control = event.target.closest?.("button, select, a, input, textarea");
+  if (control && control.id !== "hit") return;
+  event.preventDefault();
+  if (!event.repeat) tap();
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+narrow.addEventListener("change", () => {
+  if (station !== 9) {
+    stop();
+    if (station === 7) chantStaff();
+  }
+});
+
+window.RitimTest = {
+  istasyonlar: istasyonlar.map(item => ({...item})),
+  git: go,
+  olcuSuresi,
+  hazirOlculeriDogrula: validateMeasures,
+  durum: () => ({istasyon: station, kisim: section, gorev: state.task, tempo: bpm,
+    sesKapali: muted, caliyor: Boolean(playing), hazirlaniyor: Boolean(pending)})
+};
+
+validateMeasures();
+render();
+</script>
+</body>
+</html>

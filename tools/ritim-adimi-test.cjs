@@ -1,60 +1,61 @@
-const fs=require('fs'),assert=require('node:assert/strict'),path=require('path');let pw;try{pw=require('playwright')}catch{pw=require(process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')}
-(async()=>{const browser=await pw.chromium.launch({channel:'msedge',headless:true});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('file:///'+path.resolve('Atolye/ritimadimi.html').replaceAll('\\','/'));const click=async id=>page.locator(id).dispatchEvent('click',{detail:0});
-for(const size of [{width:1280,height:720},{width:768,height:1024}]){await page.setViewportSize(size);await click('#calLater');for(const tab of ['learn','echo','detect','compose']){await click('[data-tab='+tab+']');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);if(tab==='compose'){await click('#examples button:first-child');await page.locator('#melody').evaluate(e=>e.open=true);await page.waitForTimeout(100);assert.equal(await page.locator('#composeGrid select').count()>0,true);await click('#play');await click('#stop')}await page.screenshot({path:'kaynak/ritim-onizleme-'+size.width+'x'+size.height+'-'+tab+'.png',fullPage:true})}await click('#boardToggle');await page.locator('#canon').check();await click('#boardPlay');await click('#boardStop');await page.screenshot({path:'kaynak/ritim-onizleme-'+size.width+'x'+size.height+'-tahta.png',fullPage:true})}
-await click('[data-tab=echo]');await page.locator('#tempo').fill('120');await page.locator('#tempo').dispatchEvent('input');
-// Real audio-clock playback and pointer events, driven just ahead of each target.
-await page.evaluate(()=>{echoPattern=['ta','ti','rest','ta'];pattern($('echoPattern'),echoPattern)});await click('#echoStart');await page.waitForFunction(()=>echo&&ctx.currentTime>=echo.start-.03,{},{timeout:15000});await page.evaluate(()=>new Promise(resolve=>{const targets=expected(echoPattern,echo.b),start=echo.start;let i=0;function f(){while(i<targets.length&&ctx.currentTime>=start+targets[i]){document.getElementById('hit').dispatchEvent(new PointerEvent('pointerdown',{button:0}));i++}if(i===targets.length)resolve();else requestAnimationFrame(f)}f()}));await page.waitForFunction(()=>!echo);assert.equal(await page.locator('#echoResults .green').count(),4);assert.equal(await page.locator('#echoResults .gray').count(),0);
-await click('#echoStart');await page.waitForFunction(()=>echo&&ctx.currentTime>=echo.start-.03,{},{timeout:15000});await page.evaluate(()=>new Promise(resolve=>{const targets=expected(echoPattern,echo.b).slice(1),start=echo.start;let i=0;function f(){while(i<targets.length&&ctx.currentTime>=start+targets[i]){$('hit').dispatchEvent(new PointerEvent('pointerdown',{button:0}));i++}if(i===targets.length)resolve();else requestAnimationFrame(f)}f()}));await page.waitForFunction(()=>!echo);assert.equal(await page.locator('#echoResults .gray').count(),1);
-await click('#echoNext');assert.equal(await page.locator('#echoResults .mark').count(),0);
-await page.evaluate(()=>{for(let l=0;l<5;l++){detectLevel=l;for(const p of banks[l]){const a=alternatives(p);if(a.length!==2||a.some(q=>length(q)!==length(p)))throw Error('Çeldirici');}}detectLevel=0;newDetect();const r=grade(['ta','ti','rest','ta'],[.2,.5,.75,1.5,1.9],.5);if(!r.some(x=>x.kind==='yellow')||!r.some(x=>x.kind==='gray'))throw Error('Geri bildirim');});
-await click('[data-tab=detect]');await page.locator('#direction').selectOption('read');for(let i=0;i<3;i++){await click('#detectOptions .option:nth-child('+(i+1)+') button:first-of-type')}await click('#detectOptions .option:first-child button:last-child');
-await click('[data-tab=echo]');await click('#calOpen');assert.equal(await page.locator('#calibration').isVisible(),true);await click('#boardToggle');assert.equal(await page.locator('#calibration').isVisible(),false);await click('[data-tab=echo]');await click('#calStart');await page.waitForFunction(()=>cal&&ctx.currentTime>=cal.start-.03,{},{timeout:15000});await page.evaluate(()=>new Promise(resolve=>{let i=0;function f(){while(i<4&&ctx.currentTime>=cal.start+i*cal.b+.08){$('calHit').dispatchEvent(new PointerEvent('pointerdown',{button:0}));i++}if(i===4)resolve();else requestAnimationFrame(f)}f()}));await page.waitForFunction(()=>!cal);assert.equal(await page.evaluate(()=>calibrated&&delay>=.07&&delay<.15),true);
-assert.equal(await page.locator('#calibration').isVisible(),false);
-await click('[data-tab=learn]');assert.equal(await page.locator('#calibration').isVisible(),false);
-await click('[data-tab=echo]');await click('#calOpen');assert.equal(await page.locator('#calibration').isVisible(),true);await click('#calLater');await click('[data-tab=compose]');assert.equal(await page.locator('#calibration').isVisible(),false);
-// Twenty randomized draws per level, plus every bank pattern and the lone-sound edge case.
-await page.evaluate(()=>{
- function check(p){const a=alternatives(p),all=[p,...a];if(a.length!==2||new Set(all.map(q=>q.join())).size!==3||all.some(q=>q.every(k=>k==='rest'))||a.some(q=>length(q)!==length(p)))throw Error('Sessiz veya yinelenen çeldirici')}
- for(let l=0;l<5;l++){detectLevel=l;for(let i=0;i<20;i++)check(banks[l][Math.floor(Math.random()*banks[l].length)]);banks[l].forEach(check)}
- detectLevel=0;check(['ta','rest','rest','rest']);newDetect();
-});
-// Replace a long symbol through the real controls; its own hold is free for this operation.
-await click('#clear');await click('#palette button:nth-child(3)');await click('#composeGrid [data-beat="0"]');
-await page.evaluate(()=>{$('composeStatus').textContent='yeniden seçiliyor'});await click('#composeGrid [data-beat="0"]');
-assert.equal(await page.evaluate(()=>cells[0].k==='long'&&cells[1]==='hold'&&$('composeStatus').textContent.startsWith('ta-a eklendi')),true);
-await page.locator('#melody').evaluate(e=>e.open=true);await page.waitForTimeout(100);
-await page.locator('#composeGrid select').first().selectOption('5');
-assert.deepEqual(await page.locator('#composeGrid [data-beat="0"]').evaluate(e=>[getComputedStyle(e).borderBottomWidth,getComputedStyle(e).borderBottomColor]),['7px','rgb(63, 115, 163)']);
-assert.equal(await page.locator('#composeGrid select').first().evaluate(e=>getComputedStyle(e).borderColor),'rgb(63, 115, 163)');
-// An explicit rest and an untouched slot must both accept a neighbouring long note.
-await click('#clear');await click('#palette button:nth-child(4)');await click('#composeGrid [data-beat="1"]');await click('#palette button:nth-child(3)');await click('#composeGrid [data-beat="0"]');
-assert.equal(await page.evaluate(()=>cells[0].k==='long'&&cells[1]==='hold'),true);
-await click('#composeGrid [data-beat="3"]');assert.equal(await page.locator('#composeStatus').textContent(),'ta-a 2 vuruş sürer; aynı ölçüde yanında yer olmalı.');
-await click('#clear');await click('#palette button:first-child');await click('#composeGrid [data-beat="1"]');await click('#palette button:nth-child(3)');await click('#composeGrid [data-beat="0"]');assert.equal(await page.evaluate(()=>cells[0]===null&&cells[1].k==='ta'),true);
-// Native keyboard events with focus on either start or hit must yield exactly four taps.
-await click('[data-tab=echo]');await page.evaluate(()=>{delay=0;echoPattern=['ta','ta','ta','ta'];pattern($('echoPattern'),echoPattern)});
-for(const focus of ['#echoStart','#hit'])for(const key of ['Space','Enter']){
- await click('#echoStart');await page.locator(focus).focus();const originalStart=await page.evaluate(()=>echo.start);
- for(let i=0;i<4;i++){
-  await page.waitForFunction(i=>echo&&ctx.currentTime>=echo.start+i*echo.b, i,{timeout:15000});
-  await page.keyboard.press(key);
-  // Explicitly exercise the native keyboard click guard as well as browser defaults.
-  await page.locator(focus).dispatchEvent('click',{detail:0});
-  assert.equal(await page.evaluate(()=>echo.start),originalStart);
-  assert.equal(await page.evaluate(()=>echo.taps.length),i+1);
- }
- await page.waitForFunction(()=>!echo);assert.equal(await page.locator('#echoResults .green').count(),4);assert.equal(await page.locator('#echoResults .mark').count(),4);
-}
-// Silent Detective playback animates the pattern and beat lights, even after an answer.
-await click('[data-tab=detect]');await page.locator('#direction').selectOption('listen');if(!await page.evaluate(()=>muted))await click('#sound');await click('#mystery');
-await page.waitForFunction(()=>$('detectLights').querySelector('.active')&&$('detectTarget').querySelector('.active'));
-assert.equal(await page.locator('#detectStatus').textContent(),'Ses kapalı: ışıkları izle');
-const wrong=await page.evaluate(()=>detect.opts.findIndex(p=>p.join()!==detect.p.join()));await click('#detectOptions .option:nth-child('+(wrong+1)+') button:last-child');
-assert.match(await page.locator('#detectStatus').textContent(),/^Doğru seçenek: [ABC]\. Hepsini yeniden dinleyip karşılaştırabilirsin\.$/);
-await click('#detectOptions .option:first-child button:first-of-type');await page.waitForFunction(()=>$('option0').querySelector('.active')&&$('detectLights').querySelector('.active'));
-await page.locator('#direction').selectOption('read');for(let i=0;i<3;i++)await click('#detectOptions .option:nth-child('+(i+1)+') button:first-of-type');
-const right=await page.evaluate(()=>detect.opts.findIndex(p=>p.join()===detect.p.join()));await click('#detectOptions .option:nth-child('+(right+1)+') button:last-child');assert.match(await page.locator('#detectStatus').textContent(),/Aferin/);
-await page.evaluate(()=>stop());await click('#sound');await click('[data-tab=echo]');await page.locator('#tempo').fill('80');await page.locator('#tempo').dispatchEvent('input');await click('#echoLevels button:last-child');assert.match(await page.locator('#echoStatus').textContent(),/Tempo hızlandı: 110/);
-await click('#boardToggle');assert.equal(await page.locator('#boardA .tile small').count(),await page.locator('#boardA .tile').count());
-const counts=await page.evaluate(()=>banks.map(b=>b.length));assert.ok(counts.every(n=>n>=8));assert.deepEqual(errors,[]);console.log(JSON.stringify({counts,errors,echo:'4 yeşil; atlanan vuruşta 1 gri',screenshots:10,corrections2:'sus üstüne ta-a; odaklı Boşluk ve Enter ile tek basış; sessiz Dedektif; yeniden dinleme; tahta hareketleri; tempo mesajı',corrections:'100 rastgele çeldirici + tüm havuzlar; ta-a yeniden yerleştirme; ayar görünürlüğü; nota şeridi'}));await browser.close()})().catch(e=>{console.error(e);process.exitCode=1});
+// Ritim Adımı (Muzik/ritimadimi.html) denemesi: node tools/ritim-adimi-test.cjs [html yolu] [görüntü klasörü]
+// Bütün istasyonları açar, "Sıra sende" görevlerini rastgele cevaplarla bitirir, taşma ve hata arar.
+const os = require('os'), path = require('path'), { pathToFileURL } = require('url');
+const { chromium } = require(path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const dosya = path.resolve(process.argv[2] || path.join(__dirname, '../Muzik/ritimadimi.html'));
+const cikti = process.argv[3];
 
+(async () => {
+  const tarayici = await chromium.launch({ channel: 'msedge', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const sorun = [];
+  try {
+    for (const [en, boy] of [[1280, 720], [1920, 1080], [768, 1024], [390, 844]]) {
+      const p = await tarayici.newPage({ viewport: { width: en, height: boy } });
+      p.setDefaultTimeout(5000);
+      p.on('pageerror', e => sorun.push(`${en}: ${e.message}`));
+      p.on('dialog', d => { sorun.push(`${en}: pencere açıldı`); d.dismiss(); });
+      await p.goto(pathToFileURL(dosya).href);
+      const bak = async ad => {
+        const o = await p.evaluate(() => ({ x: document.documentElement.scrollWidth - innerWidth, y: document.documentElement.scrollHeight - innerHeight }));
+        if (o.x > 0) sorun.push(`${en} ${ad}: yana taşma ${o.x}`);
+        if (en >= 1280 && o.y > 0) sorun.push(`${en} ${ad}: aşağı taşma ${o.y}`);
+        if (cikti) await p.screenshot({ path: path.join(cikti, `r-${en}-${ad}.png`) });
+      };
+      for (let i = 0; i < 9; i++) {
+        for (const k of [0, 1]) { await p.evaluate(([a, b]) => RitimTest.git(a, b), [i, k]); await bak(`${i + 1}-${k}`); }
+        await p.evaluate(a => RitimTest.git(a, 2), i);
+        let onceki = -1, bitti = false;
+        for (let adim = 0; adim < 400 && !bitti; adim++) {
+          const d = await p.evaluate(() => RitimTest.durum());
+          if (d.istasyon !== i) { bitti = true; break; }
+          if (d.gorev !== onceki) { onceki = d.gorev; await bak(`${i + 1}-2-gorev${d.gorev + 1}`); }
+          if (i === 8 && d.gorev === 4) {           // besteci: serbest bölüm
+            await p.click('#random');
+            await p.getByRole('button', { name: 'Çal', exact: true }).click();
+            await p.waitForTimeout(300);
+            if (!(await p.evaluate(() => RitimTest.durum().caliyor))) sorun.push(`${en}: besteci çalmıyor`);
+            await bak('9-2-besteci-dolu'); bitti = true; break;
+          }
+          if (await p.$('#next')) { await bak(`${i + 1}-2-sonuc${d.gorev + 1}`); await p.click('#next'); continue; }
+          const git = p.getByRole('button', { name: 'Sonraki istasyon', exact: true });
+          if (await git.count()) { await git.click(); continue; }
+          await p.evaluate(() => {
+            const b = [...document.querySelectorAll('#actions button, .visual-buttons button')].filter(x => !x.disabled);
+            b[Math.floor(Math.random() * b.length)].click();
+          });
+        }
+        if (!bitti) sorun.push(`${en}: ${i + 1}. istasyon bitirilemedi`);
+      }
+      await p.evaluate(() => RitimTest.git(9)); await bak('sarkilar');
+      // Çalma: 2 sayım + 8 vuruş kendi kendine bitmeli
+      await p.evaluate(() => RitimTest.git(7, 1)); await p.click('#start'); await p.waitForTimeout(4200); await bak('8-calarken');
+      if (!(await p.evaluate(() => RitimTest.durum().caliyor))) sorun.push(`${en}: tekerleme çalmıyor`);
+      await p.waitForTimeout(6500);
+      if (await p.evaluate(() => RitimTest.durum().caliyor)) sorun.push(`${en}: tekerleme durmadı`);
+      await p.close();
+    }
+  } catch (e) { sorun.push(e.message); }
+  await tarayici.close();
+  console.log(sorun.length ? 'SORUN:\n' + [...new Set(sorun)].join('\n') : 'Temiz');
+  process.exitCode = sorun.length ? 1 : 0;
+})();
