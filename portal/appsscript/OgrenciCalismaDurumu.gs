@@ -214,7 +214,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Sosyal/teknolojiguvenlik.html',
  'Turkce/formdoldurma.html',
  'Matematik/bolumbasamaksayisi.html',
- 'Kitaplar/cool-olma-kendin-ol.html'
+ 'Kitaplar/cool-olma-kendin-ol.html',
+ 'Kitaplar/cumhuriyetin-ilk-sabahi.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

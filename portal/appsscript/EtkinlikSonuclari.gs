@@ -222,7 +222,8 @@ const paths = {
     'sos-teknoloji-guvenlik':'Sosyal/teknolojiguvenlik.html',
     'tr-form-doldurma':'Turkce/formdoldurma.html',
     'mat-bolum-basamak':'Matematik/bolumbasamaksayisi.html',
-    'kitap-cool-olma':'Kitaplar/cool-olma-kendin-ol.html'
+    'kitap-cool-olma':'Kitaplar/cool-olma-kendin-ol.html',
+    'kitap-cumhuriyetin-ilk-sabahi':'Kitaplar/cumhuriyetin-ilk-sabahi.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
