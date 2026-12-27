@@ -239,6 +239,18 @@ function dnmOgrenciBul_(yazilan, kayitAdlari) {
   return uyan.length === 1 ? uyan[0] : '';
 }
 
+/** "1:A, 2:-, 3:C" kaydını "A-C" dizisine çevirir (yanlışlara bakma bağlantısı için). Kayıt bozuksa '' döner. */
+function dnmCevapDizisi_(kayit) {
+  const parcalar = String(kayit || '').split(',').map((x) => x.trim()).filter(Boolean);
+  let dizi = '';
+  for (let i = 0; i < parcalar.length; i++) {
+    const m = /^(\d{1,3}):([A-E-])$/.exec(parcalar[i]);
+    if (!m || Number(m[1]) !== i + 1) return '';
+    dizi += m[2];
+  }
+  return dizi;
+}
+
 /** Tarayıcıdan çağrılır: öğrencinin bitmiş sınavlardaki kendi sonuçları (yeni sınav önce). */
 function ogrenciDenemeSonuclari(token) {
   const oturum = oturumKaydi_(token);
@@ -269,9 +281,9 @@ function ogrenciDenemeSonuclari(token) {
       if (!dersler.length) return;
       const isaretli = dersler.reduce((t, d) => t + d.d + d.y, 0);
       // Aynı öğrenci iki kez göndermişse en çok soru işaretlediği sınav gösterilir.
-      if (!secilen || isaretli > secilen.isaretli) secilen = { isaretli: isaretli, dersler: dersler };
+      if (!secilen || isaretli > secilen.isaretli) secilen = { isaretli: isaretli, dersler: dersler, cevaplar: dnmCevapDizisi_(r[11]) };
     });
-    if (secilen) sonuclar.push({ baslik: sinav.baslik, dersler: secilen.dersler });
+    if (secilen) sonuclar.push({ id: sinav.id, baslik: sinav.baslik, dersler: secilen.dersler, cevaplar: secilen.cevaplar });
   });
   return { basarili: true, sonuclar: sonuclar };
 }
