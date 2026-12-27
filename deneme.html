@@ -1356,7 +1356,7 @@
       </div>
     </div>
 
-    <div class="send-row">
+    <div id="sendRow" class="send-row">
       <div id="sendStatusBadge" class="badge" style="margin:0;">Sonuçlar kaydediliyor...</div>
       <button type="button" id="retrySendBtn" class="btn btn-outline btn-sm hidden no-print">Tekrar Gönder</button>
     </div>
@@ -3804,11 +3804,30 @@
       // -----------------------------------------------------------------------
       // 9. BAŞLANGIÇ AKIŞI VE OTURUM KURTARMA
       // -----------------------------------------------------------------------
-      initExamPicker();
-      initEntryForm();
-      checkSchedule();
+      // Portaldaki "Deneme Sonucum"dan gelen bağlantı (#inceleme=AB-C...): öğrencinin işaretleri
+      // adsız gelir; karne + yanlışlar herhangi bir cihazda açılır. Cihaza kayıt
+      // yazılmaz, öğretmene bir şey gönderilmez. Sınav herkes için kapanmadan çalışmaz.
+      function openReviewFromLink() {
+        const m = /^#inceleme=([A-E-]+)$/.exec(window.location.hash);
+        if (!exam || !m || m[1].length !== getTotalQuestions() || Date.now() < reviewOpenTime()) return false;
+        state = createInitialState();
+        state.submitted = true;
+        m[1].split("").forEach((opt, i) => { if (opt !== "-") state.answers[i + 1] = opt; });
+        renderResultReport(evaluateExam());
+        document.getElementById("resultMeta").textContent = "Yanlış ve boş sorularına buradan bakabilirsin.";
+        document.getElementById("sendRow").classList.add("hidden");
+        document.getElementById("newStudentBtn").classList.add("hidden");
+        return true;
+      }
 
-      if (exam) {
+      const reviewFromLink = openReviewFromLink();
+      if (!reviewFromLink) {
+        initExamPicker();
+        initEntryForm();
+        checkSchedule();
+      }
+
+      if (exam && !reviewFromLink) {
         scheduleInterval = setInterval(checkSchedule, 1000);
 
         // Sayfa HER ZAMAN giriş ekranıyla açılır. Yarım kalan sınav, öğrenci aynı
