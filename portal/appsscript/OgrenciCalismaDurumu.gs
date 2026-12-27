@@ -217,7 +217,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Kitaplar/cool-olma-kendin-ol.html',
  'Kitaplar/cumhuriyetin-ilk-sabahi.html',
  'Kitaplar/hani-derler-ya.html',
- 'Kitaplar/masal-masal-icinde.html'
+ 'Kitaplar/masal-masal-icinde.html',
+ 'Kitaplar/siz-var-ne-demek.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

@@ -133,7 +133,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'kitap-cool-olma': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:57,tur:'etkinlik',soruSayisi:57}),
   'kitap-cumhuriyetin-ilk-sabahi': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:86,tur:'etkinlik',soruSayisi:86}),
   'kitap-hani-derler-ya': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:85,tur:'etkinlik',soruSayisi:85}),
-  'kitap-masal-masal-icinde': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:108,tur:'etkinlik',soruSayisi:108})
+  'kitap-masal-masal-icinde': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:108,tur:'etkinlik',soruSayisi:108}),
+  'kitap-siz-var-ne-demek': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:81,tur:'etkinlik',soruSayisi:81})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
