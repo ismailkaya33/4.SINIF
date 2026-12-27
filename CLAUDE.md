@@ -58,7 +58,7 @@ burada ve `.claude/skills/` altında durur; başka kopya tutma.
 Oyunlar hariç her ders etkinliği için:
 1. **Sonuç kodu şart:** oyun sonunda tek `4d:activity-finished` (rapor motoru); `OYUN.id` takip listesindekiyle aynı.
 2. **Sonuç her bitişte gider:** görev geçilse ya da "bugünlük bitir" dense de (geçilen = yanlış). Çok bölümlüde
-   "Bitir / karnemi gör" düğmesi her zaman görünür.
+   "Bitir / karnemi gör" düğmesi her zaman görünür (istisna `Kitaplar/`: soruların yarısından sonra, menünün sonunda; 2026-12-27).
 3. **Aynı gün takip:** etkinlik main'e giderken portal takip listesine de alınır. Tek komut:
    `node tools/etkinlik-yayina-hazirla.mjs <yol> --soru N --kazanim "..."` (takip + denetimler + TEST40 maddesi; göndermez).
 4. **Yayından önce iki araç geçmeli:** `node tools/sonuc-takip-kontrol.mjs` (her yeni etkinlikte) ve portal öğrenci sayfasına
