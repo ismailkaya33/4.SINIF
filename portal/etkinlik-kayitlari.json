@@ -129,7 +129,8 @@
     {"id":"tr-form-doldurma","yol":"Turkce/formdoldurma.html","ad":"Türkçe • Yardım Masası: Form Doldurma","konu":"Türkçe","kazanim":"T.4.4.9. Formları yönergelerine uygun doldurur.","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"mat-bolum-basamak","yol":"Matematik/bolumbasamaksayisi.html","ad":"Matematik • Pano Ustası: Bölüm Kaç Basamaklı?","konu":"Matematik","kazanim":"M.4.1.5.4. Bir bölme işleminin sonucunu tahmin eder ve tahminini işlem sonucu ile karşılaştırır","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
     {"id":"kitap-cool-olma","yol":"Kitaplar/cool-olma-kendin-ol.html","ad":"Birlikte Okuduklarımız • Cool Olma Kendin Ol","konu":"Birlikte Okuduklarımız","kazanim":"Kitap okuma: okuduğunu anlama ve söz varlığı","maxTotal":57,"dersListesinde":true,"tur":"etkinlik","soruSayisi":57},
-    {"id":"kitap-cumhuriyetin-ilk-sabahi","yol":"Kitaplar/cumhuriyetin-ilk-sabahi.html","ad":"Birlikte Okuduklarımız • Cumhuriyetin İlk Sabahı","konu":"Birlikte Okuduklarımız","kazanim":"Kitap okuma: okuduğunu anlama ve söz varlığı","maxTotal":86,"dersListesinde":true,"tur":"etkinlik","soruSayisi":86}
+    {"id":"kitap-cumhuriyetin-ilk-sabahi","yol":"Kitaplar/cumhuriyetin-ilk-sabahi.html","ad":"Birlikte Okuduklarımız • Cumhuriyetin İlk Sabahı","konu":"Birlikte Okuduklarımız","kazanim":"Kitap okuma: okuduğunu anlama ve söz varlığı","maxTotal":86,"dersListesinde":true,"tur":"etkinlik","soruSayisi":86},
+    {"id":"kitap-hani-derler-ya","yol":"Kitaplar/hani-derler-ya.html","ad":"Birlikte Okuduklarımız • Hani Derler Ya","konu":"Birlikte Okuduklarımız","kazanim":"Kitap okuma: okuduğunu anlama ve söz varlığı","maxTotal":85,"dersListesinde":true,"tur":"etkinlik","soruSayisi":85}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -257,6 +258,7 @@
     {"yol":"Turkce/formdoldurma.html","ad":"Türkçe • Yardım Masası: Form Doldurma"},
     {"yol":"Matematik/bolumbasamaksayisi.html","ad":"Matematik • Pano Ustası: Bölüm Kaç Basamaklı?"},
     {"yol":"Kitaplar/cool-olma-kendin-ol.html","ad":"Birlikte Okuduklarımız • Cool Olma Kendin Ol"},
-    {"yol":"Kitaplar/cumhuriyetin-ilk-sabahi.html","ad":"Birlikte Okuduklarımız • Cumhuriyetin İlk Sabahı"}
+    {"yol":"Kitaplar/cumhuriyetin-ilk-sabahi.html","ad":"Birlikte Okuduklarımız • Cumhuriyetin İlk Sabahı"},
+    {"yol":"Kitaplar/hani-derler-ya.html","ad":"Birlikte Okuduklarımız • Hani Derler Ya"}
   ]
 }
