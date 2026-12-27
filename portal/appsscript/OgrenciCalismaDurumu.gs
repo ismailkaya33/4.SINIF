@@ -218,7 +218,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Kitaplar/cumhuriyetin-ilk-sabahi.html',
  'Kitaplar/hani-derler-ya.html',
  'Kitaplar/masal-masal-icinde.html',
- 'Kitaplar/siz-var-ne-demek.html'
+ 'Kitaplar/siz-var-ne-demek.html',
+ 'Kitaplar/sizin-orada-ne-diyorlar.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

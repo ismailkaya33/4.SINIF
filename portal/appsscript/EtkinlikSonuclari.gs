@@ -226,7 +226,8 @@ const paths = {
     'kitap-cumhuriyetin-ilk-sabahi':'Kitaplar/cumhuriyetin-ilk-sabahi.html',
     'kitap-hani-derler-ya':'Kitaplar/hani-derler-ya.html',
     'kitap-masal-masal-icinde':'Kitaplar/masal-masal-icinde.html',
-    'kitap-siz-var-ne-demek':'Kitaplar/siz-var-ne-demek.html'
+    'kitap-siz-var-ne-demek':'Kitaplar/siz-var-ne-demek.html',
+    'kitap-sizin-orada-ne-diyorlar':'Kitaplar/sizin-orada-ne-diyorlar.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
