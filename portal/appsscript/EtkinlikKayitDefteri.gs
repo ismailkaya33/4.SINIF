@@ -129,7 +129,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'fen-isi-ile-degisim': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.4 Maddenin ısı etkisiyle hâl değişimini (erime, donma, buharlaşma, yoğuşma) açıklar (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
   'sos-teknoloji-guvenlik': Object.freeze({konu:'Sosyal Bilgiler',kazanim:'SB.4.4.3 Teknolojik ürünleri kullanırken güvenlik kurallarına uyar (doğrulanmalı)',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
   'tr-form-doldurma': Object.freeze({konu:'Türkçe',kazanim:'T.4.4.9. Formları yönergelerine uygun doldurur.',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
-  'mat-bolum-basamak': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.4. Bir bölme işleminin sonucunu tahmin eder ve tahminini işlem sonucu ile karşılaştırır',maxTotal:16,tur:'etkinlik',soruSayisi:16})
+  'mat-bolum-basamak': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.4. Bir bölme işleminin sonucunu tahmin eder ve tahminini işlem sonucu ile karşılaştırır',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
+  'kitap-cool-olma': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:57,tur:'etkinlik',soruSayisi:57})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

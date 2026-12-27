@@ -127,7 +127,8 @@
     {"id":"fen-isi-ile-degisim","yol":"Fen/isiyladegisim.html","ad":"Fen Bilimleri • Isı Mutfağı: Hâl Değişimi","konu":"Fen Bilimleri","kazanim":"F.4.4.4 Maddenin ısı etkisiyle hâl değişimini (erime, donma, buharlaşma, yoğuşma) açıklar (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
     {"id":"sos-teknoloji-guvenlik","yol":"Sosyal/teknolojiguvenlik.html","ad":"Sosyal Bilgiler • Güvenli Kullanım Ekibi","konu":"Sosyal Bilgiler","kazanim":"SB.4.4.3 Teknolojik ürünleri kullanırken güvenlik kurallarına uyar (doğrulanmalı)","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
     {"id":"tr-form-doldurma","yol":"Turkce/formdoldurma.html","ad":"Türkçe • Yardım Masası: Form Doldurma","konu":"Türkçe","kazanim":"T.4.4.9. Formları yönergelerine uygun doldurur.","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
-    {"id":"mat-bolum-basamak","yol":"Matematik/bolumbasamaksayisi.html","ad":"Matematik • Pano Ustası: Bölüm Kaç Basamaklı?","konu":"Matematik","kazanim":"M.4.1.5.4. Bir bölme işleminin sonucunu tahmin eder ve tahminini işlem sonucu ile karşılaştırır","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16}
+    {"id":"mat-bolum-basamak","yol":"Matematik/bolumbasamaksayisi.html","ad":"Matematik • Pano Ustası: Bölüm Kaç Basamaklı?","konu":"Matematik","kazanim":"M.4.1.5.4. Bir bölme işleminin sonucunu tahmin eder ve tahminini işlem sonucu ile karşılaştırır","maxTotal":16,"dersListesinde":true,"tur":"etkinlik","soruSayisi":16},
+    {"id":"kitap-cool-olma","yol":"Kitaplar/cool-olma-kendin-ol.html","ad":"Birlikte Okuduklarımız • Cool Olma Kendin Ol","konu":"Birlikte Okuduklarımız","kazanim":"Kitap okuma: okuduğunu anlama ve söz varlığı","maxTotal":57,"dersListesinde":true,"tur":"etkinlik","soruSayisi":57}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -253,6 +254,7 @@
     {"yol":"Fen/isiyladegisim.html","ad":"Fen Bilimleri • Isı Mutfağı: Hâl Değişimi"},
     {"yol":"Sosyal/teknolojiguvenlik.html","ad":"Sosyal Bilgiler • Güvenli Kullanım Ekibi"},
     {"yol":"Turkce/formdoldurma.html","ad":"Türkçe • Yardım Masası: Form Doldurma"},
-    {"yol":"Matematik/bolumbasamaksayisi.html","ad":"Matematik • Pano Ustası: Bölüm Kaç Basamaklı?"}
+    {"yol":"Matematik/bolumbasamaksayisi.html","ad":"Matematik • Pano Ustası: Bölüm Kaç Basamaklı?"},
+    {"yol":"Kitaplar/cool-olma-kendin-ol.html","ad":"Birlikte Okuduklarımız • Cool Olma Kendin Ol"}
   ]
 }
