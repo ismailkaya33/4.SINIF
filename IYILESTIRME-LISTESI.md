@@ -238,6 +238,7 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   Resim yoksa eskisi gibi kodla çizilmiş simge görünür.
 
 ## TEST40 deneme listesi (öğretmen cuma dener; denenince [x] ve tarih)
+- [ ] T122. (2026-12-27, **yayında** — öğretmen onayıyla; canlıda denenmedi) **Deneme-4 portalda:** TEST40 ile portala gir → "📝 Deneme Sınavları" → en üstte Deneme Sınavı - 4 (3 Ocak Pazar 16:00–21:00) görünmeli; basınca "Sınav giriş saati henüz başlamadı" yazmalı. 3 Ocak 21:00'den sonra "📊 Deneme Sonucum"da Deneme Sınavı 4 en üstte çıkmalı (TEST40 yalnız kendi kaydını görür).
 - [ ] T121. (2026-12-27, **yayında** — öğretmen onayıyla; canlıda TEST40 ile denenmedi) **Tren Yolda** `Muzik/trenyolda.html` (puansız; hız ve gürlük, kitap s. 38-39): TEST40 ile portala gir → "Müzik" kartında "Tren Yolda 🚂" görünmeli → açılmalı, "İzle ve dinle"de ses gelmeli → Gürlük istasyonunda en hafif ses de duyulmalı → «Portala Dön» → "Çalışmayı bitirdim — bildir" çalışmalı; puan satırı beklenmez. Akıllı tahtada `Baski/Müzik` kopyasıyla ses ve kollar denenmeli.
 - [ ] T120. (2026-12-27, **yayında** — öğretmen onayıyla; canlıda TEST40 ile denenmedi) **Deneme yanlışlarına her cihazda bakma:** TEST40 ile portala gir → "📊 Deneme Sonucum" → sınavı seç → "🔍 Yanlışlarıma ve boşlarıma bak" → açılan sayfada "Yanlışlarımı ve boşlarımı sırayla gör". Deneme-3'te çözüm de çıkmalı. TEST40 yalnız kendi (giriş kodu TEST40 yazılmış) sınav kaydını görür; kayıt yoksa düğme çıkmaz. Yeni deneme eklenince `DenemeSinavi.gs` içindeki `DNM_SINAVLAR_` listesine de yazılmalı.
 - [x] T119. (2026-12-27, **yayında**; öğretmen aynı gün TEST40 ile denedi, ikisi de açılıyor; tahta ve ses denemesi bildirilmedi) **Ritim Adımı ve Nota Atölyesi ders kitabına göre yenilendi** (`Muzik/ritimadimi.html`, `Muzik/notaatolyesi.html`; puansız): sınıfta anlaşılmadığı için Ritim Adımı 9 istasyonluk İzle → Birlikte yap → Sıra sende akışına geçti (kitap s. 20–33) + şarkı bağlantıları. Kontrol: tahtada `Baski/Müzik` kopyasını aç, 1. istasyon "Göster" sesi duyulmalı → 3. istasyonda 4 vuruş için 4 ses gelmeli → 8. istasyonda heceler sesle birlikte parlamalı; beş YouTube şarkısını derste açmadan bir kez dinle. TEST40 ile portaldan Müzik kartı → ikisi de açılmalı.
@@ -276,8 +277,8 @@ Kural: yeni karar buraya tarihle yazılır; değişen kararın eskisi silinmez, 
   bölme tabloları net okunmalı; 3. sınavdan devralınan resimler (`../deneme-3/resimler/...`) açılmalı.
   **Telefonda da bakılmalı** (uzun okuma metinleri ve tablolar taşmamalı). Sınav 3 Ocak 2027 Pazar
   16:00–21:00 arası açık (2026-12-25 düzeltmesi: ~~4 Ocak~~, denemeler pazar günü yapılıyor);
-  kontrol modu randevu kilidini dinlemez. **Ana sayfa bağlantısı ve portaldaki deneme
-  listesi henüz deneme-3'ü gösteriyor; 27 Aralık'taki sınav bitince deneme-4'e çevrilecek.**
+  kontrol modu randevu kilidini dinlemez. Portaldaki deneme listesine 2026-12-27'de eklendi (T122);
+  ana sayfa doğrudan portala yönlendirdiği için oradaki bağlantı değiştirilmedi.
   Doğrulanması gereken iki kazanım kodu: 18. soru (sözlük sırası) ve 19. soru (birçok / her şey yazımı).
 - [ ] T95. (2026-12-24, hazır, sınıfta denenmedi) **Elle kâğıtların tahta sürümü** — portal işi değil, akıllı tahta işi.
   Dört yeni dosya bilgisayarınızda `Baski/` içinde, kâğıdın yanında duruyor:
