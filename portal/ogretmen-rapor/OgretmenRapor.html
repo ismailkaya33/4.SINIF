@@ -309,9 +309,9 @@ function nameColumns(pairs){
 }
 function note(text){const p=document.createElement('p');p.className='note';p.textContent=text;return p}
 /* ---- Düzen (2026-11-29): derse göre gruplar, kazanım sırası, sıralanabilir öğrenci tablosu, arama. Yalnız görünüm. ---- */
-const DERS_SIRASI=['Türkçe','Matematik','Fen Bilimleri','Sosyal Bilgiler','İnsan Hakları','Trafik Güvenliği'];
-const DERS_ONEK={tur:'Türkçe',mat:'Matematik',fen:'Fen Bilimleri',sos:'Sosyal Bilgiler',insan:'İnsan Hakları',trafik:'Trafik Güvenliği'};
-function dersOf(id){const ad=ETKINLIK_ADLARI[id]||'';const m=ad.match(/^\s*(?:\S+\s+)?(Türkçe|Matematik|Fen Bilimleri|Sosyal Bilgiler|İnsan Hakları|Trafik Güvenliği)\s*•/);if(m)return m[1];return DERS_ONEK[String(id).split('-')[0]]||'Diğer'}
+const DERS_SIRASI=['Türkçe','Matematik','Fen Bilimleri','Sosyal Bilgiler','İnsan Hakları','Trafik Güvenliği','Birlikte Okuduklarımız'];
+const DERS_ONEK={tur:'Türkçe',mat:'Matematik',fen:'Fen Bilimleri',sos:'Sosyal Bilgiler',insan:'İnsan Hakları',trafik:'Trafik Güvenliği',kitap:'Birlikte Okuduklarımız'};
+function dersOf(id){const ad=ETKINLIK_ADLARI[id]||'';const m=ad.match(/^\s*(?:\S+\s+)?(Türkçe|Matematik|Fen Bilimleri|Sosyal Bilgiler|İnsan Hakları|Trafik Güvenliği|Birlikte Okuduklarımız)\s*•/);if(m)return m[1];return DERS_ONEK[String(id).split('-')[0]]||'Diğer'}
 function kisaAd(id){return activityName(id).replace(/^.*?•\s*/,'')}
 function dersNo(d){const i=DERS_SIRASI.indexOf(d);return i<0?99:i}
 function kodParcala(s){return String(s||'').split(/(\d+)/).map(function(p,i){return i%2?Number(p):p.toLocaleLowerCase('tr')})}

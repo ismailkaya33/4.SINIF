@@ -19,7 +19,8 @@ const KARNE_AY_ADLARI_ = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran'
 /** Uzun ders adları karta sığmıyor. */
 const KARNE_DERS_KISA_ = Object.freeze({
   'İnsan Hakları, Yurttaşlık ve Demokrasi': 'İnsan Hakları',
-  'Trafik Güvenliği': 'Trafik'
+  'Trafik Güvenliği': 'Trafik',
+  'Birlikte Okuduklarımız': 'Kitaplarımız'
 });
 
 function karneAyAnahtari_(t) {
