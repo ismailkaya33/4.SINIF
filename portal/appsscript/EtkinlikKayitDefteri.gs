@@ -132,7 +132,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'mat-bolum-basamak': Object.freeze({konu:'Matematik',kazanim:'M.4.1.5.4. Bir bölme işleminin sonucunu tahmin eder ve tahminini işlem sonucu ile karşılaştırır',maxTotal:16,tur:'etkinlik',soruSayisi:16}),
   'kitap-cool-olma': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:57,tur:'etkinlik',soruSayisi:57}),
   'kitap-cumhuriyetin-ilk-sabahi': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:86,tur:'etkinlik',soruSayisi:86}),
-  'kitap-hani-derler-ya': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:85,tur:'etkinlik',soruSayisi:85})
+  'kitap-hani-derler-ya': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:85,tur:'etkinlik',soruSayisi:85}),
+  'kitap-masal-masal-icinde': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:108,tur:'etkinlik',soruSayisi:108})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {
