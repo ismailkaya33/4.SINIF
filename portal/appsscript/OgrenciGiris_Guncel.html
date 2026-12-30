@@ -728,6 +728,25 @@ body:not(.lessonView) #dersIzgarasi>.course>summary>.newLight{background:#fff;co
 @media(min-width:1000px){.anaSerit{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
 @media(min-width:1200px){#dersIzgarasi{grid-template-columns:repeat(7,minmax(0,1fr))}#dersIzgarasi>.course>summary{justify-items:center;text-align:center}}
 @media(min-width:1500px){.anaKart h4{font-size:24px}.anaSatirAd{font-size:21px}#dersIzgarasi>.course>summary>strong{font-size:23px}}
+/* ---------- Yeni yıl: kar ve kutlama (tarihi geçince kendiliğinden kapanır; bkz. yeniYilKur_) ---------- */
+#karTuval{position:fixed;inset:0;z-index:40;width:100%;height:100%;pointer-events:none}
+body.oyunda #karTuval{display:none}
+.karDugme{min-height:36px;margin-top:6px;padding:4px 12px;border:1px solid var(--cizgi);border-radius:999px;background:var(--yuzey-mavi);color:var(--mavi);font-size:14px;white-space:nowrap}
+.karDugme:hover:not(:disabled){background:#e2edff}
+.yilKart{width:min(620px,94vw);max-height:94vh;padding:0;border:0;border-radius:var(--r-buyuk);overflow:hidden auto;background:#14224a;color:#fff;box-shadow:0 24px 70px #0a1433aa}
+.yilKart::backdrop{background:#0a1433b8}
+.yilSahne{position:relative;padding:clamp(24px,5vw,40px) 20px 0;overflow:hidden;text-align:center;background:linear-gradient(#101b40,#2a3f86 62%,#5a6fc0)}
+.yilSahne canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.yilSayi{position:relative;display:flex;justify-content:center;font-weight:900;font-size:clamp(84px,21vw,148px);line-height:1.1;color:#ffd76a}
+.yilSayi .yilSon{display:block;height:1.1em;overflow:hidden}
+.yilSon span{display:block;transform:translateY(-100%);animation:yilDon 1s cubic-bezier(.3,1.4,.5,1) .9s both}
+@keyframes yilDon{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+.yilSahne h2{position:relative;margin:4px 0 6px;color:#fff;font-size:clamp(25px,5.4vw,36px);font-weight:900;overflow-wrap:anywhere}
+.yilSahne p{position:relative;max-width:26em;margin:0 auto;font-size:18px;color:#e8eeff}
+.yilTepe{position:relative;height:clamp(120px,27vw,160px);margin:10px -20px 0}
+.yilTepe::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:130px;border-radius:50%;background:#fff}
+.yilTepe img{position:absolute;left:50%;bottom:28px;width:clamp(100px,23vw,136px);height:auto;margin-left:calc(clamp(100px,23vw,136px)/-2);transform-origin:50% 90%;animation:maskotSelam 1.4s ease-in-out 1.8s 3}
+.yilAlt{padding:6px 20px 20px;background:#fff;text-align:center}
 </style></head><body class="loginView sekme-ev"><main class="kutu">
 <img class="maskotGiris" src="https://ismailkaya33.github.io/4.SINIF/gorseller/maskot/erkek-kapusonlu.png" alt="" width="116" height="108">
 <h1>4/D Öğrenci Portalı</h1><h2>Akıllı Sınıf</h2>
@@ -838,14 +857,16 @@ body:not(.lessonView) #dersIzgarasi>.course>summary>.newLight{background:#fff;co
 </div>
 <div id="oyunPanel" hidden><div id="oyunUst"><strong>🎮 Matematik • Kayıp Sayılar</strong><button id="oyundanDon" type="button">Portala Dön</button></div><iframe id="oyunCer" title="Matematik oyunu" referrerpolicy="no-referrer"></iframe><p id="oyunDurum" role="status"></p></div>
 
-</main><script>
+</main>
+<dialog id="yilKart" class="yilKart" aria-labelledby="yilBaslik"><div class="yilSahne"><canvas id="yilTuval" aria-hidden="true"></canvas><div class="yilSayi" role="img" aria-label="2027"><span aria-hidden="true">202</span><span class="yilSon" aria-hidden="true"><span>6</span><span>7</span></span></div><h2 id="yilBaslik">Mutlu Yıllar!</h2><p>Yeni yılın sağlık, neşe, güzel kitaplar ve bol bol gülümsemeyle dolsun.</p><div class="yilTepe"><img id="yilKurt" alt="" width="136" height="126"></div></div><div class="yilAlt"><button id="yilKapat" type="button">Sana da mutlu yıllar! 🎉</button></div></dialog>
+<script>
 const YENI_ICERIK_KATALOGU_=[{"id":"btn-matematik","addedOn":"2026-10-25","type":"section","course":"matematik"},{"id":"btn-fen","addedOn":"2026-10-27","type":"section","course":"fen"},{"id":"btn-insan","addedOn":"2026-10-18","type":"section","course":"insan"},{"id":"btn-sosyal","addedOn":"2026-10-29","type":"section","course":"sosyal"},{"id":"btn-turkce","addedOn":"2026-10-31","type":"section","course":"turkce"},{"id":"etk-mat-zihintop","addedOn":"2026-10-18","type":"activity","course":"matematik"},{"id":"etk-mat-verilmeyen","addedOn":"2026-10-25","type":"activity","course":"matematik"},{"id":"etk-mat-cikarma","addedOn":"2026-10-18","type":"activity","course":"matematik"},{"id":"etk-fen-besin1","addedOn":"2026-10-18","type":"activity","course":"fen"},{"id":"etk-fen-besin2","addedOn":"2026-10-18","type":"activity","course":"fen"},{"id":"etk-insan-bilinci","addedOn":"2026-10-18","type":"activity","course":"insan"},{"id":"etk-sosyal-kultur","addedOn":"2026-10-21","type":"activity","course":"sosyal"},{"id":"etk-sosyal-oyun","addedOn":"2026-10-26","type":"activity","course":"sosyal"},{"id":"etk-turkce-soz","addedOn":"2026-10-31","type":"activity","course":"turkce"},{"id":"etk-mat-not3","addedOn":"2026-10-25","type":"note","course":"matematik"},{"id":"etk-mat-not4","addedOn":"2026-10-18","type":"note","course":"matematik"},{"id":"etk-mat-not5","addedOn":"2026-10-18","type":"note","course":"matematik"},{"id":"etk-fen-not4","addedOn":"2026-10-27","type":"note","course":"fen"},{"id":"etk-fen-not5","addedOn":"2026-10-27","type":"note","course":"fen"},{"id":"etk-fen-not3","addedOn":"2026-10-18","type":"note","course":"fen"},{"id":"etk-sosyal-not3","addedOn":"2026-10-19","type":"note","course":"sosyal"},{"id":"etk-sosyal-not5","addedOn":"2026-10-26","type":"note","course":"sosyal"},{"id":"etk-sosyal-not6","addedOn":"2026-10-26","type":"note","course":"sosyal"},{"id":"etk-turkce-not3","addedOn":"2026-10-31","type":"note","course":"turkce"},{"id":"etk-turkce-not4","addedOn":"2026-10-31","type":"note","course":"turkce"},{"id":"etk-turkce-not5","addedOn":"2026-10-31","type":"note","course":"turkce"},{"id":"etk-turkce-not6","addedOn":"2026-10-31","type":"note","course":"turkce"},{"id":"recent-activity-atasozleri","addedOn":"2026-11-02","addedAt":"2026-11-02T16:20:47Z","type":"activity","course":"turkce","target":"Turkce/sozavcıları.html"},{"id":"recent-activity-ikilemeler","addedOn":"2026-11-02","addedAt":"2026-11-02T16:20:45Z","type":"activity","course":"turkce","target":"Turkce/ikilemeler.html"},{"id":"recent-activity-pekistirme","addedOn":"2026-11-02","addedAt":"2026-11-01T21:03:19Z","type":"activity","course":"turkce","target":"Turkce/pekistirme.html"},{"id":"recent-note-atasozleri","addedOn":"2026-11-01","addedAt":"2026-11-01T20:51:15Z","type":"note","course":"turkce","target":"Turkce/DefterNotlari/atasozleri.png"},{"id":"recent-note-deyimler","addedOn":"2026-11-01","addedAt":"2026-11-01T20:47:30Z","type":"note","course":"turkce","target":"Turkce/DefterNotlari/deyimler.png"},{"id":"recent-note-ikilemeler","addedOn":"2026-10-31","addedAt":"2026-10-31T19:33:05Z","type":"note","course":"turkce","target":"Turkce/DefterNotlari/ikilemeler.jpeg"},{"id":"recent-note-pekistirme","addedOn":"2026-10-31","addedAt":"2026-10-31T19:33:05Z","type":"note","course":"turkce","target":"Turkce/DefterNotlari/pekistirme.JPG"},{"id":"recent-note-toplama-cikarma-problemleri","addedOn":"2026-11-02","addedAt":"2026-11-02T06:12:06Z","type":"note","course":"matematik","target":"Matematik/DefterNotlari/toplamacikarmaproblemleri.png"},{"id":"recent-evaluation-dogal-sayilar","addedOn":"2026-11-02","addedAt":"2026-11-02T06:37:38Z","type":"evaluation","course":"matematik","target":"Matematik/dogalsayilardegerlendirme.html"},{"id":"recent-note-milli-mucadele-1","addedOn":"2026-11-01","addedAt":"2026-11-01T21:00:58Z","type":"note","course":"sosyal","target":"Sosyal/DefterNotlari/millimucadele1.png"},{"id":"recent-note-milli-mucadele-2","addedOn":"2026-11-01","addedAt":"2026-11-01T21:00:58Z","type":"note","course":"sosyal","target":"Sosyal/DefterNotlari/millimucadele2.png"},{"id":"recent-note-milli-mucadele-3","addedOn":"2026-11-01","addedAt":"2026-11-01T21:00:58Z","type":"note","course":"sosyal","target":"Sosyal/DefterNotlari/millimucadele3.png"},{"id":"recent-note-milli-mucadele-4","addedOn":"2026-11-01","addedAt":"2026-11-01T21:00:58Z","type":"note","course":"sosyal","target":"Sosyal/DefterNotlari/millimucadele4.png"},{"id":"recent-note-milli-mucadele-5","addedOn":"2026-11-01","addedAt":"2026-11-01T21:00:58Z","type":"note","course":"sosyal","target":"Sosyal/DefterNotlari/millimucadele5.png"},{"id":"recent-note-milli-mucadele-6","addedOn":"2026-11-01","addedAt":"2026-11-01T21:00:58Z","type":"note","course":"sosyal","target":"Sosyal/DefterNotlari/millimucadele6.png"},{"id":"recent-note-milli-mucadele-7","addedOn":"2026-11-01","addedAt":"2026-11-01T21:00:58Z","type":"note","course":"sosyal","target":"Sosyal/DefterNotlari/millimucadele7.png"},{"id":"recent-activity-insan-sorumluluk","addedOn":"2026-11-02","type":"activity","course":"insan","target":"Insanhaklari/insanolmasorumlulugu.html"},{"id":"recent-activity-trafik-yaya","addedOn":"2026-11-02","type":"activity","course":"trafik","target":"Trafik/yayaolaraktrafikkurallarietkinligi.html"},{"id":"recent-activity-mat-toplamacikarma-1","addedOn":"2026-11-02","type":"activity","course":"matematik","target":"Matematik/toplamacikarmaproblem1.html"},{"id":"recent-activity-mat-toplamacikarma-2","addedOn":"2026-11-02","type":"activity","course":"matematik","target":"Matematik/toplamacikarmaproblem2.html"},{"id":"recent-activity-sos-kurtulus","addedOn":"2026-11-08","type":"activity","course":"sosyal","target":"Sosyal/kurtulus.html"},{"id":"recent-evaluation-fen-besinler","addedOn":"2026-11-04","addedAt":"2026-11-04T12:00:00Z","type":"evaluation","course":"fen","target":"Fen/besinlerdegerlendirme.html"},{"id":"recent-activity-carpmakahramanlari","addedOn":"2026-11-04","addedAt":"2026-11-04T12:00:00Z","type":"activity","course":"oyunlar","target":"Oyunlar/carpmakahramanlari.html"},{"id":"recent-activity-carpmaordekvurma","addedOn":"2026-11-08","type":"activity","course":"oyunlar","target":"Oyunlar/carpmaordekvurma.html"},{"id":"recent-note-hareketliyasam","addedOn":"2026-11-05","addedAt":"2026-11-05T00:00:00Z","type":"note","course":"fen","target":"Fen/DefterNotlari/hareketliyasam.png"},{"id":"recent-note-dengelibeslenme","addedOn":"2026-11-05","addedAt":"2026-11-05T00:00:00Z","type":"note","course":"fen","target":"Fen/DefterNotlari/dengelibeslenme.png"},{"id":"recent-note-ozdeyisler","addedOn":"2026-11-12","addedAt":"2026-11-12T12:00:00Z","type":"note","course":"turkce","target":"Turkce/DefterNotlari/ozdeyisler.png"},{"id":"recent-note-kuvvetin-etkileri-1","addedOn":"2026-11-23","addedAt":"2026-11-23T05:00:00Z","type":"note","course":"fen","target":"Fen/DefterNotlari/fen-kuvvetin-etkileri-1.png"},{"id":"recent-note-kuvvetin-etkileri-2","addedOn":"2026-11-23","addedAt":"2026-11-23T05:00:00Z","type":"note","course":"fen","target":"Fen/DefterNotlari/fen-kuvvetin-etkileri-2.png"},{"id":"recent-note-yonler-1","addedOn":"2026-11-23","addedAt":"2026-11-23T05:00:00Z","type":"note","course":"sosyal","target":"Sosyal/DefterNotlari/sos-yonler-1.png"},{"id":"recent-note-yonler-2","addedOn":"2026-11-23","addedAt":"2026-11-23T05:00:00Z","type":"note","course":"sosyal","target":"Sosyal/DefterNotlari/sos-yonler-2.png"},{"id":"recent-note-cumle-bilgisi-1","addedOn":"2026-11-23","addedAt":"2026-11-23T05:00:00Z","type":"note","course":"turkce","target":"Turkce/DefterNotlari/tr-cumle-bilgisi-1.png"},{"id":"recent-note-cumle-bilgisi-2","addedOn":"2026-11-23","addedAt":"2026-11-23T05:00:00Z","type":"note","course":"turkce","target":"Turkce/DefterNotlari/tr-cumle-bilgisi-2.png"}];
 
 "use strict";
 const buton=document.getElementById("giris"),cikisButonu=document.getElementById("cikis"),sonuc=document.getElementById("sonuc"),kodAlani=document.getElementById("kod"),girisAlani=document.getElementById("girisAlani"),oturumAlani=document.getElementById("oturumAlani"),anahtarAdi="4d_ogrenci_oturumu";
 let oturumNesli=0;
 const tokenFormat=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-function hosGeldinAdiGoster_(ad){document.getElementById("welcomeName").textContent=String(ad||"Öğrenci");try{maskotKur_(ad)}catch(e){}}
+function hosGeldinAdiGoster_(ad){document.getElementById("welcomeName").textContent=String(ad||"Öğrenci");try{maskotKur_(ad)}catch(e){}try{yeniYilKutla_(ad)}catch(e){}}
 function yeniIcerikTarihiAktif_(item){
  const now=Date.now();
  if(item&&item.addedAt){const added=Date.parse(item.addedAt);return Number.isFinite(added)&&added<=now&&now-added<3*86400000;}
@@ -2217,5 +2238,74 @@ function anaYenile_(){
   fetch(KAYNAK_ODEV_ADRESI_+"?t="+Math.floor(Date.now()/300000),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(function(j){anaKaynak_=j;anaYenile_();}).catch(function(){});
   fetch(DERS_PROGRAMI_ADRESI_+"?t="+Math.floor(Date.now()/300000),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(function(j){anaProgram_=j;anaYenile_();}).catch(function(){});
  }catch(e){/* ana sayfa kurulamazsa portal eskisi gibi çalışır */}
+})();
+/* ===== Yeni yıl: kar yağışı ve kutlama kartı. Yalnız aşağıdaki tarihler arasında görünür, sonra kendiliğinden kapanır.
+   Kart her öğrenciye bu cihazda günde bir kez açılır. Cihazda "hareketi azalt" açıksa kar ve havai fişek çizilmez. ===== */
+const YENI_YIL_={bas:Date.parse("2026-12-31T00:00:00+03:00"),son:Date.parse("2027-01-05T00:00:00+03:00")};
+function yeniYilZamani_(){const t=Date.now();return t>=YENI_YIL_.bas&&t<YENI_YIL_.son}
+function hareketAz_(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)}
+function yeniYilKutla_(ad){
+ const kart=document.getElementById("yilKart");
+ if(!ad){if(kart.open)kart.close();return}
+ if(!yeniYilZamani_()||kart.open)return;
+ const anahtar="4d-yeniyil-"+maskotOzet_(ad),gun=new Date().toDateString();
+ try{if(localStorage.getItem(anahtar)===gun)return;localStorage.setItem(anahtar,gun)}catch(e){}
+ document.getElementById("yilBaslik").textContent="Mutlu Yıllar, "+ad+"!";
+ document.getElementById("yilKurt").src=MASKOT_ADRESI_+maskotOku_()+".png";
+ kart.showModal();
+ if(!hareketAz_())havaiFisek_(kart,document.getElementById("yilTuval"));
+}
+function havaiFisek_(kart,tuval){
+ const c=tuval.getContext("2d"),g=tuval.width=tuval.clientWidth,y=tuval.height=tuval.clientHeight,renkler=["#ffd76a","#ff8fa3","#8fe3c0","#9cc8ff","#ffffff"];
+ let parca=[],sonraki=0,ilk=0,once=0;
+ function ciz(t){
+  if(!kart.open){c.clearRect(0,0,g,y);return}
+  if(!ilk){ilk=once=t}
+  const dt=Math.min(.05,(t-once)/1000);once=t;
+  if(t>=sonraki&&t-ilk<9000){
+   sonraki=t+750;
+   const x=g*(.1+Math.random()*.8),b=y*(.08+Math.random()*.32),renk=renkler[Math.floor(Math.random()*renkler.length)];
+   for(let i=0;i<34;i++){const a=i/34*Math.PI*2,h=70+Math.random()*60;parca.push({x:x,y:b,vx:Math.cos(a)*h,vy:Math.sin(a)*h,omur:1,renk:renk})}
+  }
+  c.clearRect(0,0,g,y);
+  parca=parca.filter(function(p){p.omur-=dt*.7;p.vy+=60*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.omur>0});
+  parca.forEach(function(p){c.globalAlpha=p.omur;c.fillStyle=p.renk;c.beginPath();c.arc(p.x,p.y,2.4,0,6.3);c.fill()});
+  c.globalAlpha=1;
+  if(parca.length||t-ilk<9000)requestAnimationFrame(ciz);
+ }
+ requestAnimationFrame(ciz);
+}
+(function yeniYilKur_(){
+ try{
+  const kart=document.getElementById("yilKart");
+  document.getElementById("yilKapat").addEventListener("click",function(){kart.close()});
+  if(!yeniYilZamani_()||hareketAz_())return;
+  const tuval=document.createElement("canvas"),c=tuval.getContext("2d");
+  tuval.id="karTuval";tuval.setAttribute("aria-hidden","true");document.body.appendChild(tuval);
+  let g=0,y=0,taneler=[],once=0,istek=0,acik=true;
+  try{acik=localStorage.getItem("4d-kar")!=="kapali"}catch(e){}
+  function tane(ustten){const r=1.6+Math.random()*3.2;return{x:Math.random()*g,y:ustten?-8:Math.random()*y,r:r,h:18+r*13,f:Math.random()*6.3,a:.45+Math.random()*.45}}
+  function boyut(){g=tuval.width=innerWidth;y=tuval.height=innerHeight;taneler=Array.from({length:Math.min(90,Math.max(35,Math.round(g/15)))},function(){return tane(false)})}
+  function ciz(t){
+   istek=0;if(!acik||document.hidden)return;
+   const dt=Math.min(.05,(t-once)/1000);once=t;
+   if(!document.body.classList.contains("oyunda")){
+    c.clearRect(0,0,g,y);c.fillStyle="#8fb9ea"; /* beyaz kartların üstünde de seçilsin diye açık mavi */
+    taneler.forEach(function(k,i){
+     k.y+=k.h*dt;k.f+=dt;k.x+=Math.sin(k.f)*14*dt;
+     if(k.y>y+8)k=taneler[i]=tane(true);
+     c.globalAlpha=k.a;c.beginPath();c.arc(k.x,k.y,k.r,0,6.3);c.fill();
+    });
+   }
+   istek=requestAnimationFrame(ciz);
+  }
+  function calistir(){if(acik&&!istek&&!document.hidden){once=performance.now();istek=requestAnimationFrame(ciz)}}
+  const dugme=document.createElement("button");dugme.type="button";dugme.className="karDugme";
+  function yaz(){dugme.textContent=acik?"❄️ Kar: açık":"❄️ Kar: kapalı";tuval.hidden=!acik}
+  dugme.addEventListener("click",function(){acik=!acik;try{localStorage.setItem("4d-kar",acik?"acik":"kapali")}catch(e){}yaz();calistir()});
+  document.getElementById("welcomeName").parentElement.appendChild(dugme);
+  addEventListener("resize",boyut);document.addEventListener("visibilitychange",calistir);
+  boyut();yaz();calistir();
+ }catch(e){/* kar kurulamazsa portal eskisi gibi çalışır */}
 })();
 </script></body></html>
