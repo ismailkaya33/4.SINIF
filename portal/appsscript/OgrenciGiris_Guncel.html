@@ -728,6 +728,17 @@ body:not(.lessonView) #dersIzgarasi>.course>summary>.newLight{background:#fff;co
 @media(min-width:1000px){.anaSerit{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
 @media(min-width:1200px){#dersIzgarasi{grid-template-columns:repeat(7,minmax(0,1fr))}#dersIzgarasi>.course>summary{justify-items:center;text-align:center}}
 @media(min-width:1500px){.anaKart h4{font-size:24px}.anaSatirAd{font-size:21px}#dersIzgarasi>.course>summary>strong{font-size:23px}}
+/* Etkinlik arama: Derslerim başlığının sağında, dar ekranda altında (öğretmenin isteği 2026-12-31). Arama yazılınca yalnız kutu ve sonuçlar kalır. */
+.dersBaslik{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px;margin:24px 0 14px}
+.dersBaslikYazi{flex:0 1 auto;min-width:0}
+.dersBaslik .dashboardTitle{margin:0 0 2px}.dersBaslik .hint{margin:0}
+.dersBaslik .anaArama{flex:1 1 320px;max-width:640px;min-width:0;margin:0 0 0 auto}
+.dersBaslik .anaArama input{min-height:52px;border-width:2px;font-family:inherit;font-size:18px}
+.dersBaslik .anaArama input::-webkit-search-cancel-button{display:none}
+@media(max-width:1000px){.dersBaslik .anaArama{flex-basis:100%;max-width:none}}
+body.anaAramada .dersBaslikYazi{display:none}
+body.anaAramada .dersBaslik .anaArama{max-width:none}
+body.lessonView :is(#dersBaslik,#anaSonuc),body.studentView:not(.sekme-ev) :is(#dersBaslik,#anaSonuc){display:none!important}
 /* ---------- Yeni yıl: kar ve kutlama (tarihi geçince kendiliğinden kapanır; bkz. yeniYilKur_) ---------- */
 #karTuval{position:fixed;inset:0;z-index:40;width:100%;height:100%;pointer-events:none}
 body.oyunda #karTuval{display:none}
@@ -771,12 +782,14 @@ body.oyunda #karTuval{display:none}
 <dialog id="maskotSec" class="maskotSec" aria-labelledby="maskotSecBaslik"><h3 id="maskotSecBaslik">Kurdunu seç</h3><p class="hint">Seçtiğin kurt seni her girişte karşılar. İstediğin zaman değiştirebilirsin.</p><div id="maskotIzgara" class="maskotIzgara"></div><button id="maskotKapat" type="button">Kapat</button></dialog>
 <section id="anaUst" class="anaUst" aria-label="Ana sayfa">
  <nav id="anaKisayollar" class="anaKisayollar" aria-label="Kısayollar"></nav>
- <div class="anaArama" role="search"><span class="anaBuyutec" aria-hidden="true">🔎</span><input id="anaAra" type="search" placeholder="Etkinlik ara…" aria-label="Etkinlik ara" autocomplete="off" enterkeyhint="search"><button id="anaTemizle" class="anaTemizle" type="button" aria-label="Aramayı temizle" hidden>×</button></div>
  <div id="anaFiltreler" class="anaFiltreler" role="group" aria-label="Derse göre süz"></div>
- <section id="anaSonuc" class="anaSonuc" aria-live="polite" hidden><button id="anaGeri" class="anaGeri" type="button">← Ana sayfaya dön</button><div class="anaBolumBas"><h3 id="anaSonucBaslik">Sonuçlar</h3><small id="anaSonucSay"></small></div><ul id="anaSonucListe" class="anaListe"></ul></section>
 </section>
-<h3 class="dashboardTitle">Derslerim</h3>
+<div id="dersBaslik" class="dersBaslik"><div class="dersBaslikYazi"><h3 class="dashboardTitle">Derslerim</h3>
 <p class="hint">Bir derse dokun; etkinlikler, defter notları ve değerlendirmeler orada.</p>
+</div>
+ <div class="anaArama" role="search"><span class="anaBuyutec" aria-hidden="true">🔎</span><input id="anaAra" type="search" placeholder="Etkinlik ara…" aria-label="Etkinlik ara" autocomplete="off" enterkeyhint="search"><button id="anaTemizle" class="anaTemizle" type="button" aria-label="Aramayı temizle" hidden>×</button></div>
+</div>
+<section id="anaSonuc" class="anaSonuc" aria-live="polite" hidden><button id="anaGeri" class="anaGeri" type="button">← Ana sayfaya dön</button><div class="anaBolumBas"><h3 id="anaSonucBaslik">Sonuçlar</h3><small id="anaSonucSay"></small></div><ul id="anaSonucListe" class="anaListe"></ul></section>
 
 <div id="dersGeriSatiri" class="lessonBackRow" hidden><button id="dersGeri" type="button">← Ders listesine dön</button><strong id="dersSayfaBaslik"></strong></div>
 <div id="dersIzgarasi" class="cards seven"><details class="course"><summary><span class="subjectIcon subject-TR" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 14q12-5 22 3v35q-10-8-22-4z" fill="#7EA9FF" stroke="#345AA5" stroke-width="2.8"/><path d="M54 14q-12-5-22 3v35q10-8 22-4z" fill="#FFD58D" stroke="#B9772C" stroke-width="2.8"/><path d="M17 23h9m-9 7h9m12-7h9m-9 7h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M32 17v35" stroke="#4763AA" stroke-width="2.6"/></svg></span> <strong>Türkçe</strong> <small>17 etkinlik</small></summary><p class="hint linkReturnHint">Etkinlik bu sayfada açılır. Bitirince üstteki turuncu «Portala Dön» tuşuna bas.</p><ul class="courseLinks"><li><a href="https://ismailkaya33.github.io/4.SINIF/Turkce/anafikiranaduygu.html" target="_blank" rel="noopener noreferrer">Ana Fikir ve Ana Duygu Dedektifi</a></li>
@@ -2116,15 +2129,18 @@ function anaGuncelle_(){
  document.getElementById("anaTemizle").hidden=!q;
  document.querySelectorAll("#anaFiltreler button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ders===anaSecili_)));
  const liste=!!q||anaSecili_!=="Tümü";
+ const degisti=document.body.classList.contains("anaAramada")!==liste,kutuYeri=ara.getBoundingClientRect().top;
  document.body.classList.toggle("anaAramada",liste);
  document.getElementById("anaSonuc").hidden=!liste;
+ /* Üstteki kartlar gizlenip açılırken arama kutusu ekranda aynı yerde kalsın */
+ if(degisti&&document.body.classList.contains("sekme-ev"))window.scrollBy({top:ara.getBoundingClientRect().top-kutuYeri,behavior:"instant"});
  if(!liste)return;
  const sonuc=anaOgeler_().filter(o=>(anaSecili_==="Tümü"||o.ders===anaSecili_)&&(!q||anaKucuk_(o.ad+" "+o.ders).includes(q)))
   .map((o,i)=>[o,i]).sort((a,b)=>b[0].tarih.localeCompare(a[0].tarih)||a[1]-b[1]).map(x=>x[0]);   /* en son eklenen en üstte */
  document.getElementById("anaSonucBaslik").textContent=q?"“"+ara.value.trim().slice(0,40)+"” için sonuçlar":anaSecili_;
  document.getElementById("anaSonucSay").textContent=sonuc.length+" etkinlik";
  const ul=document.getElementById("anaSonucListe");
- if(!sonuc.length){ul.replaceChildren(anaEl_("li","anaBos","Bu aramayla etkinlik bulamadım. 🙂 Başka bir kelime dene ya da “Tümü”ne dokun."));return}
+ if(!sonuc.length){ul.replaceChildren(anaEl_("li","anaBos","Bu aramayla etkinlik bulamadım. 🙂 Başka bir kelime dene."));return}
  ul.replaceChildren(...sonuc.map(o=>{
   const li=anaEl_("li","anaSatir ders-"+anaKisa_(o.ders)),m=anaEl_("div","anaSatirMetin"),alt=anaEtiketler_(o);
   alt.prepend(anaEl_("span","anaSatirDers",o.ders));m.append(anaEl_("div","anaSatirAd",o.ad),alt);
