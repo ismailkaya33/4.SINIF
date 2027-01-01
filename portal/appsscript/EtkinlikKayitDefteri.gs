@@ -137,7 +137,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'kitap-siz-var-ne-demek': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:81,tur:'etkinlik',soruSayisi:81}),
   'kitap-sizin-orada-ne-diyorlar': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:81,tur:'etkinlik',soruSayisi:81}),
   'fen-madde-ozellikleri-3d': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.1.1 Beş duyu organını kullanarak maddeyi niteleyen temel özellikleri açıklar.',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
-  'fen-madde-halleri-3d': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.3.1 Maddelerin hâllerine ait temel özellikleri karşılaştırır. / F.4.4.4.2 Maddelerin ısı etkisiyle hâl değiştirebileceğine yönelik deney tasarlar.',maxTotal:10,tur:'etkinlik',soruSayisi:10})
+  'fen-madde-halleri-3d': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.3.1 Maddelerin hâllerine ait temel özellikleri karşılaştırır. / F.4.4.4.2 Maddelerin ısı etkisiyle hâl değiştirebileceğine yönelik deney tasarlar.',maxTotal:10,tur:'etkinlik',soruSayisi:10}),
+  'fen-karisim-ayirma-3d': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.5.2 Günlük yaşamda karşılaştığı karışımların ayrılmasında kullanılabilecek yöntemlerden uygun olanı seçer.',maxTotal:10,tur:'etkinlik',soruSayisi:10})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

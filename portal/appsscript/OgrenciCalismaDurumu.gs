@@ -221,7 +221,8 @@ const SECILI_ETKINLIKLER_ = Object.freeze([
  'Kitaplar/siz-var-ne-demek.html',
  'Kitaplar/sizin-orada-ne-diyorlar.html',
  'Fen/maddeozellikleri3d.html',
- 'Fen/maddehalleri3d.html'
+ 'Fen/maddehalleri3d.html',
+ 'Fen/karisimayirma3d.html'
 ]);
 /* KATALOG BITIR: secili-etkinlikler */
 const ETKINLIK_BEYAN_SAYFASI_='ETKINLIK_TAMAMLAMA';

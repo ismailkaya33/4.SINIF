@@ -135,7 +135,8 @@
     {"id":"kitap-siz-var-ne-demek","yol":"Kitaplar/siz-var-ne-demek.html","ad":"Birlikte Okuduklarımız • Siz Var Ne Demek?","konu":"Birlikte Okuduklarımız","kazanim":"Kitap okuma: okuduğunu anlama ve söz varlığı","maxTotal":81,"dersListesinde":true,"tur":"etkinlik","soruSayisi":81},
     {"id":"kitap-sizin-orada-ne-diyorlar","yol":"Kitaplar/sizin-orada-ne-diyorlar.html","ad":"Birlikte Okuduklarımız • Sizin Orada Ne Diyorlar?","konu":"Birlikte Okuduklarımız","kazanim":"Kitap okuma: okuduğunu anlama ve söz varlığı","maxTotal":81,"dersListesinde":true,"tur":"etkinlik","soruSayisi":81},
     {"id":"fen-madde-ozellikleri-3d","yol":"Fen/maddeozellikleri3d.html","ad":"Fen Bilimleri • Maddenin Özellikleri (3B Simülasyon)","konu":"Fen Bilimleri","kazanim":"F.4.4.1.1 Beş duyu organını kullanarak maddeyi niteleyen temel özellikleri açıklar.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
-    {"id":"fen-madde-halleri-3d","yol":"Fen/maddehalleri3d.html","ad":"Fen Bilimleri • Maddenin Hâlleri (3B Simülasyon)","konu":"Fen Bilimleri","kazanim":"F.4.4.3.1 Maddelerin hâllerine ait temel özellikleri karşılaştırır. / F.4.4.4.2 Maddelerin ısı etkisiyle hâl değiştirebileceğine yönelik deney tasarlar.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10}
+    {"id":"fen-madde-halleri-3d","yol":"Fen/maddehalleri3d.html","ad":"Fen Bilimleri • Maddenin Hâlleri (3B Simülasyon)","konu":"Fen Bilimleri","kazanim":"F.4.4.3.1 Maddelerin hâllerine ait temel özellikleri karşılaştırır. / F.4.4.4.2 Maddelerin ısı etkisiyle hâl değiştirebileceğine yönelik deney tasarlar.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10},
+    {"id":"fen-karisim-ayirma-3d","yol":"Fen/karisimayirma3d.html","ad":"Fen Bilimleri • Karışımları Ayırma (3B Simülasyon)","konu":"Fen Bilimleri","kazanim":"F.4.4.5.2 Günlük yaşamda karşılaştığı karışımların ayrılmasında kullanılabilecek yöntemlerden uygun olanı seçer.","maxTotal":10,"dersListesinde":true,"tur":"etkinlik","soruSayisi":10}
   ],
   "seciliEtkinlikler": [
     {"yol": "Turkce/ikilemeler.html", "ad": "Türkçe • İkileme Dedektifi"},
@@ -269,6 +270,7 @@
     {"yol":"Kitaplar/siz-var-ne-demek.html","ad":"Birlikte Okuduklarımız • Siz Var Ne Demek?"},
     {"yol":"Kitaplar/sizin-orada-ne-diyorlar.html","ad":"Birlikte Okuduklarımız • Sizin Orada Ne Diyorlar?"},
     {"yol":"Fen/maddeozellikleri3d.html","ad":"Fen Bilimleri • Maddenin Özellikleri (3B Simülasyon)"},
-    {"yol":"Fen/maddehalleri3d.html","ad":"Fen Bilimleri • Maddenin Hâlleri (3B Simülasyon)"}
+    {"yol":"Fen/maddehalleri3d.html","ad":"Fen Bilimleri • Maddenin Hâlleri (3B Simülasyon)"},
+    {"yol":"Fen/karisimayirma3d.html","ad":"Fen Bilimleri • Karışımları Ayırma (3B Simülasyon)"}
   ]
 }
