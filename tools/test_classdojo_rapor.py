@@ -196,4 +196,30 @@ def _():
     assert len(cr.BASLIK) == 11
 
 
+def csv_dene(olumlu_toplam):
+    with tempfile.TemporaryDirectory() as d:
+        yol = os.path.join(d, "ClassDojo-Rapor_X_01.12.2026_31.12.2026.csv")
+        with open(yol, "w", encoding="utf-8") as f:
+            f.write("Öğrenci,,Geldi,,Ödev (1),Ödev (3),Sınav (5),,Eksik (-1),Kötü (-2),,Olumlu,Geliştirmesi gerek\n"
+                    f"ÖRNEK ÖĞRENCİ,,,,2,6,10,,1,4,,{olumlu_toplam},5\n")
+        return cr.csv_oku(yol)
+
+
+@test("CSV: sayı, yüzde ve birleşen beceriler doğru")
+def _():
+    k = csv_dene(18)[0]
+    assert k["olumlu"] == [6, 18, ["Sınav +10", "Ödev +8"]]
+    assert k["gelistirme"] == [3, 5, ["Eksik -1", "Kötü -4"]]
+    assert k["yuzde"] == 67 and k["baslangic"] == "1 Aralık 2026" and k["bitis"] == "31 Aralık 2026"
+
+
+@test("CSV: toplam tutmazsa durur")
+def _():
+    try:
+        csv_dene(17)
+    except ValueError:
+        return
+    raise AssertionError("hata bekleniyordu")
+
+
 print(f"PASS: {BASARILI} test")

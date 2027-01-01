@@ -4,17 +4,19 @@ Kullanım (proje klasöründe):
     python -I tools/classdojo-rapor.py "ClassDojo Reports for ....pdf"
     python -I tools/classdojo-rapor.py "ClassDojo Reports for ....pdf" --bol   (isteğe bağlı: öğrenci başına PDF)
 
+    python -I tools/classdojo-rapor.py "ClassDojo-Rapor_..._01.12.2026_31.12.2026.csv"   (tablo dosyası da olur; --bol yok)
+
 Çıktılar (hepsi VeliRaporlari/ altında, GitHub'a GİTMEZ):
     VeliRaporlari/<yyyy-aa Ay>/tabloya-yapistir.tsv -> portal tablosundaki VELI_RAPORLARI sayfasına yapıştırılır
     VeliRaporlari/<yyyy-aa Ay>/<ÖĞRENCİ ADI>.pdf   -> yalnız --bol verilirse (öğretmen artık istemiyor; rapor portalda)
 
-Gerekli: pip install pypdf
+Gerekli: pip install pypdf (yalnız PDF için)
 """
+import csv
 import os
 import re
 import sys
 
-from pypdf import PdfReader, PdfWriter
 
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
          "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
@@ -79,18 +81,67 @@ def ay_etiketi(baslangic):
     return f"{yil}-{AYLAR.index(ay) + 1:02d} {ay}"
 
 
+def csv_oku(yol):
+    """ClassDojo'nun CSV dışa aktarımını sayfa_oku ile aynı biçimde kayıtlara çevirir.
+
+    Hücreler davranışın toplam puanıdır, başlıktaki parantez tek ödülün puanıdır; sayı = toplam / puan.
+    Yüzde PDF'teki gibi ödül SAYISINA göredir. Dosyanın kendi toplamları tutmazsa durur."""
+    tarih = re.search(r"(\d{2})\.(\d{2})\.(\d{4})_(\d{2})\.(\d{2})\.(\d{4})", os.path.basename(yol))
+    if not tarih:
+        raise ValueError("CSV dosya adında tarih aralığı yok (ör. 01.12.2026_31.12.2026)")
+    t = [int(x) for x in tarih.groups()]
+    if t[1:3] != t[4:6]:
+        raise ValueError("CSV birden fazla ayı kapsıyor")
+    baslangic, bitis = (f"{g} {AYLAR[a - 1]} {y}" for g, a, y in (t[:3], t[3:]))
+    with open(yol, encoding="utf-8-sig", newline="") as f:
+        satirlar = list(csv.reader(f))
+    basliklar = [b.strip() for b in satirlar[0]]
+    if "Olumlu" not in basliklar or "Geliştirmesi gerek" not in basliklar:
+        raise ValueError("CSV başlıkları tanınmadı; ClassDojo raporu Türkçe dilde indirilmeli")
+    ozet = basliklar.index("Olumlu")
+    sutunlar = []
+    for i, b in enumerate(basliklar[:ozet]):
+        m = re.fullmatch(r"(.+?)\s*\(([+-]?\d+)\)", b)
+        if m and int(m.group(2)):
+            sutunlar.append((i, m.group(1).strip(), int(m.group(2))))
+    kayitlar = []
+    for s in satirlar[1:]:
+        if not s or not s[0].strip():
+            continue
+        ad = " ".join(s[0].split())
+        bolumler = {"olumlu": [0, 0, {}], "gelistirme": [0, 0, {}]}
+        for i, davranis, birim in sutunlar:
+            puan = abs(int(s[i])) if s[i].strip() else 0
+            if not puan:
+                continue
+            if puan % abs(birim):
+                raise ValueError(f"{ad}: '{davranis}' puanı {puan}, {abs(birim)} ile bölünmüyor")
+            b = bolumler["olumlu" if birim > 0 else "gelistirme"]
+            b[0] += puan // abs(birim)
+            b[1] += puan
+            b[2][davranis] = b[2].get(davranis, 0) + puan  # aynı adlı, farklı puanlı beceriler birleşir
+        o, g = bolumler["olumlu"], bolumler["gelistirme"]
+        for anahtar, b, sutun in (("olumlu", o, ozet), ("gelistirme", g, ozet + 1)):
+            if b[1] != abs(int(s[sutun] or 0)):
+                raise ValueError(f"{ad}: {anahtar} puanları tutmuyor ({b[1]} != {s[sutun]})")
+        toplam = o[0] + g[0]
+        o[2] = [f"{d} +{p}" for d, p in sorted(o[2].items(), key=lambda x: -x[1])]
+        g[2] = [f"{d} -{p}" for d, p in sorted(g[2].items(), key=lambda x: x[1])]
+        kayitlar.append({"ad": ad, "baslangic": baslangic, "bitis": bitis,
+                         "yuzde": int(100 * o[0] / toplam + 0.5) if toplam else "",
+                         "olumlu": o, "gelistirme": g})
+    if not kayitlar:
+        raise ValueError("CSV'de öğrenci satırı yok")
+    return kayitlar
+
+
 def guvenli_dosya_adi(ad):
     return re.sub(r'[<>:"/\\|?*]', "", ad).strip() or "adsiz"
 
 
-def main():
-    sys.stdout.reconfigure(encoding="utf-8")
-    argumanlar = [a for a in sys.argv[1:] if a != "--bol"]
-    bol = "--bol" in sys.argv[1:]
-    if len(argumanlar) != 1:
-        print(__doc__)
-        sys.exit(2)
-    okuyucu = PdfReader(argumanlar[0])
+def pdf_oku(yol):
+    from pypdf import PdfReader
+    okuyucu = PdfReader(yol)
     # Sayfaları öğrenciye göre grupla. Özet sayfası "Kime:" + "awards" içerir; hemen ardından gelen ve
     # günlük kayıt ("tarihinde") içermeyen sayfa özetin devamıdır. Günlük kayıt sayfaları (2026-11'den beri PDF'te) atlanır.
     gruplar, acik = [], False
@@ -105,22 +156,39 @@ def main():
         else:
             acik = False
     if not gruplar:
-        print("HATA: PDF'te öğrenci özet sayfası bulunamadı")
-        sys.exit(1)
+        raise ValueError("PDF'te öğrenci özet sayfası bulunamadı")
     kayitlar = []
     for i, sayfalar, metin in gruplar:
         try:
             kayitlar.append((sayfalar, sayfa_oku(metin)))
         except ValueError as hata:
-            print(f"HATA: {i}. sayfa okunamadı: {hata}")
-            sys.exit(1)
+            raise ValueError(f"{i}. sayfa okunamadı: {hata}")
+    return kayitlar
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    argumanlar = [a for a in sys.argv[1:] if a != "--bol"]
+    bol = "--bol" in sys.argv[1:]
+    if len(argumanlar) != 1:
+        print(__doc__)
+        sys.exit(2)
+    csv_mi = argumanlar[0].lower().endswith(".csv")
+    if csv_mi and bol:
+        print("HATA: --bol yalnız PDF ile çalışır")
+        sys.exit(2)
+    try:
+        kayitlar = [([], k) for k in csv_oku(argumanlar[0])] if csv_mi else pdf_oku(argumanlar[0])
+    except ValueError as hata:
+        print(f"HATA: {hata}")
+        sys.exit(1)
     try:
         aylar = {ay_etiketi(k["baslangic"]) for _, k in kayitlar}
     except ValueError as hata:
         print(f"HATA: {hata}")
         sys.exit(1)
     if len(aylar) != 1:
-        print("HATA: PDF'te birden fazla dönem var:", aylar)
+        print("HATA: dosyada birden fazla dönem var:", aylar)
         sys.exit(1)
     ay = aylar.pop()
     adlar = [k["ad"] for _, k in kayitlar]
@@ -132,6 +200,7 @@ def main():
     satirlar = ["\t".join(BASLIK)]
     for sayfalar, k in kayitlar:
         if bol:
+            from pypdf import PdfWriter
             yazici = PdfWriter()
             for sayfa in sayfalar:
                 yazici.add_page(sayfa)
