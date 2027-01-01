@@ -44,6 +44,8 @@ export function katalogYaz(k) {
     if (x.degerlendirme === 'konu' || x.degerlendirme === 'unite') s.degerlendirme = x.degerlendirme;
     // "unite": herkese açık kütüphanede (kutuphane.html) etkinliğin hangi ünite başlığında duracağı. Yoksa "Yeni eklenenler"de görünür.
     if (typeof x.unite === 'string' && x.unite.trim()) s.unite = x.unite.trim();
+    // "simulasyon": true → portalda dersin Etkinlikler sekmesindeki "Simülasyonlar" kartında durur.
+    if (x.simulasyon === true) s.simulasyon = true;
     return '    ' + JSON.stringify(s);
   });
   return '{\n' +
