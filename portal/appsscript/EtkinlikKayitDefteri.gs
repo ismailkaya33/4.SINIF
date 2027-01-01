@@ -135,7 +135,8 @@ const SONUC_IZINLI_ETKINLIKLER_ = Object.freeze({
   'kitap-hani-derler-ya': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:85,tur:'etkinlik',soruSayisi:85}),
   'kitap-masal-masal-icinde': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:108,tur:'etkinlik',soruSayisi:108}),
   'kitap-siz-var-ne-demek': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:81,tur:'etkinlik',soruSayisi:81}),
-  'kitap-sizin-orada-ne-diyorlar': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:81,tur:'etkinlik',soruSayisi:81})
+  'kitap-sizin-orada-ne-diyorlar': Object.freeze({konu:'Birlikte Okuduklarımız',kazanim:'Kitap okuma: okuduğunu anlama ve söz varlığı',maxTotal:81,tur:'etkinlik',soruSayisi:81}),
+  'fen-madde-ozellikleri-3d': Object.freeze({konu:'Fen Bilimleri',kazanim:'F.4.4.1.1 Beş duyu organını kullanarak maddeyi niteleyen temel özellikleri açıklar.',maxTotal:10,tur:'etkinlik',soruSayisi:10})
 });
 /* KATALOG BITIR: sunucu-izin-listesi */
 function etkinlikTanimi_(id) {

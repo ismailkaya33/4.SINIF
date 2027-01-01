@@ -227,7 +227,8 @@ const paths = {
     'kitap-hani-derler-ya':'Kitaplar/hani-derler-ya.html',
     'kitap-masal-masal-icinde':'Kitaplar/masal-masal-icinde.html',
     'kitap-siz-var-ne-demek':'Kitaplar/siz-var-ne-demek.html',
-    'kitap-sizin-orada-ne-diyorlar':'Kitaplar/sizin-orada-ne-diyorlar.html'
+    'kitap-sizin-orada-ne-diyorlar':'Kitaplar/sizin-orada-ne-diyorlar.html',
+    'fen-madde-ozellikleri-3d':'Fen/maddeozellikleri3d.html'
   };
 /* KATALOG BITIR: ilerleme-yollari */
   const available = new Set(SECILI_ETKINLIKLER_);
