@@ -28,9 +28,9 @@ assert.equal(al('9').sonuclar[0].dersler[0].d,19,'misafir yalnız TEST40 kaydın
 simdi=new Date('2026-12-20T21:00:01+03:00').getTime();
 assert.deepEqual(al('2').sonuclar.map(s=>s.baslik),['Deneme Sınavı 2','Deneme Sınavı 1'],'sınav bitince görünür, yeni önce');
 sheets.DENEME_DENEME_4=sayfa([['b'],satir('ALİ KAYIN','4/D',12,1)]);
-simdi=new Date('2027-01-03T20:59:59+03:00').getTime();
+simdi=new Date('2027-01-10T20:59:59+03:00').getTime();
 assert(!al('2').sonuclar.some(s=>s.id==='deneme-4'),'deneme-4 sınav sürerken gizli');
-simdi=new Date('2027-01-03T21:00:00+03:00').getTime();
+simdi=new Date('2027-01-10T21:00:00+03:00').getTime();
 assert.equal(al('2').sonuclar[0].id,'deneme-4','deneme-4 bitince en üstte');
 assert.equal(al('2').sonuclar[0].dersler[0].d,12);
 console.log('deneme-ogrenci-sonucu: tüm kontroller geçti');
