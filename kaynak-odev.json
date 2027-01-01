@@ -1,80 +1,105 @@
 {
   "aciklama": "Öğrenci portalındaki 'Kaynak Kitap Ödevlerim' kartı. Her hafta tools/kaynak-odev-oner.mjs ile üretilir; 'bitis'ten sonra kart gizlenir.",
-  "baslik": "28–31 Aralık",
-  "baslangic": "2026-12-28",
-  "bitis": "2027-01-03",
+  "baslik": "4–8 Ocak",
+  "baslangic": "2027-01-04",
+  "bitis": "2027-01-10",
   "paket": [
     {
       "ders": "Türkçe",
       "kitap": "Türkçe Avcı",
-      "sayfa": "107–112",
-      "konu": "Karşılaştırma, Benzetme ve Örneklendirme",
-      "yesilTest": "111–112"
+      "sayfa": "111–122",
+      "konu": "Karşılaştırma ve Benzetme yeşil testi / Gerçek ve Hayal Ürünü Unsurlar / Konu, Ana Fikir, Başlık",
+      "yesilTest": "111–112, 117–122"
     },
     {
       "ders": "Matematik",
       "kitap": "Matematik Avcı",
-      "sayfa": "113–120",
-      "konu": "Bölme İşleminde Bölümün Basamak Sayısı / 10, 100 ve 1000'e Zihinden Bölme",
-      "yesilTest": "115–116, 119–120"
+      "sayfa": "121–128",
+      "konu": "Bölme İşleminde Tahmini Sonuç / Bölme İşlemi Problemleri",
+      "yesilTest": "123–124, 127–128"
     },
     {
       "ders": "Fen Bilimleri",
       "kitap": "Fen Avcı",
-      "sayfa": "35–42",
-      "konu": "Mıknatısların Uyguladığı Kuvvet / Ünite Değerlendirme",
-      "yesilTest": "38"
-    },
-    {
-      "ders": "Sosyal Bilgiler",
-      "kitap": "Sosyal Avcı",
-      "sayfa": "39–40",
-      "konu": "Doğal Afetler",
-      "yesilTest": "40"
+      "sayfa": "43–46",
+      "konu": "Maddeyi Niteleyen Özellikler",
+      "yesilTest": "46"
     }
   ],
   "gunler": [
     {
       "gun": "Pazartesi",
-      "tarih": "2026-12-28",
+      "tarih": "2027-01-04",
       "odevler": [
         {
           "ders": "Türkçe",
           "kitap": "Türkçe Ödev Yaprakları",
-          "sayfa": "45",
-          "konu": "Okuma – Anlama"
+          "sayfa": "47",
+          "konu": "Gerçek ve Hayal Ürünü Unsurlar"
+        },
+        {
+          "ders": "Matematik",
+          "kitap": "Matematik Ödev Yaprakları",
+          "sayfa": "53",
+          "konu": "Bölme İşleminin Sonucunu Tahmin Etme"
         }
       ]
     },
     {
       "gun": "Salı",
-      "tarih": "2026-12-29",
+      "tarih": "2027-01-05",
       "odevler": [
         {
           "ders": "Türkçe",
           "kitap": "Türkçe Ödev Yaprakları",
-          "sayfa": "46",
-          "konu": "Okuma – Anlama"
+          "sayfa": "48",
+          "konu": "Gerçek ve Hayal Ürünü Unsurlar"
+        },
+        {
+          "ders": "Matematik",
+          "kitap": "Matematik Ödev Yaprakları",
+          "sayfa": "54",
+          "konu": "Bölme İşleminin Sonucunu Tahmin Etme"
+        },
+        {
+          "ders": "Fen Bilimleri",
+          "kitap": "Fen Ödev Yaprakları",
+          "sayfa": "27",
+          "konu": "Maddeyi Niteleyen Özellikler"
         }
       ]
     },
     {
       "gun": "Çarşamba",
-      "tarih": "2026-12-30",
+      "tarih": "2027-01-06",
+      "odevler": []
+    },
+    {
+      "gun": "Perşembe",
+      "tarih": "2027-01-07",
       "odevler": [
         {
-          "ders": "Sosyal Bilgiler",
-          "kitap": "Sosyal Ödev Yaprakları",
-          "sayfa": "31–32",
-          "konu": "Doğal Afetler"
+          "ders": "Fen Bilimleri",
+          "kitap": "Fen Ödev Yaprakları",
+          "sayfa": "28",
+          "konu": "Maddeyi Niteleyen Özellikler"
         }
       ]
     },
     {
-      "gun": "Perşembe",
-      "tarih": "2026-12-31",
+      "gun": "Cuma",
+      "tarih": "2027-01-08",
       "odevler": []
     }
   ],
-  "haftaSonu": null
+  "haftaSonu": {
+    "kitap": "Hafta Sonu Ödev Avcısı",
+    "sayfa": "12. Hafta",
+    "konular": {
+      "Türkçe": "Karşılaştırma ve Benzetme Cümleleri",
+      "Matematik": "Bölme; bölümü tahmin etme; bölme işleminin sonucunu kontrol etme",
+      "Fen Bilimleri": "Mıknatısın kutupları",
+      "Sosyal Bilgiler": "Yön bulma yöntemleri"
+    }
+  }
 }
