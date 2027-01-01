@@ -2,307 +2,277 @@
 window.DENEME4_SORULAR = window.DENEME4_SORULAR || {};
 window.DENEME4_SORULAR.matematik = [
   {
+    // Harita: PDF s. 20, soru 24
     no: 21,
     kazanim: "M.4.1.1.1.",
     zorluk: "kolay",
-    govde: "Ece, <b>yedi bin iki yüz dört</b> sayısını rakamlarla yazarken 7 ile 2 arasına yanlışlıkla bir sıfır koyuyor. Ece'nin yazdığı sayı nasıl okunur?",
+    govde: "Bir kutunun üzerindeki <b>304 072</b> sayısı nasıl okunur?",
     siklar: [
-      "Yedi bin iki yüz dört",
-      "Yetmiş bin yirmi dört",
-      "Yetmiş bin iki yüz dört",
-      "Yetmiş iki bin dört"
+      "Üç yüz kırk bin yetmiş iki",
+      "Üç yüz dört bin yetmiş iki",
+      "Üç yüz dört bin yedi yüz iki",
+      "Üç yüz dört bin yirmi yedi"
     ],
-    dogru: "C",
-    cozum: "Araya sıfır girince sayı 70 204 olur. Binler bölüğü 70, birler bölüğü 204 olduğu için sayı “yetmiş bin iki yüz dört” diye okunur."
-  },
-  {
-    no: 22,
-    kazanim: "M.4.1.1.3.",
-    zorluk: "orta",
-    gorsel: `<table class="veri" role="img" aria-label="Basamak tablosu. Binler bölüğünde 5, 8, 2 ve birler bölüğünde 4, 0, 7 yazıyor.">
-      <thead style="background:#eff6ff;color:#1d4ed8">
-        <tr><th colspan="3">Binler bölüğü</th><th colspan="3">Birler bölüğü</th></tr>
-        <tr><th scope="col">Yüz binler</th><th scope="col">On binler</th><th scope="col">Binler</th><th scope="col">Yüzler</th><th scope="col">Onlar</th><th scope="col">Birler</th></tr>
-      </thead>
-      <tbody style="color:#334155"><tr><td>5</td><td>8</td><td>2</td><td>4</td><td>0</td><td>7</td></tr></tbody>
-    </table>`,
-    govde: "Tablodaki sayının on binler ve yüzler basamaklarındaki rakamlar yer değiştiriyor. Oluşan sayının çözümlemesi hangisidir?",
-    siklar: [
-      "500 000 + 40 000 + 2 000 + 800 + 7",
-      "500 000 + 80 000 + 2 000 + 400 + 7",
-      "500 000 + 40 000 + 2 000 + 80 + 7",
-      "500 000 + 40 000 + 8 000 + 200 + 7"
-    ],
-    dogru: "A",
-    cozum: "Yer değiştiren rakamlar 8 ve 4'tür. Yeni sayı 542 807 olur ve 500 000 + 40 000 + 2 000 + 800 + 7 biçiminde çözümlenir."
-  },
-  {
-    no: 23,
-    kazanim: "M.4.1.1.5.",
-    zorluk: "orta",
-    gorsel: `<table class="veri" role="img" aria-label="Kayıt numaraları. K numarası 98 706, L numarası 100 200, M numarası 100 022, N numarası 99 807.">
-      <thead style="background:#eff6ff;color:#1d4ed8">
-        <tr><th scope="col">K</th><th scope="col">L</th><th scope="col">M</th><th scope="col">N</th></tr>
-      </thead>
-      <tbody style="color:#334155"><tr><td>98 706</td><td>100 200</td><td>100 022</td><td>99 807</td></tr></tbody>
-    </table>`,
-    govde: "Bir kayıt numarası <b>doksan sekiz bin yedi yüz altmıştan</b> büyük ve <b>yüz bin yirmiden</b> küçük olmalıdır. Tablodaki kayıtlardan hangisinin numarası iki koşulu da sağlar?",
-    siklar: ["K kaydı", "L kaydı", "M kaydı", "N kaydı"],
-    dogru: "D",
-    cozum: "98 706 alt sınırdan küçüktür, 100 200 ve 100 022 ise üst sınırdan büyüktür. Yalnızca 99 807 verilen iki sayının arasında kalır."
-  },
-  {
-    no: 24,
-    kazanim: "M.4.1.1.4.",
-    zorluk: "zor",
-    gorsel: `<svg viewBox="0 0 420 100" role="img" aria-label="Sayı doğrusunda soldan sağa 7 240, 7 246, 7 250, 7 254 ve 7 260 işaretli.">
-      <path d="M21 48H399 M391 42L399 48L391 54 M40 40V56 M210 40V56 M380 40V56" fill="none" stroke="#334155" stroke-width="2"/>
-      <g fill="#1d4ed8">
-        <circle cx="142" cy="48" r="5"/><circle cx="278" cy="48" r="5"/>
-      </g>
-      <g font-size="17" text-anchor="middle" fill="#334155">
-        <text x="40" y="77">7 240</text><text x="210" y="77">7 250</text><text x="380" y="77">7 260</text>
-      </g>
-      <g font-size="17" font-weight="700" text-anchor="middle" fill="#1d4ed8">
-        <text x="142" y="33">7 246</text><text x="278" y="33">7 254</text>
-      </g>
-    </svg>`,
-    govde: "7 246 ve 7 254 sayıları için iki yöntem deneniyor. İlk yöntemde sayı doğrudan en yakın yüzlüğe yuvarlanıyor. İkinci yöntemde önce en yakın onluğa, sonra en yakın yüzlüğe yuvarlanıyor. İki yöntemde farklı sonuç veren sayı ve bu sayının ilk yöntemle bulunan sonucu hangisidir?",
-    siklar: ["7 254 ve 7 200", "7 246 ve 7 200", "7 246 ve 7 300", "7 254 ve 7 300"],
     dogru: "B",
-    cozum: "7 246 doğrudan yüzlüğe yuvarlanırsa 7 200 olur, önce 7 250'ye yuvarlanırsa bu kez 7 300'e ulaşır. 7 254 ise iki yöntemle de 7 300 olur."
+    cozum: "Binler bölüğü üç yüz dört, birler bölüğü yetmiş iki diye okunur. İkisi birleşince üç yüz dört bin yetmiş iki olur."
   },
   {
-    no: 25,
-    kazanim: "M.4.1.1.6.",
-    zorluk: "orta",
-    gorsel: `<table class="veri" role="img" aria-label="Örüntülerin ilk iki terimi. Artan örüntü 4 100 ve 4 275. Azalan örüntü 5 500 ve 5 325.">
-      <thead style="background:#eff6ff;color:#1d4ed8">
-        <tr><th scope="col">Örüntü</th><th scope="col">İlk terim</th><th scope="col">İkinci terim</th></tr>
-      </thead>
-      <tbody style="color:#334155">
-        <tr><th scope="row">Artan</th><td>4 100</td><td>4 275</td></tr>
-        <tr><th scope="row">Azalan</th><td>5 500</td><td>5 325</td></tr>
-      </tbody>
-    </table>`,
-    govde: "Artan örüntüde her adımda aynı sayı ekleniyor. Azalan örüntüde her adımda aynı sayı çıkarılıyor. İki örüntüde aynı sırada yer alan terimler ilk kez hangi sayıda buluşur?",
-    siklar: ["4 625", "4 975", "5 150", "4 800"],
-    dogru: "D",
-    cozum: "Artan örüntü her adımda 175 artar, azalan örüntü her adımda 175 azalır. 4 275 ve 5 325'ten sonra sırasıyla 4 450 ile 5 150, 4 625 ile 4 975 ve son olarak 4 800 ile 4 800 gelir."
-  },
-  {
-    no: 26,
+    // Harita: PDF s. 31, soru 47
+    no: 22,
     kazanim: "M.4.1.3.2.",
     zorluk: "kolay",
-    govde: "Bir sergide 6 800 broşür vardı. Sergiye 2 400 broşür daha getirildi ve 1 900 broşür dağıtıldı. Kalan broşür sayısını zihinden bulunuz.",
-    siklar: ["6 300", "7 200", "7 300", "9 200"],
-    dogru: "C",
-    cozum: "Gelen broşürler dağıtılanlardan 2 400 − 1 900 = 500 fazladır. Bu yüzden sergide 6 800 + 500 = 7 300 broşür kalır."
+    govde: "Azalan bir örüntüde her adımda 300 çıkarılıyor. Bir terim 746 ise sonraki terim kaçtır? Sonucu zihinden bul.",
+    siklar: ["716", "546", "443", "446"],
+    dogru: "D",
+    cozum: "7 yüzlükten 3 yüzlük çıkarılınca 4 yüzlük kalır. Onlar ve birler değişmediği için sonuç 446'dır."
   },
   {
-    no: 27,
-    kazanim: "M.4.1.3.4.",
-    zorluk: "zor",
-    gorsel: `<svg viewBox="0 0 450 240" role="img" aria-label="Satılan biletler. Pazartesi 2 400, salı 3 600 ve çarşamba 3 000 bilet.">
-      <text x="24" y="22" font-size="16" font-weight="700" fill="#334155">Satılan bilet sayısı</text>
-      <path d="M35 36V202H426" fill="none" stroke="#334155" stroke-width="2"/>
-      <path d="M36 58H426 M36 82H426 M36 106H426 M36 130H426 M36 154H426 M36 178H426" fill="none" stroke="#cbd5e1"/>
-      <g fill="#1d4ed8">
-        <rect x="74" y="106" width="66" height="96"/>
-        <rect x="197" y="58" width="66" height="144"/>
-        <rect x="320" y="82" width="66" height="120"/>
-      </g>
-      <g font-size="17" font-weight="700" text-anchor="middle" fill="#1d4ed8">
-        <text x="107" y="98">2 400</text><text x="230" y="50">3 600</text><text x="353" y="74">3 000</text>
-      </g>
-      <g font-size="16" text-anchor="middle" fill="#334155">
-        <text x="107" y="225">Pazartesi</text><text x="230" y="225">Salı</text><text x="353" y="225">Çarşamba</text>
-      </g>
-    </svg>`,
-    govde: "Grafikte üç günün bilet satış sayıları verilmiştir. Buna göre pazartesi ve çarşamba satışlarının toplamı, salı satışından kaç fazladır?",
-    siklar: ["1 800", "1 200", "600", "5 400"],
-    dogru: "A",
-    cozum: "Pazartesi ve çarşamba toplam 2 400 + 3 000 = 5 400 bilet satılmıştır. Salı satılan 3 600 bilet çıkarılınca fark 1 800 olur."
-  },
-  {
-    no: 28,
-    kazanim: "M.4.1.3.3.",
-    zorluk: "zor",
-    gorsel: `<table class="veri" role="img" aria-label="Kâğıt sayısı. Başlangıçta 6 483, kullanılan 2 756.">
-      <thead style="background:#eff6ff;color:#1d4ed8">
-        <tr><th scope="col">Başlangıçtaki kâğıt</th><th scope="col">Kullanılan kâğıt</th></tr>
-      </thead>
-      <tbody style="color:#334155"><tr><td>6 483</td><td>2 756</td></tr></tbody>
-    </table>`,
-    govde: "Nil, tablodaki sayıları en yakın yüzlüğe yuvarlayıp çıkararak kalan kâğıt sayısını tahmin ediyor. Gerçek kalan, Nil'in tahminine göre nasıldır?",
-    siklar: ["27 daha azdır.", "27 daha fazladır.", "73 daha azdır.", "73 daha fazladır."],
-    dogru: "B",
-    cozum: "Nil'in tahmini 6 500 − 2 800 = 3 700'dür. Gerçekte 6 483 − 2 756 = 3 727 kâğıt kaldığı için gerçek kalan tahminden 27 fazladır."
-  },
-  {
-    no: 29,
-    kazanim: "M.4.1.4.1.",
+    // Harita: PDF s. 48, soru 79, ilk satır
+    no: 23,
+    kazanim: "M.4.1.1.4.",
     zorluk: "orta",
-    govde: "Arda, 238 ile 34'ü çarparken 238'i önce 4, sonra 3 ile çarpıp sonuçları topluyor. Arda işlemini nasıl düzeltmelidir?",
-    siklar: [
-      "İki çarpımı olduğu gibi toplayıp 1 666 bulmalıdır.",
-      "238'i 4 ve 30 ile çarpıp sonuçları toplayarak 8 092 bulmalıdır.",
-      "238'i 40 ve 3 ile çarpıp sonuçları toplayarak 10 234 bulmalıdır.",
-      "238'i 30 ve 4 ile çarpıp sonuçları çıkararak 6 188 bulmalıdır."
-    ],
-    dogru: "B",
-    cozum: "34 sayısındaki 3, onlar basamağında olduğu için 30'u gösterir. Doğru çarpımlar 238 × 4 = 952 ve 238 × 30 = 7 140'tır. Toplamları 8 092'dir."
+    gorsel: `<svg viewBox="0 0 430 104" role="img" aria-label="Sayı doğrusunda 2780 ve 2790 arasında 2786 işaretli. Sonraki işaret 2800.">
+      <path d="M16 56H414 M408 50L414 56L408 62 M48 49V63 M208 49V63 M368 49V63" fill="none" stroke="#334155" stroke-width="2"/>
+      <g text-anchor="middle" font-size="16" fill="#334155">
+        <text x="48" y="84">2780</text><text x="208" y="84">2790</text><text x="368" y="84">2800</text>
+      </g>
+      <circle cx="144" cy="56" r="6" fill="#1d4ed8"/>
+      <text x="144" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">2786</text>
+    </svg>`,
+    govde: "İşaretli sayı en yakın onluğa ve en yakın yüzlüğe ayrı ayrı yuvarlanıyor. Sonuçlar aynı sırayla hangileridir?",
+    siklar: ["2780 ve 2800", "2790 ve 2700", "2790 ve 2800", "2800 ve 2800"],
+    dogru: "C",
+    cozum: "2786 sayısı 2780'den çok 2790'a yakındır. 2700'den çok 2800'e yakın olduğu için en yakın yüzlük 2800'dür."
   },
   {
+    // Harita: PDF s. 34, soru 53
+    no: 24,
+    kazanim: "M.4.1.1.6.",
+    zorluk: "orta",
+    gorsel: `<table class="veri" role="img" aria-label="Artan örüntü. Birinci terim 72, ikinci terim 87. Üçüncü, dördüncü ve beşinci terimler boş." style="width:100%;border-collapse:collapse;text-align:center;color:#334155;border:1px solid #cbd5e1">
+      <thead style="background:#eff6ff;color:#1d4ed8">
+        <tr><th scope="col">1. terim</th><th scope="col">2. terim</th><th scope="col">3. terim</th><th scope="col">4. terim</th><th scope="col">5. terim</th></tr>
+      </thead>
+      <tbody style="border-top:1px solid #cbd5e1">
+        <tr><td>72</td><td>87</td><td>?</td><td>?</td><td>?</td></tr>
+      </tbody>
+    </table>`,
+    govde: "Tablodaki örüntü her adımda 15 artıyor. Örüntü ilk kez hangi terimde 110'u geçer?",
+    siklar: ["4. terimde", "3. terimde", "5. terimde", "2. terimde"],
+    dogru: "A",
+    cozum: "87'ye 15 ekleyince 102, bir kez daha 15 ekleyince 117 bulunur. 110'u geçen ilk sayı 117'dir ve dördüncü terimdedir."
+  },
+  {
+    // Harita: PDF s. 22, soru 29
+    no: 25,
+    kazanim: "M.4.1.2.1.",
+    zorluk: "kolay",
+    govde: "Dört bin iki yüz on üçe 2145 eklersek toplam kaç olur?",
+    siklar: ["6258", "6348", "6358", "6458"],
+    dogru: "C",
+    cozum: "Dört bin iki yüz on üç, 4213 diye yazılır. 4213 ile 2145'i toplarsak 6358 buluruz."
+  },
+  {
+    // Harita: PDF s. 11, soru 5
+    no: 26,
+    kazanim: "M.4.1.1.5.",
+    zorluk: "orta",
+    gorsel: `<table class="veri" role="img" aria-label="Oyun puanları. Mavi takım 168 290, Sarı takım 168 902, Yeşil takım 167 920, Mor takım 169 208." style="width:100%;border-collapse:collapse;text-align:center;color:#334155;border:1px solid #cbd5e1">
+      <thead style="background:#eff6ff;color:#1d4ed8">
+        <tr><th scope="col">Takım</th><th scope="col">Puan</th></tr>
+      </thead>
+      <tbody style="border-top:1px solid #cbd5e1">
+        <tr><th scope="row">Mavi</th><td>168 290</td></tr>
+        <tr><th scope="row">Sarı</th><td>168 902</td></tr>
+        <tr><th scope="row">Yeşil</th><td>167 920</td></tr>
+        <tr><th scope="row">Mor</th><td>169 208</td></tr>
+      </tbody>
+    </table>`,
+    govde: "Takımlar puanlarına göre büyükten küçüğe sıralanıyor. Bu sıralamada ikinci takım hangisidir?",
+    siklar: ["Mavi", "Sarı", "Yeşil", "Mor"],
+    dogru: "B",
+    cozum: "En büyük puan 169 208'dir. Sonraki iki puan 168 ile başlar ve 168 902 daha büyüktür. Bu yüzden Sarı takım ikincidir."
+  },
+  {
+    // Harita: PDF s. 21, soru 26
+    no: 27,
+    kazanim: "M.4.1.1.3.",
+    zorluk: "zor",
+    govde: "68 439 sayısında basamak değeri en büyük ve en küçük olan rakamları bul. Bu iki rakamın farkı kaçtır?",
+    siklar: ["2", "5", "6", "3"],
+    dogru: "D",
+    cozum: "En büyük basamak değeri 60 000'dir ve 6'ya aittir. En küçük basamak değeri 9'dur ve 9'a aittir. Rakamların farkı 9 − 6 = 3'tür."
+  },
+  {
+    // Harita: PDF s. 104, soru 84, 9010 satırı
+    no: 28,
+    kazanim: "M.4.1.2.3.",
+    zorluk: "kolay",
+    govde: "5632 sayısına 800 eklersen zihinden hangi sonucu bulursun?",
+    siklar: ["6432", "5732", "5832", "5712"],
+    dogru: "A",
+    cozum: "5632 sayısına 8 yüzlük eklenince sonuç 6432 olur."
+  },
+  {
+    // Harita: PDF s. 66, soru 5
+    no: 29,
+    kazanim: "M.4.1.3.1.",
+    zorluk: "kolay",
+    gorsel: `<table class="veri" role="img" aria-label="Şenlik biletleri. Hazırlanan bilet sayısı 7534, satılan bilet sayısı 4212." style="width:100%;border-collapse:collapse;text-align:center;color:#334155;border:1px solid #cbd5e1">
+      <thead style="background:#eff6ff;color:#1d4ed8">
+        <tr><th scope="col">Biletler</th><th scope="col">Sayı</th></tr>
+      </thead>
+      <tbody style="border-top:1px solid #cbd5e1">
+        <tr><th scope="row">Hazırlanan</th><td>7534</td></tr>
+        <tr><th scope="row">Satılan</th><td>4212</td></tr>
+      </tbody>
+    </table>`,
+    govde: "Tablo şenlik biletlerini gösteriyor. Satılmayı bekleyen kaç bilet vardır?",
+    siklar: ["3222", "3322", "3422", "4322"],
+    dogru: "B",
+    cozum: "Hazırlanan biletlerden satılanları çıkarırız. 7534 − 4212 = 3322 bilet kalır."
+  },
+  {
+    // Harita: PDF s. 158, soru 89, 41 × 1000 kutusu
     no: 30,
     kazanim: "M.4.1.4.4.",
     zorluk: "kolay",
-    govde: "Duru, 37'yi önce 10, sonra 100, son olarak 1 000 ile ayrı ayrı çarpıyor. Bulduğu üç sonuç sırasıyla hangileridir?",
-    siklar: [
-      "37, 370, 3 700",
-      "370, 37 000, 3 700",
-      "370, 3 700, 370 000",
-      "370, 3 700, 37 000"
-    ],
-    dogru: "D",
-    cozum: "37'nin sağına sırasıyla bir, iki ve üç sıfır eklenir. Sonuçlar 370, 3 700 ve 37 000 olur."
-  },
-  {
-    no: 31,
-    kazanim: "M.4.1.4.3.",
-    zorluk: "orta",
-    gorsel: `<table class="veri" role="img" aria-label="Vida kutuları. Mavi grupta 148 kutu ve kutu başına 25 vida. Yeşil grupta 74 kutu ve kutu başına 50 vida. Sarı grupta 730 kutu ve kutu başına 5 vida.">
+    gorsel: `<table class="veri" role="img" aria-label="Çarpım tablosu. 37 çarpı 10, 370 eder. 37 çarpı 100, 3700 eder. 37 çarpı 1000 satırının sonucu boş." style="width:100%;border-collapse:collapse;text-align:center;color:#334155;border:1px solid #cbd5e1">
       <thead style="background:#eff6ff;color:#1d4ed8">
-        <tr><th scope="col">Grup</th><th scope="col">Kutu sayısı</th><th scope="col">Bir kutudaki vida sayısı</th></tr>
+        <tr><th scope="col">İşlem</th><th scope="col">Sonuç</th></tr>
       </thead>
-      <tbody style="color:#334155">
-        <tr><th scope="row">Mavi</th><td>148</td><td>25</td></tr>
-        <tr><th scope="row">Yeşil</th><td>74</td><td>50</td></tr>
-        <tr><th scope="row">Sarı</th><td>730</td><td>5</td></tr>
+      <tbody style="border-top:1px solid #cbd5e1">
+        <tr><th scope="row">37 × 10</th><td>370</td></tr>
+        <tr><th scope="row">37 × 100</th><td>3700</td></tr>
+        <tr><th scope="row">37 × 1000</th><td style="background:#fef3c7">?</td></tr>
       </tbody>
     </table>`,
-    govde: "Her grubun toplam vida sayısını kısa yoldan çarparak bulunuz. Hangi ifade doğrudur?",
-    siklar: [
-      "Mavi ve yeşil gruplardaki vida sayıları aynıdır.",
-      "Mavi ve sarı gruplardaki vida sayıları aynıdır.",
-      "Yeşil ve sarı gruplardaki vida sayıları aynıdır.",
-      "Sarı grupta mavi gruptan daha çok vida vardır."
-    ],
-    dogru: "A",
-    cozum: "148 × 25 için 148'i dörde bölüp 100 ile çarparız ve 3 700 buluruz. 74 × 50 için 74'ü ikiye bölüp 100 ile çarparız ve yine 3 700 buluruz. 730 × 5 için 730'u ikiye bölüp 10 ile çarparız ve 3 650 buluruz."
+    govde: "Son satırdaki işlemi zihinden yap. Tabloya hangi sonuç yazılmalıdır?",
+    siklar: ["370", "3700", "37 000", "370 000"],
+    dogru: "C",
+    cozum: "37'yi 1000 ile çarparken 37'nin sağına üç sıfır yazarız. Sonuç 37 000'dir."
+  },
+  {
+    // Harita: PDF s. 151, soru 81.6
+    no: 31,
+    kazanim: "M.4.1.5.3.",
+    zorluk: "kolay",
+    govde: "36 000 sayısını 100'e zihinden bölersen hangi sonucu bulursun?",
+    siklar: ["36", "3600", "36 000", "360"],
+    dogru: "D",
+    cozum: "36 000'i 100'e bölmek için sağdan iki sıfır sileriz. Geriye 360 kalır."
   },
   {
     no: 32,
-    kazanim: "M.4.1.4.6.",
-    zorluk: "zor",
-    resim: "../deneme-3/resimler/manav-tezgahi.jpg",
-    govde: "Bir manava 24 kasa mandalina ve 18 kasa portakal geliyor. Her mandalina kasasında 136, her portakal kasasında 124 meyve var. Manav, 5 600 meyvelik siparişi tamamlamak için kaç meyve daha almalıdır?",
-    siklar: ["32", "96", "104", "176"],
-    dogru: "C",
-    cozum: "24 × 136 = 3 264 mandalina ve 18 × 124 = 2 232 portakal vardır. Toplam 3 264 + 2 232 = 5 496 meyve eder. Siparişi tamamlamak için 5 600 − 5 496 = 104 meyve daha gerekir."
-  },
-  {
-    no: 33,
-    kazanim: "M.4.1.5.1.",
+    kazanim: "M.4.1.1.3.",
     zorluk: "orta",
-    gorsel: `<table class="veri" role="img" aria-label="Yazılan bölüm ve kalanlar. Can 34 ve 35, Selin 36 ve 8, Mina 35 ve 18, Bora 35 ve 8.">
+    gorsel: `<table class="veri" role="img" aria-label="Basamak değerleri soldan sağa 70 000, 3000, 50 ve 4." style="width:100%;border-collapse:collapse;text-align:center;color:#334155;border:1px solid #cbd5e1">
       <thead style="background:#eff6ff;color:#1d4ed8">
-        <tr><th scope="col">Öğrenci</th><th scope="col">Bölüm</th><th scope="col">Kalan</th></tr>
+        <tr><th colspan="4" scope="colgroup">Basamak değerleri</th></tr>
       </thead>
-      <tbody style="color:#334155">
-        <tr><th scope="row">Can</th><td>34</td><td>35</td></tr>
-        <tr><th scope="row">Selin</th><td>36</td><td>8</td></tr>
-        <tr><th scope="row">Mina</th><td>35</td><td>18</td></tr>
-        <tr><th scope="row">Bora</th><td>35</td><td>8</td></tr>
+      <tbody style="border-top:1px solid #cbd5e1">
+        <tr><td>70 000</td><td>3000</td><td>50</td><td>4</td></tr>
       </tbody>
     </table>`,
-    govde: "Dört öğrenci 953'ü 27'ye bölüyor ve buldukları bölüm ile kalanı tabloya yazıyor. Hangi öğrenci iki sayıyı da doğru bulmuştur?",
-    siklar: ["Can", "Selin", "Mina", "Bora"],
-    dogru: "D",
-    cozum: "27 × 35 = 945 ve 953 − 945 = 8'dir. 8, 27'den küçük olduğu için doğru kalan 8, doğru bölüm 35'tir."
+    govde: "Tablodaki basamak değerlerini birleştirince oluşan sayı nasıl okunur?",
+    siklar: [
+      "Yetmiş üç bin elli dört",
+      "Yetmiş üç bin beş yüz dört",
+      "Yetmiş bin üç yüz elli dört",
+      "Otuz yedi bin elli dört"
+    ],
+    dogru: "A",
+    cozum: "70 000, 3000, 50 ve 4 birleşince 73 054 olur. Bu sayı yetmiş üç bin elli dört diye okunur."
   },
   {
+    // Harita: PDF s. 69, soru 14
+    no: 33,
+    kazanim: "M.4.1.2.2.",
+    zorluk: "zor",
+    govde: "3456 ile 2530'un gerçek toplamı 5986'dır. Toplananları en yakın onluğa yuvarlayarak bir tahmin yap. Bulduğun tahmin, gerçek toplamdan kaç eksik ya da kaç fazladır?",
+    siklar: ["4 eksiktir.", "4 fazladır.", "6 eksiktir.", "6 fazladır."],
+    dogru: "B",
+    cozum: "3456 sayısı 3460'a yuvarlanır, 2530 aynı kalır. Tahmin 3460 + 2530 = 5990 olur. Bu sonuç 5986'dan 4 fazladır."
+  },
+  {
+    // Harita: PDF s. 150, soru 80, ilk işlem
     no: 34,
+    kazanim: "M.4.1.4.1.",
+    zorluk: "orta",
+    govde: "213 sayısını 14 ile çarparsak sonuç kaç olur?",
+    siklar: ["852", "1065", "2130", "2982"],
+    dogru: "D",
+    cozum: "213 × 10 = 2130 ve 213 × 4 = 852 olur. İki sonucu toplayınca 2130 + 852 = 2982 bulunur."
+  },
+  {
+    // Harita: PDF s. 133, soru 37
+    no: 35,
     kazanim: "M.4.1.5.2.",
     zorluk: "kolay",
-    govde: "Bir fırın bir günde ürettiği 7 632 ekmeği 6 satış noktasına eşit olarak gönderiyor. Her satış noktasına kaç ekmek gider?",
-    siklar: ["1 227", "1 272", "1 282", "1 372"],
-    dogru: "B",
-    cozum: "7 632 ÷ 6 işleminin bölümü 1 272, kalanı 0'dır. Her satış noktasına 1 272 ekmek gider."
+    govde: "4848 sayısını 4'e bölersen bölüm kaç olur?",
+    siklar: ["1122", "1222", "1212", "2212"],
+    dogru: "C",
+    cozum: "4800'ü 4'e bölersek 1200, 48'i 4'e bölersek 12 buluruz. Bu iki sonucu topladığımızda bölüm 1212 olur."
   },
   {
-    no: 35,
-    kazanim: "M.4.1.5.3.",
+    // Harita: PDF s. 145, soru 74, 24 × 25 kutusu
+    no: 36,
+    kazanim: "M.4.1.4.3.",
     zorluk: "orta",
-    gorsel: `<table class="veri" role="img" aria-label="Bölme tablosu. Sırayla 48 000 sayısı 10'a, 100'e ve 1 000'e bölünüyor.">
+    gorsel: `<table class="veri" role="img" aria-label="Birinci işlem 32 çarpı 25. İkinci işlem 5 çarpı 50." style="width:100%;border-collapse:collapse;text-align:center;color:#334155;border:1px solid #cbd5e1">
       <thead style="background:#eff6ff;color:#1d4ed8">
-        <tr><th scope="col">Bölünen</th><th scope="col">Bölen</th><th scope="col">Bölüm</th></tr>
+        <tr><th scope="col">Birinci işlem</th><th scope="col">İkinci işlem</th></tr>
       </thead>
-      <tbody style="color:#334155">
-        <tr><td>48 000</td><td>10</td><td>?</td></tr>
-        <tr><td>48 000</td><td>100</td><td>?</td></tr>
-        <tr><td>48 000</td><td>1 000</td><td>?</td></tr>
+      <tbody style="border-top:1px solid #cbd5e1">
+        <tr><td>32 × 25</td><td>5 × 50</td></tr>
       </tbody>
     </table>`,
-    govde: "Tablodaki bölmeleri zihinden yapınız. Boş yerlere yukarıdan aşağıya hangi sayılar yazılmalıdır?",
-    siklar: ["48 000, 4 800, 480", "4 800, 48, 480", "4 800, 480, 48", "480, 48, 4 800"],
-    dogru: "C",
-    cozum: "10'a, 100'e ve 1 000'e bölerken 48 000'in sağından sırasıyla bir, iki ve üç sıfır silinir. Bölümler 4 800, 480 ve 48 olur."
-  },
-  {
-    no: 36,
-    kazanim: "M.4.1.5.4.",
-    zorluk: "zor",
-    govde: "Buse, 837 ÷ 27 işleminin sonucunu tahmin etmek için iki sayıyı da en yakın onluğa yuvarlıyor. Buse'nin tahmini, gerçek bölümden ne kadar farklıdır?",
-    siklar: ["3 daha küçüktür.", "3 daha büyüktür.", "1 daha küçüktür.", "1 daha büyüktür."],
+    govde: "Tablodaki çarpımları kısa yoldan bul. Birinci ve ikinci işlemin sonucu sırasıyla kaçtır?",
+    siklar: ["800 ve 250", "800 ve 500", "1600 ve 250", "3200 ve 500"],
     dogru: "A",
-    cozum: "Buse 840 ÷ 30 = 28 sonucunu bulur. Gerçek işlem 837 ÷ 27 = 31 olduğundan tahmini gerçek bölümden 31 − 28 = 3 daha küçüktür."
+    cozum: "32'yi 100 ile çarpıp 4'e bölersek 800 olur. 5'i 100 ile çarpıp 2'ye bölersek 250 olur."
   },
   {
+    // Harita: PDF s. 155, soru 86, ilk işlem
     no: 37,
-    kazanim: "M.4.1.5.1.",
-    zorluk: "zor",
-    govde: "Bir bölme işleminde bölen 18, bölüm 42'dir. Kalan alabileceği <b>en büyük</b> değerdeyse bölünen sayı kaçtır?",
-    siklar: ["756", "772", "773", "774"],
-    dogru: "C",
-    cozum: "Kalan 18'den küçük olacağı için en çok 17 olabilir. 18 × 42 = 756 eder ve 756 + 17 = 773 bölünen sayıdır."
+    kazanim: "M.4.1.5.4.",
+    zorluk: "orta",
+    govde: "576 ÷ 18 işleminde iki sayıyı da en yakın onluğa yuvarlayarak bölümü tahmin et. Tahmin ettiğin bölüm ile gerçek bölüm sırasıyla kaçtır?",
+    siklar: ["28 ve 32", "29 ve 31", "32 ve 29", "29 ve 32"],
+    dogru: "D",
+    cozum: "576 sayısı 580'e, 18 sayısı 20'ye yuvarlanır. Tahmin 580 ÷ 20 = 29 olur. 18 × 32 = 576 olduğu için gerçek bölüm 32'dir."
   },
   {
+    // Harita: PDF s. 120, soru 2
     no: 38,
-    kazanim: "M.4.1.5.3.",
+    kazanim: "M.4.1.4.6.",
     zorluk: "orta",
-    govde: "Mert 96 000'i 100'e, Aslı ise aynı sayıyı 1 000'e bölüyor. Zihinden buldukları bölümlerin farkı kaçtır?",
-    siklar: ["96", "804", "960", "864"],
-    dogru: "D",
-    cozum: "Mert 96 000'in sağından iki sıfır silip 960'ı, Aslı üç sıfır silip 96'yı bulur. Bölümler arasındaki fark 960 − 96 = 864'tür."
+    resim: "resimler/firin.jpg",
+    resimAciklama: "Ekmek ve simitleri kasalara dizen fırıncı",
+    govde: "Fırıncı 12 kasanın her birine 35 simit koydu. Sonra bu simitlerin 100'ünü sattı. Kaç simit kaldı?",
+    siklar: ["250", "320", "420", "520"],
+    dogru: "B",
+    cozum: "Kasaların tamamında 12 × 35 = 420 simit vardı. 100 simit satılınca 420 − 100 = 320 simit kaldı."
   },
   {
     no: 39,
-    kazanim: "M.4.1.5.6.",
+    kazanim: "M.4.1.4.6.",
     zorluk: "zor",
-    resim: "../deneme-3/resimler/kirtasiye-raf.jpg",
-    govde: "Bir kırtasiyede 438 çizgili ve 359 kareli defter var. Bunların 46'sı rafa ayrılıyor, geriye kalanların tamamı kutulanıyor. Bir kutuya 24 defter konunca yeni kutuya geçiliyor. Kaç kutu kullanılır ve son kutuda kaç defter olur?",
-    siklar: ["31 kutu, 7 defter", "32 kutu, 7 defter", "32 kutu, 17 defter", "34 kutu, 5 defter"],
-    dogru: "B",
-    cozum: "Kutulanacak defter sayısı 438 + 359 − 46 = 751'dir. 31 kutuya 31 × 24 = 744 defter konur ve 7 defter artar. Artan 7 defter için bir kutu daha kullanılır ve toplam 32 kutu gerekir."
+    resim: "resimler/gezi-otobus.jpg",
+    resimAciklama: "Otobüslerin önünde sıraya giren öğrenciler ve öğretmen",
+    govde: "Gezi için ayrılan 6 otobüsün her birinde öğrenciler için 24 koltuk var. Geziye 131 öğrenci katılıyor. Öğrenciler oturduğunda kaç koltuk boş kalır?",
+    siklar: ["7", "23", "13", "3"],
+    dogru: "C",
+    cozum: "6 otobüste öğrenciler için toplam 6 × 24 = 144 koltuk vardır. 131 öğrenci oturduğunda 144 − 131 = 13 koltuk boş kalır."
   },
   {
+    // Harita: PDF s. 154, soru 85, ikinci işlem
     no: 40,
-    kazanim: "M.4.1.5.6.",
-    zorluk: "zor",
-    resim: "../deneme-3/resimler/depo-koliler.jpg",
-    gorsel: `<table class="veri" role="img" aria-label="Depodaki koli sayıları. Birinci bölümde 2 867, ikinci bölümde 3 458 koli.">
-      <thead style="background:#eff6ff;color:#1d4ed8">
-        <tr><th scope="col">Depo bölümü</th><th scope="col">Koli sayısı</th></tr>
-      </thead>
-      <tbody style="color:#334155">
-        <tr><th scope="row">Birinci</th><td>2 867</td></tr>
-        <tr><th scope="row">İkinci</th><td>3 458</td></tr>
-      </tbody>
-    </table>`,
-    govde: "Depoda bir palet 6 koliyle doluyor. Önce iki bölümde doldurulabildiği kadar palet dolduruluyor. Sonra artan koliler bir araya getirilip aynı şekilde paletlere diziliyor. Son durumda kaç palet tam doludur ve dışarıda kaç koli kalır?",
-    siklar: ["1 054 palet, 1 koli", "1 053 palet, 7 koli", "1 054 palet, 7 koli", "1 055 palet, 1 koli"],
+    kazanim: "M.4.1.5.1.",
+    zorluk: "orta",
+    govde: "437 sayısını 12'ye böl. Bölüm ve kalan sırasıyla kaçtır?",
+    siklar: ["36 ve 5", "35 ve 5", "36 ve 0", "37 ve 7"],
     dogru: "A",
-    cozum: "2 867 koliyle 477 palet dolar ve 5 koli artar, 3 458 koliyle 576 palet dolar ve 2 koli artar. Artan 5 + 2 = 7 koliyle bir palet daha dolar ve 1 koli dışarıda kalır. Tam dolu palet sayısı 477 + 576 + 1 = 1 054'tür."
+    cozum: "12 × 36 = 432 olur ve 437 − 432 = 5 kalır. 5, 12'den küçük olduğu için bölüm 36 ve kalan 5'tir."
   }
 ];

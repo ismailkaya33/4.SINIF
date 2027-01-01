@@ -1,28 +1,24 @@
-# Deneme-4 — soru yazım brifi (Codex için)
+# Deneme-4 (yenilenmiş) — soru yazım brifi (Codex için)
 
-4. sınıf öğrencilerine uygulanacak **80 soruluk genel deneme sınavı**nın sorularını yazacaksın.
-Sınav öğrencilere internet üzerinden, portaldaki deneme modülünden uygulanacak. Sorular **yazı olarak**
-(resim dosyası değil) hazırlanır; tablo/grafik/şema gerekiyorsa **sayfanın içine SVG/HTML olarak çizilir**.
-Biçim deneme-3 ile birebir aynıdır; **değişen tek şey kapsamdır** (5. bölüme bak).
+4. sınıf öğrencilerine uygulanacak **80 soruluk genel deneme sınavı**nı **baştan yazıyorsun**. Eski deneme-4 soruları
+iptal edildi: öğrenciler deneme-3'te çok zorlandı, bu sınav **belirgin biçimde daha kolay** olacak.
+Sınav internet üzerinden uygulanır; sorular yazı olarak hazırlanır, tablo/grafik/şema sayfaya SVG/HTML çizilir.
 
 ## 1. Genel ölçüler
 
-- 80 soru: Türkçe 1–20, Matematik 21–40, Sosyal Bilgiler 41–60, Fen Bilimleri 61–80.
-- Dört seçenekli (A, B, C, D), tek doğru cevap.
-- Süre 120 dakika. Hedef kitle 10 yaş, 4. sınıf.
-- **Kapsam: yıllık planın 1–15. haftası.** Bu haftalardan sonraki konulardan soru sorulmaz.
-- **Zorluk: özel okul sınavı seviyesi.** Her derste yaklaşık 4 kolay, 8 orta, 8 zor soru.
-  - Zor soru = çok adımlı akıl yürütme, tabloyu/grafiği yorumlama, "hangisi **kesinlikle** doğrudur",
-    "hangisi **söylenemez**", verilenden eksiği bulma, tersine düşünme (sonuçtan başlangıcı bulma),
-    yapılan işlemdeki hatayı bulma.
-  - Tek adımlı, küçük sayılı, ezber soru yazma. Ağır matematikte 4 basamaklı sayılar kullan.
-- Dil 4. sınıf düzeyinde ve kısa cümlelerle olacak; üst sınıf kavramı (newton, sürtünme katsayısı,
-  manyetik alan, enlem-boylam derecesi, yüzde, kesirli oran, yoğunluk) geçmeyecek.
-- Okul adı, öğretmen adı, gerçek öğrenci adı geçmez. Soru içinde sıradan Türkçe adlar (Elif, Kerem…) kullanılabilir.
-- Marka adı, gerçek kişi, çizgi film karakteri kullanılmaz.
-- **Deneme-3'teki soruların hiçbiri tekrar edilmez.** Yazmaya başlamadan önce
-  `denemeler/deneme-3/sorular-<ders>.js` dosyasını oku; aynı sayılarla aynı kurguyu kullanma, benzer
-  metinleri yeniden yazma.
+- 80 soru: Türkçe 1–20, Matematik 21–40, Sosyal Bilgiler 41–60, Fen Bilimleri 61–80. Dört seçenek, tek doğru cevap.
+- Süre 120 dakika. Hedef kitle 10 yaş, 4. sınıf; orta düzeyde bir öğrenci soruların üçte ikisini yapabilmeli.
+- **Kapsam: yıllık planın 1–15. haftası.** Sonraki konulardan soru sorulmaz.
+- **Zorluk dağılımı, her derste: 8 kolay, 9 orta, 3 zor.** İlk iki soru kolay olsun; zorlar arka arkaya gelmesin.
+  - Kolay = kitaptaki temel bilgiyi tanıma ya da tek adım. Orta = iki adım ya da kısa tablo okuma.
+  - Zor = en çok üç adım ya da "hangisi söylenemez". Bilmece gibi, tuzaklı, çok koşullu soru yazma.
+- **Kısa yaz:** okuma metni dışında bir sorunun metni + sorusu en çok 45 kelime; cümle en çok 14 kelime.
+  Olumsuz kök ("söylenemez", "değildir") ders başına en çok 4 soru; olumsuz sözcük `<b>` ile yazılır.
+- Kaynak: istemde verilen **harita dosyası** (MEB çalışma kitabından çıkarılan konular ve uygun sorular). Soruların en az
+  12'si haritadaki bir maddeden **uyarlanır**: kurgu, sayı, ad ve cümle değişir. Kitabın cümlesi aynen yazılmaz.
+- Dil sade; üst sınıf kavramı (newton, sürtünme, manyetik alan, enlem-boylam, yüzde, kesir, yoğunluk) geçmez.
+- Okul, öğretmen, gerçek öğrenci adı; marka, gerçek kişi, çizgi film karakteri geçmez (Atatürk'ün adı geçebilir, söz atfedilmez).
+- Deneme-3'teki (`denemeler/deneme-3/sorular-<ders>.js`) sorular tekrar edilmez.
 
 ## 2. Çıktı biçimi
 
@@ -45,7 +41,7 @@ window.DENEME4_SORULAR.turkce = [
     zorluk: "orta",                       // kolay | orta | zor
     metin: "<p>Okuma metni ya da paragraf…</p>",   // isteğe bağlı
     gorsel: "<svg viewBox=\"0 0 520 220\">…</svg>", // isteğe bağlı, kodla çizim
-    resim: "../deneme-3/resimler/ucurtma.jpg",     // isteğe bağlı, yalnız 4. bölümdeki listede olanlar
+    resim: "resimler/agac-dikme.jpg",  // isteğe bağlı, yalnız 4. bölümdeki listede olanlar
     govde: "Bu metne göre aşağıdakilerden hangisi söylenemez?",
     siklar: [
       "Birinci seçenek",
@@ -82,30 +78,28 @@ Tablo, sütun/çizgi grafiği, resimli grafik, sayı doğrusu, basamak tablosu, 
 - Yazı boyutu en az 13; SVG içindeki her yazı Türkçe ve doğru yazılmış olacak.
 - Her `gorsel`in `role="img"` ve `aria-label` özelliği olacak (ekran okuyucu için kısa açıklama).
 - Grafikteki sayılar soruda kullanılan sayılarla **birebir** aynı olacak.
-- En az şu kadar kodla çizim olacak: Matematik 8, Sosyal 6, Fen 7, Türkçe 3.
+- En az şu kadar kodla çizim olacak: Matematik 6, Sosyal 5, Fen 5, Türkçe 2. Çizim sade ve kolay okunur olsun.
 
-## 4. Hazır resimler (`resim` alanı)
+## 4. Resimler (`resim` alanı)
 
-Deneme-4 için **yeni resim çizdirilmeyecek.** Deneme-3'ün resimleri yeniden kullanılır; yol başına
-`../deneme-3/resimler/` yazılır ve uzantı **`.jpg`**'dir. Listede olmayan resim adı yazma, yeni resim isteme.
+Yol `resimler/<ad>.jpg` diye yazılır. Aşağıdaki resimlerin o derse ait olanlarının **hepsi** birer soruda kullanılır; her
+resim en çok bir soruda (Türkçe'de bir metnin ilk sorusunda). `resimAciklama` zorunludur. Resimlerde yazı yoktur.
+Listede olmayan resim adı yazma. Resimde ne olduğundan emin olmadığın ayrıntıyı (adet, renk) sorma.
 
-| Dosya | Sahnede ne var | Hangi ders |
+| Ad | Ders | Resimde ne var |
 |---|---|---|
-| `../deneme-3/resimler/ucurtma.jpg` | Çayırda uçurtma yapan ve uçuran üç çocuk | Türkçe |
-| `../deneme-3/resimler/mimar-usta.jpg` | Taş yontan usta, arkada kubbeli yapının ahşap iskelesi | Türkçe |
-| `../deneme-3/resimler/koy-evi-gece.jpg` | Gece bir köy evi; sandık taşıyan iki kişi, kapıda şaşkın bir adam | Türkçe |
-| `../deneme-3/resimler/manav-tezgahi.jpg` | Pazar tezgâhı: meyve kasaları, el terazisi, satıcı | Matematik |
-| `../deneme-3/resimler/kirtasiye-raf.jpg` | Kırtasiye rafları, üst üste dizili defter kutuları | Matematik |
-| `../deneme-3/resimler/depo-koliler.jpg` | Depoda paletlere dizilmiş koliler, koli taşıyan bir işçi | Matematik |
-| `../deneme-3/resimler/kagni-cephane.jpg` | Karlı yolda kağnı ile cephane taşıyan kadın ve yanındaki çocuk | Sosyal |
-| `../deneme-3/resimler/geleneksel-oyunlar.jpg` | Sokakta çember çeviren, ip atlayan, misket oynayan çocuklar | Sosyal |
-| `../deneme-3/resimler/yer-sekilleri.jpg` | Uzaktan görünen dağ, vadi, ova, nehir ve kıyı bir arada | Sosyal |
-| `../deneme-3/resimler/kayaclar.jpg` | Yan yana üç kayaç örneği: katmanlı, delikli, iri taneli parlak | Fen |
-| `../deneme-3/resimler/fosil.jpg` | Taş üzerinde balık ve yaprak izi (fosil) | Fen |
-| `../deneme-3/resimler/pazar-sepeti.jpg` | Sebze, meyve, süt, yumurta, ekmek dolu bir sepet | Fen |
-
-Resimlerin üzerinde **hiçbir yazı, harf ya da sayı yoktur**; sayıyı ve adlandırmayı soru metninde ver.
-Her derste bu resimlerden en az 2'si kullanılacak; **deneme-3'tekinden farklı bir soruyla** kullanılacak.
+| agac-dikme | Türkçe | Okul bahçesinde fidan sulayan kız, küçük kürekle toprak kazan erkek çocuk, elinde fidan tutan öğretmen |
+| ebru-atolyesi | Türkçe | Ebru teknesi başında yaşlı usta ve boyanmış kâğıdı kaldıran kız |
+| kirpi-sincap | Türkçe | Yağmurlu sonbahar ormanında büyük mantarın altında çay içen atkılı kirpi ile sincap |
+| firin | Matematik | Ekmek ve simitleri kasalara dizen fırıncı |
+| gezi-otobus | Matematik | Otobüslerin önünde sıraya giren öğrenciler ve öğretmen |
+| deprem-cantasi | Sosyal | Açık çanta; çevresinde el feneri, su, düdük, ilk yardım kutusu, battaniye, radyo, konserve |
+| cok-kapan-tutun | Sosyal | Sınıfta sıranın altında çökmüş, başını koruyan ve sıranın ayağını tutan çocuk |
+| aile-albumu | Sosyal | Nine ile torun fotoğraf albümüne bakıyor; masada gaz lambası, cep saati, kahve değirmeni |
+| dogal-beseri | Sosyal | Dağ, göl, nehir, orman; taş köprü, yol, araba ve evler |
+| miknatis | Fen | At nalı mıknatısa yapışmış çivi ve ataşlar; masada duran kalem, silgi, cam bilye, plastik cetvel |
+| kaleci | Fen | Kendisine gelen topu elleriyle yakalayan kaleci çocuk |
+| kahvalti | Fen | Süt, haşlanmış yumurta, peynir, ekmek, domates, salatalık, elma |
 
 ## 5. Ders ders kapsam (yıllık planın 1–15. haftası)
 
@@ -114,7 +108,7 @@ bu yeni konulardan **en az 4 soru** olur.
 
 ### Türkçe (1–20)
 Temalar: 1. Çocuk Dünyası, 2. Millî Mücadele ve Atatürk, 3. Erdemler, 4. Millî Kültürümüz.
-- **3 okuma metni yaz** (her biri 120–180 kelime, özgün; kitaptan alıntı değil) ve her metne 3–4 soru bağla:
+- **3 okuma metni yaz** (her biri **70–100 kelime**, özgün; kitaptan alıntı değil) ve her metne 3 soru bağla:
   konu, ana fikir/ana duygu, başlık, metinden çıkarım, 5N1K, karakter özelliği, sebep-sonuç.
 - ⭐ **Gerçek ve hayal ürünü ögeleri ayırt etme** (metindeki hangi olay gerçekte olabilir, hangisi olamaz).
 - ⭐ **Örneklendirme cümlesi** ve benzetme/karşılaştırma cümlesiyle karışmasını ölçen sorular.
@@ -129,20 +123,20 @@ Temalar: 1. Çocuk Dünyası, 2. Millî Mücadele ve Atatürk, 3. Erdemler, 4. M
 ### Matematik (21–40)
 - 4, 5 ve 6 basamaklı doğal sayıları okuma-yazma; bölük ve basamak, basamak değeri, çözümleme.
 - En yakın onluğa/yüzlüğe yuvarlama; büyük-küçük sıralama; artan-azalan sayı örüntüsü ve kuralı.
-- Dört basamaklı sayılarla toplama ve çıkarma; zihinden toplama-çıkarma; tahmin etme; çok adımlı problemler.
+- Dört basamaklı sayılarla toplama ve çıkarma; zihinden toplama-çıkarma; tahmin etme; en çok iki adımlı problemler.
 - Üç basamaklı × iki basamaklı çarpma; 10, 100, 1000 ile kısa yoldan çarpma; 5, 25, 50 ile kısa yoldan çarpma;
   çarpma problemleri.
-- ⭐ **Bölme artık tam kapsamda ve en ağır konudur: 6–8 soru.**
+- ⭐ **Bölme: 4 soru** (2 kolay, 2 orta).
   - Üç basamaklı sayıyı en çok iki basamaklı sayıya bölme (M.4.1.5.1.) — kalanlı bölmeler de olsun.
   - En çok dört basamaklı sayıyı bir basamaklı sayıya bölme (M.4.1.5.2.).
   - ⭐ Son üç basamağı sıfır olan sayıları 10, 100, 1000'e **zihinden** bölme (M.4.1.5.3.).
   - ⭐ Bölme işleminin sonucunu **tahmin etme** ve tahmini sonuçla karşılaştırma (M.4.1.5.4.).
-  - Bölmede "bölünen = bölen × bölüm + kalan" ilişkisiyle **tersine düşünme** soruları (verilmeyen bölüneni bul,
+  - Bölmede "bölünen = bölen × bölüm + kalan" ilişkisiyle en çok 1 **tersine düşünme** sorusu (verilmeyen bölüneni bul,
     yapılan bölme işlemindeki hatayı bul, kalan en çok kaç olabilir).
-  - En az 2 soru **çok adımlı bölme problemi** olsun (kutulara paylaştırma, kaç araç gerekir, artan kaç tane).
+  - Bölme **problemi sorulmaz** (M.4.1.5.6., 16. hafta): paylaştırma, kaç araç gerekir, artan kaç tane gibi.
 - Sorma: çarpma-bölme ilişkisiyle denklem kurma, eşitlikte verilmeyen değer, kesirler, ondalık gösterim, açı,
   çevre-alan, zaman ölçüleri, geometri — bunlar henüz işlenmedi.
-- En az 5 soru tablo/grafik/sayı doğrusu/şekil örüntüsü içersin.
+- En az 6 soru tablo/grafik/sayı doğrusu/şekil örüntüsü içersin. Sayılar elde ve onluk bozmayı abartmasın.
 
 ### Sosyal Bilgiler (41–60)
 - Resmî kimlik belgesi ve kişisel kimlik bilgileri (örnek kimlik tablosu kodla çizilir; gerçek kimlik numarası yazılmaz).
@@ -171,22 +165,13 @@ Temalar: 1. Çocuk Dünyası, 2. Millî Mücadele ve Atatürk, 3. Erdemler, 4. M
 - Besin içerikleri (karbonhidrat, protein, yağ, vitamin, mineral, su) ve görevleri; besin etiketi/tablo okuma;
   tazelik, son kullanma tarihi, dengeli beslenme; alkol ve sigaranın zararları, pasif içicilik.
 - Kuvvetin etkileri: cisimleri hareket ettirme, durdurma, hızlandırma-yavaşlatma, yönünü ve şeklini değiştirme.
-- ⭐ **Mıknatıslar (F.4.3.2.1.–F.4.3.2.4.): 4–5 soru.**
+- ⭐ **Mıknatıslar (F.4.3.2.1. ve F.4.3.2.2.): 4 soru.** 2.3 ve 2.4 henüz işlenmedi, sorulmaz.
   - Mıknatısın iki kutbu (N–S); aynı kutuplar iter, farklı kutuplar çeker.
   - Mıknatısın çektiği maddeler (demir, nikel; çelik ataş) ve çekmedikleri (plastik, tahta, cam, kâğıt,
     alüminyum folyo, bakır). **Deney kurgusu ve sonuç tablosu yorumlama** soruları yaz.
-  - Mıknatısın uzaktan ve ince engelin arkasından (kâğıt, plastik, cam bardak) etki etmesi; kalın engelde etkinin
-    zayıflaması.
-  - Günlük yaşamda kullanımı: buzdolabı kapağı, pusula, hoparlör, çanta kilidi, kaldırma vinci, kalem kutusu,
-    hurda ayırma.
+  - Mıknatısın günlük yaşamdaki kullanım alanları ve engel arkasından etkisi **sorulmaz**.
   - "Manyetik alan", "manyetizma", "indükleme" gibi terimler **kullanılmaz**.
-- ⭐ **Maddeyi niteleyen temel özellikler (F.4.4.1.1.): 2–3 soru.**
-  - Beş duyu ile belirlenen özellikler: renk, koku, tat, sertlik-yumuşaklık, pürüzlülük, parlaklık, esneklik,
-    saydamlık, ses verme.
-  - Hangi özelliğin hangi duyuyla belirlendiği; tadına bakmanın güvenli olmadığı durumlar;
-    özelliklerinden yola çıkarak maddeyi tanıma (tablo yorumlama).
-  - **Kütle ve hacim ölçme, birimler (gram, litre) sorulmaz** — 17. haftada işlenecek.
-- Sorma: sürtünme, newton birimi, maddenin hâlleri ve hâl değişimi, ısı-sıcaklık, ışık-ses, karışımlar.
+- Sorma: maddeyi niteleyen özellikler (F.4.4.1.1., henüz işlenmedi), sürtünme, newton birimi, maddenin hâlleri ve hâl değişimi, ısı-sıcaklık, ışık-ses, karışımlar.
 
 ## 6. Bitirmeden önce kendin kontrol et
 

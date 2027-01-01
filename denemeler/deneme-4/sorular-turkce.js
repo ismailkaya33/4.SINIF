@@ -2,334 +2,333 @@
 window.DENEME4_SORULAR = window.DENEME4_SORULAR || {};
 
 {
-  // Her okuma metni, ona bağlı bütün sorularda gösterilir.
-  const golgeMetni = `
-    <p>Cuma öğleden sonra Mina, gölge oyununun provasına erkenden geldi. Salonun perdelerini kapattı ve lambayı yaktı. Kartondan kestiği tavşanı ışığın önüne koydu. Tavşanı oynatmadan önce okumaya başlayacağı yeri bulmak için defterini açtı. Tam o sırada duvardaki tavşan gölgesi, karton tavşan yerinde durduğu hâlde sıçrayıp duvardaki saate kondu.</p>
-    <p>“Her şeyi bir solukta okuyorsun,” dedi gölge. “Ben daha kulaklarımı oynatırken sen öteki sayfaya geçiyorsun.” Mina başta itiraz etti. Provanın çabuk bitmesini istiyordu. Sonra defteri kapattı ve gölgenin duvarda yaptıklarını izledi. Gölge kulaklarını kaldırıp sessizce bekleyince Mina onun bir ses duyduğunu anladı. Oysa az önce metni okurken bu bekleyişe hiç yer bırakmamıştı.</p>
-    <p>Mina, defterinde duraklayacağı iki yere kurşun kalemle birer nokta koydu. Oyun günü ilk noktaya geldiğinde sustu. Ön sıradaki çocuklar biraz öne eğilip perdeye baktılar. Bir çocuk yanındakine “Tavşan ne duydu acaba?” diye fısıldadı. Mina ikinci noktaya geldiğinde de acele etmeden bekledi.</p>`;
+  const fidanMetni = `
+    <p>Bahçedeki bankın önü bütün öğleden sonra güneş alıyordu. İki çocuk, bankın yanına bir fidan dikmeyi düşündü. Böylece ağaç büyüdüğünde bankta oturanlar gölgede dinlenebilecekti. Bir yetişkin, çocuklara fidanı getirdi ve dikileceği yeri gösterdi.</p>
+    <p>Çocuklardan biri küçük kürekle toprağı kazdı. Diğeri önce fidanı suladı, sonra akşam da uğrayacağını söyledi. Küreği tutan çocuk, “Yarın ben sularım,” dedi. Sulama günlerini unutmamak için bir çizelge hazırladılar. Sonra küreği ve sulama kabını yerlerine koydular. Eve dönerken ağacın gölgesinde okuyacakları kitapları düşündüler.</p>`;
 
-  const panoMetni = `
-    <p>Çarşamba günü Deniz ile Selin, Millî Mücadele haftası için okulun girişine bir pano kurdu. Panoda o günlerde köyünden cepheye yiyecek gönderen insanların öyküsü vardı. Deniz metni küçük kartlara yazdı. Kendi çizdiği büyük haritayı ise herkes görsün diye panonun tam ortasına astı. Haritada yiyeceklerin köyden hangi yolla götürüldüğü gösteriliyordu.</p>
-    <p>Öğle arasında alt sınıflardan bir çocuk panonun önünde durdu. İlk kartı okudu ama sıradaki kart yukarıda kaldığı için onu okuyamadı. Geriye doğru iki adım atıp yeniden denedi. Yazılar uzaktan küçük göründüğü için bu kez hiçbirini okuyamadı. Deniz önce çocuğa kartları tek tek okumayı düşündü. Sonra teneffüste panoya tek başına bakacak başka çocuklar da olacağını fark etti.</p>
-    <p>Deniz, saatlerdir üzerinde çalıştığı haritayı ortadan alıp panonun yanına astı. Selin’le birlikte kartları göz hizasına indirdiler. En alta da köyün adını büyük harflerle yazdılar. Ertesi sabah aynı çocuk bir arkadaşıyla geldi. İkisi önce kartları okudu, sonra haritaya dönüp yiyeceklerin gittiği yolu parmaklarıyla izledi.</p>`;
+  const ebruMetni = `
+    <p>Bir kız, ailesiyle geleneksel el sanatlarının tanıtıldığı bir atölyeye gitti. Ebru ustası, teknenin içindeki suya birkaç damla boya bıraktı. Boyalar suyun üstünde açılınca kız biraz daha yaklaştı. Usta, renklerin hareketini görebilmesi için ona yer açtı.</p>
+    <p>Usta ilk deseni kendisi kâğıda aldı. Sonraki denemede kâğıdı kız kaldırdı. Desen kâğıda geçince onu evde duvara asmayı düşündü. Çıkarken yeniden gelip bir desen hazırlamak istediğini söyledi. Usta ona bir sonraki buluşmada boyaları da kendisinin damlatabileceğini anlattı. Kız, öğrendiklerini evde kardeşine anlatmak için sabırsızlanıyordu.</p>`;
 
-  const tasMetni = `
-    <p>Köyün bayram buluşmasında meydanın bir köşesine taş işçiliği için bir tezgâh kuruldu. İrem, ustanın taş yüzeyinde asma deseni oluşturmasını izledi. Çekicin sesi kesilince tezgâhın önündeki çocuklar taşa yaklaştı. Usta, onlara eski çeşmenin çevresinde de aynı deseni bulabileceklerini söyledi. İrem çeşmeye her gün uğrardı ama gölgelik taraftaki desenleri daha önce fark etmemişti.</p>
-    <p>Usta, tezgâha biri işlenmiş, öteki düz iki taş bıraktı. Çocuklar taşlara dokunup aradaki farkı anlattılar. Sonra usta, elindeki çekici neden hafifçe tuttuğunu gösterdi. Sert vurduğunda desenin kenarından istemediği bir parçanın kopabileceğini söyledi. İrem, yaprağın ince çizgilerinin nasıl ortaya çıktığını o zaman anladı.</p>
-    <p>Bir sonraki buluşmada usta başka bir köye gidecekti. İrem bu kez çeşmenin önünde bekledi. Gelen çocuklara önce taşın üzerindeki asmaları buldurdu. Sonra onlara ustadan öğrendiği hafif vuruşların neden önemli olduğunu anlattı. Çocuklardan biri kendi sokağındaki taş kapıda da böyle desenler olabileceğini söyleyip eve dönerken kapıya bakmaya karar verdi.</p>`;
+  const ormanMetni = `
+    <p>Sonbaharda bir gün yağmur yağmaya başladı. Sincap, kuru bir yer bulmak için ormandaki ağaçların arasından koştu. Büyük bir mantarın altında atkılı kirpiyi gördü. Mantarın altı henüz ıslanmamıştı. Kirpi, “Burada ikimize de yer var,” dedi.</p>
+    <p>Sincap mantarın altına girip kirpinin yanına oturdu. Kirpi çantasından iki fincan çıkardı ve arkadaşına çay koydu. Yağmur sürerken ikisi de çaylarını yudumladı. Bir süre sonra mantarın kenarından düşen damlalar seyrekleşti. Yağmur durunca fincanları çantaya koydular. İkisi de ıslak yaprakların üzerine basmamaya çalışarak patikadan evlerine doğru yürüdü.</p>`;
 
   window.DENEME4_SORULAR.turkce = [
     {
       no: 1,
-      kazanim: "T.4.3.18.",
+      kazanim: "T.4.3.16.",
       zorluk: "kolay",
-      metin: golgeMetni,
-      govde: "Mina, gölge oyununun provasına ne zaman gelmiştir?",
-      siklar: ["Cuma sabahı", "Cuma öğleden sonra", "Cumartesi sabahı", "Cumartesi öğleden sonra"],
+      metin: fidanMetni,
+      resim: "resimler/agac-dikme.jpg",
+      resimAciklama: "Bahçede bir çocuk fidanı suluyor, bir çocuk toprağı kazıyor, bir yetişkin fidan tutuyor.",
+      govde: "Bu metnin konusu nedir?",
+      siklar: [
+        "Çocukların bahçede kitap okuması",
+        "Çocukların bahçeye fidan dikmesi ve bakımını planlaması",
+        "Çocukların bahçe araçlarını onarması",
+        "Çocukların bahçeye yeni bir bank koyması"
+      ],
       dogru: "B",
-      cozum: "İlk cümlede Mina’nın provaya cuma günü öğleden sonra geldiği yazıyor."
+      cozum: "Metin, çocukların bir fidan dikmesini ve onu sulamak için görev paylaşmasını anlatıyor."
     },
     {
       no: 2,
-      kazanim: "T.4.3.26.",
-      zorluk: "orta",
-      metin: golgeMetni,
-      govde: "Aşağıdaki olay çiftlerinden hangisinde <b>iki olay da</b> gerçek hayatta olabilir?",
+      kazanim: "T.4.3.18.",
+      zorluk: "kolay",
+      metin: fidanMetni,
+      govde: "Çocuklar sulama günlerini nasıl hatırlayacaklar?",
       siklar: [
-        "Mina’nın lambayı yakması ve gölgenin Mina’ya seslenmesi",
-        "Gölgenin duvardaki saate konması ve bir çocuğun arkadaşına fısıldaması",
-        "Gölgenin kartondan bağımsız sıçraması ve Mina’nın defterine nokta koyması",
-        "Mina’nın salonun perdelerini kapatması ve çocukların öne eğilmesi"
+        "Banka bir not bırakarak",
+        "Her gün bir yetişkine danışarak",
+        "Sulama kabını fidanın yanında bırakarak",
+        "Hazırladıkları çizelgeye bakarak"
       ],
       dogru: "D",
-      cozum: "Perde kapatmak ve öne eğilmek günlük hayatta yapılabilir. Bir gölge kendi başına hareket edemez ve konuşamaz."
+      cozum: "Çocuklar, sulama günlerini unutmamak için bir çizelge hazırladılar."
     },
     {
       no: 3,
-      kazanim: "T.4.3.26.",
-      zorluk: "zor",
-      metin: golgeMetni,
-      govde: "Birinci paragraftaki hangi değişiklik, tavşan gölgesinin hareketini gerçekte olabilecek bir olaya çevirir?",
+      kazanim: "T.4.3.27.",
+      zorluk: "orta",
+      metin: fidanMetni,
+      govde: "Çocukların sulama günlerini paylaşması hangi ortak özelliklerini gösterir?",
       siklar: [
-        "Gölge, Mina karton tavşanı yukarı kaldırınca saate doğru uzanmalı.",
-        "Gölge, saate konmak yerine tek başına lamba düğmesine doğru yürümeli.",
-        "Saat, tavşanın gölgesi sıçradığında ona yer açmak için yana kaymalı.",
-        "Karton tavşan ışığın önünde kaldığı hâlde gölgesi salonun dışına çıkmalı."
+        "Üstlendikleri işi sürdürmeye istekli olmalarını",
+        "Yeni bir işe başlamaktan çekinmelerini",
+        "Bir işi tek başlarına yapmayı sevmelerini",
+        "Yaptıkları işin hemen sonuçlanmasını istemelerini"
       ],
       dogru: "A",
-      cozum: "Mina karton tavşanı hareket ettirince gölge de yer değiştirebilir. Diğer seçeneklerde gölge ya da saat kendi kendine hareket ediyor."
+      cozum: "Çocuklar fidanı diktikten sonra bakımını da düşündüler. Sulama görevini paylaşmaları, başladıkları işi sürdürmek istediklerini gösterir."
     },
     {
       no: 4,
-      kazanim: "T.4.3.28.",
-      zorluk: "zor",
-      metin: golgeMetni,
-      govde: "Ön sıradaki çocuğun fısıltısından, Mina’nın oyundaki duraklamalarının ne işe yaradığı anlaşılıyor?",
+      kazanim: "T.4.3.17.",
+      zorluk: "orta",
+      metin: ebruMetni,
+      resim: "resimler/ebru-atolyesi.jpg",
+      resimAciklama: "Ebru teknesinin başında bir usta duruyor, bir kız desenli kâğıdı kaldırıyor.",
+      govde: "Bu metnin ana düşüncesi nedir?",
       siklar: [
-        "Çocukların oyundaki sesleri daha uzaktan duymasına",
-        "Çocukların metindeki sözcükleri Mina’yla birlikte söylemesine",
-        "Çocukların tavşanın ne fark etmiş olabileceğini düşünmesine",
-        "Çocukların tavşanın hareketlerini daha hızlı izlemesine"
+        "El sanatları daha çok evleri süslemek için yapılır.",
+        "Bir deseni beğenmek için onu baştan sona kendimiz yapmalıyız.",
+        "Bir el sanatını ustasından görüp denemek öğrenme isteğimizi artırabilir.",
+        "Geleneksel el sanatları tek bir denemede öğrenilebilir."
       ],
       dogru: "C",
-      cozum: "Mina okumaya ara verdiğinde çocuk tavşanın ne duyduğunu merak etti. Bekleyiş, çocuğa olup bitenleri düşünmesi için zaman verdi."
+      cozum: "Kız ebruyu ustasından gördü ve bir adımını denedi. Ardından yeniden gelip kendi desenini hazırlamak istedi."
     },
     {
       no: 5,
-      kazanim: "T.4.3.16.",
-      zorluk: "kolay",
-      metin: panoMetni,
-      govde: "Bu metnin konusu nedir?",
+      kazanim: "T.4.3.28.",
+      zorluk: "zor",
+      metin: ebruMetni,
+      govde: "Metne göre kızın atölyedeki deneyimiyle ilgili hangisi <b>söylenemez</b>?",
       siklar: [
-        "Bir köyden cepheye gönderilen yiyeceklerin hazırlanması",
-        "Bir okul gezisi için izlenecek yolun haritada belirlenmesi",
-        "Bir okul panosunun çocuklar için yeniden düzenlenmesi",
-        "Bir öğrencinin sınıf arkadaşlarına harita çizmeyi göstermesi"
+        "Ustanın yaptığı işi yakından izleme fırsatı buldu.",
+        "İlk ziyaretinde suya boyaları kendisi damlattı.",
+        "Bir sonraki ziyaretinde yapımın yeni bir adımını deneyebilir.",
+        "Öğrendiği sanatı ailesinden biriyle paylaşmak istedi."
       ],
-      dogru: "C",
-      cozum: "Deniz ve Selin, okuldaki panoyu hazırlar ve küçük çocukların okuyabilmesi için yeniden düzenler."
+      dogru: "B",
+      cozum: "İlk ziyarette boyaları usta damlattı, kız ise kâğıdı kaldırdı. Usta, kıza boyaları bir sonraki buluşmada damlatabileceğini söyledi."
     },
     {
       no: 6,
       kazanim: "T.4.3.28.",
-      zorluk: "orta",
-      metin: panoMetni,
-      govde: "Çocuğun panodan uzaklaşması, kartları okumasını neden kolaylaştırmadı?",
+      zorluk: "kolay",
+      metin: ebruMetni,
+      govde: "Usta, kıza neden yer açtı?",
       siklar: [
-        "Uzaklaşınca kartlardaki yazıları daha küçük gördü.",
-        "Uzaklaşınca harita kartların önünü kapattı.",
-        "Çocuk uzaklaşınca Selin kartların yerini değiştirdi.",
-        "Çocuk geriye gidince okulun girişinde ışık azaldı."
+        "Renklerin suyun üstündeki hareketini görebilmesi için.",
+        "Boyaları renklerine göre dizebilmesi için.",
+        "Tamamlanan deseni duvara asabilmesi için.",
+        "Tekneye su ekleyebilmesi için."
       ],
       dogru: "A",
-      cozum: "Çocuk ikinci kartı görebilmek için geri çekildi. Bu kez yazılar uzaktan küçük göründüğü için kartları okuyamadı."
+      cozum: "Usta, kızın suyun üstünde hareket eden renkleri görebilmesi için ona yer açtı."
     },
     {
       no: 7,
-      kazanim: "T.4.3.20.",
-      zorluk: "zor",
-      metin: panoMetni,
-      gorsel: `<table role="img" aria-label="Olay çizelgesi. İlk satır: Çarşamba öğle arası, okulun girişi. İkinci satır: Ertesi sabah, okulun girişi. İlk satırda 1 numaralı olay, ikinci satırda 2 numaralı olay boş." style="font-size:16px;color:#334155;border-color:#cbd5e1">
-        <thead style="color:#1d4ed8;background:#eff6ff">
-          <tr><th scope="col">Zaman</th><th scope="col">Yer</th><th scope="col">Olay</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Çarşamba öğle arası</td><td>Okulun girişi</td><td>1</td></tr>
-          <tr><td>Ertesi sabah</td><td>Okulun girişi</td><td>2</td></tr>
-        </tbody>
-      </table>`,
-      govde: "Çizelgedeki olay kutularına sırasıyla hangileri yazılmalıdır?",
+      kazanim: "T.4.3.26.",
+      zorluk: "kolay",
+      metin: ormanMetni,
+      resim: "resimler/kirpi-sincap.jpg",
+      resimAciklama: "Yağmurlu bir ormanda atkılı kirpiyle sincap, büyük bir mantarın altında çay içiyor.",
+      govde: "Metindeki hangi olay hayal ürünüdür?",
       siklar: [
-        "İki çocuk haritada yolu izler. / Bir çocuk okumak için geriye çekilir.",
-        "Çocuklar köyden cepheye yiyecek götürür. / Deniz haritayı panonun ortasına asar.",
-        "Deniz ile Selin panoya kartları yerleştirir. / Bir çocuk ikinci kartın yukarıda kaldığını fark eder.",
-        "Bir çocuk okumak için geriye çekilir. / İki çocuk haritada yolu izler."
+        "Ormana yağmur yağması",
+        "Sincabın ağaçların arasından koşması",
+        "Mantarın kenarından damlaların düşmesi",
+        "Kirpinin sincaba sözle seslenmesi"
       ],
       dogru: "D",
-      cozum: "Çocuk çarşamba günü öğle arasında kartları okuyabilmek için geri çekildi. Ertesi sabah arkadaşıyla haritadaki yolu izledi."
+      cozum: "Gerçek hayatta bir kirpi insanlar gibi konuşamaz."
     },
     {
       no: 8,
-      kazanim: "T.4.3.28.",
-      zorluk: "zor",
-      metin: panoMetni,
-      govde: "Deniz’in haritayı yerinden almasına bakarak onun için hangisinin daha önemli olduğu söylenebilir?",
+      kazanim: "T.4.3.20.",
+      zorluk: "orta",
+      metin: ormanMetni,
+      govde: "Hikâyenin geçtiği yer ve zaman sırasıyla hangisidir?",
       siklar: [
-        "Haritayı inceleyenlerin kartları daha sonra okuması",
-        "Panoya bakan çocukların kartları yardım almadan okuyabilmesi",
-        "Kendi yaptığı haritanın panonun en çok görünen yerinde durması",
-        "Küçük çocuklara panodaki öyküyü kendisinin anlatması"
+        "Orman – yaz",
+        "Bahçe – sonbahar",
+        "Orman – sonbahar",
+        "Bahçe – yaz"
       ],
-      dogru: "B",
-      cozum: "Deniz önce çocuğa okumayı düşündü. Yeniden düzenleme yapınca panoya tek başına gelen çocukların da kartları okuyabilmesini sağladı."
+      dogru: "C",
+      cozum: "Yağmur sonbaharda yağıyor. Sincap ise kuru bir yer bulmak için ormandaki ağaçların arasından koşuyor."
     },
     {
       no: 9,
-      kazanim: "T.4.3.21.",
+      kazanim: "T.4.3.16.",
       zorluk: "orta",
-      metin: tasMetni,
-      resim: "../deneme-3/resimler/mimar-usta.jpg",
-      govde: "Aşağıdaki başlıklardan hangisi hem metindeki el sanatını hem de İrem’in öğrendiklerini başkalarına anlatmasını yansıtır?",
+      metin: ormanMetni,
+      govde: "Metnin tamamını en iyi yansıtan başlık hangisidir?",
       siklar: [
-        "Taş İşçiliğini Anlatan Çocuk",
-        "Bayram Meydanına Kurulan Tezgâh",
-        "Eski Çeşmenin Gölgelik Köşesi",
-        "Bir Çekicin Çıkardığı Ses"
+        "Mantar Altında Yağmur Molası",
+        "Kirpinin Yeni Atkısı",
+        "Islak Yapraklarla Dolu Patika",
+        "Sincabın Çay Tarifi"
       ],
       dogru: "A",
-      cozum: "İrem taş işçiliğini ustadan öğrenip başka çocuklara anlattı. Bu başlık iki olayı birden karşılıyor."
+      cozum: "Kirpiyle sincap yağmur dinene kadar mantarın altında bekliyor. Bu başlık hem bekleme nedenini hem de sığındıkları yeri anlatıyor."
     },
     {
       no: 10,
-      kazanim: "T.4.3.17.",
-      zorluk: "zor",
-      metin: tasMetni,
-      govde: "Metinde asıl anlatılmak istenen düşünce hangisidir?",
-      siklar: [
-        "Geleneksel el sanatlarını tanımak için öncelikle eski yapıları gezmek gerekir.",
-        "Bir el sanatına ilgi çekmenin en etkili yolu onu bayramda sergilemektir.",
-        "Bir el sanatı, onunla ilgili bilgiler öğrenilip başkalarına aktarıldıkça yaşar.",
-        "El sanatlarını anlatırken yapılması en zor işleri öne çıkarmak gerekir."
-      ],
+      kazanim: "T.4.3.28.",
+      zorluk: "orta",
+      metin: "<p>(1) Fırındaki çörekler pamuk gibi yumuşaktı.<br>(2) Bu fırında simit ve poğaça gibi yiyecekler satılır.<br>(3) Bu ekmek ötekinden daha sıcaktı.</p>",
+      govde: "Örneklendirme ve benzetme yapılan cümlelerin numaraları sırasıyla hangileridir?",
+      siklar: ["1 ve 2", "3 ve 1", "2 ve 1", "2 ve 3"],
       dogru: "C",
-      cozum: "Usta, taş işçiliğinden bir örnek gösterip bilgisini çocuklarla paylaştı. İrem’in öğrendiklerini başka çocuklara anlatması bu paylaşımı sürdürdü."
+      cozum: "İkinci cümle fırındaki yiyeceklere örnek veriyor. Birinci cümle çörekleri pamuğa benzetiyor, üçüncü cümle ise iki ekmeğin sıcaklığını karşılaştırıyor."
     },
     {
       no: 11,
-      kazanim: "T.4.3.28.",
-      zorluk: "zor",
-      metin: tasMetni,
-      govde: "İrem’in anlattıklarını dinleyen bir çocuk kendi sokağında da işlemeli bir taş kapı buluyor. İrem ve ustanın yaptığı çalışmayı sürdürmek için en uygun adım hangisidir?",
+      kazanim: "T.4.3.9.",
+      zorluk: "orta",
+      govde: "Hangi cümlede aynı sözcük iki ayrı anlamda kullanılmıştır?",
       siklar: [
-        "İşlemeli kapıyla çeşmenin birbirine ne kadar uzak olduğunu ölçmek",
-        "Kapının resmini çekip onu kendi fotoğraf kutusunda saklamak",
-        "Kapıdaki deseni çeşmedekinden daha güzel bulduğunu söylemek",
-        "Kapının yapılışını bilen birine sorular sorup öğrendiklerini arkadaşlarına anlatmak"
+        "Bu <b>yaz</b> da geçen <b>yaz</b> gibi serin geçti.",
+        "Bahçeden topladığımız <b>gül</b> ile vazodaki <b>gül</b> aynı renkteydi.",
+        "Dolaptaki <b>çay</b> bitince komşudan biraz <b>çay</b> aldık.",
+        "Yukarıdaki <b>çay</b> kıyısında oturup <b>çay</b> içtik."
       ],
       dogru: "D",
-      cozum: "Çocuk, yapıdaki işçiliğin nasıl yapıldığını öğrenip başkalarına anlatarak İrem gibi davranmış olur."
+      cozum: "İlk “çay” akarsu anlamındadır. İkinci “çay” ise içtiğimiz içeceğin adıdır."
     },
     {
       no: 12,
-      kazanim: "T.4.3.13.",
+      kazanim: "T.4.3.8.",
       zorluk: "kolay",
-      resim: "../deneme-3/resimler/ucurtma.jpg",
-      govde: "Resimle ilgili hangi seçenekte ilk cümle <b>resimden doğrulanabilir</b>, ikinci cümle ise <b>bir öneri</b> bildirir?",
-      siklar: [
-        "Uçurtma en güzel oyuncaktır. Okulda bir uçurtma günü düzenleyelim.",
-        "Çayırda üç çocuk var. Okulda bir uçurtma günü düzenleyelim.",
-        "Çayırda üç çocuk var. Resme bakınca çok sevindim.",
-        "Uçurtma en güzel oyuncaktır. Resme bakınca çok sevindim."
-      ],
+      metin: "<p>Oyunun <b>kuralını</b> ve <b>amacını</b> anlattık.</p>",
+      govde: "Koyu yazılan sözcüklerin eş anlamlıları sırasıyla hangileridir?",
+      siklar: ["Sınır – sonuç", "Kaide – hedef", "Kaide – neden", "Sınır – hedef"],
       dogru: "B",
-      cozum: "Çocukların sayısını resme bakarak doğrulayabiliriz. Uçurtma günü düzenlemek ise bir öneridir."
+      cozum: "“Kural” ile “kaide”, “amaç” ile “hedef” eş anlamlıdır."
     },
     {
       no: 13,
-      kazanim: "T.4.3.28.",
+      kazanim: "T.4.3.7.",
       zorluk: "orta",
-      metin: "<p>Sınıfta artık malzemelerle yeni oyuncaklar yapıyoruz. <b>(.....................................)</b></p>",
-      govde: "Boşluğa hangisi yazılırsa ilk cümlede sözü edilen oyuncaklara <b>örnek</b> verilmiş olur?",
+      govde: "Hangi cümlede koyu yazılan sözcükler zıt anlamlıdır?",
       siklar: [
-        "Atölyenin perdesi bayrak gibi dalgalanıyordu.",
-        "Atölyedeki masamız, sınıftaki masadan daha küçük.",
-        "Çoraptan kukla, kartondan araba yaptık.",
-        "Kutuları önceden biriktirdiğimiz için malzeme bulmakta zorlanmadık."
+        "Sepeti ben <b>taşıdım</b>, kardeşim <b>taşımadı</b>.",
+        "Sabah hava <b>soğuktu</b>, öğleyin ise <b>sıcaktı</b>.",
+        "Salona önce <b>misafirler</b>, ardından öteki <b>konuklar</b> girdi.",
+        "Masanın üstünde bir <b>çatal</b> ve bir <b>kaşık</b> vardı."
       ],
-      dogru: "C",
-      cozum: "Çoraptan kukla ve kartondan araba, artık malzemelerle yapılan oyuncaklara örnektir. A seçeneğinde benzetme, B seçeneğinde karşılaştırma yapılır."
+      dogru: "B",
+      cozum: "Hava için kullanılan “soğuk” ve “sıcak” karşıt durumları anlatır. “Taşımadı” ise “taşıdı” sözcüğünün olumsuzudur."
     },
     {
       no: 14,
-      kazanim: "T.4.3.8.",
-      zorluk: "zor",
-      gorsel: `<table role="img" aria-label="Düzenlenecek sözcük çiftleri. Birinci satır: armağan, hediye. İkinci satır: siyah, beyaz. Üçüncü satır: konuk, ev sahibi." style="font-size:16px;color:#334155;border-color:#cbd5e1">
-        <thead style="color:#1d4ed8;background:#eff6ff">
-          <tr><th scope="col">Satır</th><th scope="col">Birinci sözcük</th><th scope="col">İkinci sözcük</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">1</th><td>armağan</td><td>hediye</td></tr>
-          <tr><th scope="row">2</th><td>siyah</td><td>beyaz</td></tr>
-          <tr><th scope="row">3</th><td>konuk</td><td>ev sahibi</td></tr>
-        </tbody>
-      </table>`,
-      govde: "Tablodaki üç satırın da <b>eş anlamlı</b> sözcüklerden oluşması için hangi değişiklikler birlikte yapılmalıdır?",
-      siklar: [
-        "2. satırdaki “siyah” yerine “ak”, 3. satırdaki “ev sahibi” yerine “misafir” yazılır.",
-        "2. satırdaki “siyah” yerine “gri”, 3. satırdaki “ev sahibi” yerine “misafir” yazılır.",
-        "2. satırdaki “siyah” yerine “ak”, 3. satırdaki “konuk” yerine “misafir” yazılır.",
-        "1. satırdaki “armağan” yerine “ödül”, 3. satırdaki “ev sahibi” yerine “misafir” yazılır."
-      ],
+      kazanim: "T.4.3.11.",
+      zorluk: "kolay",
+      metin: "<p>Sepeti kapının önüne koydum. Ben ayakkabımı bağlayana kadar kardeşim sepeti içeri taşımıştı.</p>",
+      govde: "Kardeşin sepeti ne kadar çabuk taşıdığını hangi deyim anlatır?",
+      siklar: ["Göz açıp kapayıncaya kadar", "Gözden düşmek", "Göz kulak olmak", "Gözünde büyütmek"],
       dogru: "A",
-      cozum: "Armağan ile hediye, ak ile beyaz, konuk ile misafir aynı anlamı verir. Tabloda siyah ile beyaz zıt anlamlıdır."
+      cozum: "“Göz açıp kapayıncaya kadar” çok kısa bir süreyi anlatır. Sepet, ayakkabı bağlanırken içeri taşınmıştır."
     },
     {
       no: 15,
-      kazanim: "T.4.3.9.",
+      kazanim: "T.4.3.10.",
       zorluk: "kolay",
-      govde: "Hangi seçenekte koyu yazılan sözcükler aynı yazıldığı hâlde farklı anlamlarda kullanılmıştır?",
+      govde: "Hangi cümlede koyu sözcük terim anlamıyla kullanılmıştır?",
       siklar: [
-        "Penceredeki <b>cam</b> kırıldı. / Masada <b>cam</b> bir sürahi duruyor.",
-        "Yol çok <b>dar</b>. / Evin <b>dar</b> koridoruna iki kişi sığmadı.",
-        "Bahçedeki <b>taş</b> yerinden oynamış. / Dere kenarında yassı bir <b>taş</b> bulduk.",
-        "Havuzda iki tur <b>yüz</b>. / Babam bana <b>yüz</b> lira verdi."
+        "Kuşun <b>kanadı</b> suyla ıslanmıştı.",
+        "Küçük bir <b>masa</b> pencerenin yanında duruyordu.",
+        "Futbolcu ikinci <b>devrede</b> oyuna girdi.",
+        "Çantamdaki <b>şişe</b> yere düştü."
       ],
-      dogru: "D",
-      cozum: "Birinci cümlede “yüz” yüzme işini bildirir. İkinci cümlede “yüz” bir sayının adıdır."
+      dogru: "C",
+      cozum: "“Devre” burada futbol maçının iki bölümünden birini anlatan spor terimidir."
     },
     {
       no: 16,
-      kazanim: "T.4.3.10.",
-      zorluk: "orta",
-      gorsel: `<svg viewBox="0 0 400 142" role="img" aria-label="Üç örnek cümle. 1. Kuşun kanadı ıslandı. Vurgulanan sözcük: kanadı. 2. Bu çocuğa hemen ısındım. Vurgulanan sözcük: ısındım. 3. Üçgenin iki kenarını ölçtüm. Vurgulanan sözcük: kenarını.">
-        <path d="M6 6H394V46H6Z M6 51H394V91H6Z M6 96H394V136H6Z" fill="#eff6ff" stroke="#cbd5e1"/>
-        <g font-size="18" fill="#334155">
-          <text x="20" y="32"><tspan fill="#1d4ed8">1.</tspan> Kuşun <tspan font-weight="700">kanadı</tspan> ıslandı.</text>
-          <text x="20" y="77"><tspan fill="#1d4ed8">2.</tspan> Bu çocuğa hemen <tspan font-weight="700">ısındım.</tspan></text>
-          <text x="20" y="122"><tspan fill="#1d4ed8">3.</tspan> Üçgenin iki <tspan font-weight="700">kenarını</tspan> ölçtüm.</text>
-        </g>
-      </svg>`,
-      govde: "Koyu yazılan sözcükler, bu cümlelerde sırasıyla hangi anlamda kullanılmıştır?",
+      kazanim: "T.4.4.10.",
+      zorluk: "zor",
+      metin: "<p>Bursa(1)ya dönerken elma(2) armut ve erik aldın mı(3)</p>",
+      govde: "Hangi seçenekte kesme, virgül ve soru işareti doğru kullanılmıştır?",
       siklar: [
-        "Gerçek – Terim – Mecaz",
-        "Gerçek – Mecaz – Terim",
-        "Mecaz – Gerçek – Terim",
-        "Terim – Mecaz – Gerçek"
+        "Bursaya dönerken elma, armut ve erik aldın mı?",
+        "Bursa’ya dönerken elma armut ve erik aldın mı?",
+        "Bursa’ya dönerken elma, armut ve erik aldın mı.",
+        "Bursa’ya dönerken elma, armut ve erik aldın mı?"
       ],
-      dogru: "B",
-      cozum: "Kuşun kanadı gerçek anlamdadır. “Isındım” sözcüğü burada “yakınlık duydum” demektir. “Kenar” ise üçgenle ilgili bir matematik terimidir."
+      dogru: "D",
+      cozum: "“Bursa’ya”daki ek kesmeyle ayrılır. Art arda sayılan elma ve armutun arasına virgül konur. Cümle soru işaretiyle biter."
     },
     {
       no: 17,
-      kazanim: "T.4.3.11.",
-      zorluk: "zor",
-      govde: "Aşağıdaki olayların hangisinde <b>dört elle sarılmak</b> deyimi ile <b>işleyen demir ışıldar</b> atasözü birlikte kullanılabilir?",
+      kazanim: "T.4.3.34.",
+      zorluk: "orta",
+      gorsel: `<svg viewBox="0 0 360 138" role="img" aria-label="Kitap ayracı tablosu. Yaprak desenli: 6. Kuş desenli: 4. Bulut desenli: 6.">
+        <rect x="1" y="1" width="358" height="136" rx="8" fill="#fff" stroke="#cbd5e1"/>
+        <path d="M9 2H351Q358 2 358 9V35H2V9Q2 2 9 2Z" fill="#eff6ff"/>
+        <path d="M1 35H359M1 69H359M1 103H359M238 1V137" fill="none" stroke="#cbd5e1"/>
+        <g font-size="16" fill="#1d4ed8" font-weight="700">
+          <text x="17" y="24">Ayraç deseni</text>
+          <text x="299" y="24" text-anchor="middle">Sayı</text>
+        </g>
+        <g font-size="16" fill="#334155">
+          <text x="17" y="58">Yaprak</text>
+          <text x="17" y="92">Kuş</text>
+          <text x="17" y="126">Bulut</text>
+          <g text-anchor="middle">
+            <text x="299" y="58">6</text>
+            <text x="299" y="92">4</text>
+            <text x="299" y="126">6</text>
+          </g>
+        </g>
+      </svg>`,
+      govde: "Hangi cümle tablodaki bilgilere uyan nesnel bir yargıdır?",
       siklar: [
-        "Aylin, boncuk dizmeyi öğrenmek için her gün istekle çalıştı. Önceleri yavaşken zamanla daha düzgün ve hızlı dizmeye başladı.",
-        "Aylin, boncuk kutusundaki renkleri çok beğendi. Kutuyu, zarar gelmesin diye çekmeceye kaldırdı.",
-        "Aylin, boncuk dizmeyi çok istedi. Bütün işi ablası yapınca bitmiş bilekliği arkadaşına gösterdi.",
-        "Aylin, boncuk dizmekten çabuk sıkıldı. Bir gün hiç beklemediği bir anda eski bir bileklik buldu."
+        "Kuş desenli ayraçlar en güzel olanlardır.",
+        "Yaprak ve bulut desenli ayraçların sayısı aynıdır.",
+        "Kuş desenli ayraçlar bulut desenlilerden daha çoktur.",
+        "Sayısı altı olan tek desen yapraktır."
       ],
-      dogru: "A",
-      cozum: "Dört elle sarılmak, bir işi büyük istekle yapmaktır. İşleyen demir ışıldar sözü de düzenli çalışan insanın gelişeceğini anlatır."
+      dogru: "B",
+      cozum: "Tabloda iki desen için de 6 yazıyor. Sayılarla doğrulayabildiğimiz bu bilgi nesneldir."
     },
     {
       no: 18,
-      kazanim: "T.4.3.35.",
+      kazanim: "T.4.3.18.",
       zorluk: "orta",
-      govde: "“Çadır, çanta, çapa, çatal, çay” sözcükleri sözlük sırasına dizilmiştir. “Çamur” sözcüğü bu sırayı bozmadan nereye eklenebilir?",
+      gorsel: `<svg viewBox="0 0 360 107" role="img" aria-label="Sözcük kartları. Üst sıra: arı ve arpa. Alt sıra: araç ve arma.">
+        <rect x="6" y="5" width="166" height="43" rx="8" fill="#eff6ff" stroke="#cbd5e1"/>
+        <rect x="188" y="5" width="166" height="43" rx="8" fill="#dcfce7" stroke="#cbd5e1"/>
+        <rect x="6" y="59" width="166" height="43" rx="8" fill="#dcfce7" stroke="#cbd5e1"/>
+        <rect x="188" y="59" width="166" height="43" rx="8" fill="#eff6ff" stroke="#cbd5e1"/>
+        <g font-size="17" text-anchor="middle" fill="#334155">
+          <text x="89" y="32">arı</text>
+          <text x="271" y="32">arpa</text>
+          <text x="89" y="86">araç</text>
+          <text x="271" y="86">arma</text>
+        </g>
+      </svg>`,
+      govde: "Kartlardaki sözcükler sözlük sırasına göre nasıl dizilir?",
       siklar: [
-        "Çay sözcüğünden sonra",
-        "Çanta ile çapa sözcükleri arasına",
-        "Çadır sözcüğünden önce",
-        "Çadır ile çanta sözcükleri arasına"
+        "Arı – araç – arma – arpa",
+        "Araç – arma – arı – arpa",
+        "Araç – arı – arma – arpa",
+        "Araç – arı – arpa – arma"
       ],
-      dogru: "D",
-      cozum: "Bu sözcüklerin ilk iki harfi aynıdır. Üçüncü harflerine bakınca “d” ile “n” arasında “m” yer alır."
+      dogru: "C",
+      cozum: "İlk iki harf bütün sözcüklerde aynıdır. Üçüncü harflere bakarız: “a”, “ı”, “m”, “p”."
     },
     {
       no: 19,
       kazanim: "T.4.4.10.",
-      zorluk: "orta",
-      govde: "Bir öğrenci, bahçe gezisinden sonra notuna <b>bir çok</b> ve <b>herşey</b> yazdı. Bu iki ifadenin doğru yazılışı sırasıyla hangisidir?",
-      siklar: ["bir çok – her şey", "birçok – herşey", "birçok – her şey", "bir çok – herşey"],
-      dogru: "C",
-      cozum: "“Birçok” bitişik yazılır. “Her şey” ayrı yazılır."
+      zorluk: "kolay",
+      govde: "Hangi cümlede “tuz gölü” adı doğru yazılmıştır?",
+      siklar: [
+        "Geçen yaz tuz gölünü gördük.",
+        "Geçen yaz Tuz gölünü gördük.",
+        "Geçen yaz tuz Gölü’nü gördük.",
+        "Geçen yaz Tuz Gölü’nü gördük."
+      ],
+      dogru: "D",
+      cozum: "Gölün özel adı “Tuz Gölü”dür ve iki sözcük de büyük harfle başlar. Adın sonundaki ek kesme işaretiyle ayrılır."
     },
     {
       no: 20,
-      kazanim: "T.4.4.10.",
-      zorluk: "orta",
-      govde: "Bir gezi notunda Eskişehir’e gidileceği bildiriliyor. Sonraki cümlede su, şapka ve yedek çorap getirilip getirilmediği soruluyor. Not hangi seçenekte doğru yazılmıştır?",
+      kazanim: "T.4.3.11.",
+      zorluk: "zor",
+      govde: "Hangi durum “Bir elin nesi var, iki elin sesi var.” atasözüne <b>örnek olmaz</b>?",
       siklar: [
-        "Yarın eskişehir’e gideceğiz. Su, şapka ve yedek çorap getirdiniz mi?",
-        "Yarın Eskişehir’e gideceğiz. Su, şapka ve yedek çorap getirdiniz mi?",
-        "Yarın Eskişehire gideceğiz. Su, şapka ve yedek çorap getirdiniz mi?",
-        "Yarın Eskişehir’e gideceğiz. Su şapka ve yedek çorap getirdiniz mi."
+        "İki kardeş aynı masada ayrı ayrı resim yaptı.",
+        "Bir çocuk kutuyu açtı, arkadaşı kitapları içine yerleştirdi.",
+        "İki komşu, tek başlarına kaldıramadıkları masayı birlikte taşıdı.",
+        "Biri dalları topladı, diğeri onları bahçeden çıkardı."
       ],
-      dogru: "B",
-      cozum: "Eskişehir büyük harfle başlar ve aldığı ek kesme işaretiyle ayrılır. Bildirme cümlesi noktayla, soru cümlesi soru işaretiyle biter. Sıralanan “su” ve “şapka” arasına virgül konur."
+      dogru: "A",
+      cozum: "Atasözü, birlikte çalışmanın işi kolaylaştırdığını söyler. Aynı masada ayrı resimler yapan kardeşler ortak bir iş yapmıyor."
     }
   ];
 }
-

@@ -4,386 +4,368 @@ window.DENEME4_SORULAR.sosyal = [
   {
     no: 41,
     kazanim: "SB.4.1.1.",
-    zorluk: "orta",
-    metin: "<p>Mert kitap ödünç almak için kütüphaneye üye olacak. Görevli, formdaki soyadının ve doğum tarihinin resmî kimlik kartına uygun olmasını istiyor. Formda soyadı <b>Koç</b>, doğum tarihi <b>8 Mayıs 2016</b> yazıyor.</p>",
-    gorsel: `<table role="img" aria-label="Örnek kimlik kartı. Adı Mert, soyadı Koç, doğum tarihi 8 Mart 2016. Kimlik numarası paylaşılmamış." style="border-collapse:collapse;width:100%;border:1px solid #cbd5e1;text-align:left">
+    zorluk: "kolay",
+    gorsel: `<table role="img" aria-label="Örnek kimlik kartı. Adı ve soyadı Meriç Işıl. Doğum tarihi 7 Mayıs 2016. Son geçerlilik tarihi 19 Eylül 2032. Kimlik numarası gösterilmemiş." style="border-collapse:collapse;width:100%;border:1px solid #cbd5e1;text-align:left">
       <thead><tr><th colspan="2" style="padding:8px;background:#eff6ff;color:#1d4ed8">Örnek kimlik kartı</th></tr></thead>
       <tbody>
-        <tr><th scope="row" style="padding:6px">Adı</th><td>Mert</td></tr>
-        <tr><th scope="row" style="padding:6px">Soyadı</th><td>Koç</td></tr>
-        <tr><th scope="row" style="padding:6px">Doğum tarihi</th><td>8 Mart 2016</td></tr>
-        <tr><th scope="row" style="padding:6px">T.C. kimlik numarası</th><td>Paylaşılmamış</td></tr>
+        <tr><th scope="row" style="padding:6px">Adı ve soyadı</th><td>Meriç Işıl</td></tr>
+        <tr><th scope="row" style="padding:6px">Doğum tarihi</th><td>07.05.2016</td></tr>
+        <tr><th scope="row" style="padding:6px">Son geçerlilik tarihi</th><td>19.09.2032</td></tr>
+        <tr><th scope="row" style="padding:6px">T.C. kimlik numarası</th><td>Gösterilmemiş</td></tr>
       </tbody>
     </table>`,
-    govde: "Mert, formdaki hangi bilgiyi düzeltmelidir?",
-    siklar: [
-      "Soyadını Koç yerine Mert yazmalıdır.",
-      "Doğum gününü 8 yerine 5 yazmalıdır.",
-      "Doğum ayını Mayıs yerine Mart yazmalıdır.",
-      "Doğum yılını 2016 yerine 2018 yazmalıdır."
-    ],
-    dogru: "C",
-    cozum: "Soyadı, doğum günü ve doğum yılı kartla uyumludur. Kartta doğum ayı Mart olarak yazılmıştır."
+    metin: "<p>Meriç ile başka bir kişinin adı, soyadı ve doğum tarihi aynı.</p>",
+    govde: "Bu iki kişiyi ayırt etmek için karttaki hangi bilgiye bakılabilir?",
+    siklar: ["T.C. kimlik numarasına", "Doğum gününe", "Doğum yılına", "Adı ve soyadına"],
+    dogru: "A",
+    cozum: "T.C. kimlik numarası her kişiye özeldir. İki kişinin adı, soyadı ve doğum tarihi aynı olabilir."
   },
   {
     no: 42,
-    kazanim: "SB.4.1.2.",
-    zorluk: "zor",
-    metin: "<p>Nil, yaşamındaki dört olayı en eskiden en yeniye doğru dizdi. Olay kartlarından <b>ikisinin</b> yerini yanlışlıkla değiştirdi. Yüzmeyi mahalleye taşınmadan önce öğrendiğini ve ilk fidanını mahalleye taşındıktan sonra diktiğini hatırlıyor.</p>",
-    gorsel: `<svg viewBox="0 0 480 112" role="img" aria-label="Zaman şeridi. 2021 mahalleye taşındı, 2022 okula başladı, 2023 yüzmeyi öğrendi, 2024 fidan dikti.">
-      <rect x="1" y="1" width="478" height="110" rx="10" fill="#eff6ff" stroke="#cbd5e1"/>
-      <path d="M20 48 H459 M450 42 L459 48 L450 54" fill="none" stroke="#334155" stroke-width="2"/>
-      <g fill="#1d4ed8">
-        <circle cx="62" cy="48" r="5"/><circle cx="176" cy="48" r="5"/>
-        <circle cx="290" cy="48" r="5"/><circle cx="404" cy="48" r="5"/>
-      </g>
-      <g text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">
-        <text x="62" y="32">2021</text><text x="176" y="32">2022</text>
-        <text x="290" y="32">2023</text><text x="404" y="32">2024</text>
-      </g>
-      <g text-anchor="middle" font-size="15" fill="#334155">
-        <text x="62" y="75">Mahalleye<tspan x="62" dy="18">taşındı</tspan></text>
-        <text x="176" y="75">Okula başladı</text>
-        <text x="290" y="75">Yüzmeyi<tspan x="290" dy="18">öğrendi</tspan></text>
-        <text x="404" y="75">Fidan dikti</text>
-      </g>
-    </svg>`,
-    govde: "Nil ayrıca okula başladığı yılın <b>2022</b> olduğunu biliyor. Hangi iki olayın yerini değiştirirse şerit bu üç bilgiye de uyar?",
-    siklar: [
-      "Mahalleye taşınma ile yüzmeyi öğrenme",
-      "Okula başlama ile yüzmeyi öğrenme",
-      "Mahalleye taşınma ile fidan dikme",
-      "Yüzmeyi öğrenme ile fidan dikme"
-    ],
-    dogru: "A",
-    cozum: "Yüzmeyi öğrenme 2021'e, taşınma 2023'e alınır. Nil önce yüzmeyi öğrenir, 2022'de okula başlar, sonra mahalleye taşınıp fidanını diker."
+    kazanim: "SB.4.1.3.",
+    zorluk: "kolay",
+    metin: "<p>Yamaç, boş zamanlarında kâğıttan gemiler yapmayı seviyor. İpi kolayca düğümleyebiliyor. Üşüdüğünde montunu giyiyor, acıktığında ekmek yiyor.</p>",
+    govde: "Hangisi Yamaç'ın ilgi alanını gösterir?",
+    siklar: ["İpi kolayca düğümlemesi", "Üşüdüğünde montunu giymesi", "Kâğıttan gemi yapmayı sevmesi", "Acıktığında ekmek yemesi"],
+    dogru: "C",
+    cozum: "Yamaç kâğıttan gemi yapmaktan hoşlanıyor. Düğüm atmak beceri, ısınmak ve beslenmek ise ihtiyaçtır."
   },
   {
     no: 43,
-    kazanim: "SB.4.1.3.",
+    kazanim: "SB.4.1.2.",
     zorluk: "orta",
-    metin: "<p>Defne boş zamanlarında satranç maçlarını izlemeyi seviyor. Bir ezgiyi bir kez duyduğunda doğru biçimde söyleyebiliyor. Okulda tahtayı net görebilmek için gözlük kullanıyor.</p>",
-    govde: "Defne hangi cümlede <b>ihtiyacını</b> gerekçesiyle açıklamıştır?",
+    gorsel: `<svg viewBox="0 0 456 124" role="img" aria-label="Günce'nin zaman şeridi. Mayıs 2022'de kukla yaptı, Mart 2023'te tohum ekti. Eylül 2023'te elma topladı, Haziran 2024'te uçurtma uçurdu.">
+      <rect x="1" y="1" width="454" height="122" rx="10" fill="#eff6ff" stroke="#cbd5e1"/>
+      <path d="M20 54 H419 M411 47 L419 54 L411 61" fill="none" stroke="#334155" stroke-width="2"/>
+      <g fill="#1d4ed8">
+        <circle cx="55" cy="54" r="5"/><circle cx="165" cy="54" r="5"/>
+        <circle cx="275" cy="54" r="5"/><circle cx="385" cy="54" r="5"/>
+      </g>
+      <g text-anchor="middle" font-size="16" fill="#334155">
+        <text x="55" y="33" fill="#1d4ed8">Mayıs 2022</text>
+        <text x="165" y="33" fill="#1d4ed8">Mart 2023</text>
+        <text x="275" y="33" fill="#1d4ed8">Eylül 2023</text>
+        <text x="385" y="33" fill="#1d4ed8">Haziran 2024</text>
+        <text x="55" y="83">Kukla<tspan x="55" dy="19">yaptı</tspan></text>
+        <text x="165" y="83">Tohum<tspan x="165" dy="19">ekti</tspan></text>
+        <text x="275" y="83">Elma<tspan x="275" dy="19">topladı</tspan></text>
+        <text x="385" y="83">Uçurtma<tspan x="385" dy="19">uçurdu</tspan></text>
+      </g>
+    </svg>`,
+    metin: "<p>Zaman şeridi, Günce adlı bir çocuğun yaptığı işleri gösteriyor.</p>",
+    govde: "Günce'nin <b>aynı yıl</b> yaptığı iki iş, önce yaptığı başta olacak biçimde nasıl sıralanır?",
     siklar: [
-      "Satranç maçlarını izlemem gerekiyor, çünkü maçları izlemek hoşuma gidiyor.",
-      "Satranç oynamak zorundayım, çünkü maçları izlemekten hoşlanıyorum.",
-      "Ezgi söylemeye ihtiyacım var, çünkü duyduğum ezgileri kolayca söyleyebiliyorum.",
-      "Gözlük kullanmaya ihtiyacım var, çünkü gözlüksüz tahtayı net göremiyorum."
+      "Elma toplama → Tohum ekme",
+      "Kukla yapma → Tohum ekme",
+      "Elma toplama → Uçurtma uçurma",
+      "Tohum ekme → Elma toplama"
     ],
     dogru: "D",
-    cozum: "Defne'nin gözlüğü tahtayı net görmesini sağlar. Satranç maçlarını izlemek bir ilgi, ezgileri kolayca söylemek bir yetenektir."
+    cozum: "Tohum ekme ve elma toplama 2023'te gerçekleşti. Mart, eylülden önce gelir."
   },
   {
     no: 44,
     kazanim: "SB.4.1.4.",
-    zorluk: "orta",
-    metin: "<p>Oyun başlamak üzereyken Can ilk kez kaleci olacağını söyledi. Gol yerse arkadaşlarının ona kızacağından korkuyordu. Takım arkadaşı Ela biraz düşündü ve bir öneri sundu.</p>",
-    govde: "Hangi öneri Ela'nın Can'ın kaygısını anladığını ve Can'ın oyuna katılmasını desteklediğini gösterir?",
-    siklar: [
-      "Gol olursa oyunu durduralım. O zamana kadar bu konuyu düşünme.",
-      "İlk kez kaleye geçmek seni kaygılandırmış olabilir. İstersen oyundan önce birlikte biraz çalışalım.",
-      "İlk kez kaleye geçeceksen sen kenarda bekle, senin yerine ben oynayayım.",
-      "Ben ilk kaleciliğimde hiç kaygılanmadım. Sen de benim gibi düşün."
-    ],
+    zorluk: "kolay",
+    metin: "<p>Arkadaşının yaptığı kardan adam yıkıldı. Ardıç onun yerinde olsa nasıl hissedeceğini düşündü.</p>",
+    govde: "Ardıç'ın yaptığına ne denir?",
+    siklar: ["Görev paylaşımı", "Empati kurma", "İş birliği", "Özür dileme"],
     dogru: "B",
-    cozum: "Ela, Can'ın ilk kez kaleye geçerken kaygılanabileceğini fark ediyor. Birlikte alıştırma yapmayı önererek Can'ın oyuna katılmasına destek oluyor."
+    cozum: "Ardıç, kendini arkadaşının yerine koyup onun duygusunu anlamaya çalışıyor. Buna empati denir."
   },
   {
     no: 45,
     kazanim: "SB.4.1.5.",
-    zorluk: "kolay",
-    metin: "<p>Kitap kulübünde Arda dinlediği öyküyü konuşarak, Suna ise yazdığı kısa bir notla anlatmak istiyor. İkisi de öykü hakkında düşüncesini paylaşmaya hazır.</p>",
-    govde: "Kulüp hangi kararı alırsa iki öğrencinin tercihine de saygı göstermiş olur?",
+    zorluk: "orta",
+    metin: "<p>Bir grup çocuk, birlikte oynayacakları oyunu seçiyor. İki farklı oyun öneriliyor. Bir öneriyi daha az kişi istiyor.</p>",
+    govde: "Çocuklar farklı görüşlere saygı göstermek için nasıl karar vermelidir?",
     siklar: [
-      "Herkes düşüncesini konuşarak anlatsın.",
-      "Sözlü yorumları bir sonraki buluşmaya bırakalım.",
-      "Sözlü yorumları dinleyelim, yazılı yorumları da okuyalım.",
-      "İki öğrenciden yalnızca biri düşüncesini paylaşsın."
+      "Önce çoğunluğun oyununu seçip diğer fikri sonra dinlemeliler.",
+      "Yalnız çoğunluğun önerisini açıklamasına izin vermeliler.",
+      "İki öneriyi de dinleyip sonra ortak bir karar vermeliler.",
+      "Bir daha farklı öneri çıkmasın diye hep aynı oyunu seçmeliler."
     ],
     dogru: "C",
-    cozum: "Bu kararla Arda konuşarak, Suna yazarak düşüncesini paylaşabilir. Kulüp iki öğrencinin görüşünü de öğrenir."
+    cozum: "Bir öneriyi kaç kişinin istediğine bakmadan herkesin fikrini dinlemek saygılı bir davranıştır. Çocuklar sonra birlikte karar verebilir."
   },
   {
     no: 46,
     kazanim: "SB.4.2.1.",
-    zorluk: "zor",
-    metin: "<p>Mine, dedesinin adının yer aldığı bir gösteri programı buldu. Tarihsiz bir fotoğrafta dedesinin sahnede bağlama çaldığını gördü. Dedesi, gösteriye çıkmadan önce çok heyecanlandığını anlattı. Evde dedesinin eski bağlaması da duruyor.</p>",
-    govde: "Mine hangi seçenekte iki kaynağın da türünü ve o kaynaktan öğrendiği bilgiyi doğru vermiştir?",
-    siklar: [
-      "Program → yazılı kaynak → dedemin adı<br>Bağlama → nesne → gösterinin tarihi",
-      "Fotoğraf → görsel kaynak → dedemin sahnede bağlama çalması<br>Program → yazılı kaynak → dedemin sahneye çıkmadan önceki duygusu",
-      "Bağlama → görsel kaynak → dedemin kullandığı çalgının biçimi<br>Dedemin anlatımı → sözlü kaynak → dedemin sahneye çıkmadan önceki duygusu",
-      "Fotoğraf → görsel kaynak → dedemin sahnede bağlama çalması<br>Dedemin anlatımı → sözlü kaynak → dedemin sahneye çıkmadan önceki duygusu"
-    ],
-    dogru: "D",
-    cozum: "Fotoğraf, dedesinin sahnede bağlama çaldığını gösteren görsel kaynaktır. Dedesinin o gün ne hissettiğini anlattığı sözler ise sözlü kaynaktır."
+    zorluk: "orta",
+    resim: "resimler/aile-albumu.jpg",
+    resimAciklama: "Nine ile torun fotoğraf albümüne bakıyor. Masada gaz lambası, cep saati ve kahve değirmeni var.",
+    metin: "<p>Torun, ninesinin eski bir mektubunu okuyor. Ardından albümdeki bir fotoğrafı inceliyor. Ninesinin gaz lambasını nasıl kullandığını da ondan dinliyor.</p>",
+    govde: "Torun, fotoğrafı incelerken ve ninesini dinlerken sırasıyla hangi tür kaynaklardan yararlanıyor?",
+    siklar: ["Görsel kaynak ve sözlü kaynak", "Görsel kaynak ve nesne", "Yazılı kaynak ve sözlü kaynak", "Nesne ve yazılı kaynak"],
+    dogru: "A",
+    cozum: "Fotoğraf görsel kaynaktır. Ninenin anlattıkları sözlü kaynaktır."
   },
   {
     no: 47,
     kazanim: "SB.4.2.1.",
     zorluk: "zor",
-    metin: "<p>Oya'nın ailesi bir albüm hazırlıyor. Bir sayfaya, soy ağacından üç kişinin adını <b>en üst kuşaktan en alt kuşağa</b> doğru yazacaklar. Herkes farklı bir kuşaktan olacak.</p>",
-    gorsel: `<svg viewBox="0 0 440 208" role="img" aria-label="Soy ağacı. Sevil'in çocukları Ekin ve Oya. Ekin'in çocuğu Bora, Oya'nın çocuğu Nehir.">
-      <path d="M220 48 V65 M112 82 V65 H328 V82 M112 118 V155 M328 118 V155" fill="none" stroke="#334155" stroke-width="2"/>
-      <g stroke="#cbd5e1">
-        <rect x="166" y="12" width="108" height="36" rx="6" fill="#eff6ff"/>
-        <rect x="58" y="82" width="108" height="36" rx="6" fill="#dcfce7"/>
-        <rect x="274" y="82" width="108" height="36" rx="6" fill="#dcfce7"/>
-        <rect x="58" y="155" width="108" height="36" rx="6" fill="#fef3c7"/>
-        <rect x="274" y="155" width="108" height="36" rx="6" fill="#fef3c7"/>
+    gorsel: `<svg viewBox="0 0 394 196" role="img" aria-label="Mine'nin soy ağacı. Ayça, Mine'nin annesidir. İnci Nine ile Bora Dede, Ayça'nın anne ve babasıdır. Tolga, Mine'nin babasıdır. Gül Nine ile Çınar Dede, Tolga'nın anne ve babasıdır.">
+      <g fill="none" stroke="#334155" stroke-width="2">
+        <path d="M51 54 V70 H143 V54 M97 70 V86 M251 54 V70 H343 V54 M297 70 V86 M97 120 V136 H297 V120 M197 136 V152"/>
       </g>
-      <g text-anchor="middle" font-size="17" font-weight="700" fill="#334155">
-        <text x="220" y="36">Sevil</text>
-        <text x="112" y="106">Ekin</text><text x="328" y="106">Oya</text>
-        <text x="112" y="179">Bora</text><text x="328" y="179">Nehir</text>
+      <g stroke="#cbd5e1">
+        <rect x="10" y="4" width="82" height="50" rx="5" fill="#eff6ff"/>
+        <rect x="102" y="4" width="82" height="50" rx="5" fill="#eff6ff"/>
+        <rect x="210" y="4" width="82" height="50" rx="5" fill="#eff6ff"/>
+        <rect x="302" y="4" width="82" height="50" rx="5" fill="#eff6ff"/>
+        <rect x="30" y="86" width="134" height="34" rx="5" fill="#dcfce7"/>
+        <rect x="230" y="86" width="134" height="34" rx="5" fill="#dcfce7"/>
+        <rect x="148" y="152" width="98" height="34" rx="5" fill="#fef3c7"/>
+      </g>
+      <g text-anchor="middle" font-size="17" fill="#334155">
+        <text x="51" y="24">İnci<tspan x="51" dy="20">Nine</tspan></text><text x="143" y="24">Bora<tspan x="143" dy="20">Dede</tspan></text>
+        <text x="251" y="24">Gül<tspan x="251" dy="20">Nine</tspan></text><text x="343" y="24">Çınar<tspan x="343" dy="20">Dede</tspan></text>
+        <text x="97" y="109">Annesi Ayça</text><text x="297" y="109">Babası Tolga</text>
+        <text x="197" y="175">Mine</text>
       </g>
     </svg>`,
-    govde: "Sayfaya yukarıdan aşağıya sırayla Bora'nın anneannesi, teyzesi ve Bora'nın kendisi yazılacak. Hangi sıralama bu kurala uyar?",
-    siklar: ["Sevil → Oya → Bora", "Sevil → Ekin → Bora", "Sevil → Oya → Nehir", "Bora → Oya → Sevil"],
-    dogru: "A",
-    cozum: "Bora'nın annesi Ekin'dir. Ekin'in kardeşi Oya, Sevil ile Bora arasındaki kuşakta yer alır."
+    metin: "<p>Mine, önce annesinin babasıyla, sonra babasının annesiyle görüşecek.</p>",
+    govde: "Mine'nin görüşeceği kişiler sırasıyla kimlerdir?",
+    siklar: ["Çınar ve İnci", "Bora ve İnci", "Çınar ve Gül", "Bora ve Gül"],
+    dogru: "D",
+    cozum: "Mine'nin annesi Ayça, Ayça'nın babası Bora'dır. Mine'nin babası Tolga, Tolga'nın annesi Gül'dür."
   },
   {
     no: 48,
     kazanim: "SB.4.2.2.",
-    zorluk: "orta",
-    metin: "<p>Bir aile, bayramdan önce evde baklava yapıyor. Büyükler hamuru açmayı çocuklara öğretiyor. Bayram günü çocuklar, öğrendikleri tarifi yazıp ziyaretlerine gelen akrabalarına veriyor.</p>",
-    govde: "Bu örnek, millî kültürün hangi yolla yaşatıldığını gösterir?",
-    siklar: [
-      "Bir bayram yiyeceğinin tarifini saklayıp yapmamakla",
-      "Bayramda hazırlanan bir yiyeceğin yapılışını öğrenmek ve başkalarıyla paylaşmakla",
-      "Aile ziyaretlerini başka günlere taşıyıp bayram hazırlığını kaldırmakla",
-      "Her bayram farklı bir yemek yaparak önceki tarifleri bırakmakla"
-    ],
+    zorluk: "kolay",
+    metin: "<p>Bir kültür şenliğinde bayram yemekleri tanıtılıyor, düğün türküleri söyleniyor. Bir bölümde de ustalar el sanatlarını gösteriyor.</p>",
+    govde: "El sanatları bölümünde hangi çalışma görülebilir?",
+    siklar: ["Düğün türküsü söylemek", "Toprağa şekil verip çömlek yapmak", "Bayram için yemek hazırlamak", "Yöresel giysilerle oyun oynamak"],
     dogru: "B",
-    cozum: "Çocuklar baklava yapmayı büyüklerinden öğrenip tarifi akrabalarıyla paylaşıyor. Böylece bayram geleneğinin sürmesine katkı sağlıyorlar."
+    cozum: "Toprağa elle biçim vererek çömlek yapmak geleneksel bir el sanatıdır."
   },
   {
     no: 49,
     kazanim: "SB.4.2.3.",
     zorluk: "orta",
-    resim: "../deneme-3/resimler/geleneksel-oyunlar.jpg",
-    metin: "<p>Resimde dedesinin çocukluğundaki sokak oyunları var; bunlardan biri çember çevirmedir. Deniz'in dedesi çocukken çemberini bir çubukla iterek bir çizgiye kadar yuvarlarmış. Deniz ve arkadaşları çemberlerini elleriyle itiyor ve bir bitiş çizgisine kadar yuvarlıyorlar.</p>",
-    govde: "Deniz oyun kartına çemberi itme biçimi ve oyunun amacıyla ilgili hangi bilgileri yazmalıdır?",
+    metin: "<p>Tablo, Yelda'nın ailesinde beştaş oyununun eskiden ve bugün nasıl oynandığını gösteriyor.</p>",
+    gorsel: `<table role="img" aria-label="Beştaş oyunu. Eskiden dere taşları, bugün renkli tahta parçaları kullanılıyor. Her iki dönemde de amaç, yerdeki parçaları sırayla toplamaktır." style="border-collapse:collapse;width:100%;text-align:left">
+      <thead><tr style="background:#eff6ff;color:#1d4ed8">
+        <th scope="col" style="border:1px solid #cbd5e1;padding:7px">Beştaş oyunu</th>
+        <th scope="col" style="border:1px solid #cbd5e1;padding:7px">Eskiden</th>
+        <th scope="col" style="border:1px solid #cbd5e1;padding:7px">Bugün</th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row" style="border:1px solid #cbd5e1;padding:7px">Araç</th><td style="border:1px solid #cbd5e1;padding:7px">Dere taşları</td><td style="border:1px solid #cbd5e1;padding:7px">Renkli tahta parçaları</td></tr>
+        <tr><th scope="row" style="border:1px solid #cbd5e1;padding:7px">Amaç</th><td style="border:1px solid #cbd5e1;padding:7px">Yerdeki parçaları sırayla toplamak</td><td style="border:1px solid #cbd5e1;padding:7px">Yerdeki parçaları sırayla toplamak</td></tr>
+      </tbody>
+    </table>`,
+    govde: "Yelda oyunun eski oynanışını canlandırmak istiyor. Neyi değiştirmesi yeterlidir?",
     siklar: [
-      "Çember yine çubukla itiliyor. Amaç çemberi havaya atmak.",
-      "Çember artık elle itiliyor. Amaç çemberi havaya atmak.",
-      "Çember yine çubukla itiliyor. Amaç çemberi çizgiye ulaştırmak.",
-      "Çember artık elle itiliyor. Amaç çemberi çizgiye ulaştırmak."
+      "Tahta parçaları yerine dere taşları kullanması",
+      "Parçaları sırayla toplamak yerine yan yana dizmesi",
+      "Tahta parçalarının hepsini aynı renge boyaması",
+      "Sırayla toplamak yerine parçaları bir kerede alması"
     ],
-    dogru: "D",
-    cozum: "Dedesi çemberi çubukla, Deniz ve arkadaşları ise elleriyle itiyor. Her iki oyunda da çemberi yuvarlayarak bitiş çizgisine ulaştırmak amaçlanıyor."
+    dogru: "A",
+    cozum: "İki dönemde de parçalar sırayla toplanıyor. Eski oynanışı canlandırmak için tablodaki eski araç seçilmelidir."
   },
   {
     no: 50,
     kazanim: "SB.4.2.4.",
-    zorluk: "zor",
-    resim: "../deneme-3/resimler/kagni-cephane.jpg",
-    metin: "<p>Bir sergideki ilk görsel, Millî Mücadele'de karlı bir yolda cepheye cephane götüren bir kadınla bir çocuğu canlandırıyor. Sergi yazısı, askerlerin yurdun bağımsızlığını korumak için cephede işgal kuvvetlerine karşı savaştığını anlatıyor.</p>",
-    govde: "Görsel ve sergi yazısı birlikte incelendiğinde hangi <b>iki soruya da</b> cevap verilebilir?",
+    zorluk: "orta",
+    metin: "<p>Millî Mücadele sırasında bir kasabanın halkı işgale karşı direndi. Yıllar sonra bu direnişi anlatan bir anıt yapıldı.</p>",
+    govde: "Bu anıtın yapılması hangi düşünceyi yansıtır?",
     siklar: [
-      "Halk cephedeki savunmaya nasıl destek oldu? Cepheye kaç kağnı gönderildi?",
-      "Cephedeki savunmanın amacı neydi? Cephaneyi taşıyan kişiler hangi köyden yola çıktı?",
-      "Halk cephedeki savunmaya nasıl destek oldu? Cephedeki savunmanın amacı neydi?",
-      "Cephedeki savunmanın amacı neydi? Cephedeki savunma kaç gün sürdü?"
+      "Kasabanın eski yapılarını tanıtmak gerekir.",
+      "Millî Mücadele yalnız bu kasabada yaşanmıştır.",
+      "Bağımsızlık için direnen insanların çabası hatırlanmalıdır.",
+      "Kasabanın en eski yerleşim yeri bulunmalıdır."
     ],
     dogru: "C",
-    cozum: "Görsel, halkın cepheye cephane taşıyarak savunmaya yardım ettiğini gösterir. Yazı ise askerlerin yurdun bağımsızlığını korumak için savaştığını anlatır."
+    cozum: "Kasaba halkı işgale karşı koyarak bağımsızlık mücadelesine katıldı. Anıt, halkın bu çabasını gelecek kuşaklara hatırlatır."
   },
   {
     no: 51,
     kazanim: "SB.4.3.1.",
     zorluk: "kolay",
-    metin: "<p>Oyun parkı, kütüphanenin batısındadır. Zeynep, parkta oynadıktan sonra kütüphaneye gidecek.</p>",
-    govde: "Zeynep parktan kütüphaneye doğru hangi yönde ilerler?",
-    siklar: ["Doğu", "Kuzey", "Batı", "Güney"],
-    dogru: "A",
-    cozum: "Park, kütüphanenin batısındadır. Bu yüzden kütüphane, parkın doğusunda kalır."
+    metin: "<p>Bir yürüyüşçü gece gökyüzünde Kutup Yıldızı'nı buldu. Bir kâğıda yıldızın göründüğü yönü yazacak.</p>",
+    govde: "Kâğıda hangi yönü yazmalıdır?",
+    siklar: ["Batı", "Doğu", "Güney", "Kuzey"],
+    dogru: "D",
+    cozum: "Kutup Yıldızı gökyüzünde kuzey yönünü gösterir."
   },
   {
     no: 52,
     kazanim: "SB.4.3.2.",
-    zorluk: "zor",
-    metin: "<p>Aylin bir meydanın kuş bakışı krokisini çizdi. Kuzey okunu ekledi ve dört yeri farklı simgelerle gösterdi. Simge açıklamasını henüz yazmadı.</p>",
-    gorsel: `<svg viewBox="0 0 380 205" role="img" aria-label="Meydan krokisi. Kuzey yukarıda. Meydanın kuzeybatısında üçgen, kuzeydoğusunda daire, güneybatısında kare, güneydoğusunda yıldız var.">
-      <rect x="1" y="1" width="378" height="203" rx="10" fill="#eff6ff" stroke="#cbd5e1"/>
-      <path d="M327 69 V42 M320 50 L327 42 L334 50" fill="none" stroke="#1d4ed8" stroke-width="3"/>
-      <text x="327" y="31" text-anchor="middle" font-size="15" fill="#1d4ed8">Kuzey</text>
-      <path d="M110 58 H264 V148 H110 Z" fill="none" stroke="#334155" stroke-width="2"/>
-      <rect x="143" y="83" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/>
-      <text x="187" y="109" text-anchor="middle" font-size="16" fill="#334155">Meydan</text>
-      <g stroke="#334155" stroke-width="2">
-        <path d="M110 43 L126 71 H94 Z" fill="#fef3c7"/>
-        <circle cx="264" cy="58" r="14" fill="#dcfce7"/>
-        <rect x="97" y="135" width="26" height="26" fill="#fff"/>
-        <path d="M264 131 L269 142 L281 143 L272 151 L275 163 L264 157 L253 163 L256 151 L247 143 L259 142 Z" fill="#fef3c7"/>
+    zorluk: "orta",
+    gorsel: `<svg viewBox="0 0 410 215" role="img" aria-label="Kuş bakışı bahçe krokisi. Kuzey yukarıdadır. Çeşmenin simgesi yuvarlak, seranın simgesi üçgendir. Krokinin solunda yuvarlak, sağında üçgen, üstünde bahçe kapısı var.">
+      <rect x="1" y="1" width="408" height="213" rx="10" fill="#eff6ff" stroke="#cbd5e1"/>
+      <rect x="18" y="18" width="284" height="146" rx="6" fill="#dcfce7" stroke="#cbd5e1"/>
+      <path d="M160 59 V112 M76 112 H254" fill="none" stroke="#334155" stroke-width="2"/>
+      <rect x="98" y="25" width="124" height="34" rx="5" fill="#fff" stroke="#cbd5e1"/>
+      <circle cx="76" cy="112" r="12" fill="#eff6ff" stroke="#334155" stroke-width="2"/>
+      <path d="M254 99 L267 124 H241 Z" fill="#fef3c7" stroke="#334155" stroke-width="2"/>
+      <path d="M353 116 V65 M346 74 L353 65 L360 74" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+      <g font-size="16" fill="#334155">
+        <text x="160" y="47" text-anchor="middle">Bahçe kapısı</text>
+        <text x="353" y="53" text-anchor="middle" fill="#1d4ed8">Kuzey</text>
+        <text x="54" y="193">Çeşme</text><text x="163" y="193">Sera</text>
       </g>
+      <circle cx="38" cy="188" r="8" fill="#eff6ff" stroke="#334155" stroke-width="2"/>
+      <path d="M148 180 L157 196 H139 Z" fill="#fef3c7" stroke="#334155" stroke-width="2"/>
     </svg>`,
-    govde: "Sağlık ocağı çeşmenin tam <b>doğusunda</b>, çocuk parkının tam <b>kuzeyindedir</b>. Simge açıklamasında sağlık ocağı hangi simgenin karşısına yazılmalıdır?",
-    siklar: ["Üçgen", "Kare", "Yıldız", "Daire"],
-    dogru: "D",
-    cozum: "Hem solunda hem de altında bir simge bulunan tek yer sağ üstteki dairedir. Çeşme dairenin batısındaki üçgen, çocuk parkı güneyindeki yıldızdır."
+    govde: "Krokiye göre çeşme, seranın hangi yönündedir?",
+    siklar: ["Seranın kuzeyindedir.", "Seranın batısındadır.", "Seranın doğusundadır.", "Seranın güneyindedir."],
+    dogru: "B",
+    cozum: "Yuvarlak çeşmeyi, üçgen serayı gösterir. Kuzey yukarıyı gösterdiği için çeşme seranın batısında kalır."
   },
   {
     no: 53,
     kazanim: "SB.4.3.3.",
     zorluk: "kolay",
-    metin: "<p>Mahalle parkındaki küçük havuzu işçiler kazıp suyla doldurdu. Parkın dışındaki göl ise doğada kendiliğinden oluştu.</p>",
-    govde: "Havuz ve göl, oluşumlarına göre nasıl sınıflandırılır?",
-    siklar: [
-      "Havuz doğal, göl beşerî unsurdur.",
-      "Havuz beşerî, göl doğal unsurdur.",
-      "İkisi de su içerdiği için doğal unsurdur.",
-      "İkisi de mahalleye yakın olduğu için beşerî unsurdur."
-    ],
-    dogru: "B",
-    cozum: "Havuzu insanlar yaptığı için havuz beşerî unsurdur. Göl doğada kendiliğinden oluştuğu için doğal unsurdur."
+    resim: "resimler/dogal-beseri.jpg",
+    resimAciklama: "Dağ, göl, nehir ve ormanın yanı sıra köprü, yol, araba ve evler görülüyor.",
+    govde: "Resimdeki hangi iki unsur insanlar tarafından yapılmıştır?",
+    siklar: ["Nehir ve köprü", "Göl ve orman", "Köprü ve yol", "Dağ ve ev"],
+    dogru: "C",
+    cozum: "Köprü ve yol insanlar tarafından yapılan beşerî unsurlardır."
   },
   {
     no: 54,
     kazanim: "SB.4.3.4.",
-    zorluk: "zor",
-    metin: "<p>Bir sınıf, iki hafta boyunca hava durumunu izledi. Her günü grafikte yalnız bir gruba yazdı.</p>",
-    gorsel: `<svg viewBox="0 0 384 199" role="img" aria-label="Hava gözlemi resimli grafiği. Her simge bir gün. Birinci hafta 2 güneşli, 1 yağmurlu, 4 kar yağışlı gün var. İkinci hafta 4 güneşli, 2 yağmurlu, 1 kar yağışlı gün var.">
+    zorluk: "orta",
+    gorsel: `<svg viewBox="0 0 390 180" role="img" aria-label="Hava gözlem grafiği. Rüzgârlı satırında 2, güneşli satırında 5, yağmurlu satırında 4 simge var. Her simge 1 günü gösteriyor.">
       <defs>
-        <g id="deneme4-sosyal-gunes" fill="#fef3c7" stroke="#334155" stroke-width="1.6">
-          <circle r="5"/><path d="M0 -8 V-12 M0 8 V12 M-8 0 H-12 M8 0 H12 M-6 -6 L-9 -9 M6 6 L9 9 M-6 6 L-9 9 M6 -6 L9 -9"/>
+        <g id="d4s-ruzgar" fill="none" stroke="#334155" stroke-width="2">
+          <path d="M-10 -4 H5 A3 3 0 1 0 2 -7 M-10 2 H9 M-10 8 H3 A3 3 0 1 1 0 11"/>
         </g>
-        <path id="deneme4-sosyal-yagmur" d="M0 -11 Q-7 -3 -7 2 A7 7 0 0 0 7 2 Q7 -3 0 -11 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-        <path id="deneme4-sosyal-kar" d="M0 -11 V11 M-10 -6 L10 6 M-10 6 L10 -6" fill="none" stroke="#334155" stroke-width="2"/>
+        <g id="d4s-gunes" stroke="#334155" stroke-width="2">
+          <circle r="6" fill="#fef3c7"/>
+          <path d="M0 -9 V-13 M0 9 V13 M-9 0 H-13 M9 0 H13 M-7 -7 L-10 -10 M7 7 L10 10 M-7 7 L-10 10 M7 -7 L10 -10" fill="none"/>
+        </g>
+        <g id="d4s-yagmur">
+          <path d="M-9 1 C-16 1 -15 -8 -8 -8 C-5 -15 5 -14 7 -7 C14 -7 16 1 9 1 Z" fill="#eff6ff" stroke="#334155" stroke-width="2"/>
+          <path d="M-5 5 L-8 11 M1 5 L-2 11 M7 5 L4 11" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+        </g>
       </defs>
-      <rect x="1" y="1" width="382" height="197" rx="10" fill="#fff" stroke="#cbd5e1"/>
-      <path d="M2 37 H382 V13 Q382 2 371 2 H13 Q2 2 2 13 Z" fill="#eff6ff"/>
-      <path d="M106 10 V156 M245 10 V156 M10 38 H374 M10 78 H374 M10 118 H374 M10 158 H374" fill="none" stroke="#cbd5e1"/>
-      <g font-size="15" fill="#334155">
-        <text x="136" y="26" fill="#1d4ed8">Birinci hafta</text><text x="267" y="26" fill="#1d4ed8">İkinci hafta</text>
-        <text x="12" y="64">Güneşli</text><text x="12" y="104">Yağmurlu</text><text x="12" y="144">Kar yağışlı</text>
-        <text x="12" y="182" fill="#1d4ed8">Her simge 1 günü gösterir.</text>
+      <rect x="1" y="1" width="388" height="178" rx="10" fill="#fff" stroke="#cbd5e1"/>
+      <path d="M14 51 H376 M14 94 H376 M14 137 H376 M111 12 V137" fill="none" stroke="#cbd5e1"/>
+      <g font-size="16" fill="#334155">
+        <text x="18" y="36">Rüzgârlı</text><text x="18" y="79">Güneşli</text><text x="18" y="122">Yağmurlu</text>
+        <text x="18" y="162" fill="#1d4ed8">Her simge 1 günü gösterir.</text>
       </g>
-      <use href="#deneme4-sosyal-gunes" x="126" y="58"/><use href="#deneme4-sosyal-gunes" x="156" y="58"/>
-      <use href="#deneme4-sosyal-gunes" x="262" y="58"/><use href="#deneme4-sosyal-gunes" x="292" y="58"/>
-      <use href="#deneme4-sosyal-gunes" x="322" y="58"/><use href="#deneme4-sosyal-gunes" x="352" y="58"/>
-      <use href="#deneme4-sosyal-yagmur" x="126" y="98"/>
-      <use href="#deneme4-sosyal-yagmur" x="262" y="98"/><use href="#deneme4-sosyal-yagmur" x="292" y="98"/>
-      <use href="#deneme4-sosyal-kar" x="126" y="138"/><use href="#deneme4-sosyal-kar" x="156" y="138"/>
-      <use href="#deneme4-sosyal-kar" x="186" y="138"/><use href="#deneme4-sosyal-kar" x="216" y="138"/>
-      <use href="#deneme4-sosyal-kar" x="262" y="138"/>
+      <use href="#d4s-ruzgar" x="141" y="31"/><use href="#d4s-ruzgar" x="186" y="31"/>
+      <use href="#d4s-gunes" x="141" y="74"/><use href="#d4s-gunes" x="186" y="74"/><use href="#d4s-gunes" x="231" y="74"/><use href="#d4s-gunes" x="276" y="74"/><use href="#d4s-gunes" x="321" y="74"/>
+      <use href="#d4s-yagmur" x="141" y="117"/><use href="#d4s-yagmur" x="186" y="117"/><use href="#d4s-yagmur" x="231" y="117"/><use href="#d4s-yagmur" x="276" y="117"/>
     </svg>`,
-    govde: "Hangi seçenek hem <b>iki haftanın toplamını</b> hem de <b>haftalar arasındaki değişimi</b> doğru yorumlar?",
-    siklar: [
-      "En çok kar yağışlı gün görülmüştür. İkinci hafta kar yağışlı gün sayısı artmıştır.",
-      "En çok güneşli gün görülmüştür. İkinci hafta yağmurlu gün sayısı azalmıştır.",
-      "En çok güneşli gün görülmüştür. İkinci hafta kar yağışlı gün sayısı azalmıştır.",
-      "En çok yağmurlu gün görülmüştür. İkinci hafta güneşli gün sayısı artmıştır."
-    ],
-    dogru: "C",
-    cozum: "İki haftada 6 güneşli, 3 yağmurlu ve 5 kar yağışlı gün var. Kar yağışlı gün sayısı ikinci hafta 4'ten 1'e düşmüş."
+    govde: "Güneşli günler, rüzgârlı günlerden kaç gün fazladır?",
+    siklar: ["1", "2", "4", "3"],
+    dogru: "D",
+    cozum: "Grafikte 5 güneş simgesi ve 2 rüzgâr simgesi var. Aradaki fark 3 gündür."
   },
   {
     no: 55,
     kazanim: "SB.4.3.5.",
-    zorluk: "orta",
-    resim: "../deneme-3/resimler/yer-sekilleri.jpg",
-    metin: "<p>Görseldeki nehir, iki yamaç arasındaki bir vadiden geçiyor. Vadinin tabanında küçük bir yerleşim olduğunu düşün. Vadinin tabanı dar ve var olan evler birbirine yakın. Yeni evler için yeterli düz alan kalmamış.</p>",
-    govde: "Yer şekli, bu yerleşimin nüfus artışını nasıl etkileyebilir?",
+    zorluk: "zor",
+    gorsel: `<table role="img" aria-label="Üç yerin konumu ve nüfusu. A, iki dağ arasındaki vadi tabanı, 360 kişi. B, göl kıyısındaki ova, 540 kişi. C, yüksek ve geniş bir düzlük olan plato, 180 kişi." style="border-collapse:collapse;width:100%;text-align:left">
+      <thead><tr style="background:#eff6ff;color:#1d4ed8">
+        <th scope="col" style="border:1px solid #cbd5e1;padding:7px">Yer</th>
+        <th scope="col" style="border:1px solid #cbd5e1;padding:7px">Arazinin biçimi ve konumu</th>
+        <th scope="col" style="border:1px solid #cbd5e1;padding:7px">Nüfus</th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row" style="border:1px solid #cbd5e1;padding:7px">A</th><td style="border:1px solid #cbd5e1;padding:7px">İki dağ arasındaki vadi tabanı</td><td style="border:1px solid #cbd5e1;padding:7px">360</td></tr>
+        <tr><th scope="row" style="border:1px solid #cbd5e1;padding:7px">B</th><td style="border:1px solid #cbd5e1;padding:7px">Göl kıyısındaki ova</td><td style="border:1px solid #cbd5e1;padding:7px">540</td></tr>
+        <tr><th scope="row" style="border:1px solid #cbd5e1;padding:7px">C</th><td style="border:1px solid #cbd5e1;padding:7px">Yüksek ve geniş düzlük: plato</td><td style="border:1px solid #cbd5e1;padding:7px">180</td></tr>
+      </tbody>
+    </table>`,
+    govde: "Bu üç yerle ilgili hangisi <b>söylenemez</b>?",
     siklar: [
-      "Vadi dar olduğu için evlerin çevresindeki düz alan artar.",
-      "Yeni ev yapmaya uygun alan az olduğu için yerleşime daha az kişi taşınabilir.",
-      "Nehir aktığı için dik yamaçlarda ev yapmak kolaylaşır.",
-      "Evler birbirine yakın olduğu için her yeni aileye yer ayırmak kolaylaşır."
+      "Göl kıyısındaki ovanın nüfusu vadinin nüfusundan azdır.",
+      "En yüksek nüfus göl kıyısındaki ovadadır.",
+      "Vadide platodan daha fazla kişi yaşar.",
+      "Yüksek düzlükte yaşayanların sayısı en azdır."
     ],
-    dogru: "B",
-    cozum: "Vadinin dar tabanında yeni evlere uygun düz alan sınırlıdır. Ev yapmak için yer bulmak zorlaştığında yerleşime taşınabilecek kişi sayısı da azalabilir."
+    dogru: "A",
+    cozum: "Göl kıyısındaki ovada 540, vadide 360 kişi yaşıyor. Ovanın nüfusu vadinin nüfusundan fazladır."
   },
   {
     no: 56,
     kazanim: "SB.4.3.6.",
     zorluk: "kolay",
-    metin: "<p>Asya ailesinin deprem çantasını kontrol ediyor. Çantaya afet sonrasında temel bir ihtiyacı karşılayan bir malzeme ekleyecek.</p>",
-    gorsel: `<table role="img" aria-label="Deprem çantasında fener, düdük ve ilk yardım malzemesi var. Eklenebilecekler içme suyu, duvar süsü, cam vazo ve fotoğraf albümü." style="border-collapse:collapse;width:100%;border:1px solid #cbd5e1;text-align:left">
-      <thead><tr style="background:#eff6ff;color:#1d4ed8"><th scope="col" style="padding:8px">Çantada olanlar</th><th scope="col" style="padding:8px">Eklenebilecekler</th></tr></thead>
-      <tbody><tr><td style="padding:8px">Fener<br>Düdük<br>İlk yardım malzemesi</td><td style="padding:8px">İçme suyu<br>Duvar süsü<br>Cam vazo<br>Fotoğraf albümü</td></tr></tbody>
-    </table>`,
-    govde: "Asya çantaya hangi malzemeyi eklemelidir?",
-    siklar: ["İçme suyu", "Duvar süsü", "Cam vazo", "Fotoğraf albümü"],
-    dogru: "A",
-    cozum: "Afet sonrasında temiz suya ulaşmak zorlaşabilir. İçme suyu, çantada bulunması gereken temel malzemelerden biridir."
+    resim: "resimler/deprem-cantasi.jpg",
+    resimAciklama: "Açık çantanın yanında el feneri, su, düdük ve ilk yardım kutusu var. Battaniye, radyo ve konserve de görülüyor.",
+    metin: "<p>Bir aile, görseldeki afet çantasına çabuk bozulmayacak bir yiyecek eklemek istiyor.</p>",
+    govde: "Çantaya hangi yiyeceği koymaları uygundur?",
+    siklar: ["Peynirli sandviç", "Kapalı pakette kraker", "Kesilmiş karpuz", "Bir kâse yoğurt"],
+    dogru: "B",
+    cozum: "Kapalı paketteki kraker, çabuk bozulan yiyeceklerden daha uzun süre saklanabilir."
   },
   {
     no: 57,
     kazanim: "SB.4.3.6.",
-    zorluk: "orta",
-    metin: "<p>Bir deprem sırasında Umut evin salonunda. Hemen yanında sağlam bir masa var. Masa pencereden ve devrilebilecek eşyalardan uzakta.</p>",
-    govde: "Umut sarsıntı sürerken nasıl davranmalıdır?",
+    zorluk: "kolay",
+    resim: "resimler/cok-kapan-tutun.jpg",
+    resimAciklama: "Sıranın altında çöken çocuk başını koruyor ve sıranın ayağına tutunuyor.",
+    govde: "Bir depremde görseldeki koruyucu hareket ne zaman yapılır?",
     siklar: [
-      "Merdivene doğru koşup binadan çıkmalıdır.",
-      "Masanın yanında ayakta durup sarsıntının bitmesini beklemelidir.",
-      "Masanın altında çömelip neler olduğunu görmek için başını korumadan beklemelidir.",
-      "Masanın altında çökmeli, başını ve ensesini koruyacak biçimde kapanmalı ve masanın ayağına tutunmalıdır."
+      "Sarsıntı devam ederken",
+      "Toplanma alanına ulaştıktan sonra",
+      "Afet çantası hazırlanırken",
+      "Aile buluşma yeri belirlenirken"
     ],
-    dogru: "D",
-    cozum: "Umut güvenli yerde çök-kapan-tutun hareketini yaparak başını ve ensesini korur. Bu duruşu sarsıntı bitene kadar sürdürür."
+    dogru: "A",
+    cozum: "Çök-kapan-tutun hareketi sarsıntı sırasında yapılır. Bu hareket başı ve boynu korumaya yardımcı olur."
   },
   {
     no: 58,
     kazanim: "SB.4.3.6.",
-    zorluk: "zor",
-    metin: "<p>Depremden sonra aile üyeleri bulundukları binalardan güvenle çıktı. Yaralanan yok. Evin yanındaki meydanın yolu kapalı. Parka giden yaya yolu ise açık ve görevliler bu yolun güvenli olduğunu bildirdi.</p>",
-    gorsel: `<table role="img" aria-label="Aile afet planı. İlk buluşma noktası Çınar Meydanı, belirlenmiş toplanma alanı. İlk noktaya ulaşılamazsa Güneş Parkı, belirlenmiş diğer toplanma alanı. Haberleşme kişisi şehir dışında yaşayan teyze." style="border-collapse:collapse;width:100%;border:1px solid #cbd5e1;text-align:left">
-      <thead><tr><th colspan="2" style="padding:8px;background:#eff6ff;color:#1d4ed8">Aile afet planı</th></tr></thead>
-      <tbody>
-        <tr><th scope="row" style="padding:6px">İlk buluşma noktası</th><td>Çınar Meydanı (toplanma alanı)</td></tr>
-        <tr><th scope="row" style="padding:6px">İlk noktaya ulaşılamazsa</th><td>Güneş Parkı (diğer toplanma alanı)</td></tr>
-        <tr><th scope="row" style="padding:6px">Haberleşme kişisi</th><td>Şehir dışında yaşayan teyze</td></tr>
-      </tbody>
-    </table>`,
-    govde: "Aile, plana uymak ve telefon hatlarını gereksiz yere meşgul etmemek istiyor. Ne yapmalıdır?",
+    zorluk: "orta",
+    metin: "<p>Evdeki yetişkinler su vanasının ve elektrik sigortasının yerini öğrendi. Yatağın yanındaki dolap duvara bağlı değil. Odadan çıkışı sağlayan kapının önünde kutular duruyor.</p>",
+    govde: "Depremden önce bu odadaki iki tehlikeyi hangi önlemler azaltır?",
     siklar: [
-      "Çınar Meydanı'na kapalı yoldan gitmeli ve teyzeye kısa mesaj göndermeli.",
-      "Güneş Parkı'na açık yoldan gitmeli ve teyzeye kısa mesaj göndermeli.",
-      "Güneş Parkı'na açık yoldan gitmeli ve her aile üyesi teyzeyi ayrı ayrı aramalı.",
-      "Evin önünde buluşmalı ve teyzeye kısa mesaj göndermeli."
+      "Dolabı sabitlemek ve kutuları kapının önünde üst üste dizmek",
+      "Yatağın üstündeki rafa ağır eşya koymak ve kutuları çıkıştan kaldırmak",
+      "Dolabı duvara sabitlemek ve kutuları çıkış yolundan kaldırmak",
+      "Kutuları başka odaya taşımak ve dolabı yatağa yaklaştırmak"
     ],
-    dogru: "B",
-    cozum: "Meydana giden yol kapalı olduğundan aile, plandaki diğer toplanma alanı olan parka gider. Nerede olduklarını kısa mesajla bildirmeleri, gereksiz aramalarla hatları meşgul etmelerini önler."
+    dogru: "C",
+    cozum: "Dolabı duvara sabitlemek devrilme riskini azaltır. Kutuları kaldırınca çıkış yolu açık kalır."
   },
   {
     no: 59,
     kazanim: "SB.4.3.6.",
     zorluk: "zor",
-    metin: "<p>Bir aile, depremden önce evi gözden geçiriyor. Yüksek dolap duvara bağlı değil. Yatağın üstündeki rafta ağır kutular var. Koridordaki ayakkabılık çıkışı daraltıyor. Yetişkinlerden yalnız biri gaz vanası ile elektrik sigortasının yerini biliyor.</p>",
-    govde: "Hangi hazırlık planı evde fark edilen <b>dört sorunu da</b> giderir?",
+    govde: "Afet tehlikesi olduğunda hangi davranış <b>güvenli değildir</b>?",
     siklar: [
-      "Dolabı duvara sabitlemek, kutuları alt rafa taşımak, koridoru boşaltmak ve yetişkinlere vana ile sigortanın yerini göstermek",
-      "Dolabı duvara sabitlemek, kutuları alt rafa taşımak, ayakkabılığı koridorda bırakmak ve yetişkinlere vana ile sigortanın yerini göstermek",
-      "Dolabın yalnız kapaklarını kilitlemek, kutuları alt rafa taşımak, koridoru boşaltmak ve yetişkinlere vana ile sigortanın yerini göstermek",
-      "Dolabı duvara sabitlemek, kutuları üst rafta bırakmak, koridoru boşaltmak ve yetişkinlere vana ile sigortanın yerini göstermek"
+      "Çığ uyarısı verilen dik ve karlı yamaçlardan uzak durmak.",
+      "Sel suyunun sığ göründüğü bir yoldan yürüyerek geçmek.",
+      "Heyelan tehlikesi olan yamaçtan güvenli bir yere uzaklaşmak.",
+      "Orman yangınında yetkililerin gösterdiği yoldan bölgeyi terk etmek."
     ],
-    dogru: "A",
-    cozum: "Dolap sabitlenir ve ağır kutular aşağı alınır. Koridor boşaltılınca çıkış açık kalır. Yetişkinler vana ve sigortanın yerini önceden öğrenir."
+    dogru: "B",
+    cozum: "Sel suyu sığ görünse de akıntı insanı sürükleyebilir. Su basmış yoldan geçilmemelidir."
   },
   {
     no: 60,
     kazanim: "SB.4.3.6.",
     zorluk: "orta",
-    metin: "<p>Dört öğrenci, afet güvenliği panosu için birer öneri yazdı.</p>",
-    gorsel: `<table role="img" aria-label="Afet güvenliği panosu. Sel: Su basan yola girmeden yüksek ve güvenli bir yere git. Heyelan: Toprağın kaydığı yamaçtan uzaklaş. Çığ: Uyarı verilen karlı yamacın eteğinde bekle. Bina yangını: Binadan çıkmak için asansörü kullan." style="border-collapse:collapse;width:100%;border:1px solid #cbd5e1;text-align:left">
-      <thead><tr style="background:#eff6ff;color:#1d4ed8"><th scope="col" style="padding:8px">Afet</th><th scope="col" style="padding:8px">Öğrencinin önerisi</th></tr></thead>
+    gorsel: `<table role="img" aria-label="Mahalle afet planı. Çınar Meydanı toplanma alanıdır. Spor salonu yardım malzemelerinin dağıtım yeridir." style="border-collapse:collapse;width:100%;text-align:left">
+      <thead><tr style="background:#eff6ff;color:#1d4ed8">
+        <th scope="col" style="border:1px solid #cbd5e1;padding:7px">Mahalle afet planı</th>
+        <th scope="col" style="border:1px solid #cbd5e1;padding:7px">Bilgi</th>
+      </tr></thead>
       <tbody>
-        <tr><th scope="row" style="padding:6px">Sel</th><td>Su basan yola girmeden yüksek ve güvenli bir yere git.</td></tr>
-        <tr><th scope="row" style="padding:6px">Heyelan</th><td>Toprağın kaydığı yamaçtan uzaklaş.</td></tr>
-        <tr><th scope="row" style="padding:6px">Çığ</th><td>Uyarı verilen karlı yamacın eteğinde bekle.</td></tr>
-        <tr><th scope="row" style="padding:6px">Yangın</th><td>Binadan çıkmak için asansörü kullan.</td></tr>
+        <tr><th scope="row" style="border:1px solid #cbd5e1;padding:7px">Çınar Meydanı</th><td style="border:1px solid #cbd5e1;padding:7px">Toplanma alanı</td></tr>
+        <tr><th scope="row" style="border:1px solid #cbd5e1;padding:7px">Spor salonu</th><td style="border:1px solid #cbd5e1;padding:7px">Yardım malzemelerinin dağıtım yeri</td></tr>
       </tbody>
     </table>`,
-    govde: "Panodaki <b>iki yanlış öneri</b> hangisinde güvenli davranışlarla değiştirilmiştir?",
+    metin: "<p>Bir aile, afet planında mahalledeki toplanma alanını buluşma yeri olarak seçti.</p>",
+    govde: "Sarsıntı bitince evden güvenle çıkan aile nasıl davranmalıdır?",
     siklar: [
-      "Selde suyun çekilmesini yolun üzerinde bekle. Yangında güvenli çıkış yolunu kullan.",
-      "Heyelanda kayan toprağı görmek için yamaca yaklaş. Çığ uyarısı verilen yamaçtan uzak dur.",
-      "Çığ uyarısı verilen yamaçtan uzak dur. Yangında asansör yerine güvenli çıkış yolunu kullan.",
-      "Çığ uyarısı verilen yamacın üst bölümüne tırman. Yangında güvenli çıkış yolunu kullan."
+      "Spor salonuna gitmeli ve telefon hatlarını meşgul etmemelidir.",
+      "Çınar Meydanı'na gitmeli ve tanıdıklarını tek tek aramalıdır.",
+      "Spor salonuna gitmeli ve telefonla uzun uzun haberleşmelidir.",
+      "Çınar Meydanı'na gitmeli ve telefon hatlarını meşgul etmemelidir."
     ],
-    dogru: "C",
-    cozum: "Çığ uyarısı verilen yamacın eteği de tehlikelidir. Yangında asansöre binmeden güvenli çıkış yolu izlenir. Panodaki sel ve heyelan önerileri güvenlidir."
+    dogru: "D",
+    cozum: "Tabloda toplanma alanı Çınar Meydanı'dır. Gereksiz aramalar yardım çağrılarının ulaşmasını zorlaştırabilir."
   }
 ];
