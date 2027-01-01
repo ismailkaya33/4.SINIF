@@ -284,6 +284,9 @@ body.lessonView :is(.dashboardTitle,#oturumAlani>.hint,.progressCompact,.starsCa
 .sectionEmpty{margin:0;padding:28px;border:2px dashed var(--cizgi);border-radius:var(--r-orta);color:var(--soluk);text-align:center}
 .evalGroup+.evalGroup{margin-top:26px}
 .evalGroupTitle{margin:0 0 12px;font-size:22px;font-weight:900;color:var(--murekkep)}
+/* Simülasyonlar: dersin Etkinlikler sekmesinin başında ayrı kart; simülasyonu olmayan derste görünmez */
+.simGrup{margin:0 0 18px;padding:14px;border:2px solid #9fc6f2;border-radius:var(--r-orta);background:var(--yuzey-mavi)}
+.simGrup[hidden],.course.yalnizYarim .simGrup:not(:has(li.yarimLi)){display:none}
 
 /* Etkinlik listesi: her etkinlik aynı boyda bir kart */
 .courseLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;margin:0;padding:0;list-style:none}
@@ -439,8 +442,6 @@ body.lessonView :is(.dashboardTitle,#oturumAlani>.hint,.progressCompact,.starsCa
 .kkOdev small{display:block;color:var(--soluk);font-weight:700;font-size:12px}
 .kkAlt{margin:8px 0 5px;font-size:14px;font-weight:900;color:var(--soluk)}
 .kkGun.ders{border-top:5px solid var(--renk,var(--mor))}
-.kkOdev.yesil{border-left-color:#1f9d55}
-.kkOdev.yesil b{color:#13763f}
 .anaProgram{margin:14px 0 4px;padding:12px 16px;border-radius:18px;background:var(--yuzey);box-shadow:var(--golge)}
 .anaProgram>summary{cursor:pointer;font-size:clamp(20px,2vw,25px);font-weight:900;min-height:40px;display:flex;align-items:center}
 .anaProgram>small{display:block;color:var(--soluk);font-weight:700;margin:2px 0 8px}
@@ -1749,6 +1750,21 @@ function degerlendirmeleriYerlestir_(panel){
   if(!dolu&&!bos){const p=document.createElement("p");p.className="sectionEmpty";p.textContent=g.dataset.bos;g.appendChild(p);}
  });
 }
+/* "simulasyon": true işaretli etkinlikler (icerik-katalogu.json) dersin Etkinlikler sekmesinde ayrı karta taşınır. */
+function simulasyonlariYerlestir_(k){
+ const yollar=new Set(k.icerikler.filter(it=>it&&it.simulasyon===true).map(it=>it.yol));
+ document.querySelectorAll('#dersIzgarasi .courseSection[data-panel="etkinlik"]').forEach(panel=>{
+  const liler=[...panel.querySelectorAll(".courseLinks>li")].filter(li=>{const a=li.querySelector("a[href]");return a&&yollar.has(siteYolu_(a.href))});
+  if(!liler.length)return;
+  let g=panel.querySelector(".simGrup");
+  if(!g){
+   g=document.createElement("div");g.className="simGrup";
+   const h=document.createElement("h4"),ul=document.createElement("ul");h.className="evalGroupTitle";h.textContent="🔬 Simülasyonlar";ul.className="courseLinks";
+   g.append(h,ul);panel.prepend(g);
+  }
+  g.querySelector(".courseLinks").append(...liler);
+ });
+}
 dersKartlari.forEach(function(card){
  const summary=card.querySelector("summary");
  const name=summary.querySelector("strong").textContent.trim();
@@ -1828,7 +1844,7 @@ function icerikKatalogunuUygula_(k){
   const ad=String(it.ad||it.yol).slice(0,120);
   const degerlendirme=it.degerlendirme==="konu"||it.degerlendirme==="unite"||/değerlendirme|deneme sınavı|testi/i.test(ad);
   const panel=kart.querySelector('.courseSection[data-panel="'+(degerlendirme?"degerlendirme":"etkinlik")+'"]');if(!panel)return;
-  let ul=panel.dataset.ikili?panel.querySelector(".evalGroup .courseLinks"):panel.querySelector(".courseLinks");
+  let ul=panel.dataset.ikili?panel.querySelector(".evalGroup .courseLinks"):panel.querySelector(".courseLinks:not(.simGrup *)");
   if(!ul){panel.querySelector(".sectionEmpty")?.remove();ul=document.createElement("ul");ul.className="courseLinks";panel.appendChild(ul);}
   const li=document.createElement("li"),a=document.createElement("a");
   a.href=baseNotes+it.yol;a.target="_blank";a.rel="noopener noreferrer";a.textContent=ad;
@@ -1839,6 +1855,7 @@ function icerikKatalogunuUygula_(k){
   if(/^\d{4}-\d{2}-\d{2}$/.test(String(it.eklenme||"")))YENI_ICERIK_KATALOGU_.push({id:a.id,addedOn:it.eklenme,type:degerlendirme?"evaluation":"activity",course:ders[1],target:it.yol,title:ad});
  });
  document.querySelectorAll('.courseSection[data-panel="degerlendirme"][data-ikili]').forEach(degerlendirmeleriYerlestir_);
+ simulasyonlariYerlestir_(k);
  if(eklenen){seciliEtkinlikButonlariKur();seciliEtkinlikButonlariYenile();yeniIcerikleriGoster_();}
  anaYenile_();
 }
@@ -2074,11 +2091,10 @@ function anaKaynakCiz_(){
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(h.bitis||""));
  if(!m||Date.now()>new Date(+m[1],+m[2]-1,+m[3],23,59,59).getTime()){kutu.hidden=true;return}
  const bugun=anaYerelTarih_(new Date());
- /* Okula getirilen paket: ders başına Avcı sayfaları ve sınıfta çözülecek yeşil test */
+ /* Okula getirilen paket: ders başına getirilecek Avcı sayfaları */
  const paket=(Array.isArray(h.paket)?h.paket:[]).slice(0,6).filter(p=>p&&p.sayfa).map(p=>{
   const ders=String(p.ders||""),k=anaEl_("article","kkGun ders"+(ders?" ders-"+anaKisa_(ders):"")),ul=anaEl_("ul");
-  ul.append(anaKaynakOge_(ders,"Avcı","s. "+String(p.sayfa).slice(0,30),String(p.konu||"").slice(0,90)));
-  if(p.yesilTest){const y=anaKaynakOge_("","🟢 Yeşil test","s. "+String(p.yesilTest).slice(0,30),"Sınıfta çözeceğiz");y.classList.add("yesil");ul.append(y);}
+  ul.append(anaKaynakOge_(ders,"Avcı","s. "+String(p.sayfa).slice(0,30),String(p.konu||"").replace(/\s*yeşil testi?/gi,"").slice(0,90)));
   k.append(anaEl_("h4","",ders.slice(0,30)),ul);return k;
  });
  document.getElementById("anaKaynakPaket").replaceChildren(...paket);
