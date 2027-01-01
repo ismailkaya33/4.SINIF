@@ -48,9 +48,9 @@ function ogrenciAyinYildizlari(token) {
   return {basarili: true, aylar: liste, ustte: yildizYeniMi_(liste)};
 }
 
-/* En yeni ay ilk kez YAYINDA görüldüğünde zamanı saklanır; 3 gün boyunca portal ana sayfasında üstte gösterilir
- * (öğretmenin kararı 2026-12-13). Bu düzenden önce yayımlanmış aylar (2026-11 ve öncesi) üste çıkmaz. */
-const YILDIZ_USTTE_GUN_ = 3;
+/* En yeni ay ilk kez YAYINDA görüldüğünde zamanı saklanır; 4 gün boyunca portal ana sayfasında, karşılama satırında
+ * gösterilir (öğretmenin kararı 2027-01-01; önce 3 gündü). Bu düzenden önce yayımlanmış aylar (2026-11 ve öncesi) üste çıkmaz. */
+const YILDIZ_USTTE_GUN_ = 4;
 function yildizYeniMi_(liste) {
   if (!liste.length) return false;
   try {   // ayar deposu okunamazsa yıldızlar yine görünür, yalnız üste çıkmaz
