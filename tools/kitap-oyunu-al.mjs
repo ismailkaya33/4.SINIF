@@ -360,6 +360,23 @@ const YAMALAR = (id) => [
   ['(d) => { defter.push(["Öğrendiği şey"', '(d, ek) => { soruKaydet("ana_fikir-degisim", d, d, ek?.cevap); defter.push(["Öğrendiği şey"'],
   ['        defter.push(["Ana fikir", v.ana_fikir]);\n', '        soruKaydet("ana_fikir-secim", hata <= 1, !hata); defter.push(["Ana fikir", v.ana_fikir]);\n'],
   ['      dogru += d; toplam += t;\n      kutu.append(el("div", { class: "alt-dugmeler" }', '      dogru += d; toplam += t; puanYaz();\n      kutu.append(el("div", { class: "alt-dugmeler" }'],
+  // ana fikir: kayıtlı adımlar yeniden sorulmaz, cevapları deftere yazılır; bu açılışta bitirilmişse "Yeniden oyna" baştan alıştırmadır
+  ['  const goster = () => {\n    if (i >= adimlar.length) return bitir(dogru, toplam, `Ana fikir: ${v.ana_fikir}`);\n', `  const devam = !ALISTIRMA && !sonuclar.ana_fikir;
+  let atlanan = 0;
+  const KAYITLI = { "Konu": ["konu", "Konu", konu.dogru], "Önemli olaylar": ["olaylar", "Önemli olaylar", onemli.map((x) => x.olay).join(" · ")],
+    "Değişim": ["degisim", "Öğrendiği şey", degisim.ders], "İpuçları": ["secim"], "Ana fikri seç": ["secim", "Ana fikir", v.ana_fikir] };
+  const goster = () => {
+    while (devam && i < adimlar.length) {
+      const [soru, ad, metin] = KAYITLI[adimlar[i][0]] || [];
+      if (!soru || !KAYIT["ana_fikir-" + soru]) break;
+      if (ad) { defter.push([ad, metin]); atlanan++; }
+      i++;
+    }
+    if (i >= adimlar.length) {
+      const s = oyunSonucu("ana_fikir");
+      return atlanan ? bitir(s.dogru, s.toplam, \`Ana fikir: \${v.ana_fikir}\`) : bitir(dogru, toplam, \`Ana fikir: \${v.ana_fikir}\`);
+    }
+`],
   ['hazırlandı. İnternetsiz çalışır; hiçbir veri gönderilmez.', 'hazırlandı, tools/kitap-oyunu-al.mjs ile siteye alındı. Elle düzenlenmez.'],
   ['\nmenu();\n</script>', '\nmenu();\nportala({ type: "4d:ready" });\n</script>'],
 ];

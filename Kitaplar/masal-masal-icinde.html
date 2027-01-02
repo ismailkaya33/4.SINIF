@@ -1235,8 +1235,21 @@ CIZ.ana_fikir = (cerceve, v, baslik, bitir) => {
     bitti(0, 0);
   }]);
 
+  const devam = !ALISTIRMA && !sonuclar.ana_fikir;
+  let atlanan = 0;
+  const KAYITLI = { "Konu": ["konu", "Konu", konu.dogru], "Önemli olaylar": ["olaylar", "Önemli olaylar", onemli.map((x) => x.olay).join(" · ")],
+    "Değişim": ["degisim", "Öğrendiği şey", degisim.ders], "İpuçları": ["secim"], "Ana fikri seç": ["secim", "Ana fikir", v.ana_fikir] };
   const goster = () => {
-    if (i >= adimlar.length) return bitir(dogru, toplam, `Ana fikir: ${v.ana_fikir}`);
+    while (devam && i < adimlar.length) {
+      const [soru, ad, metin] = KAYITLI[adimlar[i][0]] || [];
+      if (!soru || !KAYIT["ana_fikir-" + soru]) break;
+      if (ad) { defter.push([ad, metin]); atlanan++; }
+      i++;
+    }
+    if (i >= adimlar.length) {
+      const s = oyunSonucu("ana_fikir");
+      return atlanan ? bitir(s.dogru, s.toplam, `Ana fikir: ${v.ana_fikir}`) : bitir(dogru, toplam, `Ana fikir: ${v.ana_fikir}`);
+    }
     const kutu = el("div", { class: "kutu" });
     const not = defter.length ? el("div", { class: "defter" }, el("h3", {}, "Dedektif defterin"),
       defter.map(([a, m]) => el("p", {}, el("strong", {}, `${a}: `), m))) : "";
